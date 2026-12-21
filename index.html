@@ -300,7 +300,6 @@
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <button id="btnOpenLineSetup" type="button" class="px-3.5 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition">+ Create / Setup Line</button>
             <button id="btnOpenAccounts" type="button" class="px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700">Manage Accounts</button>
             <button id="btnLogout" type="button" class="px-3.5 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 text-xs font-extrabold text-rose-700">Logout</button>
           </div>
@@ -784,7 +783,7 @@
             if (cfgJson) {
               try {
                 const parsedCfg = JSON.parse(cfgJson);
-                if (parsedCfg && parsedCfg.projectId === DEFAULT_FIREBASE_CONFIG.projectId) {
+                if (parsedCfg && parsedCfg.apiKey && parsedCfg.projectId) {
                   validCfg = true;
                 }
               } catch (_) {}
@@ -921,7 +920,11 @@
       function getActiveHour() {
         const h = new Date().getHours();
         if (h < 8) return 1;
-        return Math.min(8, Math.max(1, h - 7));
+        const rec = recordsByDate[activeDate];
+        const maxWh = (rec && Array.isArray(rec.lines) && rec.lines.length)
+          ? Math.max(8, ...rec.lines.map(l => Math.ceil(Number(l.wh) || 8)))
+          : 8;
+        return Math.min(Math.min(12, maxWh), Math.max(1, h - 7));
       }
 
       function calcLineMetrics(line, hrOverride) {
@@ -1017,11 +1020,15 @@
           });
         });
 
-        return Array.from(map.values()).map(a => ({
-          ...a,
-          eff: a.availMins > 0 ? Math.min(150, Math.round((a.prodMins / a.availMins) * 10000) / 100) : 0,
-          isBehind: a.actual < a.target
-        }));
+        return Array.from(map.values())
+          .map(a => ({
+            ...a,
+            eff: a.availMins > 0 ? Math.min(150, Math.round((a.prodMins / a.availMins) * 10000) / 100) : 0,
+            isBehind: a.actual < a.target
+          }))
+          .sort((a, b) =>
+            String(a.name || '').localeCompare(String(b.name || ''), 'en', { numeric: true, sensitivity: 'base' })
+          );
       }
 
       // ==================== UI HELPERS ====================
@@ -1452,7 +1459,7 @@
         if (!hasAnyOutputOrLines) {
           hourlyBarChartEl.innerHTML = `<div class="h-56 flex items-center justify-center text-xs font-bold text-slate-400 border-b-2 border-slate-200">Belum ada data produksi per jam. Grafik akan terisi otomatis setelah data diinput.</div>`;
         } else {
-          const maxSlots = Math.max(8, ...lines.map(l => Math.ceil(Number(l.wh) || 8)));
+          const maxSlots = Math.max(1, ...lines.map(l => Math.ceil(Number(l.wh) || 8)));
           const hrTotals = Array(maxSlots).fill(0);
           const exactCombinedTargetPerHr = lines.reduce((s, l) => s + calcLineMetrics(l, activeHr).exactPerHour, 0);
           const displayTargetPerHr = Math.round(exactCombinedTargetPerHr);
@@ -1691,55 +1698,67 @@
           $('opActualCount').textContent = '0';
           $('opTargetCount').textContent = '/ 0 PCS';
           $('btnDeleteLine')?.classList.add('hidden');
+          document.querySelectorAll('.op-delta-btn, #btnResetLine').forEach(btn => {
+            btn.disabled = true;
+            btn.classList.add('opacity-40', 'cursor-not-allowed');
+          });
           return;
         }
         activeLineName = line.name;
-        $('btnDeleteLine')?.classList.toggle('hidden', !isAdmin);
-
         const m = calcLineMetrics(line, getActiveHour());
         const isBehind = m.variance < 0;
-        const pct = m.presentTarget > 0 ? Math.min(100, Math.round((m.actual / m.presentTarget) * 100)) : 0;
+        const pct = line.target > 0 ? Math.min(100, Math.round((m.actual / line.target) * 100)) : 0;
 
         $('opLineTitle').textContent = line.name;
-        $('opLineMeta').textContent = `${line.buyer} · ${line.style} · LL: ${line.leader} · MP: ${line.mp} · SMV: ${line.smv} · WH: ${m.wh} · EFF: ${formatEff(m.eff)}`;
-        const statusBadge = $('opStatusBadge');
-        statusBadge.textContent = isBehind ? 'Attention' : 'Complete';
-        statusBadge.className = `px-3 py-1 rounded-full text-xs font-extrabold uppercase ${isBehind ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}`;
-
+        $('opLineMeta').textContent = `${line.buyer} · ${line.style} · LL: ${line.leader} · MP:${line.mp} · SMV:${line.smv} · EFF:${formatEff(m.eff)}`;
+        const opStatusBadge = $('opStatusBadge');
+        if (opStatusBadge) {
+          opStatusBadge.textContent = isBehind ? 'Attention' : 'Complete';
+          opStatusBadge.className = `px-3 py-1 rounded-full text-xs font-extrabold uppercase ${isBehind ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}`;
+        }
         $('opActualCount').textContent = fmt(m.actual);
-        $('opTargetCount').textContent = `/ ${fmt(m.presentTarget)} PCS (HR ${m.hr})`;
-        const bar = $('opProgressBar');
-        bar.style.width = `${pct}%`;
-        bar.className = `h-full rounded-full transition-all duration-300 ${isBehind ? 'bg-rose-500' : 'bg-emerald-500'}`;
-        $('opGapText').textContent = `Gap (HR ${m.hr}): ${fmt(Math.max(0, m.presentTarget - m.actual))} PCS`;
-        $('opAchievedPct').textContent = `${pct}% OF PRESENT TARGET`;
-
+        $('opTargetCount').textContent = `/ ${fmt(line.target)} PCS`;
+        const opProgressBar = $('opProgressBar');
+        if (opProgressBar) {
+          opProgressBar.style.width = `${pct}%`;
+          opProgressBar.className = `h-full rounded-full transition-all duration-300 ${isBehind ? 'bg-rose-500' : 'bg-emerald-500'}`;
+        }
+        $('opGapText').textContent = `Gap: ${fmt(Math.max(0, (Number(line.target) || 0) - m.actual))} PCS`;
+        $('opAchievedPct').textContent = `${pct}%`;
         $('opTargetPerHour').textContent = fmt(m.perHour);
         $('opPresentLabel').textContent = `Target (HR ${m.hr})`;
         $('opPresentTarget').textContent = fmt(m.presentTarget);
-        const varBox = $('opVarianceBox');
-        varBox.className = `rounded-xl border p-2.5 text-center ${isBehind ? 'bg-rose-50 border-rose-200 text-rose-700' : 'bg-emerald-50 border-emerald-200 text-emerald-700'}`;
+        const opVarianceBox = $('opVarianceBox');
+        if (opVarianceBox) {
+          opVarianceBox.className = `rounded-xl border p-2.5 text-center ${isBehind ? 'bg-rose-50 border-rose-200 text-rose-700' : 'bg-emerald-50 border-emerald-200 text-emerald-700'}`;
+        }
         $('opVarianceVal').textContent = isBehind ? fmt(m.variance) : `+${fmt(m.variance)}`;
 
-        $('editBuyer').value = line.buyer;
-        $('editStyle').value = line.style;
-        $('editLeader').value = line.leader;
-        $('editMp').value = line.mp;
-        $('editSmv').value = line.smv;
-        $('editTarget').value = line.target;
-        $('editWh').value = line.wh;
-
-        const fields = ['editBuyer', 'editStyle', 'editLeader', 'editMp', 'editSmv', 'editTarget', 'editWh'];
-        fields.forEach(id => {
-          const inp = $(id);
-          if (!inp) return;
-          inp.disabled = !isEditingLineInfo;
-          inp.readOnly = !isEditingLineInfo;
-          inp.classList.toggle('bg-slate-100/80', !isEditingLineInfo);
-          inp.classList.toggle('text-slate-500', !isEditingLineInfo);
-          inp.classList.toggle('bg-white', isEditingLineInfo);
-          inp.classList.toggle('text-slate-800', isEditingLineInfo);
+        $('btnDeleteLine')?.classList.toggle('hidden', !isAdmin);
+        document.querySelectorAll('.op-delta-btn, #btnResetLine').forEach(btn => {
+          btn.disabled = false;
+          btn.classList.remove('opacity-40', 'cursor-not-allowed');
         });
+
+        const editFields = [
+          ['editBuyer', line.buyer],
+          ['editStyle', line.style],
+          ['editLeader', line.leader],
+          ['editMp', line.mp],
+          ['editSmv', line.smv],
+          ['editTarget', line.target],
+          ['editWh', line.wh]
+        ];
+        editFields.forEach(([id, val]) => {
+          const el = $(id);
+          if (!el) return;
+          el.value = val ?? '';
+          el.disabled = !isEditingLineInfo;
+          el.readOnly = !isEditingLineInfo;
+          el.classList.toggle('bg-slate-100', !isEditingLineInfo);
+          el.classList.toggle('bg-white', isEditingLineInfo);
+        });
+
         const toggleBtn = $('btnToggleEditLineInfo');
         if (toggleBtn) {
           toggleBtn.textContent = isEditingLineInfo ? 'Cancel' : 'Edit Info';
