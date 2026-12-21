@@ -478,7 +478,7 @@
   </div>
 
   <script type="module">
-    import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
+    import { initializeApp, getApps, getApp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
     import { getFirestore, doc, getDoc, setDoc, onSnapshot } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
 
     (function () {
@@ -701,12 +701,35 @@
           const syncRaw = localStorage.getItem(SYNC_PREF_KEY);
           if (syncRaw) {
             const parsedSync = JSON.parse(syncRaw);
+            let cfgJson = String(parsedSync.configJson || '').trim();
+            let validCfg = false;
+            if (cfgJson) {
+              try {
+                const parsedCfg = JSON.parse(cfgJson);
+                if (parsedCfg && parsedCfg.projectId === DEFAULT_FIREBASE_CONFIG.projectId) {
+                  validCfg = true;
+                }
+              } catch (_) {}
+            }
+            if (!validCfg) {
+              cfgJson = JSON.stringify(DEFAULT_FIREBASE_CONFIG, null, 2);
+            }
             syncPref = {
-              enabled: Boolean(parsedSync.enabled),
-              configJson: String(parsedSync.configJson || '')
+              enabled: parsedSync.enabled !== undefined ? Boolean(parsedSync.enabled) : true,
+              configJson: cfgJson
+            };
+          } else {
+            syncPref = {
+              enabled: true,
+              configJson: JSON.stringify(DEFAULT_FIREBASE_CONFIG, null, 2)
             };
           }
-        } catch (_) {}
+        } catch (_) {
+          syncPref = {
+            enabled: true,
+            configJson: JSON.stringify(DEFAULT_FIREBASE_CONFIG, null, 2)
+          };
+        }
 
         try {
           const raw = localStorage.getItem(RELEASE_STORAGE_KEY);
@@ -763,7 +786,8 @@
         try {
           setSyncStatus('saving', 'Syncing...');
           const appName = `usg_release_${cfgObj.projectId}`;
-          const app = initializeApp(cfgObj, appName);
+          const existingApp = getApps().find(a => a.name === appName);
+          const app = existingApp ? getApp(appName) : initializeApp(cfgObj, appName);
           firestoreDb = getFirestore(app);
           firestoreDocRef = doc(firestoreDb, FIRESTORE_COLLECTION, FIRESTORE_DOC_ID);
 
@@ -1592,6 +1616,8 @@
         }
         activeLineName = line.name;
         $('btnDeleteLine')?.classList.toggle('hidden', !isAdmin);
+
+        const m = calcLineMetrics(line, getActiveHour());
         const isBehind = m.variance < 0;
         const pct = m.presentTarget > 0 ? Math.min(100, Math.round((m.actual / m.presentTarget) * 100)) : 0;
 
@@ -2150,32 +2176,12 @@
         $('deleteLineModal')?.classList.add('hidden');
         $('deleteLineModal')?.classList.remove('flex');
       });
-      $('btnConfirmDeleteLine')?.addEventListener('click', () => {
-        if (!currentUser || currentUser.role !== 'admin') return;
-        const rec = getActiveRecord();
-        const targetName = activeLineName;
-        const idx = rec.lines.findIndex(l => l.name === targetName);
-        if (idx !== -1) {
-          rec.lines.splice(idx, 1);
-          accounts.forEach(a => {
-            if (a.role === 'operator' && a.assignedLine === targetName) {
-              a.assignedLine = null;
-            }
-          });
-          rec.logs.unshift({
-            line: targetName,
-            change: `LINE DELETED (${currentUser.name})`,
-            total: 0,
-            time: new Date().toTimeString().slice(0, 8)
-          });
-          activeLineName = rec.lines[0]?.name || '';
-          isEditingLineInfo = false;
-          persistState();
-          renderAll();
-          showToast(`${targetName} deleted.`);
-        }
-        $('deleteLineModal')?.classList.add('hidden');
-        $('deleteLineModal')?.classList.remove('flex');
+
+      // Accounts Modal
+      $('btnOpenAccounts')?.addEventListener('click', () => {
+        renderAccountsModalList();
+        $('accountsModal')?.classList.remove('hidden');
+        $('accountsModal')?.classList.add('flex');
       });
       $('btnCloseAccountsModal')?.addEventListener('click', () => {
         $('accountsModal')?.classList.add('hidden');
