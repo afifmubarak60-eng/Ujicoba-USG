@@ -192,7 +192,7 @@
       <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div class="glass-card rounded-2xl p-4 flex flex-col gap-3">
           <div class="flex items-center justify-between">
-            <h3 class="text-xs font-black uppercase tracking-wider text-rose-700">Attention Required (MINUS FROM TARGET)</h3>
+            <h3 class="text-xs font-black uppercase tracking-wider text-rose-700">ATTENTION REQUIRED (MINUS FROM TARGET)</h3>
             <span id="attCountBadge" class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[11px] font-black">0</span>
           </div>
           <div id="attentionContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
@@ -299,7 +299,7 @@
               <div id="sessionLineText" class="text-[11px] font-semibold text-slate-500">Full Access</div>
             </div>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
             <button id="btnOpenLineSetup" type="button" class="px-3.5 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition">+ Create / Setup Line</button>
             <button id="btnOpenAccounts" type="button" class="px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700">Manage Accounts</button>
             <button id="btnLogout" type="button" class="px-3.5 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 text-xs font-extrabold text-rose-700">Logout</button>
@@ -376,7 +376,7 @@
                 <label class="col-span-2 flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Line Leader</span><input id="editLeader" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
                 <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">MP</span><input id="editMp" type="number" min="1" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
                 <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">SMV</span><input id="editSmv" type="text" inputmode="decimal" placeholder="e.g. 14,5" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
-                <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Daily Target</span><input id="editTarget" type="number" min="1" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
+                <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Daily Target (Auto 70%)</span><input id="editTarget" type="number" min="1" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
                 <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Work Hours (e.g. 8,5)</span><input id="editWh" type="text" inputmode="decimal" placeholder="e.g. 8.5" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
               </div>
               <button id="btnSaveLineInfo" type="submit" class="hidden w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold uppercase">Save Changes</button>
@@ -505,7 +505,7 @@
           <input id="setupSmv" type="text" inputmode="decimal" placeholder="e.g. 14.5" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required />
         </label>
         <label class="flex flex-col gap-1">
-          <span class="text-[10px] font-bold uppercase text-slate-400">Daily Target</span>
+          <span class="text-[10px] font-bold uppercase text-slate-400">Daily Target (Auto 70%)</span>
           <input id="setupTarget" type="number" min="1" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required />
         </label>
         <label class="flex flex-col gap-1">
@@ -573,6 +573,7 @@
       // ==================== HELPERS ====================
       const $ = (id) => document.getElementById(id);
       const fmt = (n) => Number(n || 0).toLocaleString('en-US');
+      const formatEff = (val) => `${Number(val || 0).toFixed(2)}%`;
       const esc = (s) => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
       const csvSafe = (val) => {
         const s = String(val ?? '');
@@ -583,6 +584,17 @@
         const cleaned = String(val ?? '').trim().replace(',', '.');
         const num = parseFloat(cleaned);
         return Number.isFinite(num) ? num : fallback;
+      }
+
+      // Automatic Daily Target = Math.round(((MP * WH * 60) / SMV) * 0.70)
+      function calcAutoDailyTarget(mp, wh, smv) {
+        const m = Number(mp);
+        const h = parseDecimal(wh, NaN);
+        const s = parseDecimal(smv, NaN);
+        if (!Number.isFinite(m) || !Number.isFinite(h) || !Number.isFinite(s) || m <= 0 || h <= 0 || s <= 0) {
+          return null;
+        }
+        return Math.round(((m * h * 60) / s) * 0.70);
       }
 
       function getTodayKey() {
@@ -726,9 +738,7 @@
             accounts,
             savedAt: Date.now()
           }));
-        } catch (_) {
-          // Ignore storage quota errors
-        }
+        } catch (_) {}
       }
 
       async function pushCloudRelease(payloadHash) {
@@ -932,7 +942,7 @@
         const smv = Math.max(0.1, Number(line.smv) || 1);
         const producedMins = actual * smv;
         const availableMins = mp * hr * 60;
-        const eff = availableMins > 0 ? Math.min(150, Math.round((producedMins / availableMins) * 100)) : 0;
+        const eff = availableMins > 0 ? Math.min(150, Math.round((producedMins / availableMins) * 10000) / 100) : 0;
         const variance = actual - presentTarget;
         return { wh, hr, exactPerHour, perHour, presentTarget, actual, producedMins, availableMins, eff, variance, slots };
       }
@@ -945,7 +955,7 @@
           totalProd += m.producedMins;
           totalAvail += m.availableMins;
         });
-        return totalAvail > 0 ? Math.min(150, Math.round((totalProd / totalAvail) * 100)) : 0;
+        return totalAvail > 0 ? Math.min(150, Math.round((totalProd / totalAvail) * 10000) / 100) : 0;
       }
 
       function getPeriodDateKeys(period) {
@@ -975,13 +985,10 @@
         const dataPeriodText = period === 'daily'
           ? formatDateReadable(activeDate)
           : `${formatDateReadable(startDate)} - ${formatDateReadable(endDate)}`;
-        const rangeLabel = period === 'daily'
-          ? dataPeriodText
-          : `${startDate === endDate ? formatDateReadable(startDate) : `${formatDateReadable(startDate)} - ${formatDateReadable(endDate)}`}`;
         const fileRangeTag = period === 'daily' ? activeDate : `${startDate}_to_${endDate}`;
         const now = new Date();
         const exportedOnText = `${now.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' })} ${now.toTimeString().slice(0, 8)}`;
-        return { periodLabel, startDate, endDate, dataPeriodText, rangeLabel, fileRangeTag, exportedOnText };
+        return { periodLabel, startDate, endDate, dataPeriodText, fileRangeTag, exportedOnText };
       }
 
       function aggregateLinesForPeriod(period) {
@@ -1012,7 +1019,7 @@
 
         return Array.from(map.values()).map(a => ({
           ...a,
-          eff: a.availMins > 0 ? Math.min(150, Math.round((a.prodMins / a.availMins) * 100)) : 0,
+          eff: a.availMins > 0 ? Math.min(150, Math.round((a.prodMins / a.availMins) * 10000) / 100) : 0,
           isBehind: a.actual < a.target
         }));
       }
@@ -1047,7 +1054,7 @@
         }
       }
 
-      // ==================== PDF EXPORT ====================
+      // ==================== EXPORTS (PDF, EXCEL .xls, CSV) ====================
       function exportPdfReport() {
         try {
           if (!window.jspdf || !window.jspdf.jsPDF) {
@@ -1062,7 +1069,7 @@
           const totalAct = aggData.reduce((s, d) => s + d.actual, 0);
           const totalProd = aggData.reduce((s, d) => s + d.prodMins, 0);
           const totalAvail = aggData.reduce((s, d) => s + d.availMins, 0);
-          const avgEff = totalAvail > 0 ? Math.min(150, Math.round((totalProd / totalAvail) * 100)) : 0;
+          const avgEff = totalAvail > 0 ? Math.min(150, Math.round((totalProd / totalAvail) * 10000) / 100) : 0;
 
           docPdf.setFillColor(12, 45, 87);
           docPdf.rect(0, 0, 297, 26, 'F');
@@ -1079,7 +1086,7 @@
           docPdf.setTextColor(30, 41, 59);
           docPdf.setFontSize(10);
           docPdf.setFont(undefined, 'bold');
-          docPdf.text(`Total Plan: ${fmt(totalPlan)} PCS   |   Actual Output: ${fmt(totalAct)} PCS   |   Gap: ${fmt(Math.max(0, totalPlan - totalAct))} PCS   |   Overall Efficiency: ${avgEff}%`, 14, 34);
+          docPdf.text(`Total Plan: ${fmt(totalPlan)} PCS   |   Actual Output: ${fmt(totalAct)} PCS   |   Gap: ${fmt(Math.max(0, totalPlan - totalAct))} PCS   |   Overall Efficiency: ${formatEff(avgEff)}`, 14, 34);
 
           const bodyRows = aggData.map(d => [
             d.name,
@@ -1092,7 +1099,7 @@
             fmt(d.target),
             fmt(d.actual),
             `${d.actual - d.target >= 0 ? '+' : ''}${fmt(d.actual - d.target)}`,
-            `${d.eff}%`
+            formatEff(d.eff)
           ]);
 
           if (typeof docPdf.autoTable === 'function') {
@@ -1144,7 +1151,7 @@
               docPdf.setTextColor(30, 41, 59);
               docPdf.setFontSize(7.5);
               docPdf.text(d.name, cx, chartY + 6, { align: 'center' });
-              docPdf.text(`${d.eff}%`, cx, chartY - Math.max(tH, aH) - 3, { align: 'center' });
+              docPdf.text(formatEff(d.eff), cx, chartY - Math.max(tH, aH) - 3, { align: 'center' });
             });
           } else {
             docPdf.setTextColor(100, 116, 139);
@@ -1168,7 +1175,7 @@
           const totalAct = aggData.reduce((s, d) => s + d.actual, 0);
           const totalProd = aggData.reduce((s, d) => s + d.prodMins, 0);
           const totalAvail = aggData.reduce((s, d) => s + d.availMins, 0);
-          const avgEff = totalAvail > 0 ? Math.min(150, Math.round((totalProd / totalAvail) * 100)) : 0;
+          const avgEff = totalAvail > 0 ? Math.min(150, Math.round((totalProd / totalAvail) * 10000) / 100) : 0;
 
           const maxVal = Math.max(100, ...aggData.map(d => Math.max(d.target, d.actual)));
           const barWidth = 28;
@@ -1203,7 +1210,7 @@
                 <td>${d.target}</td>
                 <td>${d.actual}</td>
                 <td>=I${r}-H${r}</td>
-                <td>${d.eff}%</td>
+                <td>${formatEff(d.eff)}</td>
               </tr>
             `;
           }).join('');
@@ -1220,7 +1227,7 @@
               <table>
                 <tr><th colspan="11" style="font-size:16px;">PT UNGARAN SARI GARMENTS KARANGJATI — ${periodLabel.toUpperCase()} REPORT</th></tr>
                 <tr><td colspan="11" style="font-weight:bold; background:#f0f9ff; color:#0c2d57;">Data Period: ${meta.dataPeriodText}</td></tr>
-                <tr><td colspan="11">Exported On: ${meta.exportedOnText} | Plan: ${totalPlan} PCS | Actual: ${totalAct} PCS | Overall EFF: ${avgEff}%</td></tr>
+                <tr><td colspan="11">Exported On: ${meta.exportedOnText} | Plan: ${totalPlan} PCS | Actual: ${totalAct} PCS | Overall EFF: ${formatEff(avgEff)}</td></tr>
                 <tr><td colspan="11"></td></tr>
                 <tr>
                   <th>Line</th><th>Buyer</th><th>Style</th><th>Line Leader</th>
@@ -1232,7 +1239,7 @@
                   <th>=SUM(H7:H${totalRowIdx - 1})</th>
                   <th>=SUM(I7:I${totalRowIdx - 1})</th>
                   <th>=I${totalRowIdx}-H${totalRowIdx}</th>
-                  <th>${avgEff}%</th>
+                  <th>${formatEff(avgEff)}</th>
                 </tr>
               </table>
               <br/>
@@ -1268,13 +1275,13 @@
           const totalAct = aggData.reduce((s, d) => s + d.actual, 0);
           const totalProd = aggData.reduce((s, d) => s + d.prodMins, 0);
           const totalAvail = aggData.reduce((s, d) => s + d.availMins, 0);
-          const avgEff = totalAvail > 0 ? Math.min(150, Math.round((totalProd / totalAvail) * 100)) : 0;
+          const avgEff = totalAvail > 0 ? Math.min(150, Math.round((totalProd / totalAvail) * 10000) / 100) : 0;
 
           const csvRows = [
             ['PT UNGARAN SARI GARMENTS KARANGJATI - BUSANA APPAREL GROUP'],
             [`SEWING PRODUCTION REPORT (${periodLabel.toUpperCase()})`],
             [`Data Period: ${meta.dataPeriodText}`],
-            [`Period: ${periodLabel}`, `Active Hour: HR ${activeHr}`, `Plan: ${totalPlan}`, `Actual: ${totalAct}`, `Overall EFF: ${avgEff}%`],
+            [`Period: ${periodLabel}`, `Active Hour: HR ${activeHr}`, `Plan: ${totalPlan}`, `Actual: ${totalAct}`, `Overall EFF: ${formatEff(avgEff)}`],
             [`Exported On: ${meta.exportedOnText}`],
             [],
             ['Line', 'Buyer', 'Style', 'Line Leader', 'MP', 'SMV', 'Days', `${periodLabel} Target`, 'Actual', 'Variance', 'EFF (%)']
@@ -1283,7 +1290,7 @@
           aggData.forEach(d => {
             csvRows.push([
               d.name, d.buyer, d.style, d.leader,
-              d.mp, d.smv, d.days, d.target, d.actual, d.actual - d.target, `${d.eff}%`
+              d.mp, d.smv, d.days, d.target, d.actual, d.actual - d.target, formatEff(d.eff)
             ]);
           });
 
@@ -1322,7 +1329,7 @@
         $('kpiAchievement').textContent = `${ach}%`;
         const kpiEffEl = $('kpiEfficiency');
         if (kpiEffEl) {
-          kpiEffEl.textContent = `${avgEffTop}%`;
+          kpiEffEl.textContent = formatEff(avgEffTop);
           kpiEffEl.className = `text-3xl sm:text-4xl font-black tabular-nums mt-2 leading-none ${avgEffTop < 70 ? 'text-amber-600' : 'text-emerald-700'}`;
         }
         $('activeLinesBadge').textContent = `${lines.length} Active Lines`;
@@ -1340,7 +1347,10 @@
             </div>
           `;
         } else {
-          grid.innerHTML = lines.map(l => {
+          const sortedLines = [...lines].sort((a, b) =>
+            String(a.name || '').localeCompare(String(b.name || ''), 'en', { numeric: true, sensitivity: 'base' })
+          );
+          grid.innerHTML = sortedLines.map(l => {
             const m = calcLineMetrics(l, activeHr);
             const isBehind = m.variance < 0;
             const pctOfPresent = m.presentTarget > 0 ? Math.min(100, Math.round((m.actual / m.presentTarget) * 100)) : 0;
@@ -1363,7 +1373,7 @@
                 </div>
                 <div class="flex items-center justify-between gap-2 text-[11px] text-slate-600">
                   <span class="font-semibold truncate">LL: <strong class="text-slate-800">${esc(l.leader)}</strong></span>
-                  <span class="font-bold tabular-nums whitespace-nowrap">MP:${l.mp} &middot; SMV:${l.smv} &middot; <span class="${m.eff < 70 ? 'text-amber-600' : 'text-emerald-700'}">EFF:${m.eff}%</span></span>
+                  <span class="font-bold tabular-nums whitespace-nowrap">MP:${l.mp} &middot; SMV:${l.smv} &middot; <span class="${m.eff < 70 ? 'text-amber-600' : 'text-emerald-700'}">EFF:${formatEff(m.eff)}</span></span>
                 </div>
                 <div class="flex items-baseline justify-between gap-2 pt-1">
                   <div class="text-2xl font-black text-slate-800 tabular-nums leading-none">
@@ -1408,7 +1418,7 @@
                 </div>
                 <div class="text-right">
                   <div class="text-sm font-black text-rose-600 tabular-nums">${fmt(l.m.variance)} PCS</div>
-                  <div class="text-[10px] font-bold text-slate-500">EFF: ${l.m.eff}%</div>
+                  <div class="text-[10px] font-bold text-slate-500">EFF: ${formatEff(l.m.eff)}</div>
                 </div>
               </div>
             `).join('');
@@ -1427,7 +1437,7 @@
                   <div class="text-[11px] font-semibold text-slate-500">${esc(l.buyer)} &middot; MP:${l.mp}</div>
                 </div>
                 <div class="text-right">
-                  <div class="text-sm font-black text-amber-700 tabular-nums">${l.m.eff}%</div>
+                  <div class="text-sm font-black text-amber-700 tabular-nums">${formatEff(l.m.eff)}</div>
                   <div class="text-[10px] font-bold text-slate-500">SMV: ${l.smv}</div>
                 </div>
               </div>
@@ -1436,7 +1446,7 @@
           el.addEventListener('click', () => openPerfModal(el.dataset.effLine));
         });
 
-        // Hourly Bar Chart (side-by-side Target/Hr vs Output/Hr with % badge and numeric labels above each bar)
+        // Hourly Production (All Lines) — side-by-side Target/Hr vs Output/Hr with % & values above each bar
         const hourlyBarChartEl = $('hourlyBarChart');
         const hasAnyOutputOrLines = lines.length > 0 && (lines.some(l => (Number(l.target) || 0) > 0) || lines.some(l => getLineFullDayActual(l) > 0));
         if (!hasAnyOutputOrLines) {
@@ -1496,7 +1506,7 @@
           `;
         }
 
-        // All Lines Performance Chart (numeric Target & Actual directly above each respective bar, with EFF % above)
+        // All Lines Performance Chart — side-by-side Target vs Actual with % & values above each bar
         document.querySelectorAll('.dash-period-btn').forEach(btn => {
           const active = btn.dataset.dashPeriod === chartPeriod;
           btn.className = active
@@ -1517,7 +1527,7 @@
                 const actualPct = Math.max(4, Math.round((d.actual / maxVal) * 100));
                 return `
                   <div class="flex-1 flex flex-col items-center justify-end h-full group cursor-pointer" data-dash-perf-line="${esc(d.name)}" title="Click to view ${esc(d.name)} chart">
-                    <span class="mb-1 px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] font-black tabular-nums ${d.eff < 70 ? 'bg-amber-100 text-amber-800' : 'bg-emerald-50 text-emerald-700'}">${d.eff}%</span>
+                    <span class="mb-1 px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] font-black tabular-nums ${d.eff < 70 ? 'bg-amber-100 text-amber-800' : 'bg-emerald-50 text-emerald-700'}">${formatEff(d.eff)}</span>
                     <div class="w-full flex items-end justify-center gap-0.5 sm:gap-1 h-[80%]">
                       <div class="w-1/2 max-w-[26px] flex flex-col items-center justify-end h-full">
                         <span class="text-[8px] sm:text-[9px] font-bold text-slate-500 tabular-nums leading-none mb-1">${fmt(d.target)}</span>
@@ -1564,7 +1574,7 @@
           totalProducedMins += d.prodMins;
           totalAvailableMins += d.availMins;
         });
-        const avgEff = totalAvailableMins > 0 ? Math.min(150, Math.round((totalProducedMins / totalAvailableMins) * 100)) : 0;
+        const avgEff = totalAvailableMins > 0 ? Math.min(150, Math.round((totalProducedMins / totalAvailableMins) * 10000) / 100) : 0;
         const sorted = [...effAgg].sort((a, b) => b.eff - a.eff);
         const topLine = sorted[0];
         const lowLine = sorted[sorted.length - 1];
@@ -1573,7 +1583,7 @@
         $('effDashKpis').innerHTML = `
           <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-center">
             <div class="text-[10px] font-bold uppercase text-slate-400">Overall Efficiency</div>
-            <div class="text-2xl font-black tabular-nums ${avgEff < 70 ? 'text-amber-600' : 'text-emerald-700'}">${avgEff}%</div>
+            <div class="text-2xl font-black tabular-nums ${avgEff < 70 ? 'text-amber-600' : 'text-emerald-700'}">${formatEff(avgEff)}</div>
             <div class="text-[9px] font-bold text-slate-400 mt-0.5 tabular-nums">${fmt(Math.round(totalProducedMins))} / ${fmt(Math.round(totalAvailableMins))} mins</div>
           </div>
           <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-center">
@@ -1583,12 +1593,12 @@
           </div>
           <div class="rounded-xl bg-emerald-50/80 border border-emerald-200 p-3 text-center">
             <div class="text-[10px] font-bold uppercase text-emerald-700">Highest Line</div>
-            <div class="text-base font-black text-emerald-800 tabular-nums mt-0.5">${topLine ? `${esc(topLine.name)} (${topLine.eff}%)` : '-'}</div>
+            <div class="text-base font-black text-emerald-800 tabular-nums mt-0.5">${topLine ? `${esc(topLine.name)} (${formatEff(topLine.eff)})` : '-'}</div>
             <div class="text-[9px] font-bold text-emerald-600/80 mt-0.5">${topLine ? `MP:${topLine.mp} · SMV:${topLine.smv}` : ''}</div>
           </div>
           <div class="rounded-xl bg-amber-50/80 border border-amber-200 p-3 text-center">
             <div class="text-[10px] font-bold uppercase text-amber-700">Lowest Line</div>
-            <div class="text-base font-black text-amber-800 tabular-nums mt-0.5">${lowLine ? `${esc(lowLine.name)} (${lowLine.eff}%)` : '-'}</div>
+            <div class="text-base font-black text-amber-800 tabular-nums mt-0.5">${lowLine ? `${esc(lowLine.name)} (${formatEff(lowLine.eff)})` : '-'}</div>
             <div class="text-[9px] font-bold text-amber-600/80 mt-0.5">${lowLine ? `MP:${lowLine.mp} · SMV:${lowLine.smv}` : ''}</div>
           </div>
         `;
@@ -1609,7 +1619,7 @@
                 const hPct = Math.max(4, Math.round((d.eff / maxEff) * 100));
                 return `
                   <div class="flex-1 flex flex-col items-center justify-end h-full relative z-20 cursor-pointer group" data-eff-bar="${esc(d.name)}">
-                    <span class="text-[10px] sm:text-[11px] font-black tabular-nums mb-1 ${isLow ? 'text-amber-700' : 'text-emerald-700'}">${d.eff}%</span>
+                    <span class="text-[10px] sm:text-[11px] font-black tabular-nums mb-1 ${isLow ? 'text-amber-700' : 'text-emerald-700'}">${formatEff(d.eff)}</span>
                     <div class="w-full max-w-[48px] rounded-t-lg shadow-sm transition-all duration-300 ${isLow ? 'bg-gradient-to-t from-amber-500 to-amber-300' : 'bg-gradient-to-t from-emerald-600 to-emerald-400'} group-hover:brightness-110" style="height:${hPct}%"></div>
                   </div>
                 `;
@@ -1691,7 +1701,7 @@
         const pct = m.presentTarget > 0 ? Math.min(100, Math.round((m.actual / m.presentTarget) * 100)) : 0;
 
         $('opLineTitle').textContent = line.name;
-        $('opLineMeta').textContent = `${line.buyer} · ${line.style} · LL: ${line.leader} · MP: ${line.mp} · SMV: ${line.smv} · WH: ${m.wh} · EFF: ${m.eff}%`;
+        $('opLineMeta').textContent = `${line.buyer} · ${line.style} · LL: ${line.leader} · MP: ${line.mp} · SMV: ${line.smv} · WH: ${m.wh} · EFF: ${formatEff(m.eff)}`;
         const statusBadge = $('opStatusBadge');
         statusBadge.textContent = isBehind ? 'Attention' : 'Complete';
         statusBadge.className = `px-3 py-1 rounded-full text-xs font-extrabold uppercase ${isBehind ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}`;
@@ -1850,8 +1860,9 @@
         if ($('setupStyle')) $('setupStyle').value = '';
         if ($('setupMp')) $('setupMp').value = 25;
         if ($('setupSmv')) $('setupSmv').value = 12;
-        if ($('setupTarget')) $('setupTarget').value = 400;
         if ($('setupWh')) $('setupWh').value = 8;
+        const autoTarget = calcAutoDailyTarget(25, 8, 12);
+        if ($('setupTarget')) $('setupTarget').value = autoTarget ?? 400;
         const m = $('firstLoginSetupModal');
         m?.classList.remove('hidden');
         m?.classList.add('flex');
@@ -1897,7 +1908,7 @@
           const totalAct = data.reduce((s, d) => s + d.actual, 0);
           const totalProd = data.reduce((s, d) => s + d.prodMins, 0);
           const totalAvail = data.reduce((s, d) => s + d.availMins, 0);
-          const avgEff = totalAvail > 0 ? Math.min(150, Math.round((totalProd / totalAvail) * 100)) : 0;
+          const avgEff = totalAvail > 0 ? Math.min(150, Math.round((totalProd / totalAvail) * 10000) / 100) : 0;
           const ach = totalPlan > 0 ? Math.round((totalAct / totalPlan) * 100) : 0;
 
           $('perfModalSub').textContent = `Karangjati Overview · ${periodLabel}`;
@@ -1908,7 +1919,7 @@
             <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Total Target</div><div class="text-lg font-black text-slate-800 tabular-nums">${fmt(totalPlan)}</div></div>
             <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Total Actual</div><div class="text-lg font-black text-[#0c2d57] tabular-nums">${fmt(totalAct)}</div></div>
             <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Achievement</div><div class="text-lg font-black text-emerald-700 tabular-nums">${ach}%</div></div>
-            <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Avg Efficiency</div><div class="text-lg font-black ${avgEff < 70 ? 'text-amber-600' : 'text-emerald-700'} tabular-nums">${avgEff}%</div></div>
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Avg Efficiency</div><div class="text-lg font-black ${avgEff < 70 ? 'text-amber-600' : 'text-emerald-700'} tabular-nums">${formatEff(avgEff)}</div></div>
           `;
 
           if (!data.length) {
@@ -1949,7 +1960,7 @@
             <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Actual / Target</div><div class="text-base sm:text-lg font-black text-slate-800 tabular-nums">${fmt(m.actual)} / ${fmt(m.presentTarget)}</div></div>
             <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Target / Hr</div><div class="text-base sm:text-lg font-black text-[#0c2d57] tabular-nums">${fmt(m.perHour)}</div></div>
             <div class="rounded-xl ${isBehind ? 'bg-rose-50 border-rose-200 text-rose-700' : 'bg-emerald-50 border-emerald-200 text-emerald-700'} border p-2.5 text-center"><div class="text-[10px] font-bold uppercase opacity-75">Variance</div><div class="text-base sm:text-lg font-black tabular-nums">${isBehind ? fmt(m.variance) : '+' + fmt(m.variance)}</div></div>
-            <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Efficiency</div><div class="text-base sm:text-lg font-black ${m.eff < 70 ? 'text-amber-600' : 'text-emerald-700'} tabular-nums">${m.eff}%</div></div>
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Efficiency</div><div class="text-base sm:text-lg font-black ${m.eff < 70 ? 'text-amber-600' : 'text-emerald-700'} tabular-nums">${formatEff(m.eff)}</div></div>
           `;
 
           const maxVal = Math.max(m.exactPerHour * 1.25, ...m.slots, 10);
@@ -2170,6 +2181,27 @@
         });
       });
 
+      // Auto-calculate Daily Target on Edit Line Info inputs
+      ['editMp', 'editWh', 'editSmv'].forEach(id => {
+        $(id)?.addEventListener('input', () => {
+          if (!isEditingLineInfo) return;
+          const auto = calcAutoDailyTarget($('editMp')?.value, $('editWh')?.value, $('editSmv')?.value);
+          if (auto !== null && $('editTarget')) {
+            $('editTarget').value = auto;
+          }
+        });
+      });
+
+      // Auto-calculate Daily Target on Create / Setup Line modal inputs
+      ['setupMp', 'setupWh', 'setupSmv'].forEach(id => {
+        $(id)?.addEventListener('input', () => {
+          const auto = calcAutoDailyTarget($('setupMp')?.value, $('setupWh')?.value, $('setupSmv')?.value);
+          if (auto !== null && $('setupTarget')) {
+            $('setupTarget').value = auto;
+          }
+        });
+      });
+
       $('btnToggleEditLineInfo')?.addEventListener('click', () => {
         const rec = getActiveRecord();
         const line = rec.lines.find(l => l.name === activeLineName);
@@ -2349,8 +2381,9 @@
         const style = ($('setupStyle')?.value || '').trim().toUpperCase() || 'STYLE';
         const mp = Math.max(1, parseInt($('setupMp')?.value, 10) || 25);
         const smv = Math.max(0.1, parseDecimal($('setupSmv')?.value, 12));
-        const target = Math.max(1, parseInt($('setupTarget')?.value, 10) || 400);
         const wh = Math.min(12, Math.max(0.5, parseDecimal($('setupWh')?.value, 8)));
+        const fallbackTarget = calcAutoDailyTarget(mp, wh, smv) ?? 400;
+        const target = Math.max(1, parseInt($('setupTarget')?.value, 10) || fallbackTarget);
 
         if (isNewLine) {
           line = {
