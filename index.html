@@ -517,6 +517,29 @@
     </div>
   </div>
 
+  <!-- ==================== CLOUD SYNC CONFIG MODAL ==================== -->
+  <div id="syncConfigModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 items-center justify-center p-4">
+    <div class="modal-panel bg-white rounded-3xl w-full max-w-md p-6 shadow-2xl flex flex-col gap-4">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h3 class="text-lg font-black text-[#0c2d57]">Cloud Sync Configuration</h3>
+          <p class="text-[11px] font-semibold text-slate-500">Firestore project: <strong>ujicoba-usg</strong> (usg_sewing_control/release_v1)</p>
+        </div>
+        <button id="btnCloseSyncModal" type="button" class="px-3 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-extrabold">Close</button>
+      </div>
+      <label class="flex items-center gap-2.5 text-xs font-bold text-slate-700 cursor-pointer">
+        <input id="syncEnabledToggle" type="checkbox" class="w-4 h-4 rounded border-slate-300 text-[#0c2d57] focus:ring-[#0c2d57]" />
+        <span>Enable Real-time Firestore Cloud Sync</span>
+      </label>
+      <label class="flex flex-col gap-1 text-xs">
+        <span class="text-[10px] font-bold uppercase text-slate-400">Firebase Config JSON</span>
+        <textarea id="firebaseConfigInput" rows="8" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono text-[11px] text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#0c2d57]"></textarea>
+      </label>
+      <div id="syncModalError" class="text-xs font-bold text-rose-600 min-h-[16px]"></div>
+      <button id="btnSaveSyncConfig" type="button" class="w-full py-2.5 rounded-xl bg-[#0c2d57] hover:bg-sky-900 text-white text-xs font-extrabold uppercase transition">Save &amp; Reconnect</button>
+    </div>
+  </div>
+
   <!-- Toast -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-2xl bg-[#0c2d57] text-white text-xs font-extrabold shadow-xl opacity-0 translate-y-2 transition-all duration-200 pointer-events-none">
     <span id="toastMsg">Done</span>
@@ -2111,6 +2134,9 @@
 
       $('btnOpenLineSetup')?.addEventListener('click', openFirstLoginSetupModal);
       $('btnCloseLineSetupModal')?.addEventListener('click', closeFirstLoginSetupModal);
+      $('btnLogout')?.addEventListener('click', () => {
+        currentUser = null;
+        isEditingLineInfo = false;
         renderAll();
         showToast('Logged out.');
       });
@@ -2244,6 +2270,32 @@
         $('deleteLineModal')?.classList.add('flex');
       });
       $('btnCancelDeleteLine')?.addEventListener('click', () => {
+        $('deleteLineModal')?.classList.add('hidden');
+        $('deleteLineModal')?.classList.remove('flex');
+      });
+      $('btnConfirmDeleteLine')?.addEventListener('click', () => {
+        if (!currentUser || currentUser.role !== 'admin') return;
+        const rec = getActiveRecord();
+        const idx = rec.lines.findIndex(l => l.name === activeLineName);
+        if (idx !== -1) {
+          const removedName = rec.lines[idx].name;
+          rec.lines.splice(idx, 1);
+          accounts.forEach(a => {
+            if (a.assignedLine === removedName) a.assignedLine = null;
+          });
+          if (!Array.isArray(rec.logs)) rec.logs = [];
+          rec.logs.unshift({
+            line: removedName,
+            change: 'LINE DELETED',
+            total: 0,
+            time: new Date().toTimeString().slice(0, 8)
+          });
+          activeLineName = rec.lines.length ? rec.lines[0].name : '';
+          isEditingLineInfo = false;
+          persistState();
+          renderAll();
+          showToast(`${removedName} deleted.`);
+        }
         $('deleteLineModal')?.classList.add('hidden');
         $('deleteLineModal')?.classList.remove('flex');
       });
