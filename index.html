@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PT UNGARAN SARI GARMENTS KARANGJATI — Production Control Center (Release v1.0)</title>
-  <link rel="icon" type="image/png" sizes="192x192" href="./icons:icon-192.PNG?v=3" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./icons:apple-touch-icon.PNG?v=3" />
-  <link rel="manifest" href="./manifest.json?v=3" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.PNG?v=5" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.PNG?v=5" />
+  <link rel="manifest" href="./manifest.json?v=5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="USG PCC" />
   <meta name="theme-color" content="#0f172a" />
@@ -69,7 +69,18 @@
     <header class="glass-card rounded-3xl px-4 sm:px-8 py-4 sm:py-5 border border-slate-200/80 flex flex-col gap-4">
       <div class="flex flex-col items-center justify-center text-center">
         <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-5 w-full max-w-full">
-          <img src="./icons:icon-192.PNG?v=3" alt="Busana Apparel Group Logo" class="h-14 w-14 sm:h-20 sm:w-20 object-contain shrink-0" />
+          <svg viewBox="0 0 160 148" class="h-14 w-14 sm:h-20 sm:w-20 shrink-0" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Busana Apparel Group Logo">
+            <defs>
+              <linearGradient id="usgRibbonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0c2d57" />
+                <stop offset="52%" stop-color="#0c2d57" />
+                <stop offset="72%" stop-color="#d49b27" />
+                <stop offset="100%" stop-color="#f5b727" />
+              </linearGradient>
+            </defs>
+            <path d="M16 134 C50 104, 72 58, 90 14 C86 52, 68 94, 38 126 Z" fill="#0c2d57" />
+            <path d="M92 12 C100 50, 78 94, 104 114 C118 123, 138 111, 146 98 C134 124, 108 134, 88 119 C66 102, 76 50, 92 12 Z" fill="url(#usgRibbonGrad)" />
+          </svg>
           <div class="flex flex-col items-center sm:items-start text-center sm:text-left">
             <h1 class="text-xl sm:text-3xl lg:text-[40px] font-black tracking-wide text-[#0c2d57] leading-tight">
               PT UNGARAN SARI GARMENTS
@@ -974,6 +985,16 @@
                   }
                 }
               }
+              // Inside onSnapshot handler: keep activeLineName valid if a line was removed remotely
+              const activeRec = recordsByDate[activeDate];
+              if (activeRec && Array.isArray(activeRec.lines) && activeLineName) {
+                const stillExists = activeRec.lines.some(l => l.name === activeLineName);
+                if (!stillExists) {
+                  activeLineName = activeRec.lines.length ? activeRec.lines[0].name : '';
+                  selectedInputHour = null;
+                  isEditingLineInfo = false;
+                }
+              }
               saveLocalRelease();
               renderAll();
               suppressRemoteWrite = false;
@@ -1009,7 +1030,10 @@
       function calcLineMetrics(line, hrOverride) {
         const wh = Math.max(0.5, Number(line.wh) || 8);
         const startHr = Math.max(1, Number(line.startHr) || 1);
-        const endHr = Number(line.endHr) || (startHr + wh - 1);
+        const rawEndHr = Number(line.endHr);
+        const endHr = Number.isFinite(rawEndHr) && rawEndHr > 0
+          ? Math.max(startHr, rawEndHr)
+          : Math.max(startHr, startHr + wh - 1);
         const hrLimit = hrOverride !== undefined ? hrOverride : getActiveHour();
         const elapsedHr = startHr > 1
           ? Math.max(0, Math.min(wh, Math.min(hrLimit, endHr) - startHr + 1))
@@ -2010,7 +2034,13 @@
         $('opGapText').textContent = `Gap: ${fmt(Math.max(0, (Number(line.target) || 0) - m.actual))} PCS`;
         $('opAchievedPct').textContent = `${pct}%`;
         $('opTargetPerHour').textContent = fmt(m.perHour);
-        $('opPresentLabel').textContent = `Target (HR ${m.hr})`;
+        // Inside renderOperatorHub(): compute accurate hour range label for sub-lines
+        const startHrNum = Number(line.startHr) || 1;
+        const endHrNum = Number(line.endHr) || (startHrNum + Math.max(1, Math.ceil(Number(line.wh) || 8)) - 1);
+        const displayTargetHr = startHrNum > 1
+          ? `J${startHrNum}-${endHrNum}`
+          : `HR ${m.hr}`;
+        $('opPresentLabel').textContent = `Target (${displayTargetHr})`;
         $('opPresentTarget').textContent = fmt(m.presentTarget);
         const opVarianceBox = $('opVarianceBox');
         if (opVarianceBox) {
@@ -2726,7 +2756,9 @@
           if (!line) return;
           line.hourlyActuals = normalizeHourlyArray(line.hourlyActuals, line.wh);
           const maxSlot = line.hourlyActuals.length;
-          const targetHr = Math.min(maxSlot, Math.max(1, selectedInputHour || Math.floor(getActiveHour())));
+          const startHrOffsetDelta = Math.max(1, Math.floor(Number(line.startHr) || 1));
+          const activeHrFallback = Math.min(maxSlot, Math.max(1, Math.floor(getActiveHour()) - startHrOffsetDelta + 1));
+          const targetHr = Math.min(maxSlot, Math.max(1, selectedInputHour || activeHrFallback));
           const activeIdx = targetHr - 1;
           const prevVal = Number(line.hourlyActuals[activeIdx]) || 0;
           const nextVal = Math.max(0, prevVal + delta);
