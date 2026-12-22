@@ -4,9 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PT UNGARAN SARI GARMENTS KARANGJATI — Production Control Center (Release v1.0)</title>
-  <link rel="apple-touch-icon" sizes="180x180" href="/Ujicoba-USG/icons:apple-touch-icon.PNG?v=1" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/Ujicoba-USG/icons:icon-192.PNG?v=1" />
-  <link rel="manifest" href="/Ujicoba-USG/manifest.json?v=1" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32x32.png?v=2" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png?v=2" />
+  <link rel="manifest" href="./manifest.json?v=2" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="USG PCC" />
   <meta name="theme-color" content="#0f172a" />
@@ -68,17 +69,19 @@
     <!-- ==================== HEADER ==================== -->
     <header class="glass-card rounded-3xl px-4 sm:px-8 py-4 sm:py-5 border border-slate-200/80 flex flex-col gap-4">
       <div class="flex flex-col items-center justify-center text-center">
-        <div class="flex items-center justify-center w-full max-w-full">
-          <svg viewBox="0 0 900 156" class="w-full h-auto max-h-[260px]" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PT Ungaran Sari Garments Karangjati - Busana Apparel Group">
-            <path d="M16 134 C50 104, 72 58, 90 14 C86 52, 68 94, 38 126 Z" fill="#0c2d57"/>
-            <path d="M92 12 C100 50, 78 94, 104 114 C118 123, 138 111, 146 98 C134 124, 108 134, 88 119 C66 102, 76 50, 92 12 Z" fill="#f5b727"/>
-            <text x="166" y="58" font-family="Inter, Arial, sans-serif" font-size="42" font-weight="900" letter-spacing="1.2" fill="#0c2d57">PT UNGARAN SARI GARMENTS</text>
-            <text x="166" y="106" font-family="Inter, Arial, sans-serif" font-size="40" font-weight="900" letter-spacing="2.2" fill="#0c2d57">KARANGJATI</text>
-            <rect x="480" y="78" width="102" height="28" rx="14" fill="#0c2d57" fill-opacity="0.08"/>
-            <text x="531" y="96" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="800" letter-spacing="1.6" fill="#0c2d57">EST. 1975</text>
-            <line x1="598" y1="80" x2="598" y2="104" stroke="#cbd5e1" stroke-width="2"/>
-            <text x="614" y="98" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" letter-spacing="1.0" fill="#64748b">Busana Apparel Group</text>
-          </svg>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-5 w-full max-w-full">
+          <img src="./icons/icon-192.png?v=2" alt="Busana Apparel Group Logo" class="h-14 w-14 sm:h-20 sm:w-20 object-contain shrink-0" />
+          <div class="flex flex-col items-center sm:items-start text-center sm:text-left">
+            <h1 class="text-xl sm:text-3xl lg:text-[40px] font-black tracking-wide text-[#0c2d57] leading-tight">
+              PT UNGARAN SARI GARMENTS
+            </h1>
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 sm:gap-3 mt-1">
+              <span class="text-lg sm:text-2xl lg:text-[36px] font-black tracking-wider text-[#0c2d57] leading-none">KARANGJATI</span>
+              <span class="inline-flex items-center px-3 py-1 rounded-full bg-[#0c2d57]/10 text-[#0c2d57] text-[11px] sm:text-xs font-extrabold tracking-widest uppercase">EST. 1975</span>
+              <span class="hidden sm:inline-block h-5 w-0.5 bg-slate-300"></span>
+              <span class="text-sm sm:text-lg font-semibold tracking-wide text-slate-500">Busana Apparel Group</span>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -406,6 +409,7 @@
                 <label class="col-span-2 flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Buyer</span><input id="editBuyer" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
                 <label class="col-span-2 flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Style</span><input id="editStyle" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
                 <label class="col-span-2 flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Line Leader</span><input id="editLeader" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
+                <label class="col-span-2 flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">IE</span><input id="editIe" placeholder="Nama IE" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
                 <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">MP</span><input id="editMp" type="number" min="1" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
                 <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">SMV</span><input id="editSmv" type="text" inputmode="decimal" placeholder="e.g. 14,5" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
                 <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Daily Target (Auto 70%)</span><input id="editTarget" type="number" min="1" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
@@ -465,7 +469,7 @@
       <div id="accountsList" class="flex flex-col gap-2 max-h-60 overflow-y-auto pr-1"></div>
       <form id="createAccountForm" class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-200">
         <input id="newAccUser" type="text" placeholder="Username / ID" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold" required />
-        <input id="newAccPin" type="text" maxlength="6" placeholder="PIN" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold" required />
+        <input id="newAccPin" type="text" inputmode="numeric" maxlength="6" placeholder="PIN" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold" required />
         <input id="newAccName" type="text" placeholder="Full Name" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold" required />
         <select id="newAccRole" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold text-[#0c2d57] bg-white">
           <option value="operator">Line Leader</option>
@@ -529,6 +533,10 @@
         <label class="col-span-2 flex flex-col gap-1">
           <span class="text-[10px] font-bold uppercase text-slate-400">Style</span>
           <input id="setupStyle" type="text" placeholder="e.g. PO-1042" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required />
+        </label>
+        <label class="col-span-2 flex flex-col gap-1">
+          <span class="text-[10px] font-bold uppercase text-slate-400">Nama IE</span>
+          <input id="setupIe" type="text" placeholder="e.g. Budi / Siti" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required />
         </label>
         <label class="flex flex-col gap-1">
           <span class="text-[10px] font-bold uppercase text-slate-400">MP (Operators)</span>
@@ -611,6 +619,7 @@
             buyer: l.buyer || '',
             style: l.style || '',
             leader: l.leader || '',
+            ie: l.ie || '',
             mp: Math.max(1, Number(l.mp) || 1),
             smv: Math.max(0.1, Number(l.smv) || 1),
             target: Math.max(0, Number(l.target) || 0),
@@ -987,7 +996,7 @@
         const todayKey = getTodayKey();
         const rec = recordsByDate[activeDate];
         const maxWh = (rec && Array.isArray(rec.lines) && rec.lines.length)
-          ? Math.max(8, ...rec.lines.map(l => Math.ceil(Number(l.wh) || 8)))
+          ? Math.max(8, ...rec.lines.map(l => Math.max(Math.ceil(Number(l.wh) || 8), Math.ceil(Number(l.endHr) || 0))))
           : 8;
         // Jika tanggal yang dipilih bukan hari ini (arsip), tampilkan penuh sesuai jam kerja
         if (activeDate !== todayKey) {
@@ -1086,7 +1095,7 @@
           const info = getLineBaseInfo(l.name);
           const groupKey = info.type === 'dual' ? info.base : l.name;
           if (!map.has(groupKey)) {
-            map.set(groupKey, { name: groupKey, buyer: l.buyer, style: l.style, leader: l.leader, mp: 0, smv: l.smv, target: 0, actual: 0, prodMins: 0, availMins: 0, days: 0, isDual: info.type === 'dual', _mpSet: new Set() });
+            map.set(groupKey, { name: groupKey, buyer: l.buyer, style: l.style, leader: l.leader, ie: l.ie || '', mp: 0, smv: l.smv, target: 0, actual: 0, prodMins: 0, availMins: 0, days: 0, isDual: info.type === 'dual', _mpSet: new Set() });
           }
           const agg = map.get(groupKey);
           if (info.type === 'dual') agg.isDual = true;
@@ -1104,7 +1113,7 @@
             const info = getLineBaseInfo(l.name);
             const groupKey = info.type === 'dual' ? info.base : l.name;
             if (!map.has(groupKey)) {
-              map.set(groupKey, { name: groupKey, buyer: l.buyer, style: l.style, leader: l.leader, mp: Number(l.mp) || 0, smv: l.smv, target: 0, actual: 0, prodMins: 0, availMins: 0, days: 0, isDual: info.type === 'dual', _mpSet: new Set([l.name]) });
+              map.set(groupKey, { name: groupKey, buyer: l.buyer, style: l.style, leader: l.leader, ie: l.ie || '', mp: Number(l.mp) || 0, smv: l.smv, target: 0, actual: 0, prodMins: 0, availMins: 0, days: 0, isDual: info.type === 'dual', _mpSet: new Set([l.name]) });
             }
             const agg = map.get(groupKey);
             if (info.type === 'dual') agg.isDual = true;
@@ -1192,6 +1201,7 @@
             d.buyer,
             d.style,
             d.leader,
+            d.ie || '-',
             String(d.mp),
             String(d.smv),
             String(d.days),
@@ -1204,8 +1214,8 @@
           if (typeof docPdf.autoTable === 'function') {
             docPdf.autoTable({
               startY: 40,
-              head: [['Line', 'Buyer', 'Style', 'Line Leader', 'MP', 'SMV', 'Days', 'Target', 'Actual', 'Variance', 'EFF']],
-              body: bodyRows.length ? bodyRows : [['No Data', '-', '-', '-', '-', '-', '-', '0', '0', '0', '0%']],
+              head: [['Line', 'Buyer', 'Style', 'Line Leader', 'IE', 'MP', 'SMV', 'Days', 'Target', 'Actual', 'Variance', 'EFF']],
+              body: bodyRows.length ? bodyRows : [['No Data', '-', '-', '-', '-', '-', '-', '-', '0', '0', '0', '0%']],
               theme: 'grid',
               headStyles: { fillColor: [12, 45, 87], textColor: 255, fontSize: 8.5, fontStyle: 'bold' },
               bodyStyles: { fontSize: 8, textColor: [30, 41, 59] },
@@ -1303,12 +1313,13 @@
                 <td>${esc(csvSafe(d.buyer))}</td>
                 <td>${esc(csvSafe(d.style))}</td>
                 <td>${esc(csvSafe(d.leader))}</td>
+                <td>${esc(csvSafe(d.ie || '-'))}</td>
                 <td>${d.mp}</td>
                 <td>${d.smv}</td>
                 <td>${d.days}</td>
                 <td>${d.target}</td>
                 <td>${d.actual}</td>
-                <td>=I${r}-H${r}</td>
+                <td>=J${r}-I${r}</td>
                 <td>${formatEff(d.eff)}</td>
               </tr>
             `;
@@ -1316,8 +1327,8 @@
 
           const totalRowIdx = 6 + aggData.length;
           const sumRangeEnd = Math.max(6, totalRowIdx - 1);
-          const sumPlanFormula = aggData.length > 0 ? `=SUM(H6:H${sumRangeEnd})` : '0';
-          const sumActualFormula = aggData.length > 0 ? `=SUM(I6:I${sumRangeEnd})` : '0';
+          const sumPlanFormula = aggData.length > 0 ? `=SUM(I6:I${sumRangeEnd})` : '0';
+          const sumActualFormula = aggData.length > 0 ? `=SUM(J6:J${sumRangeEnd})` : '0';
           const html = `
             <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
             <head><meta charset="UTF-8"><style>
@@ -1327,20 +1338,20 @@
             </style></head>
             <body>
               <table>
-                <tr><th colspan="11" style="font-size:16px;">PT UNGARAN SARI GARMENTS KARANGJATI — ${periodLabel.toUpperCase()} REPORT</th></tr>
-                <tr><td colspan="11" style="font-weight:bold; background:#f0f9ff; color:#0c2d57;">Data Period: ${meta.dataPeriodText}</td></tr>
-                <tr><td colspan="11">Exported On: ${meta.exportedOnText} | Plan: ${totalPlan} PCS | Actual: ${totalAct} PCS | Overall EFF: ${formatEff(avgEff)}</td></tr>
-                <tr><td colspan="11"></td></tr>
+                <tr><th colspan="12" style="font-size:16px;">PT UNGARAN SARI GARMENTS KARANGJATI — ${periodLabel.toUpperCase()} REPORT</th></tr>
+                <tr><td colspan="12" style="font-weight:bold; background:#f0f9ff; color:#0c2d57;">Data Period: ${meta.dataPeriodText}</td></tr>
+                <tr><td colspan="12">Exported On: ${meta.exportedOnText} | Plan: ${totalPlan} PCS | Actual: ${totalAct} PCS | Overall EFF: ${formatEff(avgEff)}</td></tr>
+                <tr><td colspan="12"></td></tr>
                 <tr>
-                  <th>Line</th><th>Buyer</th><th>Style</th><th>Line Leader</th>
+                  <th>Line</th><th>Buyer</th><th>Style</th><th>Line Leader</th><th>IE</th>
                   <th>MP</th><th>SMV</th><th>Days</th><th>Target</th><th>Actual</th><th>Variance (Formula)</th><th>EFF</th>
                 </tr>
                 ${tableRows}
                 <tr>
-                  <th colspan="7">TOTAL</th>
+                  <th colspan="8">TOTAL</th>
                   <th>${sumPlanFormula}</th>
                   <th>${sumActualFormula}</th>
-                  <th>=I${totalRowIdx}-H${totalRowIdx}</th>
+                  <th>=J${totalRowIdx}-I${totalRowIdx}</th>
                   <th>${formatEff(avgEff)}</th>
                 </tr>
               </table>
@@ -1386,12 +1397,12 @@
             [`Period: ${periodLabel}`, `Active Hour: HR ${activeHr}`, `Plan: ${totalPlan}`, `Actual: ${totalAct}`, `Overall EFF: ${formatEff(avgEff)}`],
             [`Exported On: ${meta.exportedOnText}`],
             [],
-            ['Line', 'Buyer', 'Style', 'Line Leader', 'MP', 'SMV', 'Days', `${periodLabel} Target`, 'Actual', 'Variance', 'EFF (%)']
+            ['Line', 'Buyer', 'Style', 'Line Leader', 'IE', 'MP', 'SMV', 'Days', `${periodLabel} Target`, 'Actual', 'Variance', 'EFF (%)']
           ];
 
           aggData.forEach(d => {
             csvRows.push([
-              d.name, d.buyer, d.style, d.leader,
+              d.name, d.buyer, d.style, d.leader, d.ie || '-',
               d.mp, d.smv, d.days, d.target, d.actual, d.actual - d.target, formatEff(d.eff)
             ]);
           });
@@ -1509,6 +1520,7 @@
               ? groupLines.map(x => x.style).join(' · ')
               : (groupLines[0].style || '');
             const leaderName = groupLines[0].leader || '';
+            const ieName = [...new Set(groupLines.map(x => x.ie).filter(Boolean))].join(' / ');
             const smvText = isDualGroup
               ? groupLines.map(x => x.smv).join('/')
               : groupLines[0].smv;
@@ -1535,14 +1547,14 @@
 
             const mpSmvEffHtml = isDualGroup
               ? `<div class="flex items-center justify-between gap-2 text-[11px] text-slate-600">
-                  <span class="font-semibold truncate">LL: <strong class="text-slate-800">${esc(leaderName)}</strong></span>
+                  <span class="font-semibold truncate">LL: <strong class="text-slate-800">${esc(leaderName)}</strong>${ieName ? ` &middot; IE: <strong class="text-slate-800">${esc(ieName)}</strong>` : ''}</span>
                   <div class="text-[10px] font-bold shrink-0">
                     <span class="text-slate-400 uppercase">EFF (Total):</span>
                     <span class="font-black tabular-nums ${eff < 70 ? 'text-amber-600' : 'text-emerald-700'}">${formatEff(eff)}</span>
                   </div>
                 </div>`
               : `<div class="flex items-center justify-between gap-2 text-[11px] text-slate-600">
-                  <span class="font-semibold truncate">LL: <strong class="text-slate-800">${esc(leaderName)}</strong></span>
+                  <span class="font-semibold truncate">LL: <strong class="text-slate-800">${esc(leaderName)}</strong>${ieName ? ` &middot; IE: <strong class="text-slate-800">${esc(ieName)}</strong>` : ''}</span>
                   <span class="font-bold tabular-nums whitespace-nowrap">MP:${totalMp} &middot; SMV:${smvText} &middot; <span class="${eff < 70 ? 'text-amber-600' : 'text-emerald-700'}">EFF:${formatEff(eff)}</span></span>
                 </div>`;
 
@@ -1672,42 +1684,46 @@
               <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span> Output/Hr &ge; Target</span>
               <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500"></span> Output/Hr &lt; Target</span>
             </div>
-            <div class="h-56 sm:h-60 flex items-end justify-between gap-2 sm:gap-3 px-2 border-b-2 border-slate-300">
-              ${hrTotals.map((val, idx) => {
-                const hr = idx + 1;
-                const exactTargetThisHr = hrTargets[idx] || 0;
-                const displayTargetThisHr = Math.round(exactTargetThisHr);
-                const targetBarPct = Math.max(4, Math.round((exactTargetThisHr / maxHrVal) * 100));
-                const isFuture = hr > activeHr;
-                const isBehindHr = val < exactTargetThisHr;
-                const pctHr = exactTargetThisHr > 0 ? Math.round((val / exactTargetThisHr) * 100) : 0;
-                const hPct = isFuture ? 0 : Math.max(4, Math.round((val / maxHrVal) * 100));
-                return `
-                  <div class="flex-1 flex flex-col items-center justify-end h-full">
-                    <span class="mb-1 px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] font-black tabular-nums ${isFuture ? 'bg-slate-100 text-slate-300' : isBehindHr ? 'bg-rose-50 text-rose-600' : 'bg-emerald-50 text-emerald-700'}">${isFuture ? '-' : pctHr + '%'}</span>
-                    <div class="w-full flex items-end justify-center gap-0.5 sm:gap-1 h-[80%]">
-                      <div class="w-1/2 max-w-[24px] flex flex-col items-center justify-end h-full">
-                        <span class="text-[9px] font-bold text-slate-500 tabular-nums leading-none mb-1">${fmt(displayTargetThisHr)}</span>
-                        <div class="w-full rounded-t-md bg-slate-200 border border-slate-300/70 transition-all duration-300" style="height:${targetBarPct}%" title="Target HR ${hr}: ${fmt(displayTargetThisHr)} PCS"></div>
+            <div class="overflow-x-auto pb-2 -mx-1 px-1">
+              <div class="min-w-full w-max">
+                <div class="h-56 sm:h-60 flex items-end justify-between gap-2 sm:gap-3 px-2 border-b-2 border-slate-300">
+                  ${hrTotals.map((val, idx) => {
+                    const hr = idx + 1;
+                    const exactTargetThisHr = hrTargets[idx] || 0;
+                    const displayTargetThisHr = Math.round(exactTargetThisHr);
+                    const targetBarPct = Math.max(4, Math.round((exactTargetThisHr / maxHrVal) * 100));
+                    const isFuture = hr > activeHr;
+                    const isBehindHr = val < exactTargetThisHr;
+                    const pctHr = exactTargetThisHr > 0 ? Math.round((val / exactTargetThisHr) * 100) : 0;
+                    const hPct = isFuture ? 0 : Math.max(4, Math.round((val / maxHrVal) * 100));
+                    return `
+                      <div class="flex-1 min-w-[56px] sm:min-w-[64px] flex flex-col items-center justify-end h-full">
+                        <span class="mb-1 px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] font-black tabular-nums ${isFuture ? 'bg-slate-100 text-slate-300' : isBehindHr ? 'bg-rose-50 text-rose-600' : 'bg-emerald-50 text-emerald-700'}">${isFuture ? '-' : pctHr + '%'}</span>
+                        <div class="w-full flex items-end justify-center gap-0.5 sm:gap-1 h-[80%]">
+                          <div class="w-1/2 max-w-[24px] flex flex-col items-center justify-end h-full">
+                            <span class="text-[9px] font-bold text-slate-500 tabular-nums leading-none mb-1">${fmt(displayTargetThisHr)}</span>
+                            <div class="w-full rounded-t-md bg-slate-200 border border-slate-300/70 transition-all duration-300" style="height:${targetBarPct}%" title="Target HR ${hr}: ${fmt(displayTargetThisHr)} PCS"></div>
+                          </div>
+                          <div class="w-1/2 max-w-[24px] flex flex-col items-center justify-end h-full">
+                            <span class="text-[9px] font-extrabold tabular-nums leading-none mb-1 ${isFuture ? 'text-slate-300' : isBehindHr ? 'text-rose-600' : 'text-emerald-700'}">${isFuture ? '-' : fmt(val)}</span>
+                            <div class="w-full rounded-t-md shadow-sm transition-all duration-300 ${isFuture ? 'bg-slate-200 opacity-30' : isBehindHr ? 'bg-gradient-to-t from-rose-600 to-rose-400' : 'bg-gradient-to-t from-emerald-600 to-emerald-400'}" style="height:${hPct}%" title="Output HR ${hr}: ${isFuture ? '-' : fmt(val)} PCS"></div>
+                          </div>
+                        </div>
                       </div>
-                      <div class="w-1/2 max-w-[24px] flex flex-col items-center justify-end h-full">
-                        <span class="text-[9px] font-extrabold tabular-nums leading-none mb-1 ${isFuture ? 'text-slate-300' : isBehindHr ? 'text-rose-600' : 'text-emerald-700'}">${isFuture ? '-' : fmt(val)}</span>
-                        <div class="w-full rounded-t-md shadow-sm transition-all duration-300 ${isFuture ? 'bg-slate-200 opacity-30' : isBehindHr ? 'bg-gradient-to-t from-rose-600 to-rose-400' : 'bg-gradient-to-t from-emerald-600 to-emerald-400'}" style="height:${hPct}%" title="Output HR ${hr}: ${isFuture ? '-' : fmt(val)} PCS"></div>
+                    `;
+                  }).join('')}
+                </div>
+                <div class="flex items-start justify-between gap-2 sm:gap-3 px-2 mt-2">
+                  ${hrTotals.map((_, idx) => {
+                    const hr = idx + 1;
+                    return `
+                      <div class="flex-1 min-w-[56px] sm:min-w-[64px] text-center">
+                        <span class="inline-block px-1.5 py-0.5 rounded-full text-[10px] font-extrabold whitespace-nowrap ${hr === activeHr ? 'bg-[#0c2d57] text-white' : 'text-slate-500'}">HR ${hr}</span>
                       </div>
-                    </div>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-            <div class="flex items-start justify-between gap-2 sm:gap-3 px-2 mt-2">
-              ${hrTotals.map((_, idx) => {
-                const hr = idx + 1;
-                return `
-                  <div class="flex-1 text-center">
-                    <span class="inline-block px-1.5 py-0.5 rounded-full text-[10px] font-extrabold ${hr === activeHr ? 'bg-[#0c2d57] text-white' : 'text-slate-500'}">HR ${hr}</span>
-                  </div>
-                `;
-              }).join('')}
+                    `;
+                  }).join('')}
+                </div>
+              </div>
             </div>
           `;
         }
@@ -1727,33 +1743,37 @@
         } else {
           const maxVal = Math.max(...periodData.map(d => Math.max(d.actual, d.target)), 100);
           allLinesEl.innerHTML = `
-            <div class="h-60 sm:h-64 flex items-end justify-between gap-2 sm:gap-4 px-1 sm:px-4 border-b-2 border-slate-300">
-              ${periodData.map(d => {
-                const targetPct = Math.max(4, Math.round((d.target / maxVal) * 100));
-                const actualPct = Math.max(4, Math.round((d.actual / maxVal) * 100));
-                return `
-                  <div class="flex-1 flex flex-col items-center justify-end h-full group cursor-pointer" data-dash-perf-line="${esc(d.name)}" title="Click to view ${esc(d.name)} chart">
-                    <span class="mb-1 px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] font-black tabular-nums ${d.eff < 70 ? 'bg-amber-100 text-amber-800' : 'bg-emerald-50 text-emerald-700'}">${formatEff(d.eff)}</span>
-                    <div class="w-full flex items-end justify-center gap-0.5 sm:gap-1 h-[80%]">
-                      <div class="w-1/2 max-w-[26px] flex flex-col items-center justify-end h-full">
-                        <span class="text-[8px] sm:text-[9px] font-bold text-slate-500 tabular-nums leading-none mb-1">${fmt(d.target)}</span>
-                        <div class="w-full rounded-t-md bg-slate-200 border border-slate-300/70 transition-all duration-300" style="height:${targetPct}%"></div>
+            <div class="overflow-x-auto pb-2 -mx-1 px-1">
+              <div class="min-w-full w-max">
+                <div class="h-60 sm:h-64 flex items-end justify-between gap-2 sm:gap-4 px-1 sm:px-4 border-b-2 border-slate-300">
+                  ${periodData.map(d => {
+                    const targetPct = Math.max(4, Math.round((d.target / maxVal) * 100));
+                    const actualPct = Math.max(4, Math.round((d.actual / maxVal) * 100));
+                    return `
+                      <div class="flex-1 min-w-[68px] sm:min-w-[80px] flex flex-col items-center justify-end h-full group cursor-pointer" data-dash-perf-line="${esc(d.name)}" title="Click to view ${esc(d.name)} chart">
+                        <span class="mb-1 px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] font-black tabular-nums ${d.eff < 70 ? 'bg-amber-100 text-amber-800' : 'bg-emerald-50 text-emerald-700'}">${formatEff(d.eff)}</span>
+                        <div class="w-full flex items-end justify-center gap-0.5 sm:gap-1 h-[80%]">
+                          <div class="w-1/2 max-w-[26px] flex flex-col items-center justify-end h-full">
+                            <span class="text-[8px] sm:text-[9px] font-bold text-slate-500 tabular-nums leading-none mb-1">${fmt(d.target)}</span>
+                            <div class="w-full rounded-t-md bg-slate-200 border border-slate-300/70 transition-all duration-300" style="height:${targetPct}%"></div>
+                          </div>
+                          <div class="w-1/2 max-w-[26px] flex flex-col items-center justify-end h-full">
+                            <span class="text-[8px] sm:text-[9px] font-extrabold tabular-nums leading-none mb-1 ${d.isBehind ? 'text-rose-600' : 'text-emerald-700'}">${fmt(d.actual)}</span>
+                            <div class="w-full rounded-t-md shadow-sm transition-all duration-300 ${d.isBehind ? 'bg-gradient-to-t from-rose-600 to-rose-400' : 'bg-gradient-to-t from-emerald-600 to-emerald-400'} group-hover:brightness-110" style="height:${actualPct}%"></div>
+                          </div>
+                        </div>
                       </div>
-                      <div class="w-1/2 max-w-[26px] flex flex-col items-center justify-end h-full">
-                        <span class="text-[8px] sm:text-[9px] font-extrabold tabular-nums leading-none mb-1 ${d.isBehind ? 'text-rose-600' : 'text-emerald-700'}">${fmt(d.actual)}</span>
-                        <div class="w-full rounded-t-md shadow-sm transition-all duration-300 ${d.isBehind ? 'bg-gradient-to-t from-rose-600 to-rose-400' : 'bg-gradient-to-t from-emerald-600 to-emerald-400'} group-hover:brightness-110" style="height:${actualPct}%"></div>
-                      </div>
-                    </div>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-            <div class="flex items-start justify-between gap-2 sm:gap-4 px-1 sm:px-4 mt-2">
-              ${periodData.map(d => `
-                <div class="flex-1 text-center cursor-pointer" data-dash-perf-line="${esc(d.name)}">
-                  <div class="text-[10px] sm:text-xs font-black text-slate-800 truncate">${esc(d.name)}</div>
+                    `;
+                  }).join('')}
                 </div>
-              `).join('')}
+                <div class="flex items-start justify-between gap-2 sm:gap-4 px-1 sm:px-4 mt-2">
+                  ${periodData.map(d => `
+                    <div class="flex-1 min-w-[68px] sm:min-w-[80px] text-center cursor-pointer" data-dash-perf-line="${esc(d.name)}">
+                      <div class="text-[10px] sm:text-xs font-black text-slate-800 truncate">${esc(d.name)}</div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
             </div>
           `;
           allLinesEl.querySelectorAll('[data-dash-perf-line]').forEach(el => {
@@ -1816,28 +1836,32 @@
           const maxEff = Math.max(100, ...sorted.map(d => d.eff));
           const stdPct = Math.min(100, Math.round((70 / maxEff) * 100));
           effDashChart.innerHTML = `
-            <div class="relative h-56 flex items-end justify-between gap-2 sm:gap-4 px-2 border-b-2 border-slate-300">
-              <div class="absolute left-0 right-0 border-t-2 border-dashed border-amber-500/80 z-10 pointer-events-none" style="bottom:${stdPct}%">
-                <span class="absolute -top-5 right-1 px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-extrabold">Target: 70%</span>
-              </div>
-              ${sorted.map(d => {
-                const isLow = d.eff < 70;
-                const hPct = Math.max(4, Math.round((d.eff / maxEff) * 100));
-                return `
-                  <div class="flex-1 flex flex-col items-center justify-end h-full relative z-20 cursor-pointer group" data-eff-bar="${esc(d.name)}">
-                    <span class="text-[10px] sm:text-[11px] font-black tabular-nums mb-1 ${isLow ? 'text-amber-700' : 'text-emerald-700'}">${formatEff(d.eff)}</span>
-                    <div class="w-full max-w-[48px] rounded-t-lg shadow-sm transition-all duration-300 ${isLow ? 'bg-gradient-to-t from-amber-500 to-amber-300' : 'bg-gradient-to-t from-emerald-600 to-emerald-400'} group-hover:brightness-110" style="height:${hPct}%"></div>
+            <div class="overflow-x-auto pb-2 -mx-1 px-1">
+              <div class="min-w-full w-max">
+                <div class="relative h-56 flex items-end justify-between gap-2 sm:gap-4 px-2 border-b-2 border-slate-300">
+                  <div class="absolute left-0 right-0 border-t-2 border-dashed border-amber-500/80 z-10 pointer-events-none" style="bottom:${stdPct}%">
+                    <span class="absolute -top-5 right-1 px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-extrabold">Target: 70%</span>
                   </div>
-                `;
-              }).join('')}
-            </div>
-            <div class="flex items-start justify-between gap-2 sm:gap-4 px-2 mt-2">
-              ${sorted.map(d => `
-                <div class="flex-1 text-center cursor-pointer" data-eff-bar="${esc(d.name)}">
-                  <div class="text-[10px] font-extrabold text-slate-700 truncate">${esc(d.name)}</div>
-                  <div class="text-[9px] font-semibold text-slate-400 tabular-nums">MP:${d.mp}</div>
+                  ${sorted.map(d => {
+                    const isLow = d.eff < 70;
+                    const hPct = Math.max(4, Math.round((d.eff / maxEff) * 100));
+                    return `
+                      <div class="flex-1 min-w-[64px] sm:min-w-[76px] flex flex-col items-center justify-end h-full relative z-20 cursor-pointer group" data-eff-bar="${esc(d.name)}">
+                        <span class="text-[10px] sm:text-[11px] font-black tabular-nums mb-1 ${isLow ? 'text-amber-700' : 'text-emerald-700'}">${formatEff(d.eff)}</span>
+                        <div class="w-full max-w-[48px] rounded-t-lg shadow-sm transition-all duration-300 ${isLow ? 'bg-gradient-to-t from-amber-500 to-amber-300' : 'bg-gradient-to-t from-emerald-600 to-emerald-400'} group-hover:brightness-110" style="height:${hPct}%"></div>
+                      </div>
+                    `;
+                  }).join('')}
                 </div>
-              `).join('')}
+                <div class="flex items-start justify-between gap-2 sm:gap-4 px-2 mt-2">
+                  ${sorted.map(d => `
+                    <div class="flex-1 min-w-[64px] sm:min-w-[76px] text-center cursor-pointer" data-eff-bar="${esc(d.name)}">
+                      <div class="text-[10px] font-extrabold text-slate-700 truncate">${esc(d.name)}</div>
+                      <div class="text-[9px] font-semibold text-slate-400 tabular-nums">MP:${d.mp}</div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
             </div>
           `;
           effDashChart.querySelectorAll('[data-eff-bar]').forEach(el => {
@@ -1971,7 +1995,7 @@
         const pct = line.target > 0 ? Math.min(100, Math.round((m.actual / line.target) * 100)) : 0;
 
         $('opLineTitle').textContent = line.name;
-        $('opLineMeta').textContent = `${line.buyer} · ${line.style} · LL: ${line.leader} · MP:${line.mp} · SMV:${line.smv} · EFF:${formatEff(m.eff)}`;
+        $('opLineMeta').textContent = `${line.buyer} · ${line.style} · LL: ${line.leader}${line.ie ? ` · IE: ${line.ie}` : ''} · MP:${line.mp} · SMV:${line.smv} · EFF:${formatEff(m.eff)}`;
         const opStatusBadge = $('opStatusBadge');
         if (opStatusBadge) {
           opStatusBadge.textContent = isBehind ? 'Attention' : 'Complete';
@@ -2049,6 +2073,7 @@
           ['editBuyer', line.buyer],
           ['editStyle', line.style],
           ['editLeader', line.leader],
+          ['editIe', line.ie || ''],
           ['editMp', line.mp],
           ['editSmv', line.smv],
           ['editTarget', line.target],
@@ -2170,6 +2195,7 @@
 
         el.querySelectorAll('[data-del-acc]').forEach(btn => {
           btn.addEventListener('click', () => {
+            if (!currentUser || currentUser.role !== 'admin') return;
             const uname = btn.dataset.delAcc;
             accounts = accounts.filter(a => a.username !== uname);
             persistState();
@@ -2184,6 +2210,7 @@
         if ($('setupLineInput')) $('setupLineInput').value = '';
         if ($('setupBuyer')) $('setupBuyer').value = '';
         if ($('setupStyle')) $('setupStyle').value = '';
+        if ($('setupIe')) $('setupIe').value = '';
         if ($('setupMp')) $('setupMp').value = 25;
         if ($('setupSmv')) $('setupSmv').value = 12;
         if ($('setupWh')) $('setupWh').value = 8;
@@ -2253,19 +2280,23 @@
           } else {
             const maxVal = Math.max(...data.map(d => Math.max(d.actual, d.target)), 100);
             chartEl.innerHTML = `
-              <div class="h-56 flex items-end justify-between gap-2 sm:gap-3 px-2 border-b-2 border-slate-300">
-                ${data.map(d => {
-                  const hPct = Math.max(4, Math.round((d.actual / maxVal) * 100));
-                  return `
-                    <div class="flex-1 flex flex-col items-center justify-end h-full cursor-pointer group" data-pm-bar="${esc(d.name)}">
-                      <span class="text-[10px] font-black tabular-nums mb-1 ${d.isBehind ? 'text-rose-600' : 'text-emerald-700'}">${fmt(d.actual)}</span>
-                      <div class="w-full max-w-[44px] rounded-t-lg shadow-sm transition-all ${d.isBehind ? 'bg-gradient-to-t from-rose-600 to-rose-400' : 'bg-gradient-to-t from-emerald-600 to-emerald-400'} group-hover:brightness-110" style="height:${hPct}%;"></div>
-                    </div>
-                  `;
-                }).join('')}
-              </div>
-              <div class="flex items-center justify-between gap-2 sm:gap-3 px-2 mt-2">
-                ${data.map(d => `<div class="flex-1 text-center text-[10px] font-extrabold text-slate-600 truncate cursor-pointer" data-pm-bar="${esc(d.name)}">${esc(d.name)}</div>`).join('')}
+              <div class="overflow-x-auto pb-2 -mx-1 px-1">
+                <div class="min-w-full w-max">
+                  <div class="h-56 flex items-end justify-between gap-2 sm:gap-3 px-2 border-b-2 border-slate-300">
+                    ${data.map(d => {
+                      const hPct = Math.max(4, Math.round((d.actual / maxVal) * 100));
+                      return `
+                        <div class="flex-1 min-w-[58px] sm:min-w-[68px] flex flex-col items-center justify-end h-full cursor-pointer group" data-pm-bar="${esc(d.name)}">
+                          <span class="text-[10px] font-black tabular-nums mb-1 ${d.isBehind ? 'text-rose-600' : 'text-emerald-700'}">${fmt(d.actual)}</span>
+                          <div class="w-full max-w-[44px] rounded-t-lg shadow-sm transition-all ${d.isBehind ? 'bg-gradient-to-t from-rose-600 to-rose-400' : 'bg-gradient-to-t from-emerald-600 to-emerald-400'} group-hover:brightness-110" style="height:${hPct}%;"></div>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                  <div class="flex items-center justify-between gap-2 sm:gap-3 px-2 mt-2">
+                    ${data.map(d => `<div class="flex-1 min-w-[58px] sm:min-w-[68px] text-center text-[10px] font-extrabold text-slate-600 truncate cursor-pointer" data-pm-bar="${esc(d.name)}">${esc(d.name)}</div>`).join('')}
+                  </div>
+                </div>
               </div>
             `;
             chartEl.querySelectorAll('[data-pm-bar]').forEach(el => {
@@ -2307,6 +2338,7 @@
                   </div>
                   <div class="flex flex-col gap-0.5 text-[11px] font-semibold text-slate-600">
                     <div>MP: <strong>${dm.mp}</strong> &middot; SMV: <strong>${dm.smv}</strong> &middot; EFF: <strong class="${dmM.eff < 70 ? 'text-amber-600' : 'text-emerald-700'}">${formatEff(dmM.eff)}</strong></div>
+                    ${dm.ie ? `<div>IE: <strong class="text-slate-800">${esc(dm.ie)}</strong></div>` : ''}
                     <div class="text-[10px] font-bold text-[#0c2d57]">Jam: ${dmRangeTxt}</div>
                   </div>
                   <div class="flex items-baseline justify-between pt-1">
@@ -2357,7 +2389,7 @@
           const m = calcLineMetrics(line, activeHr);
           const isBehind = m.variance < 0;
 
-          $('perfModalSub').textContent = `${line.buyer} · ${line.style} · LL: ${line.leader} · ${formatDateReadable(activeDate)}`;
+          $('perfModalSub').textContent = `${line.buyer} · ${line.style} · LL: ${line.leader}${line.ie ? ` · IE: ${line.ie}` : ''} · ${formatDateReadable(activeDate)}`;
           $('perfModalTitle').textContent = `${line.name} — Hourly Performance`;
           $('perfChartCaption').textContent = `Output per Hour vs Target/Hr (${fmt(m.perHour)} PCS/hr)`;
 
@@ -2372,28 +2404,32 @@
           const targetLinePct = Math.min(100, Math.round((m.exactPerHour / maxVal) * 100));
           const startHrOffsetModal = Math.max(1, Math.floor(Number(line.startHr) || 1));
           chartEl.innerHTML = `
-            <div class="relative h-56 flex items-end justify-between gap-2 sm:gap-3 px-2 border-b-2 border-slate-300">
-              <div class="absolute left-0 right-0 border-t-2 border-dashed border-amber-500/80 z-10 pointer-events-none" style="bottom:${targetLinePct}%">
-                <span class="absolute -top-5 right-1 px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-extrabold tabular-nums">Target: ${fmt(m.perHour)}</span>
-              </div>
-              ${m.slots.map((val, idx) => {
-                const hr = startHrOffsetModal + idx;
-                const isFuture = hr > activeHr && val === 0;
-                const isBehindHr = val < m.exactPerHour;
-                const hPct = isFuture ? 0 : Math.max(4, Math.round((val / maxVal) * 100));
-                return `
-                  <div class="flex-1 flex flex-col items-center justify-end h-full relative z-20">
-                    <span class="text-[10px] font-black tabular-nums mb-1 ${isFuture ? 'text-slate-300' : isBehindHr ? 'text-rose-600' : 'text-emerald-700'}">${isFuture ? '-' : fmt(val)}</span>
-                    <div class="w-full max-w-[44px] rounded-t-lg shadow-sm transition-all ${isFuture ? 'bg-slate-200 opacity-40' : isBehindHr ? 'bg-gradient-to-t from-rose-600 to-rose-400' : 'bg-gradient-to-t from-emerald-600 to-emerald-400'}" style="height:${hPct}%;"></div>
+            <div class="overflow-x-auto pb-2 -mx-1 px-1">
+              <div class="min-w-full w-max">
+                <div class="relative h-56 flex items-end justify-between gap-2 sm:gap-3 px-2 border-b-2 border-slate-300">
+                  <div class="absolute left-0 right-0 border-t-2 border-dashed border-amber-500/80 z-10 pointer-events-none" style="bottom:${targetLinePct}%">
+                    <span class="absolute -top-5 right-1 px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-extrabold tabular-nums">Target: ${fmt(m.perHour)}</span>
                   </div>
-                `;
-              }).join('')}
-            </div>
-            <div class="flex items-center justify-between gap-2 sm:gap-3 px-2 mt-2">
-              ${m.slots.map((_, idx) => {
-                const hr = startHrOffsetModal + idx;
-                return `<div class="flex-1 text-center"><span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold ${hr === activeHr ? 'bg-[#0c2d57] text-white' : 'text-slate-500'}">HR ${hr}</span></div>`;
-              }).join('')}
+                  ${m.slots.map((val, idx) => {
+                    const hr = startHrOffsetModal + idx;
+                    const isFuture = hr > activeHr && val === 0;
+                    const isBehindHr = val < m.exactPerHour;
+                    const hPct = isFuture ? 0 : Math.max(4, Math.round((val / maxVal) * 100));
+                    return `
+                      <div class="flex-1 min-w-[52px] sm:min-w-[60px] flex flex-col items-center justify-end h-full relative z-20">
+                        <span class="text-[10px] font-black tabular-nums mb-1 ${isFuture ? 'text-slate-300' : isBehindHr ? 'text-rose-600' : 'text-emerald-700'}">${isFuture ? '-' : fmt(val)}</span>
+                        <div class="w-full max-w-[44px] rounded-t-lg shadow-sm transition-all ${isFuture ? 'bg-slate-200 opacity-40' : isBehindHr ? 'bg-gradient-to-t from-rose-600 to-rose-400' : 'bg-gradient-to-t from-emerald-600 to-emerald-400'}" style="height:${hPct}%;"></div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+                <div class="flex items-center justify-between gap-2 sm:gap-3 px-2 mt-2">
+                  ${m.slots.map((_, idx) => {
+                    const hr = startHrOffsetModal + idx;
+                    return `<div class="flex-1 min-w-[52px] sm:min-w-[60px] text-center"><span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold whitespace-nowrap ${hr === activeHr ? 'bg-[#0c2d57] text-white' : 'text-slate-500'}">HR ${hr}</span></div>`;
+                  }).join('')}
+                </div>
+              </div>
             </div>
           `;
         }
@@ -2420,6 +2456,7 @@
 
       $('btnBannerBackToday')?.addEventListener('click', () => {
         activeDate = getTodayKey();
+        pastDateEditUnlockedFor = null;
         isEditingLineInfo = false;
         selectedInputHour = null;
         renderAll();
@@ -2431,6 +2468,7 @@
         const picked = e.target.value;
         if (!picked) return;
         activeDate = picked;
+        pastDateEditUnlockedFor = null;
         isEditingLineInfo = false;
         selectedInputHour = null;
         renderAll();
@@ -2444,6 +2482,7 @@
         const todayKey = getTodayKey();
         if (activeDate === todayKey) return;
         activeDate = todayKey;
+        pastDateEditUnlockedFor = null;
         isEditingLineInfo = false;
         selectedInputHour = null;
         renderAll();
@@ -2640,6 +2679,7 @@
           buyer: line.buyer,
           style: line.style,
           leader: line.leader,
+          ie: line.ie || '',
           mp: mpB,
           smv: line.smv,
           target: calcAutoDailyTarget(mpB, bWh, line.smv) ?? targetB,
@@ -2777,6 +2817,7 @@
         const nextBuyer = ($('editBuyer')?.value || '').trim().toUpperCase();
         const nextStyle = ($('editStyle')?.value || '').trim().toUpperCase();
         const nextLeader = ($('editLeader')?.value || '').trim();
+        const nextIe = ($('editIe')?.value || '').trim();
         const parsedMp = parseInt($('editMp')?.value, 10);
         const parsedTarget = parseInt($('editTarget')?.value, 10);
         const parsedSmv = parseDecimal($('editSmv')?.value, line.smv);
@@ -2787,6 +2828,7 @@
         line.buyer = nextBuyer || line.buyer;
         line.style = nextStyle || line.style;
         line.leader = nextLeader || line.leader;
+        line.ie = nextIe;
         line.mp = Number.isFinite(parsedMp) && parsedMp >= 1 ? parsedMp : line.mp;
         line.smv = Math.max(0.1, parsedSmv);
         line.target = Number.isFinite(parsedTarget) && parsedTarget >= 1 ? parsedTarget : line.target;
@@ -2965,6 +3007,7 @@
 
         const buyer = ($('setupBuyer')?.value || '').trim().toUpperCase() || 'BUYER';
         const style = ($('setupStyle')?.value || '').trim().toUpperCase() || 'STYLE';
+        const ie = ($('setupIe')?.value || '').trim();
         const mp = Math.max(1, parseInt($('setupMp')?.value, 10) || 25);
         const smv = Math.max(0.1, parseDecimal($('setupSmv')?.value, 12));
         const wh = Math.min(12, Math.max(0.5, parseDecimal($('setupWh')?.value, 8)));
@@ -2977,6 +3020,7 @@
             buyer,
             style,
             leader: currentUser.name,
+            ie,
             mp,
             smv,
             target,
@@ -2990,6 +3034,7 @@
           line.buyer = buyer;
           line.style = style;
           line.leader = currentUser.name;
+          line.ie = ie;
           line.mp = mp;
           line.smv = smv;
           line.target = target;
