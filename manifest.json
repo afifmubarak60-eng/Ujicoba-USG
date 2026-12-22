@@ -1,25 +1,31 @@
 {
-"name": "PT Ungaran Sari Garments Karangjati — Production Control Center",
-"short_name": "USG PCC",
-"description": "Live sewing production monitoring and control center for PT Ungaran Sari Garments Karangjati.",
-"start_url": "/Ujicoba-USG/index_2.html",
-"scope": "/Ujicoba-USG/",
-"display": "standalone",
-"orientation": "any",
-"background_color": "#eef4f9",
-"theme_color": "#0f172a",
-"icons": [
-{
-"src": "/Ujicoba-USG/icons/icon-192.PNG?v=1",
-"sizes": "192x192",
-"type": "image/png",
-"purpose": "any maskable"
-},
-{
-"src": "/Ujicoba-USG/icons/apple-touch-icon.PNG?v=1",
-"sizes": "180x180",
-"type": "image/png",
-"purpose": "any"
-}
-]
+  "name": "PT Ungaran Sari Garments Karangjati — Production Control Center",
+  "short_name": "USG PCC",
+  "description": "Live sewing production monitoring and control center for PT Ungaran Sari Garments Karangjati.",
+  "start_url": "/Ujicoba-USG/",
+  "scope": "/Ujicoba-USG/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#eef4f9",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "/Ujicoba-USG/icons/icon-192.PNG?v=1",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/Ujicoba-USG/icons/icon-512.PNG?v=1",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/Ujicoba-USG/icons/apple-touch-icon.PNG?v=1",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }
