@@ -112,7 +112,15 @@
 
     <!-- ==================== TAB 1: MAIN DASHBOARD ==================== -->
     <main id="dashboardView" class="flex flex-col gap-5">
-      <div class="flex flex-wrap items-center justify-end gap-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Tanggal Data</span>
+            <input id="dashDatePicker" type="date" class="text-xs font-extrabold text-[#0c2d57] bg-transparent focus:outline-none cursor-pointer" />
+          </div>
+          <button id="btnDashToday" type="button" class="px-3.5 py-1.5 rounded-full bg-sky-50 hover:bg-sky-100 border border-sky-200 text-[#0c2d57] text-[11px] font-extrabold uppercase tracking-wider transition active:scale-95">Today</button>
+          <span id="dashDateStatusBadge" class="hidden px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[10px] font-extrabold uppercase tracking-wider">Arsip Tanggal</span>
+        </div>
         <div class="flex flex-wrap items-center gap-2">
           <div class="relative">
             <button id="btnDashExport" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-extrabold bg-[#0c2d57] hover:bg-sky-900 text-white shadow-sm transition active:scale-95">
@@ -199,7 +207,7 @@
         </div>
         <div class="glass-card rounded-2xl p-4 flex flex-col gap-3">
           <div class="flex items-center justify-between">
-            <h3 class="text-xs font-black uppercase tracking-wider text-amber-700">EFFICIENY HOURLY (&lt; 70% Std)</h3>
+            <h3 class="text-xs font-black uppercase tracking-wider text-amber-700">EFFICIENCY HOURLY (&lt; 70% Std)</h3>
             <span id="effCountBadge" class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700 text-[11px] font-black">0</span>
           </div>
           <div id="effAttentionContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
@@ -265,6 +273,7 @@
       <div id="loginPanel" class="glass-card rounded-3xl p-6 sm:p-8 max-w-md w-full mx-auto flex flex-col gap-4">
         <div class="text-center">
           <h2 class="text-xl font-black text-[#0c2d57]">Line Leader / Admin Login</h2>
+          <p class="text-[11px] font-semibold text-slate-500 mt-1">Default Admin: <strong>admin.IE</strong> / PIN: <strong>1212</strong></p>
         </div>
         <form id="loginForm" class="flex flex-col gap-3">
           <input id="loginUsername" type="text" placeholder="Username (e.g. admin.IE)" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#0c2d57]" required />
@@ -288,6 +297,13 @@
       </div>
 
       <div id="workspacePanel" class="hidden flex-col gap-5">
+        <div id="pastDateWarningBanner" class="hidden rounded-2xl bg-amber-50 border-2 border-amber-300 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-amber-900">
+          <div class="flex items-center gap-2.5 text-xs font-extrabold">
+            <span class="w-6 h-6 rounded-full bg-amber-400 text-amber-950 flex items-center justify-center font-black shrink-0">!</span>
+            <span>Peringatan: Anda sedang melihat <u>data tanggal lampau (<span id="pastDateWarningText"></span>)</u>. Hati-hati sebelum mengubah atau mereset data arsip.</span>
+          </div>
+          <button id="btnBannerBackToday" type="button" class="px-3 py-1 rounded-full bg-amber-600 hover:bg-amber-700 text-white text-[10px] font-extrabold uppercase tracking-wider transition">Kembali ke Hari Ini</button>
+        </div>
         <div class="glass-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-3">
             <div id="sessionAvatar" class="w-10 h-10 rounded-full bg-[#0c2d57] text-white font-black text-sm flex items-center justify-center">IE</div>
@@ -300,6 +316,7 @@
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-2">
+            <button id="btnActivateDualStyle" type="button" class="px-3.5 py-1.5 rounded-full bg-sky-50 hover:bg-sky-100 border border-sky-200 text-xs font-extrabold text-[#0c2d57] transition">+ Pecah Line (Dual-Style A/B)</button>
             <button id="btnOpenAccounts" type="button" class="px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700">Manage Accounts</button>
             <button id="btnLogout" type="button" class="px-3.5 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 text-xs font-extrabold text-rose-700">Logout</button>
           </div>
@@ -311,6 +328,7 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
           <div class="lg:col-span-2 glass-card rounded-2xl p-5 flex flex-col gap-4">
+            <div id="lineSubSwitchBar" class="hidden flex flex-wrap items-center gap-2 pb-2 border-b border-slate-200/80"></div>
             <div class="flex items-start justify-between gap-2">
               <div>
                 <h3 id="opLineTitle" class="text-2xl font-black text-slate-800">LINE 1</h3>
@@ -349,6 +367,15 @@
               </div>
             </div>
 
+            <!-- Selector Jam Input (untuk antisipasi lupa input) -->
+            <div class="rounded-2xl bg-slate-50/90 border border-slate-200 p-3 flex flex-col gap-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Pilih Jam Input (Output Jam Terpilih)</span>
+                <span id="opSelectedHourRange" class="px-2.5 py-0.5 rounded-full bg-[#0c2d57]/10 text-[#0c2d57] text-[10px] font-extrabold tabular-nums">HR 1 · 07:00 - 08:00</span>
+              </div>
+              <div id="opHourPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+            </div>
+
             <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 pt-2">
               <button type="button" data-delta="-5" class="op-delta-btn py-3 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-black text-sm">-5</button>
               <button type="button" data-delta="-1" class="op-delta-btn py-3 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-black text-sm">-1</button>
@@ -377,6 +404,8 @@
                 <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">SMV</span><input id="editSmv" type="text" inputmode="decimal" placeholder="e.g. 14,5" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
                 <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Daily Target (Auto 70%)</span><input id="editTarget" type="number" min="1" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
                 <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Work Hours (e.g. 8,5)</span><input id="editWh" type="text" inputmode="decimal" placeholder="e.g. 8.5" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
+                <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Mulai Jam Ke-</span><input id="editStartHr" type="text" inputmode="decimal" placeholder="e.g. 1 atau 5" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
+                <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Sampai Jam Ke-</span><input id="editEndHr" type="text" inputmode="decimal" placeholder="e.g. 8 atau 8.5" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
               </div>
               <button id="btnSaveLineInfo" type="submit" class="hidden w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold uppercase">Save Changes</button>
             </form>
@@ -569,6 +598,25 @@
         { username: 'admin.IE', pin: '1212', name: 'Admin IE', role: 'admin', assignedLine: null }
       ];
 
+      function getEmptyDayRecord(templateLines = []) {
+        return {
+          lines: templateLines.map(l => ({
+            name: l.name,
+            buyer: l.buyer || '',
+            style: l.style || '',
+            leader: l.leader || '',
+            mp: Math.max(1, Number(l.mp) || 1),
+            smv: Math.max(0.1, Number(l.smv) || 1),
+            target: Math.max(0, Number(l.target) || 0),
+            wh: Math.min(12, Math.max(0.5, Number(l.wh) || 8)),
+            startHr: Number(l.startHr) || 1,
+            endHr: Number(l.endHr) || (Number(l.wh) || 8),
+            hourlyActuals: normalizeHourlyArray([], l.wh)
+          })),
+          logs: []
+        };
+      }
+
       // ==================== HELPERS ====================
       const $ = (id) => document.getElementById(id);
       const fmt = (n) => Number(n || 0).toLocaleString('en-US');
@@ -632,6 +680,14 @@
         return arr.reduce((s, v) => s + v, 0);
       }
 
+      // Helper untuk mengenali base name dari Dual-Style (A/B)
+      function getLineBaseInfo(name) {
+        const str = String(name || '').trim().toUpperCase();
+        const dualMatch = str.match(/^(.*\d)([AB])$/);
+        if (dualMatch) return { type: 'dual', base: dualMatch[1].trim(), part: dualMatch[2] };
+        return { type: 'normal', base: str, part: '' };
+      }
+
       // ==================== STATE ====================
       let recordsByDate = {};
       let accounts = JSON.parse(JSON.stringify(INITIAL_ACCOUNTS));
@@ -644,6 +700,7 @@
       let effPeriod = 'daily';
       let exportPeriod = 'daily';
       let currentPerfModalLine = null;
+      let selectedInputHour = null;
       let saveTimer = null;
       let toastTimer = null;
 
@@ -655,29 +712,19 @@
       let suppressRemoteWrite = false;
       let lastRemoteHash = '';
 
+      function getHourTimeRange(hrNum) {
+        const startH = 6 + Number(hrNum);
+        const endH = startH + 1;
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${pad(startH)}:00 - ${pad(endH)}:00`;
+      }
+
       function computeStateHash(obj) {
         try {
           return JSON.stringify({ recordsByDate: obj.recordsByDate || {}, accounts: obj.accounts || [] });
         } catch (_) {
           return '';
         }
-      }
-
-      function getEmptyDayRecord(templateLines = []) {
-        return {
-          lines: templateLines.map(l => ({
-            name: l.name,
-            buyer: l.buyer || '',
-            style: l.style || '',
-            leader: l.leader || '',
-            mp: Math.max(1, Number(l.mp) || 1),
-            smv: Math.max(0.1, Number(l.smv) || 1),
-            target: Math.max(0, Number(l.target) || 0),
-            wh: Math.min(12, Math.max(0.5, Number(l.wh) || 8)),
-            hourlyActuals: normalizeHourlyArray([], l.wh)
-          })),
-          logs: []
-        };
       }
 
       function getActiveRecord() {
@@ -813,12 +860,18 @@
           if (!raw) {
             recordsByDate = {};
             accounts = JSON.parse(JSON.stringify(INITIAL_ACCOUNTS));
+            saveLocalRelease();
             setSyncStatus('local', 'Local Clean');
             return;
           }
           const parsed = JSON.parse(raw);
           recordsByDate = (parsed && typeof parsed.recordsByDate === 'object' && parsed.recordsByDate) ? parsed.recordsByDate : {};
           accounts = (Array.isArray(parsed?.accounts) && parsed.accounts.length) ? parsed.accounts : JSON.parse(JSON.stringify(INITIAL_ACCOUNTS));
+
+          if (!accounts.some(a => a && a.username && a.username.toLowerCase() === 'admin.ie')) {
+            accounts.unshift({ ...INITIAL_ACCOUNTS[0] });
+          }
+
           setSyncStatus('local', 'Local Ready');
         } catch (_) {
           recordsByDate = {};
@@ -891,12 +944,19 @@
               lastRemoteHash = incomingHash;
               recordsByDate = (data.recordsByDate && typeof data.recordsByDate === 'object') ? data.recordsByDate : {};
               accounts = (Array.isArray(data.accounts) && data.accounts.length) ? data.accounts : JSON.parse(JSON.stringify(INITIAL_ACCOUNTS));
+              if (!accounts.some(a => a && a.username && a.username.toLowerCase() === 'admin.ie')) {
+                accounts.unshift({ ...INITIAL_ACCOUNTS[0] });
+              }
               if (currentUser) {
                 const refreshed = accounts.find(a => a.username.toLowerCase() === currentUser.username.toLowerCase());
                 if (refreshed) {
                   currentUser = refreshed;
                   if (refreshed.role === 'operator' && refreshed.assignedLine) {
-                    activeLineName = refreshed.assignedLine;
+                    const curInfo = getLineBaseInfo(activeLineName);
+                    const assignedInfo = getLineBaseInfo(refreshed.assignedLine);
+                    if (curInfo.base !== assignedInfo.base) {
+                      activeLineName = refreshed.assignedLine;
+                    }
                   }
                 }
               }
@@ -918,19 +978,29 @@
 
       // ==================== METRICS & AGGREGATION ====================
       function getActiveHour() {
-        const h = new Date().getHours();
-        if (h < 7) return 1;
+        const todayKey = getTodayKey();
         const rec = recordsByDate[activeDate];
         const maxWh = (rec && Array.isArray(rec.lines) && rec.lines.length)
           ? Math.max(8, ...rec.lines.map(l => Math.ceil(Number(l.wh) || 8)))
           : 8;
+        // Jika tanggal yang dipilih bukan hari ini (arsip), tampilkan penuh sesuai jam kerja
+        if (activeDate !== todayKey) {
+          return Math.min(12, maxWh);
+        }
+        const h = new Date().getHours();
+        if (h < 7) return 1;
         return Math.min(Math.min(12, maxWh), Math.max(1, h - 6));
       }
 
       function calcLineMetrics(line, hrOverride) {
         const wh = Math.max(0.5, Number(line.wh) || 8);
+        const startHr = Math.max(1, Number(line.startHr) || 1);
+        const endHr = Number(line.endHr) || (startHr + wh - 1);
         const hrLimit = hrOverride !== undefined ? hrOverride : getActiveHour();
-        const hr = Math.min(wh, Math.max(0.5, Number(hrLimit) || 1));
+        const elapsedHr = startHr > 1
+          ? Math.max(0, Math.min(wh, Math.min(hrLimit, endHr) - startHr + 1))
+          : Math.min(wh, Math.max(0.5, Number(hrLimit) || 1));
+        const hr = elapsedHr;
         const exactPerHour = (Number(line.target) || 0) / wh;
         const perHour = Math.round(exactPerHour);
         const presentTarget = Math.min(Number(line.target) || 0, Math.round(exactPerHour * hr));
@@ -938,13 +1008,21 @@
         const fullSlots = Math.floor(hr);
         const frac = hr - fullSlots;
         let actual = 0;
-        for (let i = 0; i < Math.min(fullSlots, slots.length); i++) actual += slots[i];
-        if (frac > 0 && fullSlots < slots.length) actual += Math.round(slots[fullSlots] * frac);
+        if (startHr > 1) {
+          // Untuk sub-line hasil pecah line (startHr > 1), jumlahkan seluruh output yang sudah diinput
+          actual = slots.reduce((s, v) => s + (Number(v) || 0), 0);
+        } else {
+          for (let i = 0; i < Math.min(fullSlots, slots.length); i++) actual += slots[i];
+          if (frac > 0 && fullSlots < slots.length) actual += Math.round(slots[fullSlots] * frac);
+        }
 
         const mp = Math.max(1, Number(line.mp) || 1);
         const smv = Math.max(0.1, Number(line.smv) || 1);
         const producedMins = actual * smv;
-        const availableMins = mp * hr * 60;
+        // Perbaikan IE: Jika sub-line mulai di tengah hari dan belum berjalan (elapsedHr = 0),
+        // availableMins = 0 (kecuali jika sudah ada output yang diinput lebih awal).
+        const effHrForAvail = startHr > 1 ? (hr > 0 ? hr : (actual > 0 ? 1 : 0)) : Math.max(0.5, hr);
+        const availableMins = mp * effHrForAvail * 60;
         const eff = availableMins > 0 ? Math.min(150, Math.round((producedMins / availableMins) * 10000) / 100) : 0;
         const variance = actual - presentTarget;
         return { wh, hr, exactPerHour, perHour, presentTarget, actual, producedMins, availableMins, eff, variance, slots };
@@ -999,7 +1077,17 @@
         const map = new Map();
         const activeRec = getActiveRecord();
         activeRec.lines.forEach(l => {
-          map.set(l.name, { name: l.name, buyer: l.buyer, style: l.style, leader: l.leader, mp: l.mp, smv: l.smv, target: 0, actual: 0, prodMins: 0, availMins: 0, days: 0 });
+          const info = getLineBaseInfo(l.name);
+          const groupKey = info.type === 'dual' ? info.base : l.name;
+          if (!map.has(groupKey)) {
+            map.set(groupKey, { name: groupKey, buyer: l.buyer, style: l.style, leader: l.leader, mp: 0, smv: l.smv, target: 0, actual: 0, prodMins: 0, availMins: 0, days: 0, isDual: info.type === 'dual', _mpSet: new Set() });
+          }
+          const agg = map.get(groupKey);
+          if (info.type === 'dual') agg.isDual = true;
+          if (!agg._mpSet.has(l.name)) {
+            agg._mpSet.add(l.name);
+            agg.mp += Number(l.mp) || 0;
+          }
         });
 
         keys.forEach(dk => {
@@ -1007,10 +1095,13 @@
           if (!rec || !Array.isArray(rec.lines)) return;
           const isTodayActive = dk === activeDate && period === 'daily';
           rec.lines.forEach(l => {
-            if (!map.has(l.name)) {
-              map.set(l.name, { name: l.name, buyer: l.buyer, style: l.style, leader: l.leader, mp: l.mp, smv: l.smv, target: 0, actual: 0, prodMins: 0, availMins: 0, days: 0 });
+            const info = getLineBaseInfo(l.name);
+            const groupKey = info.type === 'dual' ? info.base : l.name;
+            if (!map.has(groupKey)) {
+              map.set(groupKey, { name: groupKey, buyer: l.buyer, style: l.style, leader: l.leader, mp: Number(l.mp) || 0, smv: l.smv, target: 0, actual: 0, prodMins: 0, availMins: 0, days: 0, isDual: info.type === 'dual', _mpSet: new Set([l.name]) });
             }
-            const agg = map.get(l.name);
+            const agg = map.get(groupKey);
+            if (info.type === 'dual') agg.isDual = true;
             const m = calcLineMetrics(l, isTodayActive ? getActiveHour() : Number(l.wh) || 8);
             agg.target += Number(l.target) || 0;
             agg.actual += m.actual;
@@ -1021,7 +1112,7 @@
         });
 
         return Array.from(map.values())
-          .map(a => ({
+          .map(({ _mpSet, ...a }) => ({
             ...a,
             eff: a.availMins > 0 ? Math.min(150, Math.round((a.prodMins / a.availMins) * 10000) / 100) : 0,
             isBehind: a.actual < a.target
@@ -1053,11 +1144,6 @@
           $('liveDate').textContent = now.toLocaleDateString('en-US', {
             weekday: 'long', day: '2-digit', month: 'long', year: 'numeric'
           }).toUpperCase();
-        }
-        const todayKey = getTodayKey();
-        if (activeDate !== todayKey) {
-          activeDate = todayKey;
-          renderAll();
         }
       }
 
@@ -1223,6 +1309,9 @@
           }).join('');
 
           const totalRowIdx = 6 + aggData.length;
+          const sumRangeEnd = Math.max(6, totalRowIdx - 1);
+          const sumPlanFormula = aggData.length > 0 ? `=SUM(H6:H${sumRangeEnd})` : '0';
+          const sumActualFormula = aggData.length > 0 ? `=SUM(I6:I${sumRangeEnd})` : '0';
           const html = `
             <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
             <head><meta charset="UTF-8"><style>
@@ -1243,8 +1332,8 @@
                 ${tableRows}
                 <tr>
                   <th colspan="7">TOTAL</th>
-                  <th>=SUM(H7:H${totalRowIdx - 1})</th>
-                  <th>=SUM(I7:I${totalRowIdx - 1})</th>
+                  <th>${sumPlanFormula}</th>
+                  <th>${sumActualFormula}</th>
                   <th>=I${totalRowIdx}-H${totalRowIdx}</th>
                   <th>${formatEff(avgEff)}</th>
                 </tr>
@@ -1322,6 +1411,18 @@
         const rec = getActiveRecord();
         const lines = rec.lines;
         const activeHr = getActiveHour();
+        const todayKey = getTodayKey();
+        const isToday = activeDate === todayKey;
+
+        const dashDateInput = $('dashDatePicker');
+        if (dashDateInput && dashDateInput.value !== activeDate) {
+          dashDateInput.value = activeDate;
+        }
+        const statusBadge = $('dashDateStatusBadge');
+        if (statusBadge) {
+          statusBadge.classList.toggle('hidden', isToday);
+          statusBadge.textContent = isToday ? '' : `Arsip · ${formatDateReadable(activeDate)}`;
+        }
 
         const totalPlan = lines.reduce((s, l) => s + (Number(l.target) || 0), 0);
         const totalActual = lines.reduce((s, l) => s + calcLineMetrics(l, activeHr).actual, 0);
@@ -1354,54 +1455,133 @@
             </div>
           `;
         } else {
-          const sortedLines = [...lines].sort((a, b) =>
-            String(a.name || '').localeCompare(String(b.name || ''), 'en', { numeric: true, sensitivity: 'base' })
+          // Kelompokkan sub-line Dual-Style (A/B) menjadi satu kartu di Line Performance
+          const groupMap = new Map();
+          lines.forEach(l => {
+            const info = getLineBaseInfo(l.name);
+            const key = info.type === 'dual' ? info.base : l.name;
+            if (!groupMap.has(key)) groupMap.set(key, []);
+            groupMap.get(key).push(l);
+          });
+
+          const sortedGroups = Array.from(groupMap.entries()).sort((a, b) =>
+            String(a[0] || '').localeCompare(String(b[0] || ''), 'en', { numeric: true, sensitivity: 'base' })
           );
-          grid.innerHTML = sortedLines.map(l => {
-            const m = calcLineMetrics(l, activeHr);
-            const isBehind = m.variance < 0;
-            const pctOfPresent = m.presentTarget > 0 ? Math.min(100, Math.round((m.actual / m.presentTarget) * 100)) : 0;
-            if (isBehind) behindList.push({ ...l, m });
-            if (m.eff < 70) lowEffList.push({ ...l, m });
+
+          grid.innerHTML = sortedGroups.map(([groupName, groupLines]) => {
+            const isDualGroup = groupLines.length > 1 || getLineBaseInfo(groupLines[0].name).type === 'dual';
+            let actual = 0;
+            let presentTarget = 0;
+            let dailyTarget = 0;
+            let totalMp = 0;
+            let totalProdMins = 0;
+            let totalAvailMins = 0;
+            let maxWh = 0;
+            let maxHr = 1;
+
+            groupLines.forEach(gl => {
+              const gm = calcLineMetrics(gl, activeHr);
+              actual += gm.actual;
+              presentTarget += gm.presentTarget;
+              dailyTarget += Number(gl.target) || 0;
+              totalMp += Number(gl.mp) || 0;
+              totalProdMins += gm.producedMins;
+              totalAvailMins += gm.availableMins;
+              maxWh = Math.max(maxWh, gm.wh);
+              maxHr = Math.max(maxHr, gm.hr);
+            });
+
+            const eff = totalAvailMins > 0 ? Math.min(150, Math.round((totalProdMins / totalAvailMins) * 10000) / 100) : 0;
+            const variance = actual - presentTarget;
+            const isBehind = variance < 0;
+            const perHour = maxWh > 0 ? Math.round(dailyTarget / maxWh) : 0;
+            const pctOfPresent = presentTarget > 0 ? Math.min(100, Math.round((actual / presentTarget) * 100)) : 0;
+            const combinedMeta = { actual, presentTarget, eff, variance, perHour, wh: maxWh, hr: maxHr };
+
+            const primaryBuyer = [...new Set(groupLines.map(x => x.buyer).filter(Boolean))].join(' / ');
+            const primaryStyle = isDualGroup
+              ? groupLines.map(x => x.style).join(' · ')
+              : (groupLines[0].style || '');
+            const leaderName = groupLines[0].leader || '';
+            const smvText = isDualGroup
+              ? groupLines.map(x => x.smv).join('/')
+              : groupLines[0].smv;
+
+            const buyerStyleHtml = isDualGroup
+              ? ''
+              : `<p class="text-[11px] font-bold text-slate-500 truncate">${esc(primaryBuyer)} &middot; ${esc(primaryStyle)}</p>`;
+
+            const dualRowsHtml = isDualGroup
+              ? `<div class="flex flex-col gap-1">
+                  ${groupLines.map(gl => {
+                    const partLabel = getLineBaseInfo(gl.name).part || gl.name;
+                    const rangeTxt = (gl.startHr && gl.endHr) ? `J${gl.startHr}-${gl.endHr}` : `${Number(gl.wh) || 8}H`;
+                    return `<div class="flex items-start justify-between gap-2 text-[10px]">
+                      <p class="font-bold text-slate-500 truncate min-w-0"><span class="text-[#0c2d57] font-extrabold">${esc(partLabel)}:</span> ${esc(gl.buyer)} &middot; ${esc(gl.style)}</p>
+                      <div class="text-right shrink-0 leading-tight">
+                        <div class="font-bold tabular-nums text-slate-600 whitespace-nowrap">MP:${gl.mp} &middot; SMV:${gl.smv}</div>
+                        <div class="text-[9px] font-extrabold tabular-nums text-[#0c2d57]">${rangeTxt}</div>
+                      </div>
+                    </div>`;
+                  }).join('')}
+                </div>`
+              : '';
+
+            const mpSmvEffHtml = isDualGroup
+              ? `<div class="flex items-center justify-between gap-2 text-[11px] text-slate-600">
+                  <span class="font-semibold truncate">LL: <strong class="text-slate-800">${esc(leaderName)}</strong></span>
+                  <div class="text-[10px] font-bold shrink-0">
+                    <span class="text-slate-400 uppercase">EFF (Total):</span>
+                    <span class="font-black tabular-nums ${eff < 70 ? 'text-amber-600' : 'text-emerald-700'}">${formatEff(eff)}</span>
+                  </div>
+                </div>`
+              : `<div class="flex items-center justify-between gap-2 text-[11px] text-slate-600">
+                  <span class="font-semibold truncate">LL: <strong class="text-slate-800">${esc(leaderName)}</strong></span>
+                  <span class="font-bold tabular-nums whitespace-nowrap">MP:${totalMp} &middot; SMV:${smvText} &middot; <span class="${eff < 70 ? 'text-amber-600' : 'text-emerald-700'}">EFF:${formatEff(eff)}</span></span>
+                </div>`;
+
+            if (isBehind) behindList.push({ name: groupName, buyer: primaryBuyer, style: primaryStyle, mp: totalMp, smv: smvText, m: combinedMeta });
+            if (eff < 70) lowEffList.push({ name: groupName, buyer: primaryBuyer, style: primaryStyle, mp: totalMp, smv: smvText, m: combinedMeta });
 
             return `
-              <article data-line-card="${esc(l.name)}" class="glass-card rounded-2xl p-4 cursor-pointer hover:shadow-md hover:-translate-y-0.5 transition border-t-[4px] ${isBehind ? 'border-t-rose-500' : 'border-t-emerald-500'} flex flex-col gap-2.5">
+              <article data-line-card="${esc(groupName)}" class="glass-card rounded-2xl p-4 cursor-pointer hover:shadow-md hover:-translate-y-0.5 transition border-t-[4px] ${isBehind ? 'border-t-rose-500' : 'border-t-emerald-500'} flex flex-col gap-2.5">
                 <div class="flex items-start justify-between gap-2">
                   <div class="min-w-0">
-                    <h3 class="text-lg font-black text-slate-800 leading-tight truncate">${esc(l.name)}</h3>
-                    <p class="text-[11px] font-bold text-slate-500 truncate">${esc(l.buyer)} &middot; ${esc(l.style)}</p>
+                    <div class="flex items-center gap-1.5">
+                      <h3 class="text-lg font-black text-slate-800 leading-tight truncate">${esc(groupName)}</h3>
+                      ${isDualGroup ? `<span class="px-1.5 py-0.5 rounded bg-sky-100 text-[#0c2d57] text-[9px] font-extrabold uppercase shrink-0">A/B</span>` : ''}
+                    </div>
+                    ${buyerStyleHtml}
                   </div>
                   <div class="text-right shrink-0">
                     <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase ${isBehind ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">
                       ${isBehind ? 'Attention' : 'Complete'}
                     </span>
-                    <div class="text-[10px] font-bold text-slate-400 mt-1">${m.wh} HRS</div>
+                    ${isDualGroup ? '' : `<div class="text-[10px] font-bold text-slate-400 mt-1">${maxWh} HRS</div>`}
                   </div>
                 </div>
-                <div class="flex items-center justify-between gap-2 text-[11px] text-slate-600">
-                  <span class="font-semibold truncate">LL: <strong class="text-slate-800">${esc(l.leader)}</strong></span>
-                  <span class="font-bold tabular-nums whitespace-nowrap">MP:${l.mp} &middot; SMV:${l.smv} &middot; <span class="${m.eff < 70 ? 'text-amber-600' : 'text-emerald-700'}">EFF:${formatEff(m.eff)}</span></span>
-                </div>
+                ${dualRowsHtml}
+                ${mpSmvEffHtml}
                 <div class="flex items-baseline justify-between gap-2 pt-1">
                   <div class="text-2xl font-black text-slate-800 tabular-nums leading-none">
-                    ${fmt(m.actual)} <span class="text-sm font-bold text-slate-400">/ ${fmt(m.presentTarget)}</span>
+                    ${fmt(actual)} <span class="text-sm font-bold text-slate-400">/ ${fmt(presentTarget)}</span>
                   </div>
                   <div class="text-right">
                     <div class="text-[10px] font-bold uppercase text-slate-400 leading-none">Daily Target</div>
-                    <div class="text-base font-black text-[#0c2d57] tabular-nums leading-tight">${fmt(l.target)}</div>
+                    <div class="text-base font-black text-[#0c2d57] tabular-nums leading-tight">${fmt(dailyTarget)}</div>
                   </div>
                 </div>
                 <div>
                   <div class="flex items-center justify-between text-[11px] font-extrabold mb-1">
-                    <span class="${isBehind ? 'text-rose-600' : 'text-emerald-700'} tabular-nums">${isBehind ? fmt(m.variance) : '+' + fmt(m.variance)} PCS</span>
-                    <span class="text-slate-500 tabular-nums">${pctOfPresent}% (HR ${m.hr})</span>
+                    <span class="${isBehind ? 'text-rose-600' : 'text-emerald-700'} tabular-nums">${isBehind ? fmt(variance) : '+' + fmt(variance)} PCS</span>
+                    <span class="text-slate-500 tabular-nums">${pctOfPresent}% (HR ${maxHr})</span>
                   </div>
                   <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
                     <div class="h-full rounded-full transition-all duration-300 ${isBehind ? 'bg-rose-500' : 'bg-emerald-500'}" style="width:${pctOfPresent}%"></div>
                   </div>
                   <div class="flex items-center justify-between text-[10px] font-bold text-slate-400 mt-1 tabular-nums">
-                    <span>Target/Hr: ${fmt(m.perHour)} PCS</span>
-                    <span>Target HR ${m.hr}: ${fmt(m.presentTarget)}</span>
+                    <span>Target/Hr: ${fmt(perHour)} PCS</span>
+                    <span>${isDualGroup ? 'Klik untuk detail A/B' : `Target HR ${maxHr}: ${fmt(presentTarget)}`}</span>
                   </div>
                 </div>
               </article>
@@ -1453,22 +1633,32 @@
           el.addEventListener('click', () => openPerfModal(el.dataset.effLine));
         });
 
-        // Hourly Production (All Lines) — side-by-side Target/Hr vs Output/Hr with % & values above each bar
+        // Hourly Production (All Lines)
         const hourlyBarChartEl = $('hourlyBarChart');
         const hasAnyOutputOrLines = lines.length > 0 && (lines.some(l => (Number(l.target) || 0) > 0) || lines.some(l => getLineFullDayActual(l) > 0));
         if (!hasAnyOutputOrLines) {
           hourlyBarChartEl.innerHTML = `<div class="h-56 flex items-center justify-center text-xs font-bold text-slate-400 border-b-2 border-slate-200">Belum ada data produksi per jam. Grafik akan terisi otomatis setelah data diinput.</div>`;
         } else {
-          const maxSlots = Math.max(1, ...lines.map(l => Math.ceil(Number(l.wh) || 8)));
+          const maxSlots = Math.max(1, ...lines.map(l => Math.max(Math.ceil(Number(l.wh) || 8), Math.ceil(Number(l.endHr) || 0))));
           const hrTotals = Array(maxSlots).fill(0);
-          const exactCombinedTargetPerHr = lines.reduce((s, l) => s + calcLineMetrics(l, activeHr).exactPerHour, 0);
-          const displayTargetPerHr = Math.round(exactCombinedTargetPerHr);
+          const hrTargets = Array(maxSlots).fill(0);
           lines.forEach(l => {
             const slots = normalizeHourlyArray(l.hourlyActuals, l.wh);
-            for (let i = 0; i < Math.min(slots.length, activeHr); i++) hrTotals[i] += slots[i];
+            const startHr = Math.max(1, Math.floor(Number(l.startHr) || 1));
+            const offset = startHr - 1;
+            const lineExactPerHr = calcLineMetrics(l, activeHr).exactPerHour;
+            for (let i = 0; i < slots.length; i++) {
+              const targetHrIdx = offset + i;
+              if (targetHrIdx < maxSlots) {
+                hrTargets[targetHrIdx] += lineExactPerHr;
+                if ((targetHrIdx + 1) <= activeHr) {
+                  hrTotals[targetHrIdx] += slots[i];
+                }
+              }
+            }
           });
-          const maxHrVal = Math.max(exactCombinedTargetPerHr * 1.25, ...hrTotals, 50);
-          const targetBarPct = Math.max(4, Math.round((exactCombinedTargetPerHr / maxHrVal) * 100));
+          const displayTargetPerHr = Math.round(hrTargets[Math.min(maxSlots - 1, Math.max(0, activeHr - 1))] || 0);
+          const maxHrVal = Math.max(...hrTargets.map(t => t * 1.25), ...hrTotals, 50);
 
           hourlyBarChartEl.innerHTML = `
             <div class="flex items-center justify-end gap-3 text-[10px] font-bold text-slate-500 mb-2 px-2">
@@ -1479,17 +1669,20 @@
             <div class="h-56 sm:h-60 flex items-end justify-between gap-2 sm:gap-3 px-2 border-b-2 border-slate-300">
               ${hrTotals.map((val, idx) => {
                 const hr = idx + 1;
+                const exactTargetThisHr = hrTargets[idx] || 0;
+                const displayTargetThisHr = Math.round(exactTargetThisHr);
+                const targetBarPct = Math.max(4, Math.round((exactTargetThisHr / maxHrVal) * 100));
                 const isFuture = hr > activeHr;
-                const isBehindHr = val < exactCombinedTargetPerHr;
-                const pctHr = exactCombinedTargetPerHr > 0 ? Math.round((val / exactCombinedTargetPerHr) * 100) : 0;
+                const isBehindHr = val < exactTargetThisHr;
+                const pctHr = exactTargetThisHr > 0 ? Math.round((val / exactTargetThisHr) * 100) : 0;
                 const hPct = isFuture ? 0 : Math.max(4, Math.round((val / maxHrVal) * 100));
                 return `
                   <div class="flex-1 flex flex-col items-center justify-end h-full">
                     <span class="mb-1 px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] font-black tabular-nums ${isFuture ? 'bg-slate-100 text-slate-300' : isBehindHr ? 'bg-rose-50 text-rose-600' : 'bg-emerald-50 text-emerald-700'}">${isFuture ? '-' : pctHr + '%'}</span>
                     <div class="w-full flex items-end justify-center gap-0.5 sm:gap-1 h-[80%]">
                       <div class="w-1/2 max-w-[24px] flex flex-col items-center justify-end h-full">
-                        <span class="text-[9px] font-bold text-slate-500 tabular-nums leading-none mb-1">${fmt(displayTargetPerHr)}</span>
-                        <div class="w-full rounded-t-md bg-slate-200 border border-slate-300/70 transition-all duration-300" style="height:${targetBarPct}%" title="Target HR ${hr}: ${fmt(displayTargetPerHr)} PCS"></div>
+                        <span class="text-[9px] font-bold text-slate-500 tabular-nums leading-none mb-1">${fmt(displayTargetThisHr)}</span>
+                        <div class="w-full rounded-t-md bg-slate-200 border border-slate-300/70 transition-all duration-300" style="height:${targetBarPct}%" title="Target HR ${hr}: ${fmt(displayTargetThisHr)} PCS"></div>
                       </div>
                       <div class="w-1/2 max-w-[24px] flex flex-col items-center justify-end h-full">
                         <span class="text-[9px] font-extrabold tabular-nums leading-none mb-1 ${isFuture ? 'text-slate-300' : isBehindHr ? 'text-rose-600' : 'text-emerald-700'}">${isFuture ? '-' : fmt(val)}</span>
@@ -1513,7 +1706,7 @@
           `;
         }
 
-        // All Lines Performance Chart — side-by-side Target vs Actual with % & values above each bar
+        // All Lines Performance Chart
         document.querySelectorAll('.dash-period-btn').forEach(btn => {
           const active = btn.dataset.dashPeriod === chartPeriod;
           btn.className = active
@@ -1662,6 +1855,14 @@
         wsPanel?.classList.add('flex');
 
         const isAdmin = currentUser.role === 'admin';
+        const isPastDate = activeDate < getTodayKey();
+        const pastBanner = $('pastDateWarningBanner');
+        if (pastBanner) {
+          pastBanner.classList.toggle('hidden', !isPastDate);
+          if (isPastDate && $('pastDateWarningText')) {
+            $('pastDateWarningText').textContent = formatDateReadable(activeDate);
+          }
+        }
         $('sessionAvatar').textContent = isAdmin ? 'IE' : 'LL';
         $('sessionUserName').textContent = currentUser.name;
         $('sessionRoleBadge').textContent = isAdmin ? 'ADMIN IE' : 'LINE LEADER';
@@ -1683,15 +1884,27 @@
             b.addEventListener('click', () => {
               activeLineName = b.dataset.selectLine;
               isEditingLineInfo = false;
+              selectedInputHour = null;
               renderOperatorHub();
             });
           });
         } else if (currentUser.assignedLine) {
-          activeLineName = currentUser.assignedLine;
+          const curInfo = getLineBaseInfo(activeLineName);
+          const assignedInfo = getLineBaseInfo(currentUser.assignedLine);
+          const activeExists = rec.lines.some(l => l.name === activeLineName);
+          if (!activeExists || curInfo.base !== assignedInfo.base) {
+            activeLineName = currentUser.assignedLine;
+          }
         }
 
         const line = rec.lines.find(l => l.name === activeLineName) || rec.lines[0];
+        const btnDual = $('btnActivateDualStyle');
+        const subSwitchBar = $('lineSubSwitchBar');
+        const hourPillsEl = $('opHourPills');
         if (!line) {
+          btnDual?.classList.add('hidden');
+          subSwitchBar?.classList.add('hidden');
+          if (hourPillsEl) hourPillsEl.innerHTML = '';
           $('opLineTitle').textContent = 'NO LINE';
           $('opLineMeta').innerHTML = 'No line assigned or created for this date. <button id="btnInlineCreateLine" type="button" class="ml-1 underline font-extrabold text-[#0c2d57] hover:text-sky-800">Click here to Create / Setup Line</button>';
           $('btnInlineCreateLine')?.addEventListener('click', openFirstLoginSetupModal);
@@ -1705,6 +1918,48 @@
           return;
         }
         activeLineName = line.name;
+
+        // Tampilkan tombol aktivasi Dual-Style hanya untuk line normal
+        const lineInfo = getLineBaseInfo(line.name);
+        const isNormalLine = lineInfo.type === 'normal';
+        btnDual?.classList.toggle('hidden', !isNormalLine);
+
+        // Tampilkan tab Dual-Style (A/B) di atas counter output
+        if (subSwitchBar) {
+          if (lineInfo.type === 'dual') {
+            const siblings = rec.lines
+              .filter(l => {
+                const inf = getLineBaseInfo(l.name);
+                return inf.type === lineInfo.type && inf.base === lineInfo.base;
+              })
+              .sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }));
+
+            if (siblings.length > 1) {
+              const labelText = 'Dual-Style:';
+              subSwitchBar.classList.remove('hidden');
+              subSwitchBar.innerHTML = `
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mr-1">${labelText}</span>
+                ${siblings.map(s => `
+                  <button type="button" data-sub-line="${esc(s.name)}" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold transition ${s.name === activeLineName ? 'bg-[#0c2d57] text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-sky-50'}">
+                    ${esc(s.name)}
+                  </button>
+                `).join('')}
+              `;
+              subSwitchBar.querySelectorAll('[data-sub-line]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                  activeLineName = btn.dataset.subLine;
+                  isEditingLineInfo = false;
+                  selectedInputHour = null;
+                  renderOperatorHub();
+                });
+              });
+            } else {
+              subSwitchBar.classList.add('hidden');
+            }
+          } else {
+            subSwitchBar.classList.add('hidden');
+          }
+        }
         const m = calcLineMetrics(line, getActiveHour());
         const isBehind = m.variance < 0;
         const pct = line.target > 0 ? Math.min(100, Math.round((m.actual / line.target) * 100)) : 0;
@@ -1734,6 +1989,50 @@
         }
         $('opVarianceVal').textContent = isBehind ? fmt(m.variance) : `+${fmt(m.variance)}`;
 
+        // Render Hour Selector Pills dengan rentang waktu
+        const maxHourSlot = Math.max(1, Math.min(12, Math.ceil(Number(line.wh) || 8)));
+        const startHrOffset = Math.max(1, Math.floor(Number(line.startHr) || 1));
+        const activeHrNow = Math.min(maxHourSlot, Math.max(1, getActiveHour() - startHrOffset + 1));
+        if (!selectedInputHour || selectedInputHour < 1 || selectedInputHour > maxHourSlot) {
+          selectedInputHour = activeHrNow;
+        }
+        const slotsArr = normalizeHourlyArray(line.hourlyActuals, line.wh);
+        const selDisplayHr = startHrOffset + selectedInputHour - 1;
+        const selRangeEl = $('opSelectedHourRange');
+        if (selRangeEl) {
+          const isCurrentHr = selectedInputHour === activeHrNow;
+          selRangeEl.textContent = `HR ${selDisplayHr} · ${getHourTimeRange(selDisplayHr)}${isCurrentHr ? ' (Jam Saat Ini)' : ' (Koreksi)'}`;
+        }
+        if (hourPillsEl) {
+          hourPillsEl.innerHTML = Array.from({ length: maxHourSlot }, (_, idx) => {
+            const hr = idx + 1;
+            const displayHr = startHrOffset + idx;
+            const val = slotsArr[idx] || 0;
+            const isSel = hr === selectedInputHour;
+            const isNow = hr === activeHrNow;
+            return `
+              <button type="button" data-input-hr="${hr}" class="px-2.5 py-1.5 rounded-xl border text-left shrink-0 transition ${
+                isSel
+                  ? 'bg-[#0c2d57] border-[#0c2d57] text-white shadow-sm'
+                  : 'bg-white border-slate-200 text-slate-700 hover:bg-sky-50'
+              }">
+                <div class="flex items-center gap-1">
+                  <span class="text-[11px] font-black">HR ${displayHr}</span>
+                  ${isNow ? `<span class="w-1.5 h-1.5 rounded-full ${isSel ? 'bg-emerald-400' : 'bg-emerald-500'}" title="Jam saat ini"></span>` : ''}
+                </div>
+                <div class="text-[9px] font-bold tabular-nums ${isSel ? 'text-sky-200' : 'text-slate-400'}">${getHourTimeRange(displayHr)}</div>
+                <div class="text-[10px] font-extrabold tabular-nums mt-0.5 ${isSel ? 'text-amber-300' : 'text-emerald-700'}">${fmt(val)} pcs</div>
+              </button>
+            `;
+          }).join('');
+          hourPillsEl.querySelectorAll('[data-input-hr]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              selectedInputHour = Number(btn.dataset.inputHr);
+              renderOperatorHub();
+            });
+          });
+        }
+
         $('btnDeleteLine')?.classList.toggle('hidden', !isAdmin);
         document.querySelectorAll('.op-delta-btn, #btnResetLine').forEach(btn => {
           btn.disabled = false;
@@ -1747,7 +2046,9 @@
           ['editMp', line.mp],
           ['editSmv', line.smv],
           ['editTarget', line.target],
-          ['editWh', line.wh]
+          ['editWh', line.wh],
+          ['editStartHr', line.startHr ?? 1],
+          ['editEndHr', line.endHr ?? line.wh ?? 8]
         ];
         editFields.forEach(([id, val]) => {
           const el = $(id);
@@ -1966,6 +2267,85 @@
             });
           }
         } else {
+          // Cek apakah nama yang diklik adalah grup Dual-Style (mis. "LINE 1" yang memiliki "LINE 1A" & "LINE 1B")
+          const dualMembers = rec.lines
+            .filter(l => {
+              const inf = getLineBaseInfo(l.name);
+              return inf.type === 'dual' && inf.base === String(lineName).trim().toUpperCase();
+            })
+            .sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }));
+
+          if (dualMembers.length > 1) {
+            let totalAct = 0, totalPresentTgt = 0, totalDailyTgt = 0, totalProd = 0, totalAvail = 0, totalMp = 0;
+            const memberCards = dualMembers.map(dm => {
+              const dmM = calcLineMetrics(dm, activeHr);
+              totalAct += dmM.actual;
+              totalPresentTgt += dmM.presentTarget;
+              totalDailyTgt += Number(dm.target) || 0;
+              totalProd += dmM.producedMins;
+              totalAvail += dmM.availableMins;
+              totalMp += Number(dm.mp) || 0;
+              const isBehindDm = dmM.variance < 0;
+              const pctDm = dmM.presentTarget > 0 ? Math.min(100, Math.round((dmM.actual / dmM.presentTarget) * 100)) : 0;
+              const dmStartHr = Number(dm.startHr) || 1;
+              const dmEndHr = Number(dm.endHr) || (Number(dm.wh) || 8);
+              const dmRangeTxt = `J${dmStartHr}-${dmEndHr} (${dm.wh}H)`;
+              return `
+                <div class="rounded-2xl bg-white border border-slate-200 p-4 flex flex-col gap-2.5 shadow-sm">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <div class="text-base font-black text-[#0c2d57]">${esc(dm.name)}</div>
+                      <div class="text-[11px] font-bold text-slate-500">${esc(dm.buyer)} &middot; ${esc(dm.style)}</div>
+                    </div>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase ${isBehindDm ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">${isBehindDm ? 'Attention' : 'Complete'}</span>
+                  </div>
+                  <div class="flex flex-col gap-0.5 text-[11px] font-semibold text-slate-600">
+                    <div>MP: <strong>${dm.mp}</strong> &middot; SMV: <strong>${dm.smv}</strong> &middot; EFF: <strong class="${dmM.eff < 70 ? 'text-amber-600' : 'text-emerald-700'}">${formatEff(dmM.eff)}</strong></div>
+                    <div class="text-[10px] font-bold text-[#0c2d57]">Jam: ${dmRangeTxt}</div>
+                  </div>
+                  <div class="flex items-baseline justify-between pt-1">
+                    <div class="text-2xl font-black text-slate-800 tabular-nums">${fmt(dmM.actual)} <span class="text-xs font-bold text-slate-400">/ ${fmt(dmM.presentTarget)}</span></div>
+                    <div class="text-right">
+                      <div class="text-[9px] font-bold uppercase text-slate-400">Daily Target</div>
+                      <div class="text-sm font-black text-[#0c2d57] tabular-nums">${fmt(dm.target)}</div>
+                    </div>
+                  </div>
+                  <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                    <div class="h-full rounded-full ${isBehindDm ? 'bg-rose-500' : 'bg-emerald-500'}" style="width:${pctDm}%"></div>
+                  </div>
+                  <div class="flex items-center justify-between text-[10px] font-bold">
+                    <span class="${isBehindDm ? 'text-rose-600' : 'text-emerald-700'} tabular-nums">${isBehindDm ? fmt(dmM.variance) : '+' + fmt(dmM.variance)} PCS</span>
+                    <button type="button" data-open-sub-chart="${esc(dm.name)}" class="text-[#0c2d57] underline font-extrabold hover:text-sky-800">Lihat Grafik Jam &rarr;</button>
+                  </div>
+                </div>
+              `;
+            }).join('');
+
+            const avgEff = totalAvail > 0 ? Math.min(150, Math.round((totalProd / totalAvail) * 10000) / 100) : 0;
+            const totalVar = totalAct - totalPresentTgt;
+            const isBehindTotal = totalVar < 0;
+
+            $('perfModalSub').textContent = `Dual-Style Breakdown · MP Total: ${totalMp} · ${formatDateReadable(activeDate)}`;
+            $('perfModalTitle').textContent = `${lineName} — Pecah Line (A & B)`;
+            $('perfChartCaption').textContent = `Keterangan dua sub-line untuk ${lineName} (klik "Lihat Grafik Jam" untuk melihat detail per jam masing-masing)`;
+
+            kpisEl.innerHTML = `
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Total Actual / Tgt</div><div class="text-base sm:text-lg font-black text-slate-800 tabular-nums">${fmt(totalAct)} / ${fmt(totalPresentTgt)}</div></div>
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Daily Target (A+B)</div><div class="text-base sm:text-lg font-black text-[#0c2d57] tabular-nums">${fmt(totalDailyTgt)}</div></div>
+              <div class="rounded-xl ${isBehindTotal ? 'bg-rose-50 border-rose-200 text-rose-700' : 'bg-emerald-50 border-emerald-200 text-emerald-700'} border p-2.5 text-center"><div class="text-[10px] font-bold uppercase opacity-75">Total Variance</div><div class="text-base sm:text-lg font-black tabular-nums">${isBehindTotal ? fmt(totalVar) : '+' + fmt(totalVar)}</div></div>
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Avg Efficiency</div><div class="text-base sm:text-lg font-black ${avgEff < 70 ? 'text-amber-600' : 'text-emerald-700'} tabular-nums">${formatEff(avgEff)}</div></div>
+            `;
+
+            chartEl.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${memberCards}</div>`;
+            chartEl.querySelectorAll('[data-open-sub-chart]').forEach(btn => {
+              btn.addEventListener('click', () => openPerfModal(btn.dataset.openSubChart));
+            });
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            return;
+          }
+
           const line = rec.lines.find(l => l.name === lineName) || rec.lines[0];
           if (!line) return;
           const m = calcLineMetrics(line, activeHr);
@@ -1984,14 +2364,15 @@
 
           const maxVal = Math.max(m.exactPerHour * 1.25, ...m.slots, 10);
           const targetLinePct = Math.min(100, Math.round((m.exactPerHour / maxVal) * 100));
+          const startHrOffsetModal = Math.max(1, Math.floor(Number(line.startHr) || 1));
           chartEl.innerHTML = `
             <div class="relative h-56 flex items-end justify-between gap-2 sm:gap-3 px-2 border-b-2 border-slate-300">
               <div class="absolute left-0 right-0 border-t-2 border-dashed border-amber-500/80 z-10 pointer-events-none" style="bottom:${targetLinePct}%">
                 <span class="absolute -top-5 right-1 px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-extrabold tabular-nums">Target: ${fmt(m.perHour)}</span>
               </div>
               ${m.slots.map((val, idx) => {
-                const hr = idx + 1;
-                const isFuture = hr > activeHr;
+                const hr = startHrOffsetModal + idx;
+                const isFuture = hr > activeHr && val === 0;
                 const isBehindHr = val < m.exactPerHour;
                 const hPct = isFuture ? 0 : Math.max(4, Math.round((val / maxVal) * 100));
                 return `
@@ -2004,7 +2385,7 @@
             </div>
             <div class="flex items-center justify-between gap-2 sm:gap-3 px-2 mt-2">
               ${m.slots.map((_, idx) => {
-                const hr = idx + 1;
+                const hr = startHrOffsetModal + idx;
                 return `<div class="flex-1 text-center"><span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold ${hr === activeHr ? 'bg-[#0c2d57] text-white' : 'text-slate-500'}">HR ${hr}</span></div>`;
               }).join('')}
             </div>
@@ -2029,6 +2410,38 @@
       // ==================== EVENT BINDINGS ====================
       document.querySelectorAll('.mode-tab').forEach(btn => {
         btn.addEventListener('click', () => setMode(btn.dataset.mode));
+      });
+
+      $('btnBannerBackToday')?.addEventListener('click', () => {
+        activeDate = getTodayKey();
+        isEditingLineInfo = false;
+        selectedInputHour = null;
+        renderAll();
+        showToast(`Kembali ke data hari ini (${formatDateReadable(activeDate)})`);
+      });
+
+      // Dashboard Date Picker
+      $('dashDatePicker')?.addEventListener('change', (e) => {
+        const picked = e.target.value;
+        if (!picked) return;
+        activeDate = picked;
+        isEditingLineInfo = false;
+        selectedInputHour = null;
+        renderAll();
+        const hasLines = recordsByDate[activeDate] && recordsByDate[activeDate].lines && recordsByDate[activeDate].lines.length > 0;
+        showToast(hasLines
+          ? `Menampilkan data tanggal ${formatDateReadable(activeDate)}`
+          : `Belum ada data tersimpan pada tanggal ${formatDateReadable(activeDate)}`
+        );
+      });
+      $('btnDashToday')?.addEventListener('click', () => {
+        const todayKey = getTodayKey();
+        if (activeDate === todayKey) return;
+        activeDate = todayKey;
+        isEditingLineInfo = false;
+        selectedInputHour = null;
+        renderAll();
+        showToast(`Kembali ke data hari ini (${formatDateReadable(activeDate)})`);
       });
 
       // Cloud Sync Config Modal
@@ -2129,6 +2542,16 @@
         });
       });
 
+      let pastDateEditUnlockedFor = null;
+
+      function confirmPastDateAction(actionLabel) {
+        if (activeDate >= getTodayKey()) return true;
+        if (pastDateEditUnlockedFor === activeDate) return true;
+        showToast(`⚠️ Mode Arsip (${formatDateReadable(activeDate)}): Klik sekali lagi untuk ${actionLabel}.`);
+        pastDateEditUnlockedFor = activeDate;
+        return false;
+      }
+
       document.querySelectorAll('.pin-key').forEach(btn => {
         btn.addEventListener('click', () => {
           const input = $('loginPin');
@@ -2162,7 +2585,6 @@
         }
       });
 
-      $('btnOpenLineSetup')?.addEventListener('click', openFirstLoginSetupModal);
       $('btnCloseLineSetupModal')?.addEventListener('click', closeFirstLoginSetupModal);
       $('btnLogout')?.addEventListener('click', () => {
         currentUser = null;
@@ -2171,22 +2593,106 @@
         showToast('Logged out.');
       });
 
+      // ==================== DUAL-STYLE PARALEL (A/B) ====================
+      $('btnActivateDualStyle')?.addEventListener('click', () => {
+        if (!currentUser) return;
+        const rec = getActiveRecord();
+        const line = rec.lines.find(l => l.name === activeLineName);
+        if (!line) {
+          showToast('Pilih line yang aktif terlebih dahulu.');
+          return;
+        }
+        const info = getLineBaseInfo(line.name);
+        if (info.type !== 'normal') {
+          showToast('Line ini sudah dalam mode Dual-Style.');
+          return;
+        }
+
+        const baseName = line.name;
+        const lineAName = `${baseName}A`;
+        const lineBName = `${baseName}B`;
+        const totalMp = Math.max(2, Number(line.mp) || 2);
+        const mpA = Math.ceil(totalMp / 2);
+        const mpB = Math.max(1, totalMp - mpA);
+        const targetA = calcAutoDailyTarget(mpA, line.wh, line.smv) ?? Math.max(1, Math.round((Number(line.target) || 0) / 2));
+        const targetB = calcAutoDailyTarget(mpB, line.wh, line.smv) ?? Math.max(1, (Number(line.target) || 0) - targetA);
+
+        // 1. Ubah line aktif menjadi sub-line A dengan output tetap aman
+        line.name = lineAName;
+        line.mp = mpA;
+        line.target = targetA;
+        if (!line.startHr) line.startHr = 1;
+        if (!line.endHr) line.endHr = Number(line.wh) || 8;
+
+        // 2. Buat sub-line B paralel mulai dari output 0 (otomatis set startHr dari jam aktif jika di tengah hari)
+        const nowHr = Math.max(1, getActiveHour());
+        const bStartHr = nowHr > 1 ? nowHr : (line.startHr || 1);
+        const bEndHr = Math.max(bStartHr, Number(line.endHr) || Number(line.wh) || 8);
+        const bWh = Math.max(0.5, Math.min(12, Math.round((bEndHr - bStartHr + 1) * 10) / 10));
+        const lineB = {
+          name: lineBName,
+          buyer: line.buyer,
+          style: line.style,
+          leader: line.leader,
+          mp: mpB,
+          smv: line.smv,
+          target: calcAutoDailyTarget(mpB, bWh, line.smv) ?? targetB,
+          wh: bWh,
+          startHr: bStartHr,
+          endHr: bEndHr,
+          hourlyActuals: normalizeHourlyArray([], bWh)
+        };
+        const idx = rec.lines.indexOf(line);
+        rec.lines.splice(idx + 1, 0, lineB);
+
+        // 3. Perbarui referensi assignedLine pada akun terkait
+        accounts.forEach(a => {
+          if (a.assignedLine === baseName) a.assignedLine = lineAName;
+        });
+        if (currentUser.assignedLine === baseName) currentUser.assignedLine = lineAName;
+
+        activeLineName = lineAName;
+        isEditingLineInfo = false;
+        if (!Array.isArray(rec.logs)) rec.logs = [];
+        rec.logs.unshift({
+          line: lineAName,
+          change: `DUAL-STYLE AKTIF (MP:${mpA})`,
+          total: getLineFullDayActual(line),
+          time: new Date().toTimeString().slice(0, 8)
+        });
+        rec.logs.unshift({
+          line: lineBName,
+          change: `SUB-LINE B DIBUAT (MP:${mpB})`,
+          total: 0,
+          time: new Date().toTimeString().slice(0, 8)
+        });
+
+        persistState();
+        renderAll();
+        showToast(`Dual-Style aktif: ${lineAName} (MP:${mpA}) & ${lineBName} (MP:${mpB}).`);
+      });
+
       document.querySelectorAll('.op-delta-btn').forEach(btn => {
         btn.addEventListener('click', () => {
+          if (!confirmPastDateAction('mengubah output tanggal lampau')) return;
           const delta = Number(btn.dataset.delta);
           const rec = getActiveRecord();
           const line = rec.lines.find(l => l.name === activeLineName);
           if (!line) return;
           line.hourlyActuals = normalizeHourlyArray(line.hourlyActuals, line.wh);
-          const activeIdx = Math.min(line.hourlyActuals.length - 1, Math.max(0, Math.floor(getActiveHour()) - 1));
-          const prevVal = line.hourlyActuals[activeIdx];
+          const maxSlot = line.hourlyActuals.length;
+          const targetHr = Math.min(maxSlot, Math.max(1, selectedInputHour || Math.floor(getActiveHour())));
+          const activeIdx = targetHr - 1;
+          const prevVal = Number(line.hourlyActuals[activeIdx]) || 0;
           const nextVal = Math.max(0, prevVal + delta);
           const diff = nextVal - prevVal;
           line.hourlyActuals[activeIdx] = nextVal;
+          const displayHrLog = Math.max(1, Math.floor(Number(line.startHr) || 1)) + activeIdx;
+          if (!Array.isArray(rec.logs)) rec.logs = [];
           rec.logs.unshift({
             line: line.name,
-            change: diff >= 0 ? `+${diff} (HR ${activeIdx + 1})` : `${diff} (HR ${activeIdx + 1})`,
-            total: calcLineMetrics(line, getActiveHour()).actual,
+            change: diff >= 0 ? `+${diff} (HR ${displayHrLog} · ${getHourTimeRange(displayHrLog)})` : `${diff} (HR ${displayHrLog} · ${getHourTimeRange(displayHrLog)})`,
+            total: getLineFullDayActual(line),
             time: new Date().toTimeString().slice(0, 8)
           });
           persistState();
@@ -2211,6 +2717,22 @@
         });
       });
 
+      // Hitung otomatis Work Hours (WH) & Daily Target dari rentang Mulai Jam Ke- s.d. Sampai Jam Ke-
+      ['editStartHr', 'editEndHr'].forEach(id => {
+        $(id)?.addEventListener('input', () => {
+          if (!isEditingLineInfo) return;
+          const sHr = parseDecimal($('editStartHr')?.value, NaN);
+          const eHr = parseDecimal($('editEndHr')?.value, NaN);
+          if (Number.isFinite(sHr) && Number.isFinite(eHr) && eHr >= sHr) {
+            const rawDur = (sHr % 1 === 0 && eHr % 1 === 0) ? (eHr - sHr + 1) : (eHr - sHr);
+            const dur = Math.max(0.5, Math.min(12, Math.round(rawDur * 10) / 10));
+            if ($('editWh')) $('editWh').value = dur;
+            const auto = calcAutoDailyTarget($('editMp')?.value, dur, $('editSmv')?.value);
+            if (auto !== null && $('editTarget')) $('editTarget').value = auto;
+          }
+        });
+      });
+
       // Auto-calculate Daily Target on Create / Setup Line modal inputs
       ['setupMp', 'setupWh', 'setupSmv'].forEach(id => {
         $(id)?.addEventListener('input', () => {
@@ -2228,6 +2750,7 @@
           showToast('No active line selected.');
           return;
         }
+        if (!isEditingLineInfo && !confirmPastDateAction('mengedit info tanggal lampau')) return;
         isEditingLineInfo = !isEditingLineInfo;
         renderOperatorHub();
         if (isEditingLineInfo) {
@@ -2252,6 +2775,8 @@
         const parsedTarget = parseInt($('editTarget')?.value, 10);
         const parsedSmv = parseDecimal($('editSmv')?.value, line.smv);
         const parsedWh = parseDecimal($('editWh')?.value, line.wh);
+        const parsedStartHr = parseDecimal($('editStartHr')?.value, line.startHr || 1);
+        const parsedEndHr = parseDecimal($('editEndHr')?.value, line.endHr || parsedWh);
 
         line.buyer = nextBuyer || line.buyer;
         line.style = nextStyle || line.style;
@@ -2259,6 +2784,8 @@
         line.mp = Number.isFinite(parsedMp) && parsedMp >= 1 ? parsedMp : line.mp;
         line.smv = Math.max(0.1, parsedSmv);
         line.target = Number.isFinite(parsedTarget) && parsedTarget >= 1 ? parsedTarget : line.target;
+        line.startHr = Math.max(1, parsedStartHr);
+        line.endHr = Math.max(line.startHr, parsedEndHr);
         line.wh = Math.min(12, Math.max(0.5, parsedWh));
         line.hourlyActuals = normalizeHourlyArray(line.hourlyActuals, line.wh);
 
@@ -2281,7 +2808,10 @@
         const line = getActiveRecord().lines.find(l => l.name === activeLineName);
         if (!line) return;
         if ($('resetConfirmText')) {
-          $('resetConfirmText').textContent = `Reset output for ${line.name} on ${formatDateReadable(activeDate)} to 0 PCS?`;
+          const isPast = activeDate < getTodayKey();
+          $('resetConfirmText').textContent = isPast
+            ? `PERINGATAN ARSIP: Anda akan mereset output ${line.name} pada tanggal LAMPAU (${formatDateReadable(activeDate)}) menjadi 0 PCS!`
+            : `Reset output for ${line.name} on ${formatDateReadable(activeDate)} to 0 PCS?`;
         }
         $('resetConfirmModal')?.classList.remove('hidden');
         $('resetConfirmModal')?.classList.add('flex');
@@ -2330,22 +2860,53 @@
         const idx = rec.lines.findIndex(l => l.name === activeLineName);
         if (idx !== -1) {
           const removedName = rec.lines[idx].name;
+          const removedInfo = getLineBaseInfo(removedName);
           rec.lines.splice(idx, 1);
-          accounts.forEach(a => {
-            if (a.assignedLine === removedName) a.assignedLine = null;
-          });
+
+          // Cek apakah masih ada pasangan sub-line (Dual-Style A/B) yang tersisa
+          let mergedToName = null;
+          if (removedInfo.type === 'dual') {
+            const siblings = rec.lines.filter(l => {
+              const inf = getLineBaseInfo(l.name);
+              return inf.type === removedInfo.type && inf.base === removedInfo.base;
+            });
+            if (siblings.length === 1) {
+              const remaining = siblings[0];
+              const oldRemainingName = remaining.name;
+              remaining.name = removedInfo.base;
+              mergedToName = remaining.name;
+
+              // Pindahkan assignedLine akun Line Leader dari sub-line lama ke nama line normal
+              accounts.forEach(a => {
+                if (a.assignedLine === oldRemainingName || a.assignedLine === removedName) {
+                  a.assignedLine = removedInfo.base;
+                }
+              });
+              if (currentUser.assignedLine === oldRemainingName || currentUser.assignedLine === removedName) {
+                currentUser.assignedLine = removedInfo.base;
+              }
+            }
+          }
+
+          if (!mergedToName) {
+            accounts.forEach(a => {
+              if (a.assignedLine === removedName) a.assignedLine = null;
+            });
+          }
+
           if (!Array.isArray(rec.logs)) rec.logs = [];
+          const mergedLineObj = mergedToName ? rec.lines.find(l => l.name === mergedToName) : null;
           rec.logs.unshift({
-            line: removedName,
-            change: 'LINE DELETED',
-            total: 0,
+            line: mergedToName || removedName,
+            change: mergedToName ? `LINE DELETED (${removedName} -> ${mergedToName})` : 'LINE DELETED',
+            total: mergedLineObj ? getLineFullDayActual(mergedLineObj) : 0,
             time: new Date().toTimeString().slice(0, 8)
           });
-          activeLineName = rec.lines.length ? rec.lines[0].name : '';
+          activeLineName = mergedToName || (rec.lines.length ? rec.lines[0].name : '');
           isEditingLineInfo = false;
           persistState();
           renderAll();
-          showToast(`${removedName} deleted.`);
+          showToast(mergedToName ? `${removedName} deleted. Remaining line renamed to ${mergedToName}.` : `${removedName} deleted.`);
         }
         $('deleteLineModal')?.classList.add('hidden');
         $('deleteLineModal')?.classList.remove('flex');
@@ -2414,6 +2975,8 @@
             smv,
             target,
             wh,
+            startHr: 1,
+            endHr: wh,
             hourlyActuals: normalizeHourlyArray([], wh)
           };
           rec.lines.push(line);
@@ -2446,12 +3009,17 @@
       });
 
       // ==================== BOOT ====================
-      loadLocalRelease();
-      updateClock();
-      setInterval(updateClock, 1000);
-      setMode('dashboard');
-      if (syncPref.enabled) {
-        initFirestoreSync();
+      try {
+        loadLocalRelease();
+        updateClock();
+        setInterval(updateClock, 1000);
+        setMode('dashboard');
+        if (syncPref.enabled) {
+          initFirestoreSync();
+        }
+      } catch (err) {
+        console.error('Boot error:', err);
+        showToast('Terjadi kesalahan saat memuat aplikasi. Silakan muat ulang halaman.');
       }
     })();
   </script>
