@@ -919,12 +919,12 @@
       // ==================== METRICS & AGGREGATION ====================
       function getActiveHour() {
         const h = new Date().getHours();
-        if (h < 8) return 1;
+        if (h < 7) return 1;
         const rec = recordsByDate[activeDate];
         const maxWh = (rec && Array.isArray(rec.lines) && rec.lines.length)
           ? Math.max(8, ...rec.lines.map(l => Math.ceil(Number(l.wh) || 8)))
           : 8;
-        return Math.min(Math.min(12, maxWh), Math.max(1, h - 7));
+        return Math.min(Math.min(12, maxWh), Math.max(1, h - 6));
       }
 
       function calcLineMetrics(line, hrOverride) {
