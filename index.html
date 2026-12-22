@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PT UNGARAN SARI GARMENTS KARANGJATI — Production Control Center (Release v1.0)</title>
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
-  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/Ujicoba-USG/favicon.ico?v=3" sizes="any" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/Ujicoba-USG/icons/apple-touch-icon.PNG?v=3" />
+  <link rel="manifest" href="/Ujicoba-USG/manifest.webmanifest?v=3" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="USG PCC" />
-  <meta name="theme-color" content="#0f172a">
+  <meta name="theme-color" content="#0f172a" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -66,95 +66,74 @@
   <div class="max-w-[1600px] mx-auto px-3 sm:px-5 lg:px-7 py-4 sm:py-5 flex flex-col gap-5">
 
     <!-- ==================== HEADER ==================== -->
-    <header class="glass-card rounded-3xl px-4 sm:px-8 py-4 sm:py-5 border border-slate-200/80 flex flex-col gap-4">
-      <div class="flex flex-col items-center justify-center text-center">
-        <div class="flex items-center justify-center w-full max-w-full">
-          <svg viewBox="0 0 900 156" class="w-full h-auto max-h-[260px]" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PT Ungaran Sari Garments Karangjati - Busana Apparel Group">
-            <path d="M16 134 C50 104, 72 58, 90 14 C86 52, 68 94, 38 126 Z" fill="#0c2d57"/>
-            <path d="M92 12 C100 50, 78 94, 104 114 C118 123, 138 111, 146 98 C134 124, 108 134, 88 119 C66 102, 76 50, 92 12 Z" fill="#f5b727"/>
-            <text x="166" y="58" font-family="Inter, Arial, sans-serif" font-size="42" font-weight="900" letter-spacing="1.2" fill="#0c2d57">PT UNGARAN SARI GARMENTS</text>
-            <text x="166" y="106" font-family="Inter, Arial, sans-serif" font-size="40" font-weight="900" letter-spacing="2.2" fill="#0c2d57">KARANGJATI</text>
-            <rect x="480" y="78" width="102" height="28" rx="14" fill="#0c2d57" fill-opacity="0.08"/>
-            <text x="531" y="96" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="800" letter-spacing="1.6" fill="#0c2d57">EST. 1975</text>
-            <line x1="598" y1="80" x2="598" y2="104" stroke="#cbd5e1" stroke-width="2"/>
-            <text x="614" y="98" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" letter-spacing="1.0" fill="#64748b">Busana Apparel Group</text>
-          </svg>
+    <header class="glass-card rounded-3xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5 min-w-0">
+        <div class="w-12 h-12 rounded-2xl bg-[#0c2d57] text-white flex items-center justify-center font-black text-lg shadow-md shrink-0">
+          USG
+        </div>
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-base sm:text-xl font-black text-[#0c2d57] tracking-tight truncate">
+              PT UNGARAN SARI GARMENTS KARANGJATI
+            </h1>
+            <button id="btnSyncConfig" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-100 hover:bg-sky-50 border border-slate-200 text-[10px] font-extrabold text-slate-600 transition">
+              <span id="syncStatusDot" class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+              <span id="syncStatusText">Offline (Local)</span>
+            </button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold text-slate-500 mt-0.5">
+            <span>Production Control Center</span>
+            <span>&middot;</span>
+            <span id="liveDate" class="text-slate-600">WEDNESDAY</span>
+            <span>&middot;</span>
+            <span id="liveClock" class="font-mono font-extrabold text-[#0c2d57]">00:00:00</span>
+          </div>
         </div>
       </div>
 
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-3 border-t border-slate-200/80">
-        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-extrabold tracking-[0.12em] uppercase">
-            <span class="relative flex h-2 w-2">
-              <span class="live-dot absolute inline-flex h-full w-full rounded-full bg-emerald-400"></span>
-              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-            </span>
-            Live Monitoring
-          </span>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0c2d57]/5 border border-[#0c2d57]/15 text-[#0c2d57] text-[11px] font-extrabold tracking-[0.12em] uppercase">
-            <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
-            Sewing
-          </span>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-[#0c2d57] text-[11px] font-extrabold uppercase tracking-wider">
-            Release v1.0
-          </span>
-          <button id="btnSyncConfig" type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 text-[11px] font-extrabold uppercase tracking-wider transition" title="Configure Cloud Sync">
-            <span id="syncStatusDot" class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
-            <span id="syncStatusText">Offline (Local)</span>
+      <div class="flex flex-wrap items-center gap-2.5 justify-between lg:justify-end">
+        <div class="inline-flex p-1 rounded-full bg-slate-100 border border-slate-200">
+          <button type="button" data-mode="dashboard" class="mode-tab px-5 py-1.5 rounded-full text-xs font-extrabold bg-[#0c2d57] text-white shadow-sm transition">
+            Dashboard
           </button>
-        </div>
-
-        <div class="inline-flex items-center justify-center p-1 rounded-full bg-slate-100/90 border border-slate-200 shadow-inner self-center">
-          <button type="button" data-mode="dashboard" class="mode-tab px-5 py-1.5 rounded-full text-xs font-extrabold transition">Main Dashboard</button>
-          <button type="button" data-mode="operator" class="mode-tab px-5 py-1.5 rounded-full text-xs font-bold transition">Line Leader / Admin Input</button>
-        </div>
-
-        <div class="flex flex-col items-center lg:items-end">
-          <div id="liveClock" class="text-2xl sm:text-3xl font-black tracking-tight text-slate-800 tabular-nums leading-none">00:00:00</div>
-          <div id="liveDate" class="text-[11px] font-bold tracking-[0.12em] text-slate-500 uppercase mt-1">MONDAY, 21 DECEMBER 2026</div>
+          <button type="button" data-mode="operator" class="mode-tab px-5 py-1.5 rounded-full text-xs font-bold text-slate-600 hover:bg-white transition">
+            Line Leader / Admin Input
+          </button>
         </div>
       </div>
     </header>
 
-    <!-- ==================== TAB 1: MAIN DASHBOARD ==================== -->
+    <!-- ==================== DASHBOARD VIEW ==================== -->
     <main id="dashboardView" class="flex flex-col gap-5">
-      <div class="flex flex-wrap items-center justify-between gap-2.5">
+      <!-- Date & Export Toolbar -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-wrap items-center gap-2">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm">
-            <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Tanggal Data</span>
-            <input id="dashDatePicker" type="date" class="text-xs font-extrabold text-[#0c2d57] bg-transparent focus:outline-none cursor-pointer" />
+          <div class="glass-card rounded-full px-3.5 py-1.5 flex items-center gap-2">
+            <span class="text-[10px] font-extrabold uppercase text-slate-400">Date</span>
+            <input id="dashDatePicker" type="date" class="bg-transparent text-xs font-extrabold text-[#0c2d57] focus:outline-none cursor-pointer" />
           </div>
-          <button id="btnDashToday" type="button" class="px-3.5 py-1.5 rounded-full bg-sky-50 hover:bg-sky-100 border border-sky-200 text-[#0c2d57] text-[11px] font-extrabold uppercase tracking-wider transition active:scale-95">Today</button>
-          <span id="dashDateStatusBadge" class="hidden px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[10px] font-extrabold uppercase tracking-wider">Arsip Tanggal</span>
+          <button id="btnDashToday" type="button" class="px-3.5 py-2 rounded-full bg-white hover:bg-sky-50 border border-slate-200 text-[11px] font-extrabold text-[#0c2d57] shadow-sm transition">
+            Today
+          </button>
+          <span id="dashDateStatusBadge" class="hidden px-3 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-800 text-[10px] font-extrabold uppercase"></span>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <div class="relative">
-            <button id="btnDashExport" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-extrabold bg-[#0c2d57] hover:bg-sky-900 text-white shadow-sm transition active:scale-95">
-              <span>Export</span>
-              <svg class="w-3.5 h-3.5 opacity-85" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-            </button>
-            <div id="exportMenu" class="hidden absolute right-0 mt-2 w-64 rounded-2xl bg-white border border-slate-200 shadow-xl p-2.5 z-40">
-              <div class="px-2 pb-1.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Export Period</div>
-              <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-slate-100 border border-slate-200 mb-2">
-                <button type="button" data-export-period="daily" class="export-period-btn py-1 rounded-lg text-[10px] font-extrabold uppercase bg-[#0c2d57] text-white transition">Daily</button>
-                <button type="button" data-export-period="weekly" class="export-period-btn py-1 rounded-lg text-[10px] font-extrabold uppercase text-slate-600 hover:bg-white transition">Weekly</button>
-                <button type="button" data-export-period="monthly" class="export-period-btn py-1 rounded-lg text-[10px] font-extrabold uppercase text-slate-600 hover:bg-white transition">Monthly</button>
-              </div>
-              <div class="border-t border-slate-100 pt-1.5 flex flex-col gap-0.5">
-                <button id="btnExportPdf" type="button" class="w-full px-3 py-2 rounded-xl text-left text-xs font-bold text-slate-700 hover:bg-rose-50 flex items-center gap-2.5 transition">
-                  <span class="w-2 h-2 rounded-full bg-rose-500"></span>
-                  <span>Export as PDF (2 Pages)</span>
-                </button>
-                <button id="btnExportXlsChart" type="button" class="w-full px-3 py-2 rounded-xl text-left text-xs font-bold text-slate-700 hover:bg-sky-50 flex items-center gap-2.5 transition">
-                  <span class="w-2 h-2 rounded-full bg-sky-600"></span>
-                  <span>Export Excel (.xls + Chart)</span>
-                </button>
-                <button id="btnExportCsv" type="button" class="w-full px-3 py-2 rounded-xl text-left text-xs font-bold text-slate-700 hover:bg-emerald-50 flex items-center gap-2.5 transition">
-                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                  <span>Export as CSV (Raw Data)</span>
-                </button>
-              </div>
+
+        <div class="flex items-center gap-2 relative">
+          <button id="btnDashExport" type="button" class="px-4 py-2 rounded-full bg-[#0c2d57] hover:bg-sky-900 text-white text-xs font-extrabold shadow-sm transition flex items-center gap-1.5">
+            <span>Export Report</span>
+            <span>&#9662;</span>
+          </button>
+          <div id="exportMenu" class="hidden absolute right-0 top-11 z-40 w-60 glass-card rounded-2xl p-3 flex flex-col gap-2 border border-slate-200 shadow-xl">
+            <div class="text-[10px] font-extrabold uppercase text-slate-400 px-1">Select Period</div>
+            <div class="grid grid-cols-3 gap-1 p-1 bg-slate-100 rounded-xl">
+              <button type="button" data-export-period="daily" class="export-period-btn py-1 rounded-lg text-[10px] font-extrabold uppercase bg-[#0c2d57] text-white transition">Daily</button>
+              <button type="button" data-export-period="weekly" class="export-period-btn py-1 rounded-lg text-[10px] font-extrabold uppercase text-slate-600 hover:bg-white transition">Weekly</button>
+              <button type="button" data-export-period="monthly" class="export-period-btn py-1 rounded-lg text-[10px] font-extrabold uppercase text-slate-600 hover:bg-white transition">Monthly</button>
             </div>
+            <div class="h-px bg-slate-200 my-0.5"></div>
+            <button id="btnExportPdf" type="button" class="w-full text-left px-3 py-2 rounded-xl hover:bg-rose-50 text-xs font-extrabold text-rose-700 transition">PDF Report (.pdf)</button>
+            <button id="btnExportXlsChart" type="button" class="w-full text-left px-3 py-2 rounded-xl hover:bg-emerald-50 text-xs font-extrabold text-emerald-700 transition">Excel with Chart (.xls)</button>
+            <button id="btnExportCsv" type="button" class="w-full text-left px-3 py-2 rounded-xl hover:bg-sky-50 text-xs font-extrabold text-[#0c2d57] transition">CSV Data (.csv)</button>
           </div>
         </div>
       </div>
@@ -163,263 +142,276 @@
       <section class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
         <div class="glass-card rounded-2xl p-4 relative overflow-hidden">
           <div class="kpi-watermark bg-sky-200"></div>
-          <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Daily Plan</div>
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Daily Plan Target</div>
           <div id="kpiPlan" class="text-3xl sm:text-4xl font-black text-[#0c2d57] tabular-nums mt-2 leading-none">0</div>
-          <div class="text-[10px] font-bold text-slate-500 mt-1.5">Total PCS Target</div>
+          <div class="text-[11px] font-semibold text-slate-500 mt-1.5">Total PCS Planned</div>
         </div>
         <div class="glass-card rounded-2xl p-4 relative overflow-hidden">
           <div class="kpi-watermark bg-emerald-200"></div>
-          <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Actual Output</div>
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Actual Output</div>
           <div id="kpiActual" class="text-3xl sm:text-4xl font-black text-emerald-700 tabular-nums mt-2 leading-none">0</div>
-          <div id="kpiActualSub" class="text-[10px] font-bold text-slate-500 mt-1.5">PCS Produced (Cumulative)</div>
+          <div id="kpiActualSub" class="text-[11px] font-semibold text-slate-500 mt-1.5">PCS Produced</div>
         </div>
         <div class="glass-card rounded-2xl p-4 relative overflow-hidden">
           <div class="kpi-watermark bg-rose-200"></div>
-          <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Production Gap</div>
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Balance / Gap</div>
           <div id="kpiGap" class="text-3xl sm:text-4xl font-black text-rose-600 tabular-nums mt-2 leading-none">0</div>
-          <div class="text-[10px] font-bold text-slate-500 mt-1.5">Remaining to Daily Plan</div>
+          <div class="text-[11px] font-semibold text-slate-500 mt-1.5">Remaining PCS</div>
         </div>
         <div class="glass-card rounded-2xl p-4 relative overflow-hidden">
           <div class="kpi-watermark bg-indigo-200"></div>
-          <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Achievement</div>
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Achievement</div>
           <div id="kpiAchievement" class="text-3xl sm:text-4xl font-black text-indigo-700 tabular-nums mt-2 leading-none">0%</div>
-          <div class="text-[10px] font-bold text-slate-500 mt-1.5">vs Daily Target</div>
+          <div class="text-[11px] font-semibold text-slate-500 mt-1.5">Actual vs Plan</div>
         </div>
         <div class="glass-card rounded-2xl p-4 relative overflow-hidden col-span-2 lg:col-span-1">
           <div class="kpi-watermark bg-amber-200"></div>
-          <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Overall Efficiency</div>
-          <div id="kpiEfficiency" class="text-3xl sm:text-4xl font-black text-emerald-700 tabular-nums mt-2 leading-none">0%</div>
-          <div class="text-[10px] font-bold text-slate-500 mt-1.5">Weighted Avg (Std 70%)</div>
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Overall Efficiency</div>
+          <div id="kpiEfficiency" class="text-3xl sm:text-4xl font-black text-emerald-700 tabular-nums mt-2 leading-none">0.00%</div>
+          <div class="text-[11px] font-semibold text-slate-500 mt-1.5">Standard 70%</div>
         </div>
       </section>
 
       <!-- Active Lines Grid -->
       <section class="flex flex-col gap-3">
-        <div class="flex items-center justify-between">
-          <h2 class="text-sm sm:text-base font-black text-slate-800 uppercase tracking-wider">Line Performance</h2>
-          <span id="activeLinesBadge" class="px-3 py-1 rounded-full bg-white border border-slate-200 text-[11px] font-extrabold text-[#0c2d57]">0 Active Lines</span>
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <h2 class="text-sm sm:text-base font-black text-[#0c2d57] uppercase tracking-tight">Production Lines</h2>
+            <span id="activeLinesBadge" class="px-2.5 py-0.5 rounded-full bg-sky-100 text-[#0c2d57] text-[10px] font-extrabold">0 Active Lines</span>
+          </div>
+          <button id="btnOpenAllLinesPerf" type="button" class="text-xs font-extrabold text-[#0c2d57] hover:underline">
+            View Full Chart &rarr;
+          </button>
         </div>
-        <div id="linesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+        <div id="linesGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
       </section>
 
-      <!-- Attention Panels -->
+      <!-- Attention Cards -->
       <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div class="glass-card rounded-2xl p-4 flex flex-col gap-3">
           <div class="flex items-center justify-between">
-            <h3 class="text-xs font-black uppercase tracking-wider text-rose-700">ATTENTION REQUIRED (MINUS FROM TARGET)</h3>
-            <span id="attCountBadge" class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[11px] font-black">0</span>
+            <h3 class="text-xs sm:text-sm font-black text-rose-700 uppercase">Behind Present Target</h3>
+            <span id="attCountBadge" class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-extrabold">0</span>
           </div>
           <div id="attentionContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
         </div>
         <div class="glass-card rounded-2xl p-4 flex flex-col gap-3">
           <div class="flex items-center justify-between">
-            <h3 class="text-xs font-black uppercase tracking-wider text-amber-700">EFFICIENCY HOURLY (&lt; 70% Std)</h3>
-            <span id="effCountBadge" class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700 text-[11px] font-black">0</span>
+            <h3 class="text-xs sm:text-sm font-black text-amber-700 uppercase">Efficiency Below 70%</h3>
+            <span id="effCountBadge" class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700 text-[10px] font-extrabold">0</span>
           </div>
           <div id="effAttentionContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
         </div>
       </section>
 
-      <!-- Hourly & All Lines Performance Charts -->
-      <section class="grid grid-cols-1 xl:grid-cols-2 gap-4">
-        <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col gap-3">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <h3 class="text-sm font-black text-slate-800 uppercase tracking-wider">Hourly Production (All Lines)</h3>
-              <p class="text-[11px] font-semibold text-slate-500">output/hr vs target/hr</p>
-            </div>
-            <span id="hourlyActiveBadge" class="px-2.5 py-1 rounded-full bg-[#0c2d57]/10 text-[#0c2d57] text-[10px] font-extrabold uppercase">Active: HR 1</span>
+      <!-- Hourly Production Chart -->
+      <section class="glass-card rounded-3xl p-4 sm:p-5 flex flex-col gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm sm:text-base font-black text-[#0c2d57] uppercase">Hourly Production (All Lines)</h3>
+            <p class="text-[11px] font-semibold text-slate-500">Perbandingan Output per jam terhadap Target per jam</p>
           </div>
-          <div id="hourlyBarChart" class="pt-4"></div>
+          <span id="hourlyActiveBadge" class="px-3 py-1 rounded-full bg-[#0c2d57] text-white text-[10px] font-extrabold uppercase">Active: HR 1</span>
         </div>
+        <div id="hourlyBarChart"></div>
+      </section>
 
-        <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col gap-3">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <h3 class="text-sm font-black text-slate-800 uppercase tracking-wider">All Lines Performance</h3>
-              <div class="flex flex-wrap items-center gap-3 text-[10px] font-bold text-slate-500 mt-0.5">
-                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> EFF &ge; 70%</span>
-                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span> EFF &lt; 70%</span>
-                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded bg-slate-300"></span> Target</span>
-              </div>
-            </div>
-            <div class="flex items-center gap-2">
-              <div class="inline-flex items-center p-0.5 rounded-full bg-slate-100 border border-slate-200">
-                <button type="button" data-dash-period="daily" class="dash-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider">Daily</button>
-                <button type="button" data-dash-period="weekly" class="dash-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider">Weekly</button>
-                <button type="button" data-dash-period="monthly" class="dash-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider">Monthly</button>
-              </div>
-              <button id="btnOpenAllLinesPerf" type="button" class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-sky-50 border border-slate-200 text-[10px] font-extrabold text-[#0c2d57] uppercase">Expand</button>
-            </div>
+      <!-- All Lines Performance Chart -->
+      <section class="glass-card rounded-3xl p-4 sm:p-5 flex flex-col gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm sm:text-base font-black text-[#0c2d57] uppercase">All Lines Performance</h3>
+            <p class="text-[11px] font-semibold text-slate-500">Actual vs Target per line</p>
           </div>
-          <div id="allLinesDashChart" class="pt-4"></div>
+          <div class="inline-flex p-1 rounded-full bg-slate-100 border border-slate-200 gap-1">
+            <button type="button" data-dash-period="daily" class="dash-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-[#0c2d57] text-white shadow-sm transition">Daily</button>
+            <button type="button" data-dash-period="weekly" class="dash-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider text-slate-600 hover:bg-white transition">Weekly</button>
+            <button type="button" data-dash-period="monthly" class="dash-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider text-slate-600 hover:bg-white transition">Monthly</button>
+          </div>
         </div>
+        <div id="allLinesDashChart"></div>
       </section>
 
       <!-- Efficiency Dashboard -->
-      <section class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col gap-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <section class="glass-card rounded-3xl p-4 sm:p-5 flex flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 class="text-sm font-black text-slate-800 uppercase tracking-wider">Efficiency Dashboard</h3>
-            <p id="effDashSubtitle" class="text-[11px] font-semibold text-slate-500">Weighted Average (Total Produced Mins &divide; Total Available Mins) &middot; Standard 70%</p>
+            <h3 class="text-sm sm:text-base font-black text-[#0c2d57] uppercase">Efficiency Overview</h3>
+            <p id="effDashSubtitle" class="text-[11px] font-semibold text-slate-500">Daily · Standard 70%</p>
           </div>
-          <div class="inline-flex items-center p-0.5 rounded-full bg-slate-100 border border-slate-200 self-start sm:self-auto">
-            <button type="button" data-eff-period="daily" class="eff-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider">Daily</button>
-            <button type="button" data-eff-period="weekly" class="eff-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider">Weekly</button>
-            <button type="button" data-eff-period="monthly" class="eff-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider">Monthly</button>
+          <div class="inline-flex p-1 rounded-full bg-slate-100 border border-slate-200 gap-1">
+            <button type="button" data-eff-period="daily" class="eff-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-[#0c2d57] text-white shadow-sm transition">Daily</button>
+            <button type="button" data-eff-period="weekly" class="eff-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider text-slate-600 hover:bg-white transition">Weekly</button>
+            <button type="button" data-eff-period="monthly" class="eff-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider text-slate-600 hover:bg-white transition">Monthly</button>
           </div>
         </div>
         <div id="effDashKpis" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
-        <div id="effDashChart" class="pt-4"></div>
+        <div id="effDashChart"></div>
       </section>
     </main>
 
-    <!-- ==================== TAB 2: LINE LEADER / ADMIN INPUT ==================== -->
+    <!-- ==================== OPERATOR VIEW ==================== -->
     <section id="operatorView" class="hidden flex-col gap-5">
-      <div id="loginPanel" class="glass-card rounded-3xl p-6 sm:p-8 max-w-md w-full mx-auto flex flex-col gap-4">
+      <!-- Login Panel -->
+      <div id="loginPanel" class="max-w-md w-full mx-auto glass-card rounded-3xl p-6 flex flex-col gap-4 my-6">
         <div class="text-center">
-          <h2 class="text-xl font-black text-[#0c2d57]">Line Leader / Admin Login</h2>
-          <p class="text-[11px] font-semibold text-slate-500 mt-1">Default Admin: <strong>admin.IE</strong> / PIN: <strong>1212</strong></p>
+          <div class="w-12 h-12 rounded-2xl bg-[#0c2d57] text-white font-black text-lg flex items-center justify-center mx-auto mb-2">IE</div>
+          <h2 class="text-lg font-black text-[#0c2d57]">Sign In to Input Hub</h2>
+          <p class="text-xs font-semibold text-slate-500">Gunakan akun Admin IE atau Line Leader</p>
         </div>
         <form id="loginForm" class="flex flex-col gap-3">
-          <input id="loginUsername" type="text" placeholder="Username (e.g. admin.IE)" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#0c2d57]" required />
-          <input id="loginPin" type="password" maxlength="6" placeholder="PIN" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-bold tracking-widest text-center focus:outline-none focus:ring-2 focus:ring-[#0c2d57]" required />
-          <div class="grid grid-cols-3 gap-2">
-            <button type="button" data-key="1" class="pin-key py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-slate-700">1</button>
-            <button type="button" data-key="2" class="pin-key py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-slate-700">2</button>
-            <button type="button" data-key="3" class="pin-key py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-slate-700">3</button>
-            <button type="button" data-key="4" class="pin-key py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-slate-700">4</button>
-            <button type="button" data-key="5" class="pin-key py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-slate-700">5</button>
-            <button type="button" data-key="6" class="pin-key py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-slate-700">6</button>
-            <button type="button" data-key="7" class="pin-key py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-slate-700">7</button>
-            <button type="button" data-key="8" class="pin-key py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-slate-700">8</button>
-            <button type="button" data-key="9" class="pin-key py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-slate-700">9</button>
-            <button type="button" id="btnPinClear" class="py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 font-extrabold text-xs text-rose-700">CLR</button>
-            <button type="button" data-key="0" class="pin-key py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-slate-700">0</button>
-            <button type="submit" class="py-2.5 rounded-xl bg-[#0c2d57] hover:bg-sky-900 font-extrabold text-xs text-white">ENTER</button>
+          <div>
+            <label class="block text-[10px] font-extrabold uppercase text-slate-500 mb-1">Username</label>
+            <input id="loginUsername" type="text" placeholder="admin.IE" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0c2d57]" />
           </div>
-          <div id="loginError" class="text-xs font-bold text-rose-600 text-center min-h-[16px]"></div>
+          <div>
+            <label class="block text-[10px] font-extrabold uppercase text-slate-500 mb-1">PIN</label>
+            <input id="loginPin" type="password" inputmode="numeric" maxlength="6" placeholder="••••" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold tracking-widest text-center text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0c2d57]" />
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-key="1" class="pin-key py-2.5 rounded-xl bg-slate-100 hover:bg-sky-50 font-black text-slate-700 text-sm">1</button>
+            <button type="button" data-key="2" class="pin-key py-2.5 rounded-xl bg-slate-100 hover:bg-sky-50 font-black text-slate-700 text-sm">2</button>
+            <button type="button" data-key="3" class="pin-key py-2.5 rounded-xl bg-slate-100 hover:bg-sky-50 font-black text-slate-700 text-sm">3</button>
+            <button type="button" data-key="4" class="pin-key py-2.5 rounded-xl bg-slate-100 hover:bg-sky-50 font-black text-slate-700 text-sm">4</button>
+            <button type="button" data-key="5" class="pin-key py-2.5 rounded-xl bg-slate-100 hover:bg-sky-50 font-black text-slate-700 text-sm">5</button>
+            <button type="button" data-key="6" class="pin-key py-2.5 rounded-xl bg-slate-100 hover:bg-sky-50 font-black text-slate-700 text-sm">6</button>
+            <button type="button" data-key="7" class="pin-key py-2.5 rounded-xl bg-slate-100 hover:bg-sky-50 font-black text-slate-700 text-sm">7</button>
+            <button type="button" data-key="8" class="pin-key py-2.5 rounded-xl bg-slate-100 hover:bg-sky-50 font-black text-slate-700 text-sm">8</button>
+            <button type="button" data-key="9" class="pin-key py-2.5 rounded-xl bg-slate-100 hover:bg-sky-50 font-black text-slate-700 text-sm">9</button>
+            <button id="btnPinClear" type="button" class="py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 font-extrabold text-rose-700 text-xs uppercase">CLR</button>
+            <button type="button" data-key="0" class="pin-key py-2.5 rounded-xl bg-slate-100 hover:bg-sky-50 font-black text-slate-700 text-sm">0</button>
+            <button type="submit" class="py-2.5 rounded-xl bg-[#0c2d57] hover:bg-sky-900 font-extrabold text-white text-xs uppercase">GO</button>
+          </div>
+          <p id="loginError" class="text-xs font-bold text-rose-600 text-center min-h-[1rem]"></p>
         </form>
       </div>
 
-      <div id="workspacePanel" class="hidden flex-col gap-5">
-        <div id="pastDateWarningBanner" class="hidden rounded-2xl bg-amber-50 border-2 border-amber-300 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-amber-900">
-          <div class="flex items-center gap-2.5 text-xs font-extrabold">
-            <span class="w-6 h-6 rounded-full bg-amber-400 text-amber-950 flex items-center justify-center font-black shrink-0">!</span>
-            <span>Peringatan: Anda sedang melihat <u>data tanggal lampau (<span id="pastDateWarningText"></span>)</u>. Hati-hati sebelum mengubah atau mereset data arsip.</span>
-          </div>
-          <button id="btnBannerBackToday" type="button" class="px-3 py-1 rounded-full bg-amber-600 hover:bg-amber-700 text-white text-[10px] font-extrabold uppercase tracking-wider transition">Kembali ke Hari Ini</button>
+      <!-- Workspace Panel -->
+      <div id="workspacePanel" class="hidden flex-col gap-4">
+        <div id="pastDateWarningBanner" class="hidden rounded-2xl bg-amber-50 border border-amber-300 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-amber-800">
+          <span>⚠️ Anda sedang membuka data arsip tanggal <strong id="pastDateWarningText"></strong>.</span>
+          <button id="btnBannerBackToday" type="button" class="px-3 py-1 rounded-full bg-amber-600 text-white font-extrabold text-[11px]">Kembali ke Hari Ini</button>
         </div>
+
+        <!-- Session Bar -->
         <div class="glass-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-3">
-            <div id="sessionAvatar" class="w-10 h-10 rounded-full bg-[#0c2d57] text-white font-black text-sm flex items-center justify-center">IE</div>
+            <div id="sessionAvatar" class="w-10 h-10 rounded-xl bg-[#0c2d57] text-white font-black text-sm flex items-center justify-center">IE</div>
             <div>
               <div class="flex items-center gap-2">
                 <span id="sessionUserName" class="text-sm font-black text-slate-800">Admin IE</span>
-                <span id="sessionRoleBadge" class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-[10px] font-extrabold">ADMIN IE</span>
+                <span id="sessionRoleBadge" class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-[10px] font-extrabold uppercase">ADMIN IE</span>
               </div>
               <div id="sessionLineText" class="text-[11px] font-semibold text-slate-500">Full Access</div>
             </div>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <button id="btnActivateDualStyle" type="button" class="px-3.5 py-1.5 rounded-full bg-sky-50 hover:bg-sky-100 border border-sky-200 text-xs font-extrabold text-[#0c2d57] transition">+ Pecah Line (Dual-Style A/B)</button>
-            <button id="btnOpenAccounts" type="button" class="px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700">Manage Accounts</button>
-            <button id="btnLogout" type="button" class="px-3.5 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 text-xs font-extrabold text-rose-700">Logout</button>
+          <div class="flex items-center gap-2">
+            <button id="btnOpenAccounts" type="button" class="hidden px-3.5 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-[#0c2d57] text-xs font-extrabold">Manage Accounts</button>
+            <button id="btnLogout" type="button" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-extrabold">Logout</button>
           </div>
         </div>
 
-        <div id="adminLineBar" class="hidden glass-card rounded-2xl p-3 overflow-x-auto no-scrollbar">
-          <div id="adminLinePills" class="flex items-center gap-2"></div>
+        <!-- Admin Line Bar -->
+        <div id="adminLineBar" class="hidden glass-card rounded-2xl p-3 flex items-center gap-2 overflow-x-auto no-scrollbar">
+          <span class="text-[10px] font-extrabold uppercase text-slate-400 shrink-0 mr-1">Lines:</span>
+          <div id="adminLinePills" class="flex items-center gap-1.5"></div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          <div class="lg:col-span-2 glass-card rounded-2xl p-5 flex flex-col gap-4">
-            <div id="lineSubSwitchBar" class="hidden flex flex-wrap items-center gap-2 pb-2 border-b border-slate-200/80"></div>
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <h3 id="opLineTitle" class="text-2xl font-black text-slate-800">LINE 1</h3>
-                <p id="opLineMeta" class="text-xs font-semibold text-slate-500 mt-0.5"></p>
-              </div>
-              <span id="opStatusBadge" class="px-3 py-1 rounded-full text-xs font-extrabold uppercase bg-emerald-100 text-emerald-700">Complete</span>
-            </div>
+        <!-- Dual-Style Switch Bar -->
+        <div id="lineSubSwitchBar" class="hidden glass-card rounded-2xl p-3 flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
 
-            <div class="flex items-baseline gap-2">
-              <span id="opActualCount" class="text-5xl font-black text-[#0c2d57] tabular-nums leading-none">0</span>
-              <span id="opTargetCount" class="text-base font-bold text-slate-400 tabular-nums">/ 0 PCS</span>
-            </div>
-
-            <div>
-              <div class="w-full h-3.5 bg-slate-200 rounded-full overflow-hidden">
-                <div id="opProgressBar" class="h-full rounded-full transition-all duration-300 bg-emerald-500" style="width:0%"></div>
+        <!-- Main Input & Line Info -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-7 glass-card rounded-3xl p-5 flex flex-col gap-4">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <h2 id="opLineTitle" class="text-2xl font-black text-[#0c2d57]">NO LINE</h2>
+                  <span id="opStatusBadge" class="px-3 py-1 rounded-full text-xs font-extrabold uppercase bg-emerald-100 text-emerald-700">Complete</span>
+                </div>
+                <p id="opLineMeta" class="text-xs font-semibold text-slate-500 mt-1">-</p>
               </div>
-              <div class="flex items-center justify-between text-xs font-extrabold mt-1.5">
-                <span id="opGapText" class="text-slate-600 tabular-nums">Gap: 0 PCS</span>
-                <span id="opAchievedPct" class="text-[#0c2d57] tabular-nums">0%</span>
+              <div class="flex items-center gap-2">
+                <button id="btnActivateDualStyle" type="button" class="hidden px-3 py-1.5 rounded-xl bg-sky-50 border border-sky-200 text-[#0c2d57] text-[11px] font-extrabold uppercase">+ Pecah Line</button>
+                <button id="btnDeleteLine" type="button" class="hidden px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-[11px] font-extrabold uppercase">Delete</button>
               </div>
             </div>
 
-            <div class="grid grid-cols-3 gap-2.5">
-              <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center">
-                <div class="text-[10px] font-bold uppercase text-slate-400">Target / Hr</div>
-                <div id="opTargetPerHour" class="text-lg font-black text-slate-800 tabular-nums">0</div>
+            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 flex flex-col gap-3">
+              <div class="flex items-baseline justify-between gap-2">
+                <div class="flex items-baseline gap-2">
+                  <span id="opActualCount" class="text-4xl sm:text-5xl font-black text-[#0c2d57] tabular-nums leading-none">0</span>
+                  <span id="opTargetCount" class="text-sm sm:text-base font-bold text-slate-400">/ 0 PCS</span>
+                </div>
+                <span id="opAchievedPct" class="text-xl font-black text-emerald-700 tabular-nums">0%</span>
               </div>
+              <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+                <div id="opProgressBar" class="h-full rounded-full bg-emerald-500 transition-all duration-300" style="width:0%"></div>
+              </div>
+              <div class="flex items-center justify-between text-xs font-bold text-slate-500">
+                <span id="opGapText">Gap: 0 PCS</span>
+                <span>Target/Hr: <strong id="opTargetPerHour">0</strong> PCS</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
               <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center">
                 <div id="opPresentLabel" class="text-[10px] font-bold uppercase text-slate-400">Target (HR 1)</div>
-                <div id="opPresentTarget" class="text-lg font-black text-[#0c2d57] tabular-nums">0</div>
+                <div id="opPresentTarget" class="text-xl font-black text-slate-800 tabular-nums">0</div>
               </div>
               <div id="opVarianceBox" class="rounded-xl border p-2.5 text-center bg-emerald-50 border-emerald-200 text-emerald-700">
                 <div class="text-[10px] font-bold uppercase opacity-75">Variance</div>
-                <div id="opVarianceVal" class="text-lg font-black tabular-nums">0</div>
+                <div id="opVarianceVal" class="text-xl font-black tabular-nums">0</div>
               </div>
             </div>
 
-            <!-- Selector Jam Input (untuk antisipasi lupa input) -->
-            <div class="rounded-2xl bg-slate-50/90 border border-slate-200 p-3 flex flex-col gap-2">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Pilih Jam Input (Output Jam Terpilih)</span>
-                <span id="opSelectedHourRange" class="px-2.5 py-0.5 rounded-full bg-[#0c2d57]/10 text-[#0c2d57] text-[10px] font-extrabold tabular-nums">HR 1 · 07:00 - 08:00</span>
+            <!-- Hour Selector -->
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-extrabold uppercase text-slate-500">Pilih Jam Input</span>
+                <span id="opSelectedHourRange" class="font-bold text-[#0c2d57]">-</span>
               </div>
-              <div id="opHourPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+              <div id="opHourPills" class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar"></div>
             </div>
 
-            <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 pt-2">
-              <button type="button" data-delta="-5" class="op-delta-btn py-3 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-black text-sm">-5</button>
+            <!-- Delta Buttons -->
+            <div class="grid grid-cols-4 sm:grid-cols-6 gap-2">
+              <button type="button" data-delta="-10" class="op-delta-btn py-3 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-black text-sm">-10</button>
               <button type="button" data-delta="-1" class="op-delta-btn py-3 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-black text-sm">-1</button>
-              <button type="button" data-delta="1" class="op-delta-btn py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm shadow-sm">+1</button>
-              <button type="button" data-delta="5" class="op-delta-btn py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm shadow-sm">+5</button>
-              <button type="button" data-delta="10" class="op-delta-btn py-3 rounded-xl bg-[#0c2d57] hover:bg-sky-900 text-white font-black text-sm shadow-sm">+10</button>
-              <button type="button" data-delta="20" class="op-delta-btn py-3 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-black text-sm shadow-sm">+20</button>
-              <button type="button" data-delta="25" class="op-delta-btn py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-sm shadow-sm">+25</button>
-              <button type="button" data-delta="30" class="op-delta-btn py-3 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-black text-sm shadow-sm">+30</button>
-              <button id="btnResetLine" type="button" class="col-span-3 sm:col-span-2 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs uppercase">Reset Output</button>
-              <button id="btnDeleteLine" type="button" class="hidden col-span-3 sm:col-span-2 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs uppercase shadow-sm">Delete Line</button>
+              <button type="button" data-delta="1" class="op-delta-btn py-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 font-black text-sm">+1</button>
+              <button type="button" data-delta="5" class="op-delta-btn py-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 font-black text-sm">+5</button>
+              <button type="button" data-delta="10" class="op-delta-btn py-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 font-black text-sm">+10</button>
+              <button id="btnResetLine" type="button" class="py-3 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 font-extrabold text-xs uppercase">Reset</button>
             </div>
           </div>
 
-          <div class="flex flex-col gap-4">
-            <form id="lineInfoForm" class="glass-card rounded-2xl p-4 flex flex-col gap-2.5">
-              <div class="flex items-center justify-between">
-                <h4 class="text-xs font-black uppercase tracking-wider text-slate-700">Line Information</h4>
-                <button id="btnToggleEditLineInfo" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 text-[11px] font-extrabold uppercase">Edit Info</button>
+          <!-- Line Info & Logs -->
+          <div class="lg:col-span-5 flex flex-col gap-4">
+            <form id="lineInfoForm" class="glass-card rounded-3xl p-5 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-sm font-black text-[#0c2d57] uppercase">Line Information</h3>
+                <div class="flex items-center gap-1.5">
+                  <button id="btnToggleEditLineInfo" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-700 text-[11px] font-extrabold uppercase">Edit Info</button>
+                  <button id="btnSaveLineInfo" type="submit" class="hidden px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-[11px] font-extrabold uppercase">Save</button>
+                </div>
               </div>
-              <div class="grid grid-cols-2 gap-2 text-xs">
-                <label class="col-span-2 flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Buyer</span><input id="editBuyer" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
-                <label class="col-span-2 flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Style</span><input id="editStyle" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
-                <label class="col-span-2 flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Line Leader</span><input id="editLeader" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
-                <label class="col-span-2 flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">IE</span><input id="editIe" placeholder="Nama IE" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
-                <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">MP</span><input id="editMp" type="number" min="1" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
-                <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">SMV</span><input id="editSmv" type="text" inputmode="decimal" placeholder="e.g. 14,5" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
-                <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Daily Target (Auto 70%)</span><input id="editTarget" type="number" min="1" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
-                <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Work Hours (e.g. 8,5)</span><input id="editWh" type="text" inputmode="decimal" placeholder="e.g. 8.5" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
-                <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Mulai Jam Ke-</span><input id="editStartHr" type="text" inputmode="decimal" placeholder="e.g. 1 atau 5" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
-                <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Sampai Jam Ke-</span><input id="editEndHr" type="text" inputmode="decimal" placeholder="e.g. 8 atau 8.5" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
+              <div class="grid grid-cols-2 gap-2.5 text-xs">
+                <div><label class="block text-[10px] font-bold text-slate-400 uppercase mb-0.5">Buyer</label><input id="editBuyer" type="text" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-100 font-bold" /></div>
+                <div><label class="block text-[10px] font-bold text-slate-400 uppercase mb-0.5">Style</label><input id="editStyle" type="text" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-100 font-bold" /></div>
+                <div><label class="block text-[10px] font-bold text-slate-400 uppercase mb-0.5">Line Leader</label><input id="editLeader" type="text" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-100 font-bold" /></div>
+                <div><label class="block text-[10px] font-bold text-slate-400 uppercase mb-0.5">IE</label><input id="editIe" type="text" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-100 font-bold" /></div>
+                <div><label class="block text-[10px] font-bold text-slate-400 uppercase mb-0.5">MP</label><input id="editMp" type="number" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-100 font-bold" /></div>
+                <div><label class="block text-[10px] font-bold text-slate-400 uppercase mb-0.5">SMV</label><input id="editSmv" type="number" step="0.01" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-100 font-bold" /></div>
+                <div><label class="block text-[10px] font-bold text-slate-400 uppercase mb-0.5">Daily Target</label><input id="editTarget" type="number" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-100 font-bold" /></div>
+                <div><label class="block text-[10px] font-bold text-slate-400 uppercase mb-0.5">Work Hours (WH)</label><input id="editWh" type="number" step="0.5" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-100 font-bold" /></div>
+                <div><label class="block text-[10px] font-bold text-slate-400 uppercase mb-0.5">Start HR</label><input id="editStartHr" type="number" step="0.5" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-100 font-bold" /></div>
+                <div><label class="block text-[10px] font-bold text-slate-400 uppercase mb-0.5">End HR</label><input id="editEndHr" type="number" step="0.5" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-100 font-bold" /></div>
               </div>
-              <button id="btnSaveLineInfo" type="submit" class="hidden w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold uppercase">Save Changes</button>
             </form>
 
-            <div class="glass-card rounded-2xl p-4 flex flex-col gap-2">
-              <h4 class="text-xs font-black uppercase tracking-wider text-slate-700">Recent Activity</h4>
-              <div id="opActivityLog" class="flex flex-col gap-1.5 max-h-56 overflow-y-auto no-scrollbar"></div>
+            <div class="glass-card rounded-3xl p-5 flex flex-col gap-3">
+              <h3 class="text-sm font-black text-[#0c2d57] uppercase">Recent Activity Log</h3>
+              <div id="opActivityLog" class="flex flex-col gap-2 max-h-60 overflow-y-auto pr-1"></div>
             </div>
           </div>
         </div>
@@ -427,167 +419,121 @@
     </section>
   </div>
 
-  <!-- ==================== PERFORMANCE MODAL ==================== -->
-  <div id="perfModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 items-center justify-center p-3 sm:p-5">
-    <div class="modal-panel bg-white rounded-3xl w-full max-w-4xl max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-2xl flex flex-col gap-4">
-      <div class="flex items-start justify-between gap-3">
+  <!-- ==================== MODALS ==================== -->
+  <!-- Performance Modal -->
+  <div id="perfModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm items-center justify-center p-3 sm:p-5">
+    <div class="modal-panel glass-card rounded-3xl w-full max-w-4xl max-h-[90vh] overflow-y-auto p-5 flex flex-col gap-4">
+      <div class="flex items-start justify-between gap-2">
         <div>
-          <p id="perfModalSub" class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400"></p>
-          <h3 id="perfModalTitle" class="text-xl font-black text-[#0c2d57]">Performance</h3>
+          <div id="perfModalSub" class="text-[11px] font-bold text-slate-500">Overview</div>
+          <h3 id="perfModalTitle" class="text-lg font-black text-[#0c2d57]">Performance</h3>
         </div>
-        <button id="btnClosePerfModal" type="button" class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700">Close</button>
+        <button id="btnClosePerfModal" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700">Close</button>
       </div>
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div id="perfModalPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
-        <div class="inline-flex items-center p-0.5 rounded-full bg-slate-100 border border-slate-200">
-          <button type="button" data-pm-period="daily" class="pm-period-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase">Daily</button>
-          <button type="button" data-pm-period="weekly" class="pm-period-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase">Weekly</button>
-          <button type="button" data-pm-period="monthly" class="pm-period-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase">Monthly</button>
+        <div class="inline-flex p-1 rounded-full bg-slate-100 border border-slate-200 gap-1">
+          <button type="button" data-pm-period="daily" class="pm-period-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase bg-[#0c2d57] text-white transition">Daily</button>
+          <button type="button" data-pm-period="weekly" class="pm-period-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase text-slate-600 transition">Weekly</button>
+          <button type="button" data-pm-period="monthly" class="pm-period-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase text-slate-600 transition">Monthly</button>
         </div>
       </div>
       <div id="perfModalKpis" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
-      <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
-        <div id="perfChartCaption" class="text-[11px] font-bold text-slate-500 mb-3"></div>
-        <div id="perfModalChart"></div>
-      </div>
+      <div id="perfChartCaption" class="text-[11px] font-bold text-slate-500"></div>
+      <div id="perfModalChart"></div>
     </div>
   </div>
 
-  <!-- ==================== ACCOUNTS MODAL (WITH ADMIN SWAP/REASSIGN) ==================== -->
-  <div id="accountsModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 items-center justify-center p-4">
-    <div class="modal-panel bg-white rounded-3xl w-full max-w-xl p-5 sm:p-6 shadow-2xl flex flex-col gap-4">
+  <!-- Sync Config Modal -->
+  <div id="syncConfigModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm items-center justify-center p-4">
+    <div class="modal-panel glass-card rounded-3xl w-full max-w-lg p-5 flex flex-col gap-3">
       <div class="flex items-center justify-between">
-        <div>
-          <h3 class="text-lg font-black text-[#0c2d57]">Manage Accounts</h3>
-          <p class="text-[11px] font-semibold text-slate-500">Admin can swap or reassign lines across all Line Leaders.</p>
-        </div>
-        <button id="btnCloseAccountsModal" type="button" class="px-3 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-extrabold">Close</button>
+        <h3 class="text-base font-black text-[#0c2d57]">Cloud Sync Settings</h3>
+        <button id="btnCloseSyncModal" type="button" class="px-3 py-1 rounded-xl bg-slate-100 text-xs font-extrabold">Close</button>
       </div>
-      <div id="accountsList" class="flex flex-col gap-2 max-h-60 overflow-y-auto pr-1"></div>
-      <form id="createAccountForm" class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-200">
-        <input id="newAccUser" type="text" placeholder="Username / ID" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold" required />
-        <input id="newAccPin" type="text" inputmode="numeric" maxlength="6" placeholder="PIN" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold" required />
-        <input id="newAccName" type="text" placeholder="Full Name" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold" required />
-        <select id="newAccRole" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold text-[#0c2d57] bg-white">
+      <label class="flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+        <input id="syncEnabledToggle" type="checkbox" class="w-4 h-4 accent-[#0c2d57]" />
+        <span>Enable Firestore Cloud Sync</span>
+      </label>
+      <textarea id="firebaseConfigInput" rows="7" class="w-full p-3 rounded-xl border border-slate-300 font-mono text-[11px] bg-slate-50"></textarea>
+      <p id="syncModalError" class="text-xs font-bold text-rose-600"></p>
+      <button id="btnSaveSyncConfig" type="button" class="w-full py-2.5 rounded-xl bg-[#0c2d57] text-white text-xs font-extrabold uppercase">Save & Apply</button>
+    </div>
+  </div>
+
+  <!-- Accounts Modal -->
+  <div id="accountsModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm items-center justify-center p-4">
+    <div class="modal-panel glass-card rounded-3xl w-full max-w-xl max-h-[90vh] overflow-y-auto p-5 flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-black text-[#0c2d57]">Manage Accounts</h3>
+        <button id="btnCloseAccountsModal" type="button" class="px-3 py-1 rounded-xl bg-slate-100 text-xs font-extrabold">Close</button>
+      </div>
+      <form id="createAccountForm" class="grid grid-cols-2 gap-2.5 p-3 rounded-2xl bg-slate-50 border border-slate-200">
+        <input id="newAccUser" type="text" placeholder="Username" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold" />
+        <input id="newAccPin" type="text" placeholder="PIN" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold" />
+        <input id="newAccName" type="text" placeholder="Full Name" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold" />
+        <select id="newAccRole" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
           <option value="operator">Line Leader</option>
           <option value="admin">Admin IE</option>
         </select>
-        <div id="accFormError" class="col-span-2 text-[11px] font-bold text-rose-600 min-h-[14px]"></div>
-        <button type="submit" class="col-span-2 py-2.5 rounded-xl bg-[#0c2d57] hover:bg-sky-900 text-white text-xs font-extrabold uppercase transition">Add Account</button>
+        <p id="accFormError" class="col-span-2 text-xs font-bold text-rose-600"></p>
+        <button type="submit" class="col-span-2 py-2 rounded-xl bg-[#0c2d57] text-white text-xs font-extrabold uppercase">Create Account</button>
       </form>
+      <div id="accountsList" class="flex flex-col gap-2"></div>
     </div>
   </div>
 
-  <!-- ==================== RESET CONFIRMATION MODAL (2-STEP) ==================== -->
-  <div id="resetConfirmModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 items-center justify-center p-4">
-    <div class="modal-panel bg-white rounded-3xl w-full max-w-sm p-6 shadow-2xl flex flex-col gap-4 text-center">
-      <div class="mx-auto w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center font-black text-xl">!</div>
-      <div>
-        <h3 class="text-lg font-black text-slate-800">Confirm Reset Output</h3>
-        <p id="resetConfirmText" class="text-xs font-semibold text-slate-500 mt-1">Output for this line on the active date will be reset to 0 PCS.</p>
-      </div>
-      <div class="grid grid-cols-2 gap-2 pt-1">
-        <button id="btnCancelReset" type="button" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold uppercase transition">Cancel</button>
-        <button id="btnConfirmReset" type="button" class="py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold uppercase transition">Reset to 0</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== DELETE LINE CONFIRMATION MODAL (2-STEP) ==================== -->
-  <div id="deleteLineModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 items-center justify-center p-4">
-    <div class="modal-panel bg-white rounded-3xl w-full max-w-sm p-6 shadow-2xl flex flex-col gap-4 text-center">
-      <div class="mx-auto w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center font-black text-xl">&times;</div>
-      <div>
-        <h3 class="text-lg font-black text-slate-800">Confirm Delete Line</h3>
-        <p id="deleteLineText" class="text-xs font-semibold text-slate-500 mt-1">This line and its output on the active date will be permanently removed.</p>
-      </div>
-      <div class="grid grid-cols-2 gap-2 pt-1">
-        <button id="btnCancelDeleteLine" type="button" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold uppercase transition">Cancel</button>
-        <button id="btnConfirmDeleteLine" type="button" class="py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold uppercase transition">Delete</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== FIRST-LOGIN / CREATE LINE SETUP MODAL ==================== -->
-  <div id="firstLoginSetupModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 items-center justify-center p-4">
-    <div class="modal-panel bg-white rounded-3xl w-full max-w-md p-6 shadow-2xl flex flex-col gap-4">
-      <div class="flex items-start justify-between gap-2">
-        <div>
-          <h3 class="text-lg font-black text-[#0c2d57]">Create / Setup Line</h3>
-          <p class="text-[11px] font-semibold text-slate-500">Enter your line name and initial target details.</p>
-        </div>
-        <button id="btnCloseLineSetupModal" type="button" class="px-3 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-extrabold">Close</button>
+  <!-- First Login Line Setup Modal -->
+  <div id="firstLoginSetupModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm items-center justify-center p-4">
+    <div class="modal-panel glass-card rounded-3xl w-full max-w-md p-5 flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-black text-[#0c2d57]">Setup Line</h3>
+        <button id="btnCloseLineSetupModal" type="button" class="px-3 py-1 rounded-xl bg-slate-100 text-xs font-extrabold">Close</button>
       </div>
       <form id="firstLoginSetupForm" class="grid grid-cols-2 gap-2.5 text-xs">
-        <label class="col-span-2 flex flex-col gap-1">
-          <span class="text-[10px] font-bold uppercase text-slate-400">Line Name (e.g. LINE 1)</span>
-          <input id="setupLineInput" type="text" placeholder="e.g. LINE 1" class="px-3 py-2 rounded-xl border border-slate-300 font-extrabold text-[#0c2d57] uppercase bg-white focus:outline-none focus:ring-2 focus:ring-[#0c2d57]" required />
-        </label>
-        <label class="col-span-2 flex flex-col gap-1">
-          <span class="text-[10px] font-bold uppercase text-slate-400">Buyer</span>
-          <input id="setupBuyer" type="text" placeholder="e.g. H&amp;M" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required />
-        </label>
-        <label class="col-span-2 flex flex-col gap-1">
-          <span class="text-[10px] font-bold uppercase text-slate-400">Style</span>
-          <input id="setupStyle" type="text" placeholder="e.g. PO-1042" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required />
-        </label>
-        <label class="col-span-2 flex flex-col gap-1">
-          <span class="text-[10px] font-bold uppercase text-slate-400">Nama IE</span>
-          <input id="setupIe" type="text" placeholder="e.g. Budi / Siti" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required />
-        </label>
-        <label class="flex flex-col gap-1">
-          <span class="text-[10px] font-bold uppercase text-slate-400">MP (Operators)</span>
-          <input id="setupMp" type="number" min="1" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required />
-        </label>
-        <label class="flex flex-col gap-1">
-          <span class="text-[10px] font-bold uppercase text-slate-400">SMV</span>
-          <input id="setupSmv" type="text" inputmode="decimal" placeholder="e.g. 14.5" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required />
-        </label>
-        <label class="flex flex-col gap-1">
-          <span class="text-[10px] font-bold uppercase text-slate-400">Daily Target (Auto 70%)</span>
-          <input id="setupTarget" type="number" min="1" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required />
-        </label>
-        <label class="flex flex-col gap-1">
-          <span class="text-[10px] font-bold uppercase text-slate-400">Work Hours (e.g. 8,5)</span>
-          <input id="setupWh" type="text" inputmode="decimal" placeholder="e.g. 8.5" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required />
-        </label>
-        <button type="submit" class="col-span-2 mt-1 py-2.5 rounded-xl bg-[#0c2d57] hover:bg-sky-900 text-white text-xs font-extrabold uppercase transition">Save &amp; Start Input</button>
+        <div class="col-span-2"><label class="block text-[10px] font-bold uppercase text-slate-400">Line Name</label><input id="setupLineInput" type="text" required placeholder="LINE 1" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold" /></div>
+        <div><label class="block text-[10px] font-bold uppercase text-slate-400">Buyer</label><input id="setupBuyer" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold" /></div>
+        <div><label class="block text-[10px] font-bold uppercase text-slate-400">Style</label><input id="setupStyle" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold" /></div>
+        <div><label class="block text-[10px] font-bold uppercase text-slate-400">IE</label><input id="setupIe" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold" /></div>
+        <div><label class="block text-[10px] font-bold uppercase text-slate-400">MP</label><input id="setupMp" type="number" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold" /></div>
+        <div><label class="block text-[10px] font-bold uppercase text-slate-400">SMV</label><input id="setupSmv" type="number" step="0.01" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold" /></div>
+        <div><label class="block text-[10px] font-bold uppercase text-slate-400">Work Hours</label><input id="setupWh" type="number" step="0.5" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold" /></div>
+        <div class="col-span-2"><label class="block text-[10px] font-bold uppercase text-slate-400">Daily Target</label><input id="setupTarget" type="number" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold" /></div>
+        <button type="submit" class="col-span-2 mt-1 py-2.5 rounded-xl bg-[#0c2d57] text-white font-extrabold uppercase">Save Line</button>
       </form>
     </div>
   </div>
 
-  <!-- ==================== CLOUD SYNC CONFIG MODAL ==================== -->
-  <div id="syncConfigModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 items-center justify-center p-4">
-    <div class="modal-panel bg-white rounded-3xl w-full max-w-md p-6 shadow-2xl flex flex-col gap-4">
-      <div class="flex items-start justify-between gap-2">
-        <div>
-          <h3 class="text-lg font-black text-[#0c2d57]">Cloud Sync Configuration</h3>
-          <p class="text-[11px] font-semibold text-slate-500">Firestore project: <strong>ujicoba-usg</strong> (usg_sewing_control/release_v1)</p>
-        </div>
-        <button id="btnCloseSyncModal" type="button" class="px-3 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-extrabold">Close</button>
+  <!-- Reset Confirm Modal -->
+  <div id="resetConfirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm items-center justify-center p-4">
+    <div class="modal-panel glass-card rounded-3xl w-full max-w-sm p-5 flex flex-col gap-3 text-center">
+      <h3 class="text-base font-black text-rose-700">Confirm Reset</h3>
+      <p id="resetConfirmText" class="text-xs font-semibold text-slate-600"></p>
+      <div class="grid grid-cols-2 gap-2">
+        <button id="btnCancelReset" type="button" class="py-2 rounded-xl bg-slate-100 text-xs font-extrabold">Cancel</button>
+        <button id="btnConfirmReset" type="button" class="py-2 rounded-xl bg-rose-600 text-white text-xs font-extrabold">Reset to 0</button>
       </div>
-      <label class="flex items-center gap-2.5 text-xs font-bold text-slate-700 cursor-pointer">
-        <input id="syncEnabledToggle" type="checkbox" class="w-4 h-4 rounded border-slate-300 text-[#0c2d57] focus:ring-[#0c2d57]" />
-        <span>Enable Real-time Firestore Cloud Sync</span>
-      </label>
-      <label class="flex flex-col gap-1 text-xs">
-        <span class="text-[10px] font-bold uppercase text-slate-400">Firebase Config JSON</span>
-        <textarea id="firebaseConfigInput" rows="8" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono text-[11px] text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#0c2d57]"></textarea>
-      </label>
-      <div id="syncModalError" class="text-xs font-bold text-rose-600 min-h-[16px]"></div>
-      <button id="btnSaveSyncConfig" type="button" class="w-full py-2.5 rounded-xl bg-[#0c2d57] hover:bg-sky-900 text-white text-xs font-extrabold uppercase transition">Save &amp; Reconnect</button>
+    </div>
+  </div>
+
+  <!-- Delete Line Modal -->
+  <div id="deleteLineModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm items-center justify-center p-4">
+    <div class="modal-panel glass-card rounded-3xl w-full max-w-sm p-5 flex flex-col gap-3 text-center">
+      <h3 class="text-base font-black text-rose-700">Delete Line</h3>
+      <p id="deleteLineText" class="text-xs font-semibold text-slate-600"></p>
+      <div class="grid grid-cols-2 gap-2">
+        <button id="btnCancelDeleteLine" type="button" class="py-2 rounded-xl bg-slate-100 text-xs font-extrabold">Cancel</button>
+        <button id="btnConfirmDeleteLine" type="button" class="py-2 rounded-xl bg-rose-600 text-white text-xs font-extrabold">Delete</button>
+      </div>
     </div>
   </div>
 
   <!-- Toast -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-2xl bg-[#0c2d57] text-white text-xs font-extrabold shadow-xl opacity-0 translate-y-2 transition-all duration-200 pointer-events-none">
-    <span id="toastMsg">Done</span>
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-full bg-[#0c2d57] text-white text-xs font-extrabold shadow-xl opacity-0 translate-y-2 pointer-events-none transition-all duration-200">
+    <span id="toastMsg"></span>
   </div>
 
-  <script type="module">
-    import { initializeApp, getApps, getApp } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js';
-    import { getFirestore, doc, getDoc, setDoc, onSnapshot } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js';
-
+  <script>
     (function () {
       'use strict';
 
@@ -645,7 +591,6 @@
         return Number.isFinite(num) ? num : fallback;
       }
 
-      // Automatic Daily Target = Math.round(((MP * WH * 60) / SMV) * 0.70)
       function calcAutoDailyTarget(mp, wh, smv) {
         const m = Number(mp);
         const h = parseDecimal(wh, NaN);
@@ -692,7 +637,6 @@
         return arr.reduce((s, v) => s + v, 0);
       }
 
-      // Helper untuk mengenali base name dari Dual-Style (A/B)
       function getLineBaseInfo(name) {
         const str = String(name || '').trim().toUpperCase();
         const dualMatch = str.match(/^(.*\d)([AB])$/);
@@ -717,11 +661,11 @@
       let saveTimer = null;
       let toastTimer = null;
 
-      // Firestore sync state (guarded against onSnapshot feedback loops)
       let syncPref = { enabled: true, configJson: JSON.stringify(DEFAULT_FIREBASE_CONFIG, null, 2) };
       let firestoreDb = null;
       let firestoreDocRef = null;
       let firestoreUnsub = null;
+      let firestoreSetDoc = null;
       let suppressRemoteWrite = false;
       let lastRemoteHash = '';
 
@@ -729,7 +673,7 @@
         const startH = 6 + Number(hrNum);
         const endH = startH + 1;
         const pad = (n) => String(n).padStart(2, '0');
-        return `${pad(startH)}:00 - ${pad(endH)}:00`;
+        return `${pad(Math.floor(startH))}:${Math.round((startH % 1) * 60) ? String(Math.round((startH % 1) * 60)).padStart(2, '0') : '00'} - ${pad(Math.floor(endH))}:${Math.round((endH % 1) * 60) ? String(Math.round((endH % 1) * 60)).padStart(2, '0') : '00'}`;
       }
 
       function computeStateHash(obj) {
@@ -801,10 +745,10 @@
       }
 
       async function pushCloudRelease(payloadHash) {
-        if (!syncPref.enabled || !firestoreDb || !firestoreDocRef) return;
+        if (!syncPref.enabled || !firestoreDb || !firestoreDocRef || typeof firestoreSetDoc !== 'function') return;
         if (payloadHash === lastRemoteHash) return;
         try {
-          await setDoc(firestoreDocRef, {
+          await firestoreSetDoc(firestoreDocRef, {
             recordsByDate,
             accounts,
             appSettings: {
@@ -900,6 +844,7 @@
         }
         firestoreDb = null;
         firestoreDocRef = null;
+        firestoreSetDoc = null;
       }
 
       async function initFirestoreSync() {
@@ -928,6 +873,14 @@
 
         try {
           setSyncStatus('saving', 'Syncing...');
+          const [fbApp, fbStore] = await Promise.all([
+            import('https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js'),
+            import('https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js')
+          ]);
+          const { initializeApp, getApps, getApp } = fbApp;
+          const { getFirestore, doc, getDoc, setDoc, onSnapshot } = fbStore;
+          firestoreSetDoc = setDoc;
+
           const appName = `usg_release_${cfgObj.projectId}`;
           const existingApp = getApps().find(a => a.name === appName);
           const app = existingApp ? getApp(appName) : initializeApp(cfgObj, appName);
@@ -996,7 +949,6 @@
         const maxWh = (rec && Array.isArray(rec.lines) && rec.lines.length)
           ? Math.max(8, ...rec.lines.map(l => Math.max(Math.ceil(Number(l.wh) || 8), Math.ceil(Number(l.endHr) || 0))))
           : 8;
-        // Jika tanggal yang dipilih bukan hari ini (arsip), tampilkan penuh sesuai jam kerja
         if (activeDate !== todayKey) {
           return Math.min(12, maxWh);
         }
@@ -1022,7 +974,6 @@
         const frac = hr - fullSlots;
         let actual = 0;
         if (startHr > 1) {
-          // Untuk sub-line hasil pecah line (startHr > 1), jumlahkan seluruh output yang sudah diinput
           actual = slots.reduce((s, v) => s + (Number(v) || 0), 0);
         } else {
           for (let i = 0; i < Math.min(fullSlots, slots.length); i++) actual += slots[i];
@@ -1032,8 +983,6 @@
         const mp = Math.max(1, Number(line.mp) || 1);
         const smv = Math.max(0.1, Number(line.smv) || 1);
         const producedMins = actual * smv;
-        // Perbaikan IE: Jika sub-line mulai di tengah hari dan belum berjalan (elapsedHr = 0),
-        // availableMins = 0 (kecuali jika sudah ada output yang diinput lebih awal).
         const effHrForAvail = startHr > 1 ? (hr > 0 ? hr : (actual > 0 ? 1 : 0)) : Math.max(0.5, hr);
         const availableMins = mp * effHrForAvail * 60;
         const eff = availableMins > 0 ? Math.min(150, Math.round((producedMins / availableMins) * 10000) / 100) : 0;
@@ -1470,7 +1419,6 @@
             </div>
           `;
         } else {
-          // Kelompokkan sub-line Dual-Style (A/B) menjadi satu kartu di Line Performance
           const groupMap = new Map();
           lines.forEach(l => {
             const info = getLineBaseInfo(l.name);
@@ -1661,31 +1609,26 @@
           lines.forEach(l => {
             const slots = normalizeHourlyArray(l.hourlyActuals, l.wh);
             const rawStartHr = Math.max(1, Number(l.startHr) || 1);
-            const startIdx = Math.floor(rawStartHr) - 1;
-            const startFrac = rawStartHr - Math.floor(rawStartHr);
+            const baseIdx = Math.floor(rawStartHr) - 1;
+            const frac = rawStartHr - Math.floor(rawStartHr);
             const lineExactPerHr = calcLineMetrics(l, activeHr).exactPerHour;
             for (let i = 0; i < slots.length; i++) {
-              const targetHrIdx = startIdx + i;
-              if (startFrac > 0) {
-                // Proporsional untuk startHr desimal (mis. 5.5 -> 50% di HR 5, 50% di HR 6)
-                const wFirst = 1 - startFrac;
-                const wNext = startFrac;
-                if (targetHrIdx < maxSlots) {
-                  hrTargets[targetHrIdx] += lineExactPerHr * wFirst;
-                  if ((targetHrIdx + 1) <= activeHr) {
-                    hrTotals[targetHrIdx] += Math.round(slots[i] * wFirst);
-                  }
+              const targetIdx = baseIdx + i;
+              const nextIdx = targetIdx + 1;
+              if (frac > 0) {
+                const firstShare = 1 - frac;
+                if (targetIdx < maxSlots) {
+                  hrTargets[targetIdx] += lineExactPerHr * firstShare;
+                  if ((targetIdx + 1) <= activeHr) hrTotals[targetIdx] += Math.round(slots[i] * firstShare);
                 }
-                if (targetHrIdx + 1 < maxSlots) {
-                  hrTargets[targetHrIdx + 1] += lineExactPerHr * wNext;
-                  if ((targetHrIdx + 2) <= activeHr) {
-                    hrTotals[targetHrIdx + 1] += Math.round(slots[i] * wNext);
-                  }
+                if (nextIdx < maxSlots) {
+                  hrTargets[nextIdx] += lineExactPerHr * frac;
+                  if ((nextIdx + 1) <= activeHr) hrTotals[nextIdx] += Math.round(slots[i] * frac);
                 }
-              } else if (targetHrIdx < maxSlots) {
-                hrTargets[targetHrIdx] += lineExactPerHr;
-                if ((targetHrIdx + 1) <= activeHr) {
-                  hrTotals[targetHrIdx] += slots[i];
+              } else {
+                if (targetIdx < maxSlots) {
+                  hrTargets[targetIdx] += lineExactPerHr;
+                  if ((targetIdx + 1) <= activeHr) hrTotals[targetIdx] += slots[i];
                 }
               }
             }
@@ -1967,12 +1910,10 @@
         activeLineName = line.name;
         $('btnToggleEditLineInfo')?.classList.remove('hidden');
 
-        // Tampilkan tombol aktivasi Dual-Style hanya untuk line normal
         const lineInfo = getLineBaseInfo(line.name);
         const isNormalLine = lineInfo.type === 'normal';
         btnDual?.classList.toggle('hidden', !isNormalLine);
 
-        // Tampilkan tab Dual-Style (A/B) di atas counter output
         if (subSwitchBar) {
           if (lineInfo.type === 'dual') {
             const siblings = rec.lines
@@ -2037,7 +1978,6 @@
         }
         $('opVarianceVal').textContent = isBehind ? fmt(m.variance) : `+${fmt(m.variance)}`;
 
-        // Render Hour Selector Pills dengan rentang waktu
         const maxHourSlot = Math.max(1, Math.min(12, Math.ceil(Number(line.wh) || 8)));
         const startHrOffset = Math.max(1, Number(line.startHr) || 1);
         const activeHrNow = Math.min(maxHourSlot, Math.max(1, Math.floor(getActiveHour() - startHrOffset + 1)));
@@ -2045,7 +1985,7 @@
           selectedInputHour = activeHrNow;
         }
         const slotsArr = normalizeHourlyArray(line.hourlyActuals, line.wh);
-        const selDisplayHr = Number((startHrOffset + selectedInputHour - 1).toFixed(1));
+        const selDisplayHr = startHrOffset + selectedInputHour - 1;
         const selRangeEl = $('opSelectedHourRange');
         if (selRangeEl) {
           const isCurrentHr = selectedInputHour === activeHrNow;
@@ -2054,7 +1994,7 @@
         if (hourPillsEl) {
           hourPillsEl.innerHTML = Array.from({ length: maxHourSlot }, (_, idx) => {
             const hr = idx + 1;
-            const displayHr = Number((startHrOffset + idx).toFixed(1));
+            const displayHr = startHrOffset + idx;
             const val = slotsArr[idx] || 0;
             const isSel = hr === selectedInputHour;
             const isNow = hr === activeHrNow;
@@ -2322,7 +2262,6 @@
             });
           }
         } else {
-          // Cek apakah nama yang diklik adalah grup Dual-Style (mis. "LINE 1" yang memiliki "LINE 1A" & "LINE 1B")
           const dualMembers = rec.lines
             .filter(l => {
               const inf = getLineBaseInfo(l.name);
@@ -2429,7 +2368,7 @@
                     <span class="absolute -top-5 right-1 px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-extrabold tabular-nums">Target: ${fmt(m.perHour)}</span>
                   </div>
                   ${m.slots.map((val, idx) => {
-                    const hr = Number((startHrOffsetModal + idx).toFixed(1));
+                    const hr = startHrOffsetModal + idx;
                     const isFuture = hr > activeHr && val === 0;
                     const isBehindHr = val < m.exactPerHour;
                     const hPct = isFuture ? 0 : Math.max(4, Math.round((val / maxVal) * 100));
@@ -2443,7 +2382,7 @@
                 </div>
                 <div class="flex items-center justify-between gap-2 sm:gap-3 px-2 mt-2">
                   ${m.slots.map((_, idx) => {
-                    const hr = Number((startHrOffsetModal + idx).toFixed(1));
+                    const hr = startHrOffsetModal + idx;
                     return `<div class="flex-1 min-w-[52px] sm:min-w-[60px] text-center"><span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold whitespace-nowrap ${hr === activeHr ? 'bg-[#0c2d57] text-white' : 'text-slate-500'}">HR ${hr}</span></div>`;
                   }).join('')}
                 </div>
@@ -2481,7 +2420,6 @@
         showToast(`Kembali ke data hari ini (${formatDateReadable(activeDate)})`);
       });
 
-      // Dashboard Date Picker
       $('dashDatePicker')?.addEventListener('change', (e) => {
         const picked = e.target.value;
         if (!picked) return;
@@ -2507,7 +2445,6 @@
         showToast(`Kembali ke data hari ini (${formatDateReadable(activeDate)})`);
       });
 
-      // Cloud Sync Config Modal
       $('btnSyncConfig')?.addEventListener('click', () => {
         if ($('syncEnabledToggle')) $('syncEnabledToggle').checked = syncPref.enabled;
         if ($('firebaseConfigInput')) $('firebaseConfigInput').value = syncPref.configJson || JSON.stringify(DEFAULT_FIREBASE_CONFIG, null, 2);
@@ -2542,7 +2479,6 @@
         showToast(enabled ? 'Cloud sync settings applied.' : 'Switched to local release storage.');
       });
 
-      // Export menu
       $('btnDashExport')?.addEventListener('click', (e) => {
         e.stopPropagation();
         $('exportMenu')?.classList.toggle('hidden');
@@ -2654,7 +2590,6 @@
         showToast('Logged out.');
       });
 
-      // ==================== DUAL-STYLE PARALEL (A/B) ====================
       $('btnActivateDualStyle')?.addEventListener('click', () => {
         if (!currentUser) return;
         const rec = getActiveRecord();
@@ -2678,14 +2613,12 @@
         const targetA = calcAutoDailyTarget(mpA, line.wh, line.smv) ?? Math.max(1, Math.round((Number(line.target) || 0) / 2));
         const targetB = calcAutoDailyTarget(mpB, line.wh, line.smv) ?? Math.max(1, (Number(line.target) || 0) - targetA);
 
-        // 1. Ubah line aktif menjadi sub-line A dengan output tetap aman
         line.name = lineAName;
         line.mp = mpA;
         line.target = targetA;
         if (!line.startHr) line.startHr = 1;
         if (!line.endHr) line.endHr = Number(line.wh) || 8;
 
-        // 2. Buat sub-line B paralel mulai dari output 0 (otomatis set startHr dari jam aktif jika di tengah hari)
         const nowHr = Math.max(1, getActiveHour());
         const bStartHr = nowHr > 1 ? nowHr : (line.startHr || 1);
         const bEndHr = Math.max(bStartHr, Number(line.endHr) || Number(line.wh) || 8);
@@ -2707,7 +2640,6 @@
         const idx = rec.lines.indexOf(line);
         rec.lines.splice(idx + 1, 0, lineB);
 
-        // 3. Perbarui referensi assignedLine pada akun terkait
         accounts.forEach(a => {
           if (a.assignedLine === baseName) a.assignedLine = lineAName;
         });
@@ -2749,7 +2681,7 @@
           const nextVal = Math.max(0, prevVal + delta);
           const diff = nextVal - prevVal;
           line.hourlyActuals[activeIdx] = nextVal;
-          const displayHrLog = Math.max(1, Math.floor(Number(line.startHr) || 1)) + activeIdx;
+          const displayHrLog = Math.max(1, Number(line.startHr) || 1) + activeIdx;
           if (!Array.isArray(rec.logs)) rec.logs = [];
           rec.logs.unshift({
             line: line.name,
@@ -2768,7 +2700,6 @@
         });
       });
 
-      // Auto-calculate Daily Target on Edit Line Info inputs
       ['editMp', 'editWh', 'editSmv'].forEach(id => {
         $(id)?.addEventListener('input', () => {
           if (!isEditingLineInfo) return;
@@ -2779,7 +2710,6 @@
         });
       });
 
-      // Hitung otomatis Work Hours (WH) & Daily Target dari rentang Mulai Jam Ke- s.d. Sampai Jam Ke-
       ['editStartHr', 'editEndHr'].forEach(id => {
         $(id)?.addEventListener('input', () => {
           if (!isEditingLineInfo) return;
@@ -2795,7 +2725,6 @@
         });
       });
 
-      // Auto-calculate Daily Target on Create / Setup Line modal inputs
       ['setupMp', 'setupWh', 'setupSmv'].forEach(id => {
         $(id)?.addEventListener('input', () => {
           const auto = calcAutoDailyTarget($('setupMp')?.value, $('setupWh')?.value, $('setupSmv')?.value);
@@ -2867,7 +2796,6 @@
         showToast(`${line.name} information saved.`);
       });
 
-      // Two-step Reset Confirmation
       $('btnResetLine')?.addEventListener('click', () => {
         const line = getActiveRecord().lines.find(l => l.name === activeLineName);
         if (!line) return;
@@ -2903,7 +2831,6 @@
         $('resetConfirmModal')?.classList.remove('flex');
       });
 
-      // Two-step Delete Line Confirmation (Admin Only)
       $('btnDeleteLine')?.addEventListener('click', () => {
         if (!currentUser || currentUser.role !== 'admin') return;
         const line = getActiveRecord().lines.find(l => l.name === activeLineName);
@@ -2927,7 +2854,6 @@
           const removedInfo = getLineBaseInfo(removedName);
           rec.lines.splice(idx, 1);
 
-          // Cek apakah masih ada pasangan sub-line (Dual-Style A/B) yang tersisa
           let mergedToName = null;
           if (removedInfo.type === 'dual') {
             const siblings = rec.lines.filter(l => {
@@ -2940,7 +2866,6 @@
               remaining.name = removedInfo.base;
               mergedToName = remaining.name;
 
-              // Pindahkan assignedLine akun Line Leader dari sub-line lama ke nama line normal
               accounts.forEach(a => {
                 if (a.assignedLine === oldRemainingName || a.assignedLine === removedName) {
                   a.assignedLine = removedInfo.base;
@@ -2976,7 +2901,6 @@
         $('deleteLineModal')?.classList.remove('flex');
       });
 
-      // Accounts Modal
       $('btnOpenAccounts')?.addEventListener('click', () => {
         renderAccountsModalList();
         $('accountsModal')?.classList.remove('hidden');
@@ -3011,7 +2935,6 @@
         showToast(`Account ${username} (${role === 'admin' ? 'Admin IE' : 'Line Leader'}) created.`);
       });
 
-      // First-Login Setup Modal
       $('firstLoginSetupForm')?.addEventListener('submit', (e) => {
         e.preventDefault();
         if (!currentUser) return;
