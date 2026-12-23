@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PT UNGARAN SARI GARMENTS KARANGJATI — Production Control Center (Release v1.0)</title>
-  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
-  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="USG PCC" />
   <meta name="theme-color" content="#0f172a">
@@ -317,10 +317,10 @@
       <div id="loginPanel" class="glass-card rounded-3xl p-6 sm:p-8 max-w-md w-full mx-auto flex flex-col gap-4">
         <div class="text-center">
           <h2 class="text-xl font-black text-[#0c2d57]">Line Leader / Admin Login</h2>
-          <p class="text-[11px] font-semibold text-slate-500 mt-1">Default Admin: <strong>admin.IE</strong> / PIN: <strong>1212</strong></p>
+          <p class="text-[11px] font-semibold text-slate-500 mt-1">Sign in with your assigned Username &amp; PIN</p>
         </div>
         <form id="loginForm" class="flex flex-col gap-3">
-          <input id="loginUsername" type="text" placeholder="Username (e.g. admin.IE)" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#0c2d57]" required />
+          <input id="loginUsername" type="text" placeholder="Username" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#0c2d57]" required />
           <input id="loginPin" type="password" maxlength="6" placeholder="PIN" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-bold tracking-widest text-center focus:outline-none focus:ring-2 focus:ring-[#0c2d57]" required />
           <div class="grid grid-cols-3 gap-2">
             <button type="button" data-key="1" class="pin-key py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-slate-700">1</button>
@@ -1194,7 +1194,7 @@
         keys.forEach(dk => {
           const rec = recordsByDate[dk];
           if (!rec || !Array.isArray(rec.lines)) return;
-          const isTodayActive = dk === activeDate && period === 'daily';
+          const isTodayRow = dk === getTodayKey();
           rec.lines.forEach(l => {
             const info = getLineBaseInfo(l.name);
             const groupKey = info.type === 'dual' ? info.base : l.name;
@@ -1207,7 +1207,7 @@
             if (l.spv && !agg.spv) agg.spv = l.spv;
             if (l.leader && !agg.leader) agg.leader = l.leader;
             const fullDayHrLimit = Math.max(Number(l.wh) || 8, Number(l.endHr) || 0);
-            const m = calcLineMetrics(l, isTodayActive ? getActiveHour() : fullDayHrLimit);
+            const m = calcLineMetrics(l, isTodayRow ? getActiveHour() : fullDayHrLimit);
             agg.target += Number(l.target) || 0;
             agg.actual += m.actual;
             agg.prodMins += m.producedMins;
@@ -2074,25 +2074,27 @@
           `;
         } else {
           const groupMap = new Map();
-          const sourceLinesForCards = isRange
-            ? rangeKeys.flatMap(dk => (recordsByDate[dk]?.lines || []))
-            : lines;
-          sourceLinesForCards.forEach(l => {
+          const sourceEntriesForCards = isRange
+            ? rangeKeys.flatMap(dk => (recordsByDate[dk]?.lines || []).map(l => ({ line: l, dk })))
+            : lines.map(l => ({ line: l, dk: activeDate }));
+          sourceEntriesForCards.forEach(({ line: l, dk }) => {
             const info = getLineBaseInfo(l.name);
             const key = info.type === 'dual' ? info.base : l.name;
             if (!groupMap.has(key)) groupMap.set(key, []);
-            groupMap.get(key).push(l);
+            groupMap.get(key).push({ line: l, dk });
           });
 
           // Jika mode Range, hitung KPI & kartu dari akumulasi seluruh hari dalam range
+          // Tanggal lampau dihitung Full Day, sedangkan tanggal hari ini dihitung sampai jam berjalan
           let rangeTotalPlan = 0;
           let rangeTotalActual = 0;
           let rangeTotalProdMins = 0;
           let rangeTotalAvailMins = 0;
           if (isRange) {
-            sourceLinesForCards.forEach(sl => {
+            sourceEntriesForCards.forEach(({ line: sl, dk }) => {
               const fullDayHrLimit = Math.max(Number(sl.wh) || 8, Number(sl.endHr) || 0);
-              const sm = calcLineMetrics(sl, fullDayHrLimit);
+              const hrForDate = dk === todayKey ? activeHr : fullDayHrLimit;
+              const sm = calcLineMetrics(sl, hrForDate);
               rangeTotalPlan += Number(sl.target) || 0;
               rangeTotalActual += sm.actual;
               rangeTotalProdMins += sm.producedMins;
@@ -2116,7 +2118,8 @@
             String(a[0] || '').localeCompare(String(b[0] || ''), 'en', { numeric: true, sensitivity: 'base' })
           );
 
-          grid.innerHTML = sortedGroups.map(([groupName, groupLines]) => {
+          grid.innerHTML = sortedGroups.map(([groupName, groupEntries]) => {
+            const groupLines = groupEntries.map(e => e.line);
             const isDualGroup = !isRange && (groupLines.length > 1 || getLineBaseInfo(groupLines[0].name).type === 'dual');
             let actual = 0;
             let presentTarget = 0;
@@ -2128,9 +2131,10 @@
             let maxHr = 1;
             const seenMpNames = new Set();
 
-            groupLines.forEach(gl => {
+            groupEntries.forEach(({ line: gl, dk }) => {
               const fullDayHrLimit = Math.max(Number(gl.wh) || 8, Number(gl.endHr) || 0);
-              const gm = calcLineMetrics(gl, isRange ? fullDayHrLimit : activeHr);
+              const hrForDate = isRange ? (dk === todayKey ? activeHr : fullDayHrLimit) : activeHr;
+              const gm = calcLineMetrics(gl, hrForDate);
               actual += gm.actual;
               presentTarget += isRange ? (Number(gl.target) || 0) : gm.presentTarget;
               dailyTarget += Number(gl.target) || 0;
