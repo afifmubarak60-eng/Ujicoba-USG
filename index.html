@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PT UNGARAN SARI GARMENTS KARANGJATI — Production Control Center (Release v1.0)</title>
-  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
-  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="USG PCC" />
   <meta name="theme-color" content="#0f172a">
@@ -406,7 +406,8 @@
                 <label class="col-span-2 flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Buyer</span><input id="editBuyer" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
                 <label class="col-span-2 flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Style</span><input id="editStyle" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
                 <label class="col-span-2 flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Line Leader</span><input id="editLeader" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
-                <label class="col-span-2 flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">IE</span><input id="editIe" placeholder="Nama IE" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
+                <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">IE</span><input id="editIe" placeholder="Nama IE" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
+                <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">SPV</span><input id="editSpv" placeholder="Nama SPV" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
                 <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">MP</span><input id="editMp" type="number" min="1" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
                 <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">SMV</span><input id="editSmv" type="text" inputmode="decimal" placeholder="e.g. 14,5" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
                 <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Daily Target (Auto 70%)</span><input id="editTarget" type="number" min="1" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
@@ -531,9 +532,13 @@
           <span class="text-[10px] font-bold uppercase text-slate-400">Style</span>
           <input id="setupStyle" type="text" placeholder="e.g. PO-1042" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required />
         </label>
-        <label class="col-span-2 flex flex-col gap-1">
+        <label class="flex flex-col gap-1">
           <span class="text-[10px] font-bold uppercase text-slate-400">Nama IE</span>
           <input id="setupIe" type="text" placeholder="e.g. Budi / Siti" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required />
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="text-[10px] font-bold uppercase text-slate-400">Nama SPV</span>
+          <input id="setupSpv" type="text" placeholder="e.g. Andi / Rina" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required />
         </label>
         <label class="flex flex-col gap-1">
           <span class="text-[10px] font-bold uppercase text-slate-400">MP (Operators)</span>
@@ -617,6 +622,7 @@
             style: l.style || '',
             leader: l.leader || '',
             ie: l.ie || '',
+            spv: l.spv || '',
             mp: Math.max(1, Number(l.mp) || 1),
             smv: Math.max(0.1, Number(l.smv) || 1),
             target: Math.max(0, Number(l.target) || 0),
@@ -1093,7 +1099,7 @@
           const info = getLineBaseInfo(l.name);
           const groupKey = info.type === 'dual' ? info.base : l.name;
           if (!map.has(groupKey)) {
-            map.set(groupKey, { name: groupKey, buyer: l.buyer, style: l.style, leader: l.leader, ie: l.ie || '', mp: 0, smv: l.smv, target: 0, actual: 0, prodMins: 0, availMins: 0, days: 0, isDual: info.type === 'dual', _mpSet: new Set() });
+            map.set(groupKey, { name: groupKey, buyer: l.buyer, style: l.style, leader: l.leader, ie: l.ie || '', spv: l.spv || '', mp: 0, smv: l.smv, target: 0, actual: 0, prodMins: 0, availMins: 0, days: 0, isDual: info.type === 'dual', _mpSet: new Set() });
           }
           const agg = map.get(groupKey);
           if (info.type === 'dual') agg.isDual = true;
@@ -1111,7 +1117,7 @@
             const info = getLineBaseInfo(l.name);
             const groupKey = info.type === 'dual' ? info.base : l.name;
             if (!map.has(groupKey)) {
-              map.set(groupKey, { name: groupKey, buyer: l.buyer, style: l.style, leader: l.leader, ie: l.ie || '', mp: Number(l.mp) || 0, smv: l.smv, target: 0, actual: 0, prodMins: 0, availMins: 0, days: 0, isDual: info.type === 'dual', _mpSet: new Set([l.name]) });
+              map.set(groupKey, { name: groupKey, buyer: l.buyer, style: l.style, leader: l.leader, ie: l.ie || '', spv: l.spv || '', mp: Number(l.mp) || 0, smv: l.smv, target: 0, actual: 0, prodMins: 0, availMins: 0, days: 0, isDual: info.type === 'dual', _mpSet: new Set([l.name]) });
             }
             const agg = map.get(groupKey);
             if (info.type === 'dual') agg.isDual = true;
@@ -1200,6 +1206,7 @@
             d.style,
             d.leader,
             d.ie || '-',
+            d.spv || '-',
             String(d.mp),
             String(d.smv),
             String(d.days),
@@ -1212,8 +1219,8 @@
           if (typeof docPdf.autoTable === 'function') {
             docPdf.autoTable({
               startY: 40,
-              head: [['Line', 'Buyer', 'Style', 'Line Leader', 'IE', 'MP', 'SMV', 'Days', 'Target', 'Actual', 'Variance', 'EFF']],
-              body: bodyRows.length ? bodyRows : [['No Data', '-', '-', '-', '-', '-', '-', '-', '0', '0', '0', '0%']],
+              head: [['Line', 'Buyer', 'Style', 'Line Leader', 'IE', 'SPV', 'MP', 'SMV', 'Days', 'Target', 'Actual', 'Variance', 'EFF']],
+              body: bodyRows.length ? bodyRows : [['No Data', '-', '-', '-', '-', '-', '-', '-', '-', '0', '0', '0', '0%']],
               theme: 'grid',
               headStyles: { fillColor: [12, 45, 87], textColor: 255, fontSize: 8.5, fontStyle: 'bold' },
               bodyStyles: { fontSize: 8, textColor: [30, 41, 59] },
@@ -1312,12 +1319,13 @@
                 <td>${esc(csvSafe(d.style))}</td>
                 <td>${esc(csvSafe(d.leader))}</td>
                 <td>${esc(csvSafe(d.ie || '-'))}</td>
+                <td>${esc(csvSafe(d.spv || '-'))}</td>
                 <td>${d.mp}</td>
                 <td>${d.smv}</td>
                 <td>${d.days}</td>
                 <td>${d.target}</td>
                 <td>${d.actual}</td>
-                <td>=J${r}-I${r}</td>
+                <td>=K${r}-J${r}</td>
                 <td>${formatEff(d.eff)}</td>
               </tr>
             `;
@@ -1325,8 +1333,8 @@
 
           const totalRowIdx = 6 + aggData.length;
           const sumRangeEnd = Math.max(6, totalRowIdx - 1);
-          const sumPlanFormula = aggData.length > 0 ? `=SUM(I6:I${sumRangeEnd})` : '0';
-          const sumActualFormula = aggData.length > 0 ? `=SUM(J6:J${sumRangeEnd})` : '0';
+          const sumPlanFormula = aggData.length > 0 ? `=SUM(J6:J${sumRangeEnd})` : '0';
+          const sumActualFormula = aggData.length > 0 ? `=SUM(K6:K${sumRangeEnd})` : '0';
           const html = `
             <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
             <head><meta charset="UTF-8"><style>
@@ -1336,20 +1344,20 @@
             </style></head>
             <body>
               <table>
-                <tr><th colspan="12" style="font-size:16px;">PT UNGARAN SARI GARMENTS KARANGJATI — ${periodLabel.toUpperCase()} REPORT</th></tr>
-                <tr><td colspan="12" style="font-weight:bold; background:#f0f9ff; color:#0c2d57;">Data Period: ${meta.dataPeriodText}</td></tr>
-                <tr><td colspan="12">Exported On: ${meta.exportedOnText} | Plan: ${totalPlan} PCS | Actual: ${totalAct} PCS | Overall EFF: ${formatEff(avgEff)}</td></tr>
-                <tr><td colspan="12"></td></tr>
+                <tr><th colspan="13" style="font-size:16px;">PT UNGARAN SARI GARMENTS KARANGJATI — ${periodLabel.toUpperCase()} REPORT</th></tr>
+                <tr><td colspan="13" style="font-weight:bold; background:#f0f9ff; color:#0c2d57;">Data Period: ${meta.dataPeriodText}</td></tr>
+                <tr><td colspan="13">Exported On: ${meta.exportedOnText} | Plan: ${totalPlan} PCS | Actual: ${totalAct} PCS | Overall EFF: ${formatEff(avgEff)}</td></tr>
+                <tr><td colspan="13"></td></tr>
                 <tr>
-                  <th>Line</th><th>Buyer</th><th>Style</th><th>Line Leader</th><th>IE</th>
+                  <th>Line</th><th>Buyer</th><th>Style</th><th>Line Leader</th><th>IE</th><th>SPV</th>
                   <th>MP</th><th>SMV</th><th>Days</th><th>Target</th><th>Actual</th><th>Variance (Formula)</th><th>EFF</th>
                 </tr>
                 ${tableRows}
                 <tr>
-                  <th colspan="8">TOTAL</th>
+                  <th colspan="9">TOTAL</th>
                   <th>${sumPlanFormula}</th>
                   <th>${sumActualFormula}</th>
-                  <th>=J${totalRowIdx}-I${totalRowIdx}</th>
+                  <th>=K${totalRowIdx}-J${totalRowIdx}</th>
                   <th>${formatEff(avgEff)}</th>
                 </tr>
               </table>
@@ -1395,12 +1403,12 @@
             [`Period: ${periodLabel}`, `Active Hour: HR ${activeHr}`, `Plan: ${totalPlan}`, `Actual: ${totalAct}`, `Overall EFF: ${formatEff(avgEff)}`],
             [`Exported On: ${meta.exportedOnText}`],
             [],
-            ['Line', 'Buyer', 'Style', 'Line Leader', 'IE', 'MP', 'SMV', 'Days', `${periodLabel} Target`, 'Actual', 'Variance', 'EFF (%)']
+            ['Line', 'Buyer', 'Style', 'Line Leader', 'IE', 'SPV', 'MP', 'SMV', 'Days', `${periodLabel} Target`, 'Actual', 'Variance', 'EFF (%)']
           ];
 
           aggData.forEach(d => {
             csvRows.push([
-              d.name, d.buyer, d.style, d.leader, d.ie || '-',
+              d.name, d.buyer, d.style, d.leader, d.ie || '-', d.spv || '-',
               d.mp, d.smv, d.days, d.target, d.actual, d.actual - d.target, formatEff(d.eff)
             ]);
           });
@@ -1519,6 +1527,7 @@
               : (groupLines[0].style || '');
             const leaderName = groupLines[0].leader || '';
             const ieName = [...new Set(groupLines.map(x => x.ie).filter(Boolean))].join(' / ');
+            const spvName = [...new Set(groupLines.map(x => x.spv).filter(Boolean))].join(' / ');
             const smvText = isDualGroup
               ? groupLines.map(x => x.smv).join('/')
               : groupLines[0].smv;
@@ -1544,16 +1553,27 @@
               : '';
 
             const mpSmvEffHtml = isDualGroup
-              ? `<div class="flex items-center justify-between gap-2 text-[11px] text-slate-600">
-                  <span class="font-semibold truncate">LL: <strong class="text-slate-800">${esc(leaderName)}</strong>${ieName ? ` &middot; IE: <strong class="text-slate-800">${esc(ieName)}</strong>` : ''}</span>
-                  <div class="text-[10px] font-bold shrink-0">
-                    <span class="text-slate-400 uppercase">EFF (Total):</span>
-                    <span class="font-black tabular-nums ${eff < 70 ? 'text-amber-600' : 'text-emerald-700'}">${formatEff(eff)}</span>
+              ? `<div class="flex items-start justify-between gap-2 text-[11px] text-slate-600">
+                  <div class="min-w-0 leading-snug grid grid-cols-[26px_6px_1fr] gap-y-0.5 items-baseline">
+                    <span class="font-semibold text-slate-400">LL</span><span class="font-semibold text-slate-400">:</span><strong class="text-slate-800 truncate">${esc(leaderName)}</strong>
+                    ${ieName ? `<span class="font-semibold text-slate-400">IE</span><span class="font-semibold text-slate-400">:</span><strong class="text-slate-800 truncate">${esc(ieName)}</strong>` : ''}
+                    ${spvName ? `<span class="font-semibold text-slate-400">SPV</span><span class="font-semibold text-slate-400">:</span><strong class="text-slate-800 truncate">${esc(spvName)}</strong>` : ''}
+                  </div>
+                  <div class="shrink-0 leading-snug grid grid-cols-[auto_6px_auto] gap-y-0.5 items-baseline text-[10px]">
+                    <span class="font-semibold text-slate-400 uppercase">EFF</span><span class="font-semibold text-slate-400">:</span><strong class="font-black tabular-nums text-right ${eff < 70 ? 'text-amber-600' : 'text-emerald-700'}">${formatEff(eff)}</strong>
                   </div>
                 </div>`
-              : `<div class="flex items-center justify-between gap-2 text-[11px] text-slate-600">
-                  <span class="font-semibold truncate">LL: <strong class="text-slate-800">${esc(leaderName)}</strong>${ieName ? ` &middot; IE: <strong class="text-slate-800">${esc(ieName)}</strong>` : ''}</span>
-                  <span class="font-bold tabular-nums whitespace-nowrap">MP:${totalMp} &middot; SMV:${smvText} &middot; <span class="${eff < 70 ? 'text-amber-600' : 'text-emerald-700'}">EFF:${formatEff(eff)}</span></span>
+              : `<div class="grid grid-cols-2 gap-x-3 text-[11px] text-slate-600">
+                  <div class="min-w-0 leading-snug grid grid-cols-[26px_6px_1fr] gap-y-0.5 items-baseline">
+                    <span class="font-semibold text-slate-400">LL</span><span class="font-semibold text-slate-400">:</span><strong class="text-slate-800 truncate">${esc(leaderName)}</strong>
+                    ${ieName ? `<span class="font-semibold text-slate-400">IE</span><span class="font-semibold text-slate-400">:</span><strong class="text-slate-800 truncate">${esc(ieName)}</strong>` : ''}
+                    ${spvName ? `<span class="font-semibold text-slate-400">SPV</span><span class="font-semibold text-slate-400">:</span><strong class="text-slate-800 truncate">${esc(spvName)}</strong>` : ''}
+                  </div>
+                  <div class="min-w-0 leading-snug grid grid-cols-[28px_6px_1fr] gap-y-0.5 items-baseline justify-self-end">
+                    <span class="font-semibold text-slate-400">MP</span><span class="font-semibold text-slate-400">:</span><strong class="text-slate-800 tabular-nums">${totalMp}</strong>
+                    <span class="font-semibold text-slate-400">SMV</span><span class="font-semibold text-slate-400">:</span><strong class="text-slate-800 tabular-nums">${smvText}</strong>
+                    <span class="font-semibold text-slate-400">EFF</span><span class="font-semibold text-slate-400">:</span><strong class="font-black tabular-nums ${eff < 70 ? 'text-amber-600' : 'text-emerald-700'}">${formatEff(eff)}</strong>
+                  </div>
                 </div>`;
 
             if (isBehind) behindList.push({ name: groupName, buyer: primaryBuyer, style: primaryStyle, mp: totalMp, smv: smvText, m: combinedMeta });
@@ -2013,7 +2033,7 @@
         const pct = line.target > 0 ? Math.min(100, Math.round((m.actual / line.target) * 100)) : 0;
 
         $('opLineTitle').textContent = line.name;
-        $('opLineMeta').textContent = `${line.buyer} · ${line.style} · LL: ${line.leader}${line.ie ? ` · IE: ${line.ie}` : ''} · MP:${line.mp} · SMV:${line.smv} · EFF:${formatEff(m.eff)}`;
+        $('opLineMeta').textContent = `${line.buyer} · ${line.style} · LL: ${line.leader}${line.ie ? ` · IE: ${line.ie}` : ''}${line.spv ? ` · SPV: ${line.spv}` : ''} · MP:${line.mp} · SMV:${line.smv} · EFF:${formatEff(m.eff)}`;
         const opStatusBadge = $('opStatusBadge');
         if (opStatusBadge) {
           opStatusBadge.textContent = isBehind ? 'Attention' : 'Complete';
@@ -2092,6 +2112,7 @@
           ['editStyle', line.style],
           ['editLeader', line.leader],
           ['editIe', line.ie || ''],
+          ['editSpv', line.spv || ''],
           ['editMp', line.mp],
           ['editSmv', line.smv],
           ['editTarget', line.target],
@@ -2229,6 +2250,7 @@
         if ($('setupBuyer')) $('setupBuyer').value = '';
         if ($('setupStyle')) $('setupStyle').value = '';
         if ($('setupIe')) $('setupIe').value = '';
+        if ($('setupSpv')) $('setupSpv').value = '';
         if ($('setupMp')) $('setupMp').value = 25;
         if ($('setupSmv')) $('setupSmv').value = 12;
         if ($('setupWh')) $('setupWh').value = 8;
@@ -2356,7 +2378,7 @@
                   </div>
                   <div class="flex flex-col gap-0.5 text-[11px] font-semibold text-slate-600">
                     <div>MP: <strong>${dm.mp}</strong> &middot; SMV: <strong>${dm.smv}</strong> &middot; EFF: <strong class="${dmM.eff < 70 ? 'text-amber-600' : 'text-emerald-700'}">${formatEff(dmM.eff)}</strong></div>
-                    ${dm.ie ? `<div>IE: <strong class="text-slate-800">${esc(dm.ie)}</strong></div>` : ''}
+                    ${(dm.ie || dm.spv) ? `<div>${dm.ie ? `IE: <strong class="text-slate-800">${esc(dm.ie)}</strong>` : ''}${dm.ie && dm.spv ? ' &middot; ' : ''}${dm.spv ? `SPV: <strong class="text-slate-800">${esc(dm.spv)}</strong>` : ''}</div>` : ''}
                     <div class="text-[10px] font-bold text-[#0c2d57]">Jam: ${dmRangeTxt}</div>
                   </div>
                   <div class="flex items-baseline justify-between pt-1">
@@ -2407,7 +2429,7 @@
           const m = calcLineMetrics(line, activeHr);
           const isBehind = m.variance < 0;
 
-          $('perfModalSub').textContent = `${line.buyer} · ${line.style} · LL: ${line.leader}${line.ie ? ` · IE: ${line.ie}` : ''} · ${formatDateReadable(activeDate)}`;
+          $('perfModalSub').textContent = `${line.buyer} · ${line.style} · LL: ${line.leader}${line.ie ? ` · IE: ${line.ie}` : ''}${line.spv ? ` · SPV: ${line.spv}` : ''} · ${formatDateReadable(activeDate)}`;
           $('perfModalTitle').textContent = `${line.name} — Hourly Performance`;
           $('perfChartCaption').textContent = `Output per Hour vs Target/Hr (${fmt(m.perHour)} PCS/hr)`;
 
@@ -2696,6 +2718,7 @@
           style: line.style,
           leader: line.leader,
           ie: line.ie || '',
+          spv: line.spv || '',
           mp: mpB,
           smv: line.smv,
           target: calcAutoDailyTarget(mpB, bWh, line.smv) ?? targetB,
@@ -2749,7 +2772,7 @@
           const nextVal = Math.max(0, prevVal + delta);
           const diff = nextVal - prevVal;
           line.hourlyActuals[activeIdx] = nextVal;
-          const displayHrLog = Math.max(1, Math.floor(Number(line.startHr) || 1)) + activeIdx;
+          const displayHrLog = Number((Math.max(1, Number(line.startHr) || 1) + activeIdx).toFixed(1));
           if (!Array.isArray(rec.logs)) rec.logs = [];
           rec.logs.unshift({
             line: line.name,
@@ -2834,6 +2857,7 @@
         const nextStyle = ($('editStyle')?.value || '').trim().toUpperCase();
         const nextLeader = ($('editLeader')?.value || '').trim();
         const nextIe = ($('editIe')?.value || '').trim();
+        const nextSpv = ($('editSpv')?.value || '').trim();
         const parsedMp = parseInt($('editMp')?.value, 10);
         const parsedTarget = parseInt($('editTarget')?.value, 10);
         const parsedSmv = parseDecimal($('editSmv')?.value, line.smv);
@@ -2845,6 +2869,7 @@
         line.style = nextStyle || line.style;
         line.leader = nextLeader || line.leader;
         line.ie = nextIe;
+        line.spv = nextSpv;
         line.mp = Number.isFinite(parsedMp) && parsedMp >= 1 ? parsedMp : line.mp;
         line.smv = Math.max(0.1, parsedSmv);
         line.target = Number.isFinite(parsedTarget) && parsedTarget >= 1 ? parsedTarget : line.target;
@@ -3024,6 +3049,7 @@
         const buyer = ($('setupBuyer')?.value || '').trim().toUpperCase() || 'BUYER';
         const style = ($('setupStyle')?.value || '').trim().toUpperCase() || 'STYLE';
         const ie = ($('setupIe')?.value || '').trim();
+        const spv = ($('setupSpv')?.value || '').trim();
         const mp = Math.max(1, parseInt($('setupMp')?.value, 10) || 25);
         const smv = Math.max(0.1, parseDecimal($('setupSmv')?.value, 12));
         const wh = Math.min(12, Math.max(0.5, parseDecimal($('setupWh')?.value, 8)));
@@ -3037,6 +3063,7 @@
             style,
             leader: currentUser.name,
             ie,
+            spv,
             mp,
             smv,
             target,
@@ -3051,6 +3078,7 @@
           line.style = style;
           line.leader = currentUser.name;
           line.ie = ie;
+          line.spv = spv;
           line.mp = mp;
           line.smv = smv;
           line.target = target;
