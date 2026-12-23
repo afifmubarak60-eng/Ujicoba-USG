@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PT UNGARAN SARI GARMENTS KARANGJATI — Production Control Center (Release v1.0)</title>
-  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
-  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="USG PCC" />
   <meta name="theme-color" content="#0f172a">
@@ -16,6 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <style>
     :root { color-scheme: light; }
     body {
@@ -67,18 +68,44 @@
 
     <!-- ==================== HEADER ==================== -->
     <header class="glass-card rounded-3xl px-4 sm:px-8 py-4 sm:py-5 border border-slate-200/80 flex flex-col gap-4">
-      <div class="flex flex-col items-center justify-center text-center">
-        <div class="flex items-center justify-center w-full max-w-full">
-          <svg viewBox="0 0 900 156" class="w-full h-auto max-h-[260px]" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PT Ungaran Sari Garments Karangjati - Busana Apparel Group">
-            <path d="M16 134 C50 104, 72 58, 90 14 C86 52, 68 94, 38 126 Z" fill="#0c2d57"/>
-            <path d="M92 12 C100 50, 78 94, 104 114 C118 123, 138 111, 146 98 C134 124, 108 134, 88 119 C66 102, 76 50, 92 12 Z" fill="#f5b727"/>
-            <text x="166" y="58" font-family="Inter, Arial, sans-serif" font-size="42" font-weight="900" letter-spacing="1.2" fill="#0c2d57">PT UNGARAN SARI GARMENTS</text>
-            <text x="166" y="106" font-family="Inter, Arial, sans-serif" font-size="40" font-weight="900" letter-spacing="2.2" fill="#0c2d57">KARANGJATI</text>
-            <rect x="480" y="78" width="102" height="28" rx="14" fill="#0c2d57" fill-opacity="0.08"/>
-            <text x="531" y="96" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="800" letter-spacing="1.6" fill="#0c2d57">EST. 1975</text>
-            <line x1="598" y1="80" x2="598" y2="104" stroke="#cbd5e1" stroke-width="2"/>
-            <text x="614" y="98" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" letter-spacing="1.0" fill="#64748b">Busana Apparel Group</text>
+      <div class="w-full flex flex-col md:grid md:grid-cols-[0.65fr_auto_1.35fr] items-center justify-center gap-4 md:gap-7 text-center md:text-left">
+        <div class="w-full shrink-0 flex items-center justify-center md:justify-end">
+          <svg viewBox="0 0 430 124" class="h-[76px] sm:h-[90px] md:h-[104px] w-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Busana Group EST. 1975">
+            <defs>
+              <linearGradient id="busanaGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#092d57"/>
+                <stop offset="52%" stop-color="#092d57"/>
+                <stop offset="100%" stop-color="#f2b632"/>
+              </linearGradient>
+              <linearGradient id="ribbonMainGrad" x1="0.1" y1="0.35" x2="0.85" y2="0.95">
+                <stop offset="0%" stop-color="#092d57"/>
+                <stop offset="28%" stop-color="#092d57"/>
+                <stop offset="48%" stop-color="#e8b853"/>
+                <stop offset="68%" stop-color="#f3be49"/>
+                <stop offset="100%" stop-color="#cf9220"/>
+              </linearGradient>
+            </defs>
+            <!-- Pita Kiri (Biru Tua lancip di kiri bawah, melengkung ke atas kanan) -->
+            <path d="M4 109 C26 98, 46 77, 61 48 C61 56, 61 63, 62 70 C47 89, 27 103, 4 109 Z" fill="#092d57"/>
+            <!-- Pita Kanan Belakang (Biru Tua keluar di sisi kanan loop) -->
+            <path d="M82.5 14 C87.5 24, 81.5 50, 71 68 C69 60, 69 50, 71 40 C77 27, 80.5 18, 82.5 14 Z" fill="#092d57"/>
+            <!-- Pita Utama (Kepala biru tua membulat di atas, turun gradasi emas, ekor sabit kanan + celah putih tipis di tengah) -->
+            <path d="M83 11 C78 6, 70 12, 65 27 C57 50, 58 78, 70 94 C82 108, 102 108, 113 90 C101 101, 83 98, 75 82 C67 66, 68 41, 76 24 C79 18, 81 13, 83 11 Z" fill="url(#ribbonMainGrad)" stroke="#ffffff" stroke-width="0.9" stroke-linejoin="round"/>
+            <!-- BUSANA Text -->
+            <text x="108" y="82" font-family="Inter, Arial, sans-serif" font-size="60" font-weight="900" letter-spacing="1.5" fill="url(#busanaGrad)">BUSANA</text>
+            <!-- EST. 1975 & Group -->
+            <text x="132" y="104" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" letter-spacing="1" fill="#f2b632">EST. 1975</text>
+            <text x="318" y="104" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="#e5a91f">Group</text>
           </svg>
+        </div>
+        <div class="w-16 h-px md:w-px md:h-16 bg-slate-300/90 self-center justify-self-center"></div>
+        <div class="w-full flex flex-col items-center md:items-start justify-center">
+          <h1 class="text-xl sm:text-2xl md:text-[28px] font-black tracking-[0.06em] text-[#0c2d57] leading-tight uppercase">
+            PT Ungaran Sari Garments
+          </h1>
+          <span class="text-base sm:text-lg md:text-xl font-extrabold tracking-[0.18em] text-[#0c2d57]/85 uppercase mt-0.5">
+            Karangjati
+          </span>
         </div>
       </div>
 
@@ -92,7 +119,6 @@
             Live Monitoring
           </span>
           <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0c2d57]/5 border border-[#0c2d57]/15 text-[#0c2d57] text-[11px] font-extrabold tracking-[0.12em] uppercase">
-            <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
             Sewing
           </span>
           <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-[#0c2d57] text-[11px] font-extrabold uppercase tracking-wider">
@@ -120,12 +146,22 @@
     <main id="dashboardView" class="flex flex-col gap-5">
       <div class="flex flex-wrap items-center justify-between gap-2.5">
         <div class="flex flex-wrap items-center gap-2">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm">
-            <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Tanggal Data</span>
-            <input id="dashDatePicker" type="date" class="text-xs font-extrabold text-[#0c2d57] bg-transparent focus:outline-none cursor-pointer" />
+          <!-- Mode Toggle: Single Day vs Range -->
+          <div class="inline-flex items-center p-0.5 rounded-full bg-slate-100 border border-slate-200 shadow-inner">
+            <button id="btnDateModeSingle" type="button" class="px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-[#0c2d57] text-white shadow-sm transition">Single</button>
+            <button id="btnDateModeRange" type="button" class="px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider text-slate-600 hover:bg-white transition">Range</button>
           </div>
-          <button id="btnDashToday" type="button" class="px-3.5 py-1.5 rounded-full bg-sky-50 hover:bg-sky-100 border border-sky-200 text-[#0c2d57] text-[11px] font-extrabold uppercase tracking-wider transition active:scale-95">Today</button>
-          <span id="dashDateStatusBadge" class="hidden px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[10px] font-extrabold uppercase tracking-wider">Arsip Tanggal</span>
+
+          <!-- Date Picker Container -->
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm">
+            <button id="btnPrevDay" type="button" class="w-6 h-6 rounded-full hover:bg-slate-100 text-[#0c2d57] font-black text-sm flex items-center justify-center transition" title="Previous Day">&lsaquo;</button>
+            <input id="dashDatePicker" type="date" class="text-xs font-extrabold text-[#0c2d57] bg-transparent focus:outline-none cursor-pointer" />
+            <span id="dashRangeSep" class="hidden text-[10px] font-extrabold text-slate-400 px-0.5">to</span>
+            <input id="dashEndDatePicker" type="date" class="hidden text-xs font-extrabold text-[#0c2d57] bg-transparent focus:outline-none cursor-pointer" />
+            <button id="btnNextDay" type="button" class="w-6 h-6 rounded-full hover:bg-slate-100 text-[#0c2d57] font-black text-sm flex items-center justify-center transition" title="Next Day">&rsaquo;</button>
+          </div>
+
+          <span id="dashDateStatusBadge" class="hidden px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[10px] font-extrabold uppercase tracking-wider">Archive Date</span>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <div class="relative">
@@ -143,7 +179,7 @@
               <div class="border-t border-slate-100 pt-1.5 flex flex-col gap-0.5">
                 <button id="btnExportPdf" type="button" class="w-full px-3 py-2 rounded-xl text-left text-xs font-bold text-slate-700 hover:bg-rose-50 flex items-center gap-2.5 transition">
                   <span class="w-2 h-2 rounded-full bg-rose-500"></span>
-                  <span>Export as PDF (2 Pages)</span>
+                  <span>Export PDF (Dashboard View)</span>
                 </button>
                 <button id="btnExportXlsChart" type="button" class="w-full px-3 py-2 rounded-xl text-left text-xs font-bold text-slate-700 hover:bg-sky-50 flex items-center gap-2.5 transition">
                   <span class="w-2 h-2 rounded-full bg-sky-600"></span>
@@ -163,9 +199,9 @@
       <section class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
         <div class="glass-card rounded-2xl p-4 relative overflow-hidden">
           <div class="kpi-watermark bg-sky-200"></div>
-          <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Daily Plan</div>
+          <div id="kpiPlanLabel" class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Daily Plan</div>
           <div id="kpiPlan" class="text-3xl sm:text-4xl font-black text-[#0c2d57] tabular-nums mt-2 leading-none">0</div>
-          <div class="text-[10px] font-bold text-slate-500 mt-1.5">Total PCS Target</div>
+          <div id="kpiPlanSub" class="text-[10px] font-bold text-slate-500 mt-1.5">Total PCS Target</div>
         </div>
         <div class="glass-card rounded-2xl p-4 relative overflow-hidden">
           <div class="kpi-watermark bg-emerald-200"></div>
@@ -177,13 +213,13 @@
           <div class="kpi-watermark bg-rose-200"></div>
           <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Production Gap</div>
           <div id="kpiGap" class="text-3xl sm:text-4xl font-black text-rose-600 tabular-nums mt-2 leading-none">0</div>
-          <div class="text-[10px] font-bold text-slate-500 mt-1.5">Remaining to Daily Plan</div>
+          <div id="kpiGapSub" class="text-[10px] font-bold text-slate-500 mt-1.5">Remaining to Daily Plan</div>
         </div>
         <div class="glass-card rounded-2xl p-4 relative overflow-hidden">
           <div class="kpi-watermark bg-indigo-200"></div>
           <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Achievement</div>
           <div id="kpiAchievement" class="text-3xl sm:text-4xl font-black text-indigo-700 tabular-nums mt-2 leading-none">0%</div>
-          <div class="text-[10px] font-bold text-slate-500 mt-1.5">vs Daily Target</div>
+          <div id="kpiAchSub" class="text-[10px] font-bold text-slate-500 mt-1.5">vs Daily Target</div>
         </div>
         <div class="glass-card rounded-2xl p-4 relative overflow-hidden col-span-2 lg:col-span-1">
           <div class="kpi-watermark bg-amber-200"></div>
@@ -244,11 +280,12 @@
               </div>
             </div>
             <div class="flex items-center gap-2">
-              <div class="inline-flex items-center p-0.5 rounded-full bg-slate-100 border border-slate-200">
+              <div id="allLinesPeriodToggle" class="inline-flex items-center p-0.5 rounded-full bg-slate-100 border border-slate-200">
                 <button type="button" data-dash-period="daily" class="dash-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider">Daily</button>
                 <button type="button" data-dash-period="weekly" class="dash-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider">Weekly</button>
                 <button type="button" data-dash-period="monthly" class="dash-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider">Monthly</button>
               </div>
+              <span id="allLinesRangeBadge" class="hidden px-3 py-1 rounded-full bg-[#0c2d57]/10 text-[#0c2d57] text-[10px] font-extrabold uppercase tracking-wider"></span>
               <button id="btnOpenAllLinesPerf" type="button" class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-sky-50 border border-slate-200 text-[10px] font-extrabold text-[#0c2d57] uppercase">Expand</button>
             </div>
           </div>
@@ -263,11 +300,12 @@
             <h3 class="text-sm font-black text-slate-800 uppercase tracking-wider">Efficiency Dashboard</h3>
             <p id="effDashSubtitle" class="text-[11px] font-semibold text-slate-500">Weighted Average (Total Produced Mins &divide; Total Available Mins) &middot; Standard 70%</p>
           </div>
-          <div class="inline-flex items-center p-0.5 rounded-full bg-slate-100 border border-slate-200 self-start sm:self-auto">
+          <div id="effPeriodToggle" class="inline-flex items-center p-0.5 rounded-full bg-slate-100 border border-slate-200 self-start sm:self-auto">
             <button type="button" data-eff-period="daily" class="eff-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider">Daily</button>
             <button type="button" data-eff-period="weekly" class="eff-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider">Weekly</button>
             <button type="button" data-eff-period="monthly" class="eff-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider">Monthly</button>
           </div>
+          <span id="effRangeBadge" class="hidden px-3 py-1 rounded-full bg-[#0c2d57]/10 text-[#0c2d57] text-[10px] font-extrabold uppercase tracking-wider self-start sm:self-auto"></span>
         </div>
         <div id="effDashKpis" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
         <div id="effDashChart" class="pt-4"></div>
@@ -440,11 +478,12 @@
       </div>
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div id="perfModalPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
-        <div class="inline-flex items-center p-0.5 rounded-full bg-slate-100 border border-slate-200">
+        <div id="pmPeriodToggle" class="inline-flex items-center p-0.5 rounded-full bg-slate-100 border border-slate-200">
           <button type="button" data-pm-period="daily" class="pm-period-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase">Daily</button>
           <button type="button" data-pm-period="weekly" class="pm-period-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase">Weekly</button>
           <button type="button" data-pm-period="monthly" class="pm-period-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase">Monthly</button>
         </div>
+        <span id="pmRangeBadge" class="hidden px-3 py-1 rounded-full bg-[#0c2d57]/10 text-[#0c2d57] text-[10px] font-extrabold uppercase tracking-wider"></span>
       </div>
       <div id="perfModalKpis" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
       <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
@@ -651,6 +690,15 @@
         return Number.isFinite(num) ? num : fallback;
       }
 
+      // Helper konsisten IE: hitung durasi jam kerja (WH) dari rentang startHr - endHr
+      function calcWorkHoursFromRange(startHr, endHr) {
+        const sHr = parseDecimal(startHr, NaN);
+        const eHr = parseDecimal(endHr, NaN);
+        if (!Number.isFinite(sHr) || !Number.isFinite(eHr) || eHr < sHr) return null;
+        const rawDur = (sHr % 1 === 0 && eHr % 1 === 0) ? (eHr - sHr + 1) : (eHr - sHr);
+        return Math.max(0.5, Math.min(12, Math.round(rawDur * 10) / 10));
+      }
+
       // Automatic Daily Target = Math.round(((MP * WH * 60) / SMV) * 0.70)
       function calcAutoDailyTarget(mp, wh, smv) {
         const m = Number(mp);
@@ -710,6 +758,8 @@
       let recordsByDate = {};
       let accounts = JSON.parse(JSON.stringify(INITIAL_ACCOUNTS));
       let activeDate = getTodayKey();
+      let activeEndDate = getTodayKey();
+      let dateFilterMode = 'single'; // 'single' | 'range'
       let currentUser = null;
       let currentMode = 'dashboard';
       let activeLineName = '';
@@ -949,6 +999,22 @@
                 updatedAt: new Date().toISOString()
               }
             });
+          } else {
+            // Muat data awal dari Firestore ke state lokal segera saat pertama kali terhubung
+            const initialData = snap.data();
+            const initialHash = computeStateHash(initialData);
+            if (initialHash) {
+              suppressRemoteWrite = true;
+              lastRemoteHash = initialHash;
+              recordsByDate = (initialData.recordsByDate && typeof initialData.recordsByDate === 'object') ? initialData.recordsByDate : {};
+              accounts = (Array.isArray(initialData.accounts) && initialData.accounts.length) ? initialData.accounts : JSON.parse(JSON.stringify(INITIAL_ACCOUNTS));
+              if (!accounts.some(a => a && a.username && a.username.toLowerCase() === 'admin.ie')) {
+                accounts.unshift({ ...INITIAL_ACCOUNTS[0] });
+              }
+              saveLocalRelease();
+              renderAll();
+              suppressRemoteWrite = false;
+            }
           }
 
           firestoreUnsub = onSnapshot(
@@ -982,15 +1048,16 @@
               saveLocalRelease();
               renderAll();
               suppressRemoteWrite = false;
-              setSyncStatus('live', 'Firestore Connected');
             },
-            () => {
+            (err) => {
+              console.error('Firestore snapshot error:', err);
               setSyncStatus('error', 'Offline (Local)');
             }
           );
 
           setSyncStatus('live', 'Firestore Connected');
-        } catch (_) {
+        } catch (err) {
+          console.error('Firestore init error:', err);
           setSyncStatus('error', 'Offline (Local)');
         }
       }
@@ -1059,6 +1126,11 @@
       }
 
       function getPeriodDateKeys(period) {
+        if (activeEndDate && activeEndDate > activeDate) {
+          return Object.keys(recordsByDate)
+            .filter(k => k >= activeDate && k <= activeEndDate)
+            .sort();
+        }
         if (period === 'weekly') {
           return Object.keys(recordsByDate)
             .filter(k => k <= activeDate && k >= shiftDateKey(activeDate, -6))
@@ -1074,6 +1146,16 @@
       }
 
       function getExportMeta(period) {
+        if (activeEndDate && activeEndDate > activeDate) {
+          const startDate = activeDate;
+          const endDate = activeEndDate;
+          const periodLabel = 'Custom Range';
+          const dataPeriodText = `${formatDateReadable(startDate)} - ${formatDateReadable(endDate)}`;
+          const fileRangeTag = `${startDate}_to_${endDate}`;
+          const now = new Date();
+          const exportedOnText = `${now.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' })} ${now.toTimeString().slice(0, 8)}`;
+          return { periodLabel, startDate, endDate, dataPeriodText, fileRangeTag, exportedOnText };
+        }
         let startDate = activeDate;
         const endDate = activeDate;
         if (period === 'weekly') {
@@ -1121,7 +1203,11 @@
             }
             const agg = map.get(groupKey);
             if (info.type === 'dual') agg.isDual = true;
-            const m = calcLineMetrics(l, isTodayActive ? getActiveHour() : Number(l.wh) || 8);
+            if (l.ie && !agg.ie) agg.ie = l.ie;
+            if (l.spv && !agg.spv) agg.spv = l.spv;
+            if (l.leader && !agg.leader) agg.leader = l.leader;
+            const fullDayHrLimit = Math.max(Number(l.wh) || 8, Number(l.endHr) || 0);
+            const m = calcLineMetrics(l, isTodayActive ? getActiveHour() : fullDayHrLimit);
             agg.target += Number(l.target) || 0;
             agg.actual += m.actual;
             agg.prodMins += m.producedMins;
@@ -1166,116 +1252,587 @@
         }
       }
 
-      // ==================== EXPORTS (PDF, EXCEL .xls, CSV) ====================
-      function exportPdfReport() {
+      // ==================== EXPORTS (PDF DASHBOARD VIEW, EXCEL .xls, CSV) ====================
+      async function exportPdfReport() {
         try {
           if (!window.jspdf || !window.jspdf.jsPDF) {
             showToast('PDF library is still loading. Please try again.');
             return;
           }
-          const { jsPDF } = window.jspdf;
-          const docPdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+          showToast('Generating Dashboard PDF (Vector)...');
+
           const meta = getExportMeta(exportPeriod);
+          const isRange = dateFilterMode === 'range' && Boolean(activeEndDate && activeEndDate > activeDate);
+          const activeHr = getActiveHour();
+          const periodLabel = isRange ? meta.dataPeriodText : meta.periodLabel;
           const aggData = aggregateLinesForPeriod(exportPeriod);
+
           const totalPlan = aggData.reduce((s, d) => s + d.target, 0);
-          const totalAct = aggData.reduce((s, d) => s + d.actual, 0);
+          const totalActual = aggData.reduce((s, d) => s + d.actual, 0);
+          const totalGap = Math.max(0, totalPlan - totalActual);
+          const ach = totalPlan > 0 ? Math.round((totalActual / totalPlan) * 100) : 0;
           const totalProd = aggData.reduce((s, d) => s + d.prodMins, 0);
           const totalAvail = aggData.reduce((s, d) => s + d.availMins, 0);
           const avgEff = totalAvail > 0 ? Math.min(150, Math.round((totalProd / totalAvail) * 10000) / 100) : 0;
 
-          docPdf.setFillColor(12, 45, 87);
-          docPdf.rect(0, 0, 297, 26, 'F');
-          docPdf.setTextColor(255, 255, 255);
-          docPdf.setFontSize(15);
-          docPdf.setFont(undefined, 'bold');
-          docPdf.text('PT UNGARAN SARI GARMENTS KARANGJATI — Busana Apparel Group', 14, 10);
-          docPdf.setFontSize(9.5);
-          docPdf.setFont(undefined, 'normal');
-          docPdf.text(`Sewing Production Report (${meta.periodLabel})  |  Exported On: ${meta.exportedOnText}`, 14, 16.5);
-          docPdf.setFont(undefined, 'bold');
-          docPdf.text(`Data Period: ${meta.dataPeriodText}`, 14, 22);
+          const { jsPDF } = window.jspdf;
+          const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+          const W = doc.internal.pageSize.getWidth();  // 297
+          const H = doc.internal.pageSize.getHeight(); // 210
+          const M = 10;
+          const contentW = W - M * 2;
 
-          docPdf.setTextColor(30, 41, 59);
-          docPdf.setFontSize(10);
-          docPdf.setFont(undefined, 'bold');
-          docPdf.text(`Total Plan: ${fmt(totalPlan)} PCS   |   Actual Output: ${fmt(totalAct)} PCS   |   Gap: ${fmt(Math.max(0, totalPlan - totalAct))} PCS   |   Overall Efficiency: ${formatEff(avgEff)}`, 14, 34);
+          // Helper warna
+          const NAVY = [12, 45, 87];
+          const SLATE = [100, 116, 139];
+          const TEXT = [30, 41, 59];
+          const BORDER = [203, 213, 225];
+          const BG = [248, 250, 252];
+          const EMERALD = [5, 150, 105];
+          const ROSE = [225, 29, 72];
+          const AMBER = [217, 119, 6];
+          const INDIGO = [67, 56, 202];
 
-          const bodyRows = aggData.map(d => [
-            d.name,
-            d.buyer,
-            d.style,
-            d.leader,
-            d.ie || '-',
-            d.spv || '-',
-            String(d.mp),
-            String(d.smv),
-            String(d.days),
-            fmt(d.target),
-            fmt(d.actual),
-            `${d.actual - d.target >= 0 ? '+' : ''}${fmt(d.actual - d.target)}`,
-            formatEff(d.eff)
-          ]);
+          const drawPageBg = () => {
+            doc.setFillColor(241, 245, 249);
+            doc.rect(0, 0, W, H, 'F');
+          };
 
-          if (typeof docPdf.autoTable === 'function') {
-            docPdf.autoTable({
-              startY: 40,
-              head: [['Line', 'Buyer', 'Style', 'Line Leader', 'IE', 'SPV', 'MP', 'SMV', 'Days', 'Target', 'Actual', 'Variance', 'EFF']],
-              body: bodyRows.length ? bodyRows : [['No Data', '-', '-', '-', '-', '-', '-', '-', '-', '0', '0', '0', '0%']],
-              theme: 'grid',
-              headStyles: { fillColor: [12, 45, 87], textColor: 255, fontSize: 8.5, fontStyle: 'bold' },
-              bodyStyles: { fontSize: 8, textColor: [30, 41, 59] },
-              alternateRowStyles: { fillColor: [241, 245, 249] },
-              margin: { left: 14, right: 14 }
-            });
-          }
+          const drawFooter = (pageNum, totalPages) => {
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(6.8);
+            doc.setTextColor(...SLATE);
+            doc.text(
+              `PT Ungaran Sari Garments Karangjati  |  ${meta.dataPeriodText}  |  Exported: ${meta.exportedOnText}`,
+              M,
+              H - 4.5
+            );
+            doc.setFont('helvetica', 'bold');
+            doc.text(`Page ${pageNum} of ${totalPages}`, W - M, H - 4.5, { align: 'right' });
+          };
 
-          docPdf.addPage();
-          docPdf.setFillColor(12, 45, 87);
-          docPdf.rect(0, 0, 297, 24, 'F');
-          docPdf.setTextColor(255, 255, 255);
-          docPdf.setFontSize(13);
-          docPdf.setFont(undefined, 'bold');
-          docPdf.text(`Visual Summary — ${meta.periodLabel} Target vs Actual`, 14, 11);
-          docPdf.setFontSize(9.5);
-          docPdf.setFont(undefined, 'normal');
-          docPdf.text(`Data Period: ${meta.dataPeriodText}  |  Exported On: ${meta.exportedOnText}`, 14, 18.5);
-          const chartX = 18;
-          const chartY = 175;
-          const chartW = 260;
-          const chartH = 120;
-          docPdf.setDrawColor(148, 163, 184);
-          docPdf.line(chartX, chartY, chartX + chartW, chartY);
+          const drawHeader = (pageTitle) => {
+            doc.setFillColor(255, 255, 255);
+            doc.setDrawColor(...BORDER);
+            doc.roundedRect(M, M, contentW, 20, 3, 3, 'FD');
 
-          if (aggData.length) {
-            const maxVal = Math.max(100, ...aggData.map(d => Math.max(d.target, d.actual)));
-            const slotW = chartW / aggData.length;
-            const barW = Math.min(18, slotW * 0.32);
-            aggData.forEach((d, idx) => {
-              const cx = chartX + idx * slotW + slotW / 2;
-              const tH = Math.max(2, (d.target / maxVal) * chartH);
-              const aH = Math.max(2, (d.actual / maxVal) * chartH);
-              docPdf.setFillColor(203, 213, 225);
-              docPdf.rect(cx - barW - 1, chartY - tH, barW, tH, 'F');
-              if (d.actual < d.target) {
-                docPdf.setFillColor(225, 29, 72);
-              } else {
-                docPdf.setFillColor(16, 185, 129);
+            // Logo SVG Busana Group asli (bukan screenshot halaman)
+            if (busanaLogoDataUrl) {
+              doc.addImage(busanaLogoDataUrl, 'PNG', M + 4, M + 2.2, 54, 15.6);
+            } else {
+              doc.setFillColor(...NAVY);
+              doc.roundedRect(M + 4, M + 4, 3, 12, 1, 1, 'F');
+            }
+
+            // Garis pemisah vertikal antara logo & nama perusahaan
+            doc.setDrawColor(...BORDER);
+            doc.setLineWidth(0.35);
+            doc.line(M + 61, M + 4, M + 61, M + 16);
+
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(13.5);
+            doc.setTextColor(...NAVY);
+            doc.text('PT UNGARAN SARI GARMENTS', M + 65, M + 9.2);
+
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(9.5);
+            doc.setTextColor(30, 64, 110);
+            doc.text('KARANGJATI', M + 65, M + 14.5);
+
+            // Informasi periode & waktu export di kanan (tanpa tombol UI)
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(9.5);
+            doc.setTextColor(...NAVY);
+            doc.text(meta.dataPeriodText, W - M - 4, M + 9.2, { align: 'right' });
+
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(7.2);
+            doc.setTextColor(...SLATE);
+            doc.text(`${pageTitle}  |  ${periodLabel}  |  ${meta.exportedOnText}`, W - M - 4, M + 14.5, { align: 'right' });
+          };
+          // Render logo SVG Busana Group ke PNG tajam untuk header PDF vektor
+          const getBusanaLogoPng = () => new Promise((resolve) => {
+            try {
+              const svgEl = document.querySelector('header svg[aria-label*="Busana"]');
+              if (!svgEl) return resolve(null);
+              const xml = new XMLSerializer().serializeToString(svgEl);
+              const svgBlob = new Blob([xml], { type: 'image/svg+xml;charset=utf-8' });
+              const url = URL.createObjectURL(svgBlob);
+              const img = new Image();
+              img.onload = () => {
+                const canvas = document.createElement('canvas');
+                canvas.width = 860;
+                canvas.height = 248;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                URL.revokeObjectURL(url);
+                resolve(canvas.toDataURL('image/png'));
+              };
+              img.onerror = () => { URL.revokeObjectURL(url); resolve(null); };
+              img.src = url;
+            } catch (_) {
+              resolve(null);
+            }
+          });
+          const busanaLogoDataUrl = await getBusanaLogoPng();
+
+          // ==================== HALAMAN 1: HEADER + KPI + GRID KARTU LINE PERFORMANCE + ATTENTION ====================
+          drawPageBg();
+          drawHeader('MAIN DASHBOARD REPORT');
+
+          // 5 KPI Cards dengan lingkaran watermark pastel persis seperti Dashboard
+          const kpiY = M + 24;
+          const kpiGap = 3.5;
+          const kpiW = (contentW - kpiGap * 4) / 5;
+          const kpiH = 22;
+          const kpis = [
+            { label: isRange ? 'RANGE PLAN' : 'DAILY PLAN', value: fmt(totalPlan), sub: 'Total PCS Target', color: NAVY, wm: [224, 242, 254] },
+            { label: 'ACTUAL OUTPUT', value: fmt(totalActual), sub: isRange ? 'Total Produced' : `PCS Produced (up to HR ${activeHr})`, color: EMERALD, wm: [209, 250, 229] },
+            { label: 'PRODUCTION GAP', value: fmt(totalGap), sub: 'Remaining to Daily Plan', color: ROSE, wm: [255, 228, 230] },
+            { label: 'ACHIEVEMENT', value: `${ach}%`, sub: 'vs Daily Target', color: INDIGO, wm: [224, 231, 255] },
+            { label: 'OVERALL EFFICIENCY', value: formatEff(avgEff), sub: 'Weighted Avg (Std 70%)', color: avgEff < 70 ? AMBER : EMERALD, wm: [254, 243, 199] }
+          ];
+          kpis.forEach((k, i) => {
+            const x = M + i * (kpiW + kpiGap);
+            doc.setFillColor(255, 255, 255);
+            doc.setDrawColor(...BORDER);
+            doc.roundedRect(x, kpiY, kpiW, kpiH, 2.8, 2.8, 'FD');
+
+            // Watermark lingkaran pastel rapi di dalam batas kartu KPI
+            doc.setFillColor(...k.wm);
+            doc.circle(x + kpiW - 8.5, kpiY + kpiH - 8.5, 7, 'F');
+
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(6.5);
+            doc.setTextColor(...SLATE);
+            doc.text(k.label, x + 3.8, kpiY + 6.5);
+
+            doc.setFontSize(14.5);
+            doc.setTextColor(...k.color);
+            doc.text(k.value, x + 3.8, kpiY + 14.3);
+
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(6.2);
+            doc.setTextColor(...SLATE);
+            doc.text(k.sub, x + 3.8, kpiY + 19);
+          });
+
+          // Section: Line Performance Card Grid (mirip Main Dashboard, 4 kolom)
+          const secY = kpiY + kpiH + 5;
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(8.5);
+          doc.setTextColor(...NAVY);
+          doc.text('LINE PERFORMANCE', M, secY + 3);
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(7);
+          doc.setTextColor(...SLATE);
+          doc.text(`${aggData.length} Active Lines`, W - M, secY + 3, { align: 'right' });
+
+          const cols = 4;
+          const cardGapX = 3.5;
+          const cardGapY = 3.5;
+          const cardW = (contentW - cardGapX * (cols - 1)) / cols;
+          const cardH = 38;
+          let curY = secY + 5.5;
+
+          aggData.forEach((d, idx) => {
+            const col = idx % cols;
+            if (col === 0 && idx > 0) {
+              curY += cardH + cardGapY;
+            }
+            const cx = M + col * (cardW + cardGapX);
+            const variance = d.actual - d.target;
+            const isBehind = variance < 0;
+            const accent = isBehind ? ROSE : EMERALD;
+            const pct = d.target > 0 ? Math.min(100, Math.round((d.actual / d.target) * 100)) : 0;
+
+            // Card container
+            doc.setFillColor(255, 255, 255);
+            doc.setDrawColor(...BORDER);
+            doc.roundedRect(cx, curY, cardW, cardH, 2.5, 2.5, 'FD');
+
+            // Top accent bar (seperti kartu Main Dashboard)
+            doc.setFillColor(...accent);
+            doc.roundedRect(cx, curY, cardW, 1.8, 0.9, 0.9, 'F');
+
+            // Line Name + Status Badge
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(9.5);
+            doc.setTextColor(...NAVY);
+            doc.text(String(d.name), cx + 3.5, curY + 7);
+
+            doc.setFillColor(...(isBehind ? [255, 228, 230] : [209, 250, 229]));
+            doc.roundedRect(cx + cardW - 20.5, curY + 3.5, 17, 4.5, 2, 2, 'F');
+            doc.setFontSize(5.5);
+            doc.setTextColor(...accent);
+            doc.text(isBehind ? 'ATTENTION' : 'COMPLETE', cx + cardW - 12, curY + 6.7, { align: 'center' });
+
+            // Buyer & Style
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(6.2);
+            doc.setTextColor(...SLATE);
+            const buyerStyle = `${d.buyer || '-'} · ${d.style || '-'}`;
+            doc.text(doc.splitTextToSize(buyerStyle, cardW - 7)[0], cx + 3.5, curY + 11.2);
+
+            // Team (LL/IE/SPV) & MP/SMV/EFF
+            doc.setFontSize(6);
+            doc.setTextColor(...TEXT);
+            doc.text(`LL  : ${d.leader || '-'}`, cx + 3.5, curY + 15.8);
+            doc.text(`IE   : ${d.ie || '-'}`, cx + 3.5, curY + 19);
+            doc.text(`SPV: ${d.spv || '-'}`, cx + 3.5, curY + 22.2);
+
+            const rx = cx + cardW * 0.54;
+            doc.text(`MP  : ${d.mp}`, rx, curY + 15.8);
+            doc.text(`SMV: ${d.smv}`, rx, curY + 19);
+            doc.setFont('helvetica', 'bold');
+            doc.setTextColor(...(d.eff < 70 ? AMBER : EMERALD));
+            doc.text(`EFF : ${formatEff(d.eff)}`, rx, curY + 22.2);
+
+            // Actual / Target big numbers
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(11);
+            doc.setTextColor(...NAVY);
+            doc.text(`${fmt(d.actual)}`, cx + 3.5, curY + 29);
+            const actW = doc.getTextWidth(`${fmt(d.actual)} `);
+            doc.setFontSize(7.5);
+            doc.setTextColor(...SLATE);
+            doc.text(`/ ${fmt(d.target)}`, cx + 3.5 + actW, curY + 29);
+
+            // Variance & %
+            doc.setFontSize(6.2);
+            doc.setTextColor(...accent);
+            doc.text(`${variance >= 0 ? '+' : ''}${fmt(variance)} PCS`, cx + 3.5, curY + 32.8);
+            doc.setTextColor(...SLATE);
+            doc.text(`${pct}%`, cx + cardW - 3.5, curY + 32.8, { align: 'right' });
+
+            // Progress bar
+            const barY = curY + 34.2;
+            const barW = cardW - 7;
+            doc.setFillColor(226, 232, 240);
+            doc.roundedRect(cx + 3.5, barY, barW, 2.2, 1, 1, 'F');
+            if (pct > 0) {
+              doc.setFillColor(...accent);
+              doc.roundedRect(cx + 3.5, barY, (barW * pct) / 100, 2.2, 1, 1, 'F');
+            }
+          });
+
+          // Attention Panels di bawah Grid Kartu
+          const afterCardsY = curY + cardH + 5;
+          if (afterCardsY < H - 30) {
+            const behindLines = aggData.filter(d => d.actual < d.target);
+            const lowEffLines = aggData.filter(d => d.eff < 70);
+            const panelW = (contentW - 4) / 2;
+            const panelH = Math.min(46, H - afterCardsY - 10);
+
+            const drawAttentionPanel = (px, py, title, count, accent, softBg, softBorder, items, mode) => {
+              doc.setFillColor(255, 255, 255);
+              doc.setDrawColor(...BORDER);
+              doc.roundedRect(px, py, panelW, panelH, 2.5, 2.5, 'FD');
+
+              // Header panel + badge jumlah
+              doc.setFont('helvetica', 'bold');
+              doc.setFontSize(7.2);
+              doc.setTextColor(...accent);
+              doc.text(title, px + 4, py + 5.6);
+
+              doc.setFillColor(...softBg);
+              doc.roundedRect(px + panelW - 11.5, py + 2.3, 7.5, 4.4, 2, 2, 'F');
+              doc.setFontSize(6.5);
+              doc.setTextColor(...accent);
+              doc.text(String(count), px + panelW - 7.75, py + 5.4, { align: 'center' });
+
+              // Area kotak-kotak kartu (2 kolom di dalam panel)
+              const innerX = px + 3.5;
+              const innerY = py + 8.2;
+              const innerW = panelW - 7;
+              const innerH = panelH - 11.2;
+
+              if (!items.length) {
+                doc.setFillColor(236, 253, 245);
+                doc.setDrawColor(167, 243, 208);
+                doc.roundedRect(innerX, innerY, innerW, Math.min(12, innerH), 2, 2, 'FD');
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(6.5);
+                doc.setTextColor(...EMERALD);
+                doc.text(
+                  mode === 'att' ? 'No lines behind present target.' : 'No lines below 70% efficiency.',
+                  innerX + innerW / 2,
+                  innerY + Math.min(12, innerH) / 2 + 1.2,
+                  { align: 'center' }
+                );
+                return;
               }
-              docPdf.rect(cx + 1, chartY - aH, barW, aH, 'F');
-              docPdf.setTextColor(30, 41, 59);
-              docPdf.setFontSize(7.5);
-              docPdf.text(d.name, cx, chartY + 6, { align: 'center' });
-              docPdf.text(formatEff(d.eff), cx, chartY - Math.max(tH, aH) - 3, { align: 'center' });
-            });
-          } else {
-            docPdf.setTextColor(100, 116, 139);
-            docPdf.setFontSize(11);
-            docPdf.text('No line production data available for this period.', chartX + chartW / 2, chartY - chartH / 2, { align: 'center' });
+
+              const bCols = 2;
+              const bGapX = 2.5;
+              const bGapY = 2;
+              const bW = (innerW - bGapX) / bCols;
+              const bH = 10;
+              const maxRows = Math.max(1, Math.floor((innerH + bGapY) / (bH + bGapY)));
+              const maxItems = maxRows * bCols;
+
+              items.slice(0, maxItems).forEach((l, idx) => {
+                const col = idx % bCols;
+                const row = Math.floor(idx / bCols);
+                const bx = innerX + col * (bW + bGapX);
+                const by = innerY + row * (bH + bGapY);
+
+                doc.setFillColor(...softBg);
+                doc.setDrawColor(...softBorder);
+                doc.roundedRect(bx, by, bW, bH, 1.8, 1.8, 'FD');
+
+                // Kiri: Nama Line & Buyer/Style/MP
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(6.8);
+                doc.setTextColor(...TEXT);
+                doc.text(String(l.name), bx + 2.5, by + 4.1);
+
+                doc.setFont('helvetica', 'normal');
+                doc.setFontSize(5.4);
+                doc.setTextColor(...SLATE);
+                const leftSub = mode === 'att'
+                  ? `${l.buyer || '-'} · ${l.style || '-'}`
+                  : `${l.buyer || '-'} · MP:${l.mp}`;
+                doc.text(doc.splitTextToSize(leftSub, bW * 0.58)[0], bx + 2.5, by + 7.6);
+
+                // Kanan: Nilai Minus / EFF
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(6.6);
+                doc.setTextColor(...accent);
+                const rightTop = mode === 'att'
+                  ? `${fmt(l.actual - l.target)} PCS`
+                  : formatEff(l.eff);
+                doc.text(rightTop, bx + bW - 2.5, by + 4.1, { align: 'right' });
+
+                doc.setFont('helvetica', 'normal');
+                doc.setFontSize(5.4);
+                doc.setTextColor(...SLATE);
+                const rightSub = mode === 'att'
+                  ? `EFF: ${formatEff(l.eff)}`
+                  : `SMV: ${l.smv}`;
+                doc.text(rightSub, bx + bW - 2.5, by + 7.6, { align: 'right' });
+              });
+            };
+
+            drawAttentionPanel(
+              M,
+              afterCardsY,
+              'ATTENTION REQUIRED (MINUS FROM TARGET)',
+              behindLines.length,
+              ROSE,
+              [255, 241, 242],
+              [254, 205, 211],
+              behindLines,
+              'att'
+            );
+
+            drawAttentionPanel(
+              M + panelW + 4,
+              afterCardsY,
+              'EFFICIENCY HOURLY (< 70% STD)',
+              lowEffLines.length,
+              AMBER,
+              [255, 251, 235],
+              [253, 230, 138],
+              lowEffLines,
+              'eff'
+            );
           }
 
-          docPdf.save(`USG_Karangjati_Release_${exportPeriod}_${meta.fileRangeTag}.pdf`);
-          showToast(`PDF (${meta.periodLabel}) downloaded.`);
-        } catch (_) {
+          drawFooter(1, 2);
+
+          // ==================== HALAMAN 2: GRAFIK VEKTOR (HOURLY + ALL LINES + EFFICIENCY) ====================
+          doc.addPage();
+          drawPageBg();
+          drawHeader('PRODUCTION & EFFICIENCY CHARTS');
+
+          const chartW = contentW;
+          const drawBarChartCard = (x, y, w, h, title, subtitle, items, mode) => {
+            doc.setFillColor(255, 255, 255);
+            doc.setDrawColor(...BORDER);
+            doc.roundedRect(x, y, w, h, 3, 3, 'FD');
+
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(8.5);
+            doc.setTextColor(...NAVY);
+            doc.text(title, x + 5, y + 6.5);
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(6.8);
+            doc.setTextColor(...SLATE);
+            doc.text(subtitle, x + 5, y + 10.5);
+
+            const plotX = x + 10;
+            const plotY = y + 17;
+            const plotW = w - 20;
+            const plotH = h - 27;
+
+            doc.setDrawColor(...BORDER);
+            doc.setLineWidth(0.35);
+            doc.line(plotX, plotY + plotH, plotX + plotW, plotY + plotH);
+
+            if (!items.length) {
+              doc.setFontSize(8);
+              doc.setTextColor(...SLATE);
+              doc.text('No data available for this period.', plotX + plotW / 2, plotY + plotH / 2, { align: 'center' });
+              return;
+            }
+
+            const slotW = plotW / items.length;
+
+            if (mode === 'targetVsActual') {
+              const maxV = Math.max(10, ...items.map(d => Math.max(d.target, d.actual)));
+              items.forEach((d, idx) => {
+                const cx = plotX + idx * slotW + slotW / 2;
+                const bw = Math.min(9, slotW * 0.34);
+                const tH = Math.max(1, (d.target / maxV) * (plotH - 6));
+                const isBehind = d.actual < d.target;
+                const aH = d.isFuture ? 0 : Math.max(1, (d.actual / maxV) * (plotH - 6));
+
+                doc.setFillColor(226, 232, 240);
+                doc.rect(cx - bw - 0.6, plotY + plotH - tH, bw, tH, 'F');
+                if (!d.isFuture) {
+                  doc.setFillColor(...(isBehind ? ROSE : EMERALD));
+                  doc.rect(cx + 0.6, plotY + plotH - aH, bw, aH, 'F');
+                }
+
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(5.8);
+                doc.setTextColor(...SLATE);
+                doc.text(fmt(d.target), cx - bw / 2 - 0.6, plotY + plotH - tH - 1.3, { align: 'center' });
+                if (!d.isFuture) {
+                  doc.setTextColor(...(isBehind ? ROSE : EMERALD));
+                  doc.text(fmt(d.actual), cx + bw / 2 + 0.6, plotY + plotH - aH - 1.3, { align: 'center' });
+                }
+
+                doc.setTextColor(...NAVY);
+                doc.setFontSize(6.2);
+                doc.text(String(d.name), cx, plotY + plotH + 4.3, { align: 'center' });
+              });
+            } else {
+              const maxEff = Math.max(100, ...items.map(d => d.eff));
+              const stdY = plotY + plotH - (70 / maxEff) * (plotH - 6);
+              doc.setDrawColor(...AMBER);
+              doc.setLineDashPattern([2, 1.5], 0);
+              doc.line(plotX, stdY, plotX + plotW, stdY);
+              doc.setLineDashPattern([], 0);
+              doc.setFont('helvetica', 'bold');
+              doc.setFontSize(6.5);
+              doc.setTextColor(...AMBER);
+              doc.text('STD 70%', plotX + plotW - 1, stdY - 1.5, { align: 'right' });
+
+              items.forEach((d, idx) => {
+                const cx = plotX + idx * slotW + slotW / 2;
+                const bw = Math.min(18, slotW * 0.52);
+                const eH = Math.max(1, (d.eff / maxEff) * (plotH - 6));
+                const isLow = d.eff < 70;
+
+                doc.setFillColor(...(isLow ? [245, 158, 11] : EMERALD));
+                doc.roundedRect(cx - bw / 2, plotY + plotH - eH, bw, eH, 1, 1, 'F');
+
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(6.5);
+                doc.setTextColor(...(isLow ? AMBER : EMERALD));
+                doc.text(formatEff(d.eff), cx, plotY + plotH - eH - 1.5, { align: 'center' });
+
+                doc.setTextColor(...NAVY);
+                doc.setFontSize(6.8);
+                doc.text(String(d.name), cx, plotY + plotH + 4.5, { align: 'center' });
+              });
+            }
+          };
+
+          // Baris atas halaman 2: Hourly Production (kiri) & All Lines Performance (kanan)
+          const row1Y = M + 25;
+          const rowH = (H - row1Y - 14 - 5) / 2;
+          const halfW = (chartW - 4) / 2;
+
+          // Susun data grafik Hourly Production (All Lines) untuk PDF
+          const pdfRangeKeys = isRange
+            ? Object.keys(recordsByDate).filter(k => k >= activeDate && k <= activeEndDate).sort()
+            : [activeDate];
+          const pdfHourlySource = isRange
+            ? pdfRangeKeys.flatMap(dk => (recordsByDate[dk]?.lines || []))
+            : (getActiveRecord().lines || []);
+          const maxPdfSlots = Math.max(
+            1,
+            ...pdfHourlySource.map(l => Math.max(Math.ceil(Number(l.wh) || 8), Math.ceil(Number(l.endHr) || 0)))
+          );
+          const pdfHrTotals = Array(maxPdfSlots).fill(0);
+          const pdfHrTargets = Array(maxPdfSlots).fill(0);
+          pdfHourlySource.forEach(l => {
+            const slots = normalizeHourlyArray(l.hourlyActuals, l.wh);
+            const rawStartHr = Math.max(1, Number(l.startHr) || 1);
+            const startIdx = Math.floor(rawStartHr) - 1;
+            const startFrac = rawStartHr - Math.floor(rawStartHr);
+            const fullDayHrLimit = Math.max(Number(l.wh) || 8, Number(l.endHr) || 0);
+            const lineExactPerHr = calcLineMetrics(l, isRange ? fullDayHrLimit : activeHr).exactPerHour;
+            for (let i = 0; i < slots.length; i++) {
+              const targetHrIdx = startIdx + i;
+              if (startFrac > 0) {
+                const wFirst = 1 - startFrac;
+                const wNext = startFrac;
+                if (targetHrIdx < maxPdfSlots) {
+                  pdfHrTargets[targetHrIdx] += lineExactPerHr * wFirst;
+                  if (isRange || (targetHrIdx + 1) <= activeHr) pdfHrTotals[targetHrIdx] += Math.round(slots[i] * wFirst);
+                }
+                if (targetHrIdx + 1 < maxPdfSlots) {
+                  pdfHrTargets[targetHrIdx + 1] += lineExactPerHr * wNext;
+                  if (isRange || (targetHrIdx + 2) <= activeHr) pdfHrTotals[targetHrIdx + 1] += Math.round(slots[i] * wNext);
+                }
+              } else if (targetHrIdx < maxPdfSlots) {
+                pdfHrTargets[targetHrIdx] += lineExactPerHr;
+                if (isRange || (targetHrIdx + 1) <= activeHr) pdfHrTotals[targetHrIdx] += slots[i];
+              }
+            }
+          });
+          const hourlyItems = pdfHrTotals.map((val, idx) => ({
+            name: `HR ${idx + 1}`,
+            target: Math.round(pdfHrTargets[idx] || 0),
+            actual: val,
+            isFuture: !isRange && (idx + 1) > activeHr
+          }));
+
+          drawBarChartCard(
+            M,
+            row1Y,
+            halfW,
+            rowH,
+            'HOURLY PRODUCTION (ALL LINES)',
+            isRange ? `Range Output/Hr vs Target/Hr (${periodLabel})` : `Output/Hr vs Target/Hr · Active: HR ${activeHr}`,
+            hourlyItems,
+            'targetVsActual'
+          );
+
+          drawBarChartCard(
+            M + halfW + 4,
+            row1Y,
+            halfW,
+            rowH,
+            'ALL LINES PERFORMANCE',
+            `Actual Output vs Target (${periodLabel})`,
+            aggData,
+            'targetVsActual'
+          );
+
+          // Baris bawah halaman 2: Efficiency Dashboard penuh lebar
+          const sortedEff = [...aggData].sort((a, b) => b.eff - a.eff);
+          drawBarChartCard(
+            M,
+            row1Y + rowH + 5,
+            chartW,
+            rowH,
+            'EFFICIENCY DASHBOARD',
+            `Weighted Average Efficiency per Line  |  Overall: ${formatEff(avgEff)}  |  Standard: 70%`,
+            sortedEff,
+            'efficiency'
+          );
+
+          drawFooter(2, 2);
+
+          doc.save(`USG_Karangjati_Dashboard_${meta.fileRangeTag}.pdf`);
+          showToast(`Dashboard PDF (${periodLabel}) downloaded.`);
+        } catch (err) {
+          console.error('Export PDF error:', err);
           showToast('Could not generate PDF report.');
         }
       }
@@ -1430,21 +1987,52 @@
       }
 
       // ==================== RENDER DASHBOARD ====================
+      function syncDateModeUI() {
+        const isRangeMode = dateFilterMode === 'range';
+        const btnSingle = $('btnDateModeSingle');
+        const btnRange = $('btnDateModeRange');
+        if (btnSingle) {
+          btnSingle.className = !isRangeMode
+            ? 'px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-[#0c2d57] text-white shadow-sm transition'
+            : 'px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider text-slate-600 hover:bg-white transition';
+        }
+        if (btnRange) {
+          btnRange.className = isRangeMode
+            ? 'px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-[#0c2d57] text-white shadow-sm transition'
+            : 'px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider text-slate-600 hover:bg-white transition';
+        }
+        $('dashRangeSep')?.classList.toggle('hidden', !isRangeMode);
+        $('dashEndDatePicker')?.classList.toggle('hidden', !isRangeMode);
+        $('btnPrevDay')?.classList.toggle('hidden', isRangeMode);
+        $('btnNextDay')?.classList.toggle('hidden', isRangeMode);
+      }
+
       function renderDashboard() {
+        syncDateModeUI();
         const rec = getActiveRecord();
-        const lines = rec.lines;
+        const lines = rec.lines || [];
         const activeHr = getActiveHour();
         const todayKey = getTodayKey();
-        const isToday = activeDate === todayKey;
+        const isRange = dateFilterMode === 'range' && Boolean(activeEndDate && activeEndDate > activeDate);
+        const rangeKeys = isRange
+          ? Object.keys(recordsByDate).filter(k => k >= activeDate && k <= activeEndDate).sort()
+          : [activeDate];
+        const isToday = !isRange && activeDate === todayKey;
 
         const dashDateInput = $('dashDatePicker');
         if (dashDateInput && dashDateInput.value !== activeDate) {
           dashDateInput.value = activeDate;
         }
+        const dashEndInput = $('dashEndDatePicker');
+        if (dashEndInput && dashEndInput.value !== activeEndDate) {
+          dashEndInput.value = activeEndDate;
+        }
         const statusBadge = $('dashDateStatusBadge');
         if (statusBadge) {
           statusBadge.classList.toggle('hidden', isToday);
-          statusBadge.textContent = isToday ? '' : `Arsip · ${formatDateReadable(activeDate)}`;
+          statusBadge.textContent = isRange
+            ? `Range · ${formatDateReadable(activeDate)} - ${formatDateReadable(activeEndDate)}`
+            : isToday ? '' : `Archive · ${formatDateReadable(activeDate)}`;
         }
 
         const totalPlan = lines.reduce((s, l) => s + (Number(l.target) || 0), 0);
@@ -1455,7 +2043,14 @@
 
         $('kpiPlan').textContent = fmt(totalPlan);
         $('kpiActual').textContent = fmt(totalActual);
-        $('kpiActualSub').textContent = `PCS Produced (up to HR ${activeHr})`;
+        const rangeTextShort = `${formatDateReadable(activeDate)} - ${formatDateReadable(activeEndDate)}`;
+        if ($('kpiPlanLabel')) $('kpiPlanLabel').textContent = isRange ? 'Range Plan' : 'Daily Plan';
+        if ($('kpiPlanSub')) $('kpiPlanSub').textContent = isRange ? `Target · ${rangeTextShort}` : 'Total PCS Target';
+        $('kpiActualSub').textContent = isRange
+          ? `PCS Produced · ${rangeTextShort}`
+          : `PCS Produced (up to HR ${activeHr})`;
+        if ($('kpiGapSub')) $('kpiGapSub').textContent = isRange ? `Gap · ${rangeTextShort}` : 'Remaining to Daily Plan';
+        if ($('kpiAchSub')) $('kpiAchSub').textContent = isRange ? `vs Range Target · ${rangeTextShort}` : 'vs Daily Target';
         $('kpiGap').textContent = fmt(gap);
         $('kpiAchievement').textContent = `${ach}%`;
         const kpiEffEl = $('kpiEfficiency');
@@ -1464,7 +2059,7 @@
           kpiEffEl.className = `text-3xl sm:text-4xl font-black tabular-nums mt-2 leading-none ${avgEffTop < 70 ? 'text-amber-600' : 'text-emerald-700'}`;
         }
         $('activeLinesBadge').textContent = `${lines.length} Active Lines`;
-        $('hourlyActiveBadge').textContent = `Active: HR ${activeHr}`;
+        $('hourlyActiveBadge').textContent = isRange ? `Range: ${rangeKeys.length} Days` : `Active: HR ${activeHr}`;
 
         const grid = $('linesGrid');
         const behindList = [];
@@ -1478,21 +2073,51 @@
             </div>
           `;
         } else {
-          // Kelompokkan sub-line Dual-Style (A/B) menjadi satu kartu di Line Performance
           const groupMap = new Map();
-          lines.forEach(l => {
+          const sourceLinesForCards = isRange
+            ? rangeKeys.flatMap(dk => (recordsByDate[dk]?.lines || []))
+            : lines;
+          sourceLinesForCards.forEach(l => {
             const info = getLineBaseInfo(l.name);
             const key = info.type === 'dual' ? info.base : l.name;
             if (!groupMap.has(key)) groupMap.set(key, []);
             groupMap.get(key).push(l);
           });
 
+          // Jika mode Range, hitung KPI & kartu dari akumulasi seluruh hari dalam range
+          let rangeTotalPlan = 0;
+          let rangeTotalActual = 0;
+          let rangeTotalProdMins = 0;
+          let rangeTotalAvailMins = 0;
+          if (isRange) {
+            sourceLinesForCards.forEach(sl => {
+              const fullDayHrLimit = Math.max(Number(sl.wh) || 8, Number(sl.endHr) || 0);
+              const sm = calcLineMetrics(sl, fullDayHrLimit);
+              rangeTotalPlan += Number(sl.target) || 0;
+              rangeTotalActual += sm.actual;
+              rangeTotalProdMins += sm.producedMins;
+              rangeTotalAvailMins += sm.availableMins;
+            });
+            const rGap = Math.max(0, rangeTotalPlan - rangeTotalActual);
+            const rAch = rangeTotalPlan > 0 ? Math.round((rangeTotalActual / rangeTotalPlan) * 100) : 0;
+            const rEff = rangeTotalAvailMins > 0 ? Math.min(150, Math.round((rangeTotalProdMins / rangeTotalAvailMins) * 10000) / 100) : 0;
+            $('kpiPlan').textContent = fmt(rangeTotalPlan);
+            $('kpiActual').textContent = fmt(rangeTotalActual);
+            $('kpiGap').textContent = fmt(rGap);
+            $('kpiAchievement').textContent = `${rAch}%`;
+            if (kpiEffEl) {
+              kpiEffEl.textContent = formatEff(rEff);
+              kpiEffEl.className = `text-3xl sm:text-4xl font-black tabular-nums mt-2 leading-none ${rEff < 70 ? 'text-amber-600' : 'text-emerald-700'}`;
+            }
+            $('activeLinesBadge').textContent = `${groupMap.size} Active Lines`;
+          }
+
           const sortedGroups = Array.from(groupMap.entries()).sort((a, b) =>
             String(a[0] || '').localeCompare(String(b[0] || ''), 'en', { numeric: true, sensitivity: 'base' })
           );
 
           grid.innerHTML = sortedGroups.map(([groupName, groupLines]) => {
-            const isDualGroup = groupLines.length > 1 || getLineBaseInfo(groupLines[0].name).type === 'dual';
+            const isDualGroup = !isRange && (groupLines.length > 1 || getLineBaseInfo(groupLines[0].name).type === 'dual');
             let actual = 0;
             let presentTarget = 0;
             let dailyTarget = 0;
@@ -1501,13 +2126,18 @@
             let totalAvailMins = 0;
             let maxWh = 0;
             let maxHr = 1;
+            const seenMpNames = new Set();
 
             groupLines.forEach(gl => {
-              const gm = calcLineMetrics(gl, activeHr);
+              const fullDayHrLimit = Math.max(Number(gl.wh) || 8, Number(gl.endHr) || 0);
+              const gm = calcLineMetrics(gl, isRange ? fullDayHrLimit : activeHr);
               actual += gm.actual;
-              presentTarget += gm.presentTarget;
+              presentTarget += isRange ? (Number(gl.target) || 0) : gm.presentTarget;
               dailyTarget += Number(gl.target) || 0;
-              totalMp += Number(gl.mp) || 0;
+              if (!isRange || !seenMpNames.has(gl.name)) {
+                seenMpNames.add(gl.name);
+                totalMp += Number(gl.mp) || 0;
+              }
               totalProdMins += gm.producedMins;
               totalAvailMins += gm.availableMins;
               maxWh = Math.max(maxWh, gm.wh);
@@ -1603,21 +2233,21 @@
                     ${fmt(actual)} <span class="text-sm font-bold text-slate-400">/ ${fmt(presentTarget)}</span>
                   </div>
                   <div class="text-right">
-                    <div class="text-[10px] font-bold uppercase text-slate-400 leading-none">Daily Target</div>
+                    <div class="text-[10px] font-bold uppercase text-slate-400 leading-none">${isRange ? 'Range Target' : 'Daily Target'}</div>
                     <div class="text-base font-black text-[#0c2d57] tabular-nums leading-tight">${fmt(dailyTarget)}</div>
                   </div>
                 </div>
                 <div>
                   <div class="flex items-center justify-between text-[11px] font-extrabold mb-1">
                     <span class="${isBehind ? 'text-rose-600' : 'text-emerald-700'} tabular-nums">${isBehind ? fmt(variance) : '+' + fmt(variance)} PCS</span>
-                    <span class="text-slate-500 tabular-nums">${pctOfPresent}% (HR ${maxHr})</span>
+                    <span class="text-slate-500 tabular-nums">${isRange ? `${pctOfPresent}% (${rangeKeys.length} Days)` : `${pctOfPresent}% (HR ${maxHr})`}</span>
                   </div>
                   <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
                     <div class="h-full rounded-full transition-all duration-300 ${isBehind ? 'bg-rose-500' : 'bg-emerald-500'}" style="width:${pctOfPresent}%"></div>
                   </div>
                   <div class="flex items-center justify-between text-[10px] font-bold text-slate-400 mt-1 tabular-nums">
                     <span>Target/Hr: ${fmt(perHour)} PCS</span>
-                    <span>${isDualGroup ? 'Klik untuk detail A/B' : `Target HR ${maxHr}: ${fmt(presentTarget)}`}</span>
+                    <span>${isRange ? `Range: ${esc(rangeTextShort)}` : (isDualGroup ? 'Klik untuk detail A/B' : `Target HR ${maxHr}: ${fmt(presentTarget)}`)}</span>
                   </div>
                 </div>
               </article>
@@ -1671,19 +2301,23 @@
 
         // Hourly Production (All Lines)
         const hourlyBarChartEl = $('hourlyBarChart');
-        const hasAnyOutputOrLines = lines.length > 0 && (lines.some(l => (Number(l.target) || 0) > 0) || lines.some(l => getLineFullDayActual(l) > 0));
+        const hourlySourceLines = isRange
+          ? rangeKeys.flatMap(dk => (recordsByDate[dk]?.lines || []))
+          : lines;
+        const hasAnyOutputOrLines = hourlySourceLines.length > 0 && (hourlySourceLines.some(l => (Number(l.target) || 0) > 0) || hourlySourceLines.some(l => getLineFullDayActual(l) > 0));
         if (!hasAnyOutputOrLines) {
           hourlyBarChartEl.innerHTML = `<div class="h-56 flex items-center justify-center text-xs font-bold text-slate-400 border-b-2 border-slate-200">Belum ada data produksi per jam. Grafik akan terisi otomatis setelah data diinput.</div>`;
         } else {
-          const maxSlots = Math.max(1, ...lines.map(l => Math.max(Math.ceil(Number(l.wh) || 8), Math.ceil(Number(l.endHr) || 0))));
+          const maxSlots = Math.max(1, ...hourlySourceLines.map(l => Math.max(Math.ceil(Number(l.wh) || 8), Math.ceil(Number(l.endHr) || 0))));
           const hrTotals = Array(maxSlots).fill(0);
           const hrTargets = Array(maxSlots).fill(0);
-          lines.forEach(l => {
+          hourlySourceLines.forEach(l => {
             const slots = normalizeHourlyArray(l.hourlyActuals, l.wh);
             const rawStartHr = Math.max(1, Number(l.startHr) || 1);
             const startIdx = Math.floor(rawStartHr) - 1;
             const startFrac = rawStartHr - Math.floor(rawStartHr);
-            const lineExactPerHr = calcLineMetrics(l, activeHr).exactPerHour;
+            const fullDayHrLimit = Math.max(Number(l.wh) || 8, Number(l.endHr) || 0);
+            const lineExactPerHr = calcLineMetrics(l, isRange ? fullDayHrLimit : activeHr).exactPerHour;
             for (let i = 0; i < slots.length; i++) {
               const targetHrIdx = startIdx + i;
               if (startFrac > 0) {
@@ -1692,19 +2326,19 @@
                 const wNext = startFrac;
                 if (targetHrIdx < maxSlots) {
                   hrTargets[targetHrIdx] += lineExactPerHr * wFirst;
-                  if ((targetHrIdx + 1) <= activeHr) {
+                  if (isRange || (targetHrIdx + 1) <= activeHr) {
                     hrTotals[targetHrIdx] += Math.round(slots[i] * wFirst);
                   }
                 }
                 if (targetHrIdx + 1 < maxSlots) {
                   hrTargets[targetHrIdx + 1] += lineExactPerHr * wNext;
-                  if ((targetHrIdx + 2) <= activeHr) {
+                  if (isRange || (targetHrIdx + 2) <= activeHr) {
                     hrTotals[targetHrIdx + 1] += Math.round(slots[i] * wNext);
                   }
                 }
               } else if (targetHrIdx < maxSlots) {
                 hrTargets[targetHrIdx] += lineExactPerHr;
-                if ((targetHrIdx + 1) <= activeHr) {
+                if (isRange || (targetHrIdx + 1) <= activeHr) {
                   hrTotals[targetHrIdx] += slots[i];
                 }
               }
@@ -1727,7 +2361,7 @@
                     const exactTargetThisHr = hrTargets[idx] || 0;
                     const displayTargetThisHr = Math.round(exactTargetThisHr);
                     const targetBarPct = Math.max(4, Math.round((exactTargetThisHr / maxHrVal) * 100));
-                    const isFuture = hr > activeHr;
+                    const isFuture = !isRange && hr > activeHr;
                     const isBehindHr = val < exactTargetThisHr;
                     const pctHr = exactTargetThisHr > 0 ? Math.round((val / exactTargetThisHr) * 100) : 0;
                     const hPct = isFuture ? 0 : Math.max(4, Math.round((val / maxHrVal) * 100));
@@ -1764,6 +2398,12 @@
         }
 
         // All Lines Performance Chart
+        $('allLinesPeriodToggle')?.classList.toggle('hidden', isRange);
+        const allLinesRangeBadge = $('allLinesRangeBadge');
+        if (allLinesRangeBadge) {
+          allLinesRangeBadge.classList.toggle('hidden', !isRange);
+          if (isRange) allLinesRangeBadge.textContent = rangeTextShort;
+        }
         document.querySelectorAll('.dash-period-btn').forEach(btn => {
           const active = btn.dataset.dashPeriod === chartPeriod;
           btn.className = active
@@ -1817,13 +2457,22 @@
         }
 
         // Efficiency Dashboard
+        $('effPeriodToggle')?.classList.toggle('hidden', isRange);
+        const effRangeBadge = $('effRangeBadge');
+        if (effRangeBadge) {
+          effRangeBadge.classList.toggle('hidden', !isRange);
+          if (isRange) effRangeBadge.textContent = rangeTextShort;
+        }
         document.querySelectorAll('.eff-period-btn').forEach(btn => {
           const active = btn.dataset.effPeriod === effPeriod;
           btn.className = active
             ? 'eff-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-[#0c2d57] text-white shadow-sm transition'
             : 'eff-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider text-slate-600 hover:bg-white transition';
         });
-        const effPeriodLabel = effPeriod === 'weekly' ? 'Weekly (7 Days)' : effPeriod === 'monthly' ? 'Monthly' : 'Daily';
+
+        const effPeriodLabel = isRange
+          ? `Range (${formatDateReadable(activeDate)} - ${formatDateReadable(activeEndDate)})`
+          : (effPeriod === 'weekly' ? 'Weekly (7 Days)' : effPeriod === 'monthly' ? 'Monthly' : 'Daily');
         if ($('effDashSubtitle')) {
           $('effDashSubtitle').textContent = `${effPeriodLabel} · Weighted Average (Total Produced Mins ÷ Total Available Mins) · Standard 70%`;
         }
@@ -2272,8 +2921,20 @@
         currentPerfModalLine = lineName;
         const modal = $('perfModal');
         if (!modal) return;
+        const kpisEl = $('perfModalKpis');
+        const chartEl = $('perfModalChart');
+        if (!kpisEl || !chartEl) return;
         const rec = getActiveRecord();
         const activeHr = getActiveHour();
+        const isRangeModal = dateFilterMode === 'range' && Boolean(activeEndDate && activeEndDate > activeDate);
+        const rangeTextModal = `${formatDateReadable(activeDate)} - ${formatDateReadable(activeEndDate)}`;
+
+        $('pmPeriodToggle')?.classList.toggle('hidden', isRangeModal);
+        const pmRangeBadge = $('pmRangeBadge');
+        if (pmRangeBadge) {
+          pmRangeBadge.classList.toggle('hidden', !isRangeModal);
+          if (isRangeModal) pmRangeBadge.textContent = rangeTextModal;
+        }
 
         document.querySelectorAll('.pm-period-btn').forEach(btn => {
           const active = btn.dataset.pmPeriod === chartPeriod;
@@ -2282,18 +2943,9 @@
             : 'pm-period-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase text-slate-600 hover:bg-white transition';
         });
 
-        const periodLabel = chartPeriod === 'weekly' ? 'Weekly (7 Days)' : chartPeriod === 'monthly' ? 'Monthly' : 'Daily';
-        const pillsEl = $('perfModalPills');
-        pillsEl.innerHTML = [
-          `<button type="button" data-pm-line="" class="pm-pill px-3 py-1 rounded-full text-xs font-extrabold whitespace-nowrap shrink-0 transition ${!lineName ? 'bg-[#0c2d57] text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-sky-50'}">All Lines</button>`,
-          ...rec.lines.map(l => `<button type="button" data-pm-line="${esc(l.name)}" class="pm-pill px-3 py-1 rounded-full text-xs font-extrabold whitespace-nowrap shrink-0 transition ${lineName === l.name ? 'bg-[#0c2d57] text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-sky-50'}">${esc(l.name)}</button>`)
-        ].join('');
-        pillsEl.querySelectorAll('.pm-pill').forEach(b => {
-          b.addEventListener('click', () => openPerfModal(b.dataset.pmLine || null));
-        });
-
-        const kpisEl = $('perfModalKpis');
-        const chartEl = $('perfModalChart');
+        const periodLabel = isRangeModal
+          ? rangeTextModal
+          : (chartPeriod === 'weekly' ? 'Weekly (7 Days)' : chartPeriod === 'monthly' ? 'Monthly' : 'Daily');
 
         if (!lineName) {
           const data = aggregateLinesForPeriod(chartPeriod);
@@ -2496,6 +3148,7 @@
 
       $('btnBannerBackToday')?.addEventListener('click', () => {
         activeDate = getTodayKey();
+        activeEndDate = getTodayKey();
         pastDateEditUnlockedFor = null;
         isEditingLineInfo = false;
         selectedInputHour = null;
@@ -2503,30 +3156,78 @@
         showToast(`Kembali ke data hari ini (${formatDateReadable(activeDate)})`);
       });
 
-      // Dashboard Date Picker
+      // Dashboard Date Picker (Range)
+      $('btnDateModeSingle')?.addEventListener('click', () => {
+        dateFilterMode = 'single';
+        activeEndDate = activeDate;
+        pastDateEditUnlockedFor = null;
+        isEditingLineInfo = false;
+        selectedInputHour = null;
+        renderAll();
+        showToast(`Single Day Mode: ${formatDateReadable(activeDate)}`);
+      });
+      $('btnDateModeRange')?.addEventListener('click', () => {
+        dateFilterMode = 'range';
+        if (!activeEndDate || activeEndDate < activeDate) {
+          activeEndDate = activeDate;
+        }
+        renderAll();
+        showToast('Range Mode active. Select start and end dates.');
+      });
+      $('btnPrevDay')?.addEventListener('click', () => {
+        activeDate = shiftDateKey(activeDate, -1);
+        activeEndDate = activeDate;
+        dateFilterMode = 'single';
+        pastDateEditUnlockedFor = null;
+        isEditingLineInfo = false;
+        selectedInputHour = null;
+        renderAll();
+        showToast(`Showing data for ${formatDateReadable(activeDate)}`);
+      });
+      $('btnNextDay')?.addEventListener('click', () => {
+        activeDate = shiftDateKey(activeDate, 1);
+        activeEndDate = activeDate;
+        dateFilterMode = 'single';
+        pastDateEditUnlockedFor = null;
+        isEditingLineInfo = false;
+        selectedInputHour = null;
+        renderAll();
+        showToast(`Showing data for ${formatDateReadable(activeDate)}`);
+      });
       $('dashDatePicker')?.addEventListener('change', (e) => {
         const picked = e.target.value;
         if (!picked) return;
         activeDate = picked;
+        if (dateFilterMode === 'single' || !activeEndDate || activeEndDate < activeDate) {
+          activeEndDate = activeDate;
+        }
         pastDateEditUnlockedFor = null;
         isEditingLineInfo = false;
         selectedInputHour = null;
         renderAll();
-        const hasLines = recordsByDate[activeDate] && recordsByDate[activeDate].lines && recordsByDate[activeDate].lines.length > 0;
-        showToast(hasLines
-          ? `Menampilkan data tanggal ${formatDateReadable(activeDate)}`
-          : `Belum ada data tersimpan pada tanggal ${formatDateReadable(activeDate)}`
+        showToast(dateFilterMode === 'range' && activeEndDate > activeDate
+          ? `Showing range ${formatDateReadable(activeDate)} - ${formatDateReadable(activeEndDate)}`
+          : `Showing data for ${formatDateReadable(activeDate)}`
         );
       });
-      $('btnDashToday')?.addEventListener('click', () => {
-        const todayKey = getTodayKey();
-        if (activeDate === todayKey) return;
-        activeDate = todayKey;
+      $('dashEndDatePicker')?.addEventListener('change', (e) => {
+        const pickedEnd = e.target.value;
+        if (!pickedEnd) return;
+        dateFilterMode = 'range';
+        if (pickedEnd < activeDate) {
+          activeEndDate = activeDate;
+          activeDate = pickedEnd;
+        } else {
+          activeEndDate = pickedEnd;
+        }
         pastDateEditUnlockedFor = null;
         isEditingLineInfo = false;
         selectedInputHour = null;
         renderAll();
-        showToast(`Kembali ke data hari ini (${formatDateReadable(activeDate)})`);
+        showToast(activeEndDate > activeDate
+          ? `Showing range ${formatDateReadable(activeDate)} - ${formatDateReadable(activeEndDate)}`
+          : `Showing data for ${formatDateReadable(activeDate)}`
+        );
       });
 
       // Cloud Sync Config Modal
@@ -2711,7 +3412,7 @@
         const nowHr = Math.max(1, getActiveHour());
         const bStartHr = nowHr > 1 ? nowHr : (line.startHr || 1);
         const bEndHr = Math.max(bStartHr, Number(line.endHr) || Number(line.wh) || 8);
-        const bWh = Math.max(0.5, Math.min(12, Math.round((bEndHr - bStartHr + 1) * 10) / 10));
+        const bWh = calcWorkHoursFromRange(bStartHr, bEndHr) ?? Math.max(0.5, Math.min(12, Math.round((bEndHr - bStartHr + 1) * 10) / 10));
         const lineB = {
           name: lineBName,
           buyer: line.buyer,
@@ -2806,11 +3507,8 @@
       ['editStartHr', 'editEndHr'].forEach(id => {
         $(id)?.addEventListener('input', () => {
           if (!isEditingLineInfo) return;
-          const sHr = parseDecimal($('editStartHr')?.value, NaN);
-          const eHr = parseDecimal($('editEndHr')?.value, NaN);
-          if (Number.isFinite(sHr) && Number.isFinite(eHr) && eHr >= sHr) {
-            const rawDur = (sHr % 1 === 0 && eHr % 1 === 0) ? (eHr - sHr + 1) : (eHr - sHr);
-            const dur = Math.max(0.5, Math.min(12, Math.round(rawDur * 10) / 10));
+          const dur = calcWorkHoursFromRange($('editStartHr')?.value, $('editEndHr')?.value);
+          if (dur !== null) {
             if ($('editWh')) $('editWh').value = dur;
             const auto = calcAutoDailyTarget($('editMp')?.value, dur, $('editSmv')?.value);
             if (auto !== null && $('editTarget')) $('editTarget').value = auto;
