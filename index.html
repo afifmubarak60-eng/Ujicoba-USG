@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PT UNGARAN SARI GARMENTS KARANGJATI — Production Control Center (Release v1.0)</title>
-  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
-  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="USG PCC" />
   <meta name="theme-color" content="#0f172a">
@@ -606,7 +606,7 @@
       <div class="flex items-start justify-between gap-2">
         <div>
           <h3 class="text-lg font-black text-[#0c2d57]">Cloud Sync Configuration</h3>
-          <p class="text-[11px] font-semibold text-slate-500">Firestore project: <strong>ujicoba-usg</strong> (usg_sewing_control/release_v1)</p>
+          <p class="text-[11px] font-semibold text-slate-500">Firestore project: <strong>ujicoba-usg</strong> (usg_sewing_control/release_v2)</p>
         </div>
         <button id="btnCloseSyncModal" type="button" class="px-3 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-extrabold">Close</button>
       </div>
@@ -629,8 +629,7 @@
   </div>
 
   <script type="module">
-    import { initializeApp, getApps, getApp } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js';
-    import { getFirestore, doc, getDoc, setDoc, onSnapshot } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js';
+    let initializeApp, getApps, getApp, getFirestore, doc, onSnapshot, runTransaction;
 
     (function () {
       'use strict';
@@ -647,11 +646,13 @@
         appId: '1:292289161960:web:a575016be82fe5a560b75d'
       };
       const FIRESTORE_COLLECTION = 'usg_sewing_control';
-      const FIRESTORE_DOC_ID = 'release_v1';
+      const FIRESTORE_DOC_ID = 'release_v2';
 
       const INITIAL_ACCOUNTS = [
         { username: 'admin.IE', pin: '1212', name: 'Admin IE', role: 'admin', assignedLine: null }
       ];
+
+      const fullWh = (l) => Math.min(12, Math.max(0.5, Number(l.fullWh || (l.startHr > 1 ? l.endHr : l.wh)) || 8));
 
       function getEmptyDayRecord(templateLines = []) {
         return {
@@ -664,11 +665,11 @@
             spv: l.spv || '',
             mp: Math.max(1, Number(l.mp) || 1),
             smv: Math.max(0.1, Number(l.smv) || 1),
-            target: Math.max(0, Number(l.target) || 0),
-            wh: Math.min(12, Math.max(0.5, Number(l.wh) || 8)),
-            startHr: Number(l.startHr) || 1,
-            endHr: Number(l.endHr) || (Number(l.wh) || 8),
-            hourlyActuals: normalizeHourlyArray([], l.wh)
+            target: (l.fullWh || l.startHr > 1) ? calcAutoDailyTarget(l.mp, fullWh(l), l.smv) : Math.max(0, Number(l.target) || 0),
+            wh: fullWh(l),
+            startHr: 1,
+            endHr: fullWh(l),
+            hourlyActuals: normalizeHourlyArray([], fullWh(l))
           })),
           logs: []
         };
@@ -681,7 +682,7 @@
       const esc = (s) => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
       const csvSafe = (val) => {
         const s = String(val ?? '');
-        return /^[=+\-@\t\r]/.test(s) ? `'${s}` : s;
+        return !/^-?\d+(\.\d+)?$/.test(s) && /^[=+\-@\t\r]/.test(s) ? `'${s}` : s;
       };
 
       function parseDecimal(val, fallback) {
@@ -754,6 +755,30 @@
         return { type: 'normal', base: str, part: '' };
       }
 
+      // ==MERGE==
+      const clone = (o) => o === undefined ? undefined : JSON.parse(JSON.stringify(o));
+      const stable = (v) => JSON.stringify(v, (k, x) => x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.keys(x).sort().map(n => [n, x[n]])) : x);
+      const same = (a, b) => stable(a) === stable(b);
+      function merge3(b, l, r, key) {
+        if (same(l, b)) return r;
+        if (same(r, b)) return l;
+        if (Array.isArray(l) && Array.isArray(r)) {
+          const base = Array.isArray(b) ? b : [];
+          if (key === 'hourlyActuals') return l.map((v, i) => Math.max(0, (r[i] || 0) + v - (base[i] || 0)));
+          if (key === 'logs') return [...new Map([...l, ...r].map(x => [stable(x), x])).values()].sort((x, y) => String(y.time).localeCompare(String(x.time))).slice(0, 100);
+          const id = (x) => x.username || x.name;
+          const find = (a, k) => a.find(x => id(x) === k);
+          return [...new Set([...r, ...l].map(id))].map(k => merge3(find(base, k), find(l, k), find(r, k))).filter(Boolean);
+        }
+        if (l && r && typeof l === 'object' && typeof r === 'object') {
+          const out = {};
+          new Set([...Object.keys(r), ...Object.keys(l)]).forEach(k => { const v = merge3(b?.[k], l[k], r[k], k); if (v !== undefined) out[k] = v; });
+          return out;
+        }
+        return l;
+      }
+      // ==END==
+
       // ==================== STATE ====================
       let recordsByDate = {};
       let accounts = JSON.parse(JSON.stringify(INITIAL_ACCOUNTS));
@@ -769,6 +794,7 @@
       let exportPeriod = 'daily';
       let currentPerfModalLine = null;
       let selectedInputHour = null;
+      let shownHour = 1;
       let pastDateEditUnlockedFor = null;
       let saveTimer = null;
       let toastTimer = null;
@@ -778,8 +804,10 @@
       let firestoreDb = null;
       let firestoreDocRef = null;
       let firestoreUnsub = null;
-      let suppressRemoteWrite = false;
-      let lastRemoteHash = '';
+      let syncBase = null;
+      let syncBusy = false;
+      let syncAgain = false;
+      let draft = null;
 
       function getHourTimeRange(hrNum) {
         const startH = 6 + Number(hrNum);
@@ -801,7 +829,12 @@
           const prevKeys = Object.keys(recordsByDate).filter(k => k < activeDate).sort();
           const latestPrev = prevKeys.length ? recordsByDate[prevKeys[prevKeys.length - 1]] : null;
           const templateLines = latestPrev && Array.isArray(latestPrev.lines) ? latestPrev.lines : [];
-          recordsByDate[activeDate] = getEmptyDayRecord(templateLines);
+          const rec = getEmptyDayRecord(templateLines);
+          if (activeDate !== getTodayKey()) {
+            if (!draft || draft.date !== activeDate) draft = { date: activeDate, rec, orig: clone(rec) };
+            return draft.rec;
+          }
+          recordsByDate[activeDate] = rec;
         }
         return recordsByDate[activeDate];
       }
@@ -848,45 +881,94 @@
 
       function saveLocalRelease() {
         try {
-          localStorage.setItem(RELEASE_STORAGE_KEY, JSON.stringify({
-            recordsByDate,
-            accounts,
-            savedAt: Date.now()
-          }));
-        } catch (_) {}
-      }
-
-      async function pushCloudRelease(payloadHash) {
-        if (!syncPref.enabled || !firestoreDb || !firestoreDocRef) return;
-        if (payloadHash === lastRemoteHash) return;
-        try {
-          await setDoc(firestoreDocRef, {
-            recordsByDate,
-            accounts,
-            appSettings: {
-              updatedAt: new Date().toISOString()
-            }
-          }, { merge: false });
-          lastRemoteHash = payloadHash;
-          setSyncStatus('live', 'Firestore Connected');
+          let sb = null;
+          if (syncBase) {
+            const diff = {};
+            new Set([...Object.keys(syncBase.recordsByDate), ...Object.keys(recordsByDate)]).forEach(d => {
+              if (!same(syncBase.recordsByDate[d], recordsByDate[d])) diff[d] = syncBase.recordsByDate[d] ?? null;
+            });
+            sb = { accounts: syncBase.accounts, revs: syncBase.revs, diff };
+          }
+          localStorage.setItem(RELEASE_STORAGE_KEY, JSON.stringify({ recordsByDate, accounts, syncBase: sb, savedAt: Date.now() }));
         } catch (_) {
-          setSyncStatus('error', 'Offline (Local)');
+          showToast('Memori browser penuh. Cadangan di perangkat ini gagal disimpan.');
         }
       }
 
+      // ==SYNC==
+      const dayRef = (d) => doc(firestoreDb, FIRESTORE_COLLECTION, `release_v2_day_${d}`);
+
+      async function syncCloud() {
+        if (!syncPref.enabled || !firestoreDocRef) return;
+        if (syncBusy) { syncAgain = true; return; }
+        syncBusy = true;
+        try {
+          const sent = clone({ recordsByDate, accounts });
+          const base = syncBase || { recordsByDate: {}, accounts: [] };
+          const res = await runTransaction(firestoreDb, async (tx) => {
+            const snap = await tx.get(firestoreDocRef);
+            let index = snap.exists() ? snap.data() : null;
+            let old = null;
+            if (!index) {
+              // Migrasi sekali: baca data lama (release_v1 dibiarkan utuh sebagai cadangan)
+              const v1 = await tx.get(doc(firestoreDb, FIRESTORE_COLLECTION, 'release_v1'));
+              old = v1.exists() ? v1.data() : sent;
+              index = { accounts: old.accounts || sent.accounts, revs: {} };
+            }
+            const revs = { ...index.revs };
+            const known = base.revs || {};
+            const dates = [...new Set([...Object.keys(sent.recordsByDate), ...Object.keys(revs), ...Object.keys(old?.recordsByDate || {})])]
+              .filter(d => old || revs[d] !== known[d] || !same(sent.recordsByDate[d], base.recordsByDate[d]));
+            const remotes = await Promise.all(dates.map(async d => {
+              if (old) return old.recordsByDate?.[d];
+              const x = await tx.get(dayRef(d));
+              return x.exists() ? x.data().rec : undefined;
+            }));
+            const days = {};
+            dates.forEach((d, i) => {
+              const l = sent.recordsByDate[d], r = remotes[i], b = base.recordsByDate[d];
+              // Hari yang baru dibuat otomatis (belum ada input) tidak boleh menimpa data cloud
+              const out = !r ? l : (!l || (!b && !l.logs?.length)) ? r : merge3(b, l, r);
+              if (!out) return;
+              days[d] = out;
+              if (old || !r || !same(out, r)) {
+                revs[d] = (revs[d] || 0) + 1;
+                tx.set(dayRef(d), { rec: out });
+              }
+            });
+            const accs = old ? index.accounts : merge3(base.accounts, sent.accounts, index.accounts);
+            if (old || !same(accs, index.accounts) || !same(revs, index.revs)) tx.set(firestoreDocRef, { accounts: accs, revs, updatedAt: new Date().toISOString() });
+            return { days, accounts: accs, revs };
+          });
+          const next = { recordsByDate: { ...base.recordsByDate, ...res.days }, accounts: res.accounts, revs: res.revs };
+          const before = stable({ recordsByDate, accounts });
+          Object.entries(res.days).forEach(([d, v]) => {
+            const cur = recordsByDate[d];
+            recordsByDate[d] = clone(cur && sent.recordsByDate[d] ? merge3(sent.recordsByDate[d], cur, v) : v);
+          });
+          accounts = clone(merge3(sent.accounts, accounts, res.accounts));
+          syncBase = next;
+          if (!accounts.some(a => a.username.toLowerCase() === 'admin.ie')) accounts.unshift({ ...INITIAL_ACCOUNTS[0] });
+          if (currentUser) currentUser = accounts.find(a => a.username === currentUser.username) || null;
+          saveLocalRelease();
+          if (before !== stable({ recordsByDate, accounts })) { draft = null; renderAll(); }
+          setSyncStatus('live', 'Firestore Connected');
+        } catch (err) {
+          console.error('Sync error:', err);
+          setSyncStatus('error', 'Belum Tersinkron');
+        } finally {
+          syncBusy = false;
+          if (syncAgain) { syncAgain = false; syncCloud(); }
+        }
+      }
+      // ==END SYNC==
+
       function persistState() {
-        if (suppressRemoteWrite) return;
+        if (draft && recordsByDate[draft.date] === undefined && !same(draft.rec, draft.orig)) recordsByDate[draft.date] = draft.rec;
+        saveLocalRelease();
         setSyncStatus('saving', syncPref.enabled ? 'Syncing...' : 'Saving Local...');
         clearTimeout(saveTimer);
-        saveTimer = setTimeout(async () => {
-          saveLocalRelease();
-          const payloadHash = computeStateHash({ recordsByDate, accounts });
-          if (syncPref.enabled && firestoreDb && firestoreDocRef) {
-            await pushCloudRelease(payloadHash);
-          } else {
-            setSyncStatus('local', 'Offline (Local)');
-          }
-        }, 220);
+        saveTimer = setTimeout(() => syncPref.enabled ? syncCloud() : setSyncStatus('local', 'Offline (Local)'), 220);
       }
 
       function loadLocalRelease() {
@@ -941,6 +1023,9 @@
             accounts.unshift({ ...INITIAL_ACCOUNTS[0] });
           }
 
+          const sb = parsed.syncBase;
+          syncBase = sb?.recordsByDate ? sb : clone({ recordsByDate, accounts: sb?.accounts || accounts, revs: sb?.revs });
+          Object.entries(sb?.diff || {}).forEach(([d, v]) => { if (v) syncBase.recordsByDate[d] = v; else delete syncBase.recordsByDate[d]; });
           setSyncStatus('local', 'Local Ready');
         } catch (_) {
           recordsByDate = {};
@@ -984,78 +1069,19 @@
 
         try {
           setSyncStatus('saving', 'Syncing...');
+          ({ initializeApp, getApps, getApp } = await import('https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js'));
+          ({ getFirestore, doc, onSnapshot, runTransaction } = await import('https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js'));
           const appName = `usg_release_${cfgObj.projectId}`;
           const existingApp = getApps().find(a => a.name === appName);
           const app = existingApp ? getApp(appName) : initializeApp(cfgObj, appName);
           firestoreDb = getFirestore(app);
           firestoreDocRef = doc(firestoreDb, FIRESTORE_COLLECTION, FIRESTORE_DOC_ID);
 
-          const snap = await getDoc(firestoreDocRef);
-          if (!snap.exists()) {
-            await setDoc(firestoreDocRef, {
-              recordsByDate,
-              accounts,
-              appSettings: {
-                updatedAt: new Date().toISOString()
-              }
-            });
-          } else {
-            // Muat data awal dari Firestore ke state lokal segera saat pertama kali terhubung
-            const initialData = snap.data();
-            const initialHash = computeStateHash(initialData);
-            if (initialHash) {
-              suppressRemoteWrite = true;
-              lastRemoteHash = initialHash;
-              recordsByDate = (initialData.recordsByDate && typeof initialData.recordsByDate === 'object') ? initialData.recordsByDate : {};
-              accounts = (Array.isArray(initialData.accounts) && initialData.accounts.length) ? initialData.accounts : JSON.parse(JSON.stringify(INITIAL_ACCOUNTS));
-              if (!accounts.some(a => a && a.username && a.username.toLowerCase() === 'admin.ie')) {
-                accounts.unshift({ ...INITIAL_ACCOUNTS[0] });
-              }
-              saveLocalRelease();
-              renderAll();
-              suppressRemoteWrite = false;
-            }
-          }
-
-          firestoreUnsub = onSnapshot(
-            firestoreDocRef,
-            (docSnap) => {
-              if (!docSnap.exists()) return;
-              const data = docSnap.data();
-              const incomingHash = computeStateHash(data);
-              if (!incomingHash || incomingHash === lastRemoteHash) return;
-
-              suppressRemoteWrite = true;
-              lastRemoteHash = incomingHash;
-              recordsByDate = (data.recordsByDate && typeof data.recordsByDate === 'object') ? data.recordsByDate : {};
-              accounts = (Array.isArray(data.accounts) && data.accounts.length) ? data.accounts : JSON.parse(JSON.stringify(INITIAL_ACCOUNTS));
-              if (!accounts.some(a => a && a.username && a.username.toLowerCase() === 'admin.ie')) {
-                accounts.unshift({ ...INITIAL_ACCOUNTS[0] });
-              }
-              if (currentUser) {
-                const refreshed = accounts.find(a => a.username.toLowerCase() === currentUser.username.toLowerCase());
-                if (refreshed) {
-                  currentUser = refreshed;
-                  if (refreshed.role === 'operator' && refreshed.assignedLine) {
-                    const curInfo = getLineBaseInfo(activeLineName);
-                    const assignedInfo = getLineBaseInfo(refreshed.assignedLine);
-                    if (curInfo.base !== assignedInfo.base) {
-                      activeLineName = refreshed.assignedLine;
-                    }
-                  }
-                }
-              }
-              saveLocalRelease();
-              renderAll();
-              suppressRemoteWrite = false;
-            },
-            (err) => {
-              console.error('Firestore snapshot error:', err);
-              setSyncStatus('error', 'Offline (Local)');
-            }
-          );
-
-          setSyncStatus('live', 'Firestore Connected');
+          firestoreUnsub = onSnapshot(firestoreDocRef, () => syncCloud(), (err) => {
+            console.error('Firestore snapshot error:', err);
+            setSyncStatus('error', 'Offline (Local)');
+          });
+          await syncCloud();
         } catch (err) {
           console.error('Firestore init error:', err);
           setSyncStatus('error', 'Offline (Local)');
@@ -1094,7 +1120,7 @@
         const fullSlots = Math.floor(hr);
         const frac = hr - fullSlots;
         let actual = 0;
-        if (startHr > 1) {
+        if (startHr > 1 || hr >= wh) {
           // Untuk sub-line hasil pecah line (startHr > 1), jumlahkan seluruh output yang sudah diinput
           actual = slots.reduce((s, v) => s + (Number(v) || 0), 0);
         } else {
@@ -1108,7 +1134,8 @@
         // Perbaikan IE: Jika sub-line mulai di tengah hari dan belum berjalan (elapsedHr = 0),
         // availableMins = 0 (kecuali jika sudah ada output yang diinput lebih awal).
         const effHrForAvail = startHr > 1 ? (hr > 0 ? hr : (actual > 0 ? 1 : 0)) : Math.max(0.5, hr);
-        const availableMins = mp * effHrForAvail * 60;
+        const extraMins = line.mpBefore ? Math.max(0, line.mpBefore - mp) * Math.min(effHrForAvail, line.splitAt || 0) * 60 : 0;
+        const availableMins = mp * effHrForAvail * 60 + extraMins;
         const eff = availableMins > 0 ? Math.min(150, Math.round((producedMins / availableMins) * 10000) / 100) : 0;
         const variance = actual - presentTarget;
         return { wh, hr, exactPerHour, perHour, presentTarget, actual, producedMins, availableMins, eff, variance, slots };
@@ -1242,8 +1269,17 @@
         }, 2400);
       }
 
+      let clockDay = getTodayKey();
+      let clockHour = new Date().getHours();
       function updateClock() {
         const now = new Date();
+        const day = getTodayKey();
+        if (day !== clockDay || now.getHours() !== clockHour) {
+          if (activeDate === clockDay) { activeDate = activeEndDate = day; selectedInputHour = null; isEditingLineInfo = false; }
+          clockDay = day;
+          clockHour = now.getHours();
+          renderAll();
+        }
         if ($('liveClock')) $('liveClock').textContent = now.toTimeString().slice(0, 8);
         if ($('liveDate')) {
           $('liveDate').textContent = now.toLocaleDateString('en-US', {
@@ -1439,6 +1475,7 @@
             const col = idx % cols;
             if (col === 0 && idx > 0) {
               curY += cardH + cardGapY;
+              if (curY + cardH > H - 10) { doc.addPage(); drawPageBg(); drawHeader('LINE PERFORMANCE'); curY = M + 25; }
             }
             const cx = M + col * (cardW + cardGapX);
             const variance = d.actual - d.target;
@@ -1517,8 +1554,9 @@
           });
 
           // Attention Panels di bawah Grid Kartu
-          const afterCardsY = curY + cardH + 5;
-          if (afterCardsY < H - 30) {
+          let afterCardsY = curY + cardH + 5;
+          if (afterCardsY > H - 58) { doc.addPage(); drawPageBg(); drawHeader('ATTENTION'); afterCardsY = M + 25; }
+          {
             const behindLines = aggData.filter(d => d.actual < d.target);
             const lowEffLines = aggData.filter(d => d.eff < 70);
             const panelW = (contentW - 4) / 2;
@@ -1638,8 +1676,6 @@
               'eff'
             );
           }
-
-          drawFooter(1, 2);
 
           // ==================== HALAMAN 2: GRAFIK VEKTOR (HOURLY + ALL LINES + EFFICIENCY) ====================
           doc.addPage();
@@ -1827,7 +1863,8 @@
             'efficiency'
           );
 
-          drawFooter(2, 2);
+          const pages = doc.getNumberOfPages();
+          for (let p = 1; p <= pages; p++) { doc.setPage(p); drawFooter(p, pages); }
 
           doc.save(`USG_Karangjati_Dashboard_${meta.fileRangeTag}.pdf`);
           showToast(`Dashboard PDF (${periodLabel}) downloaded.`);
@@ -1920,10 +1957,7 @@
               </table>
               <br/>
               <div style="font-weight:bold; color:#0c2d57; margin-bottom:6px;">TARGET VS ACTUAL CHART (${periodLabel.toUpperCase()} — ${meta.dataPeriodText})</div>
-              <svg width="${svgW}" height="${chartH}" xmlns="http://www.w3.org/2000/svg">
-                <line x1="40" y1="${chartH - 25}" x2="${svgW - 10}" y2="${chartH - 25}" stroke="#64748b" stroke-width="1.5"/>
-                ${svgBars}
-              </svg>
+              <table>${aggData.map(d => `<tr><td>${esc(csvSafe(d.name))}</td><td style="color:#94a3b8">${'█'.repeat(Math.round(d.target / maxVal * 40))} ${d.target}</td></tr><tr><td></td><td style="color:${d.actual < d.target ? '#e11d48' : '#10b981'}">${'█'.repeat(Math.round(d.actual / maxVal * 40))} ${d.actual}</td></tr>`).join('')}</table>
             </body></html>`;
 
           const blob = new Blob(['\uFEFF' + html], { type: 'application/vnd.ms-excel;charset=utf-8;' });
@@ -2606,7 +2640,9 @@
               renderOperatorHub();
             });
           });
-        } else if (currentUser.assignedLine) {
+        } else if (!currentUser.assignedLine) {
+          activeLineName = '';
+        } else {
           const curInfo = getLineBaseInfo(activeLineName);
           const assignedInfo = getLineBaseInfo(currentUser.assignedLine);
           const activeExists = rec.lines.some(l => l.name === activeLineName);
@@ -2615,7 +2651,8 @@
           }
         }
 
-        const line = rec.lines.find(l => l.name === activeLineName) || rec.lines[0];
+        const line = rec.lines.find(l => l.name === activeLineName) || (isAdmin ? rec.lines[0] : null);
+        if (!line) activeLineName = '';
         const btnDual = $('btnActivateDualStyle');
         const subSwitchBar = $('lineSubSwitchBar');
         const hourPillsEl = $('opHourPills');
@@ -2715,13 +2752,14 @@
         const startHrOffset = Math.max(1, Number(line.startHr) || 1);
         const activeHrNow = Math.min(maxHourSlot, Math.max(1, Math.floor(getActiveHour() - startHrOffset + 1)));
         if (!selectedInputHour || selectedInputHour < 1 || selectedInputHour > maxHourSlot) {
-          selectedInputHour = activeHrNow;
+          selectedInputHour = null;
         }
+        shownHour = selectedInputHour || activeHrNow;
         const slotsArr = normalizeHourlyArray(line.hourlyActuals, line.wh);
-        const selDisplayHr = Number((startHrOffset + selectedInputHour - 1).toFixed(1));
+        const selDisplayHr = Number((startHrOffset + shownHour - 1).toFixed(1));
         const selRangeEl = $('opSelectedHourRange');
         if (selRangeEl) {
-          const isCurrentHr = selectedInputHour === activeHrNow;
+          const isCurrentHr = shownHour === activeHrNow;
           selRangeEl.textContent = `HR ${selDisplayHr} · ${getHourTimeRange(selDisplayHr)}${isCurrentHr ? ' (Jam Saat Ini)' : ' (Koreksi)'}`;
         }
         if (hourPillsEl) {
@@ -2729,7 +2767,7 @@
             const hr = idx + 1;
             const displayHr = Number((startHrOffset + idx).toFixed(1));
             const val = slotsArr[idx] || 0;
-            const isSel = hr === selectedInputHour;
+            const isSel = hr === shownHour;
             const isNow = hr === activeHrNow;
             return `
               <button type="button" data-input-hr="${hr}" class="px-2.5 py-1.5 rounded-xl border text-left shrink-0 transition ${
@@ -2748,7 +2786,8 @@
           }).join('');
           hourPillsEl.querySelectorAll('[data-input-hr]').forEach(btn => {
             btn.addEventListener('click', () => {
-              selectedInputHour = Number(btn.dataset.inputHr);
+              const n = Number(btn.dataset.inputHr);
+              selectedInputHour = n === activeHrNow ? null : n;
               renderOperatorHub();
             });
           });
@@ -2776,7 +2815,7 @@
         editFields.forEach(([id, val]) => {
           const el = $(id);
           if (!el) return;
-          el.value = val ?? '';
+          if (!isEditingLineInfo || el.disabled) el.value = val ?? '';
           el.disabled = !isEditingLineInfo;
           el.readOnly = !isEditingLineInfo;
           el.classList.toggle('bg-slate-100', !isEditingLineInfo);
@@ -2825,7 +2864,7 @@
               <div class="min-w-0">
                 <div class="font-extrabold text-slate-800">${esc(a.name)} <span class="text-slate-400">(${esc(a.username)})</span></div>
                 <div class="text-[10px] font-bold text-slate-500 uppercase">
-                  ${isLineLeader ? 'Line Leader' : 'Admin IE'} &middot; PIN: <span class="font-mono text-slate-700">${esc(a.pin)}</span>
+                  ${isLineLeader ? 'Line Leader' : 'Admin IE'} &middot; PIN: <span class="font-mono text-slate-700">••••</span>
                 </div>
               </div>
               <div class="flex items-center gap-1.5">
@@ -3000,6 +3039,23 @@
             });
           }
         } else {
+          if (isRangeModal || chartPeriod !== 'daily') {
+            const rows = getPeriodDateKeys(chartPeriod).map(dk => {
+              const ls = (recordsByDate[dk]?.lines || []).filter(l => l.name === lineName || getLineBaseInfo(l.name).base === lineName);
+              const ms = ls.map(l => calcLineMetrics(l, dk === getTodayKey() ? activeHr : Math.max(l.wh, l.endHr || 0)));
+              const avail = ms.reduce((t, m) => t + m.availableMins, 0);
+              return ls.length ? `<tr class="border-t border-slate-200"><td class="py-1">${formatDateReadable(dk)}</td><td>${fmt(ls.reduce((t, l) => t + Number(l.target), 0))}</td><td>${fmt(ms.reduce((t, m) => t + m.actual, 0))}</td><td>${formatEff(avail ? Math.min(150, ms.reduce((t, m) => t + m.producedMins, 0) / avail * 100) : 0)}</td></tr>` : '';
+            }).join('');
+            $('perfModalSub').textContent = periodLabel;
+            $('perfModalTitle').textContent = lineName;
+            $('perfChartCaption').textContent = 'Rincian per tanggal';
+            kpisEl.innerHTML = '';
+            chartEl.innerHTML = `<table class="w-full text-xs font-bold text-center tabular-nums"><tr><th>Tanggal</th><th>Target</th><th>Actual</th><th>EFF</th></tr>${rows}</table>`;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            return;
+          }
+
           // Cek apakah nama yang diklik adalah grup Dual-Style (mis. "LINE 1" yang memiliki "LINE 1A" & "LINE 1B")
           const dualMembers = rec.lines
             .filter(l => {
@@ -3396,6 +3452,7 @@
           return;
         }
 
+        if (activeDate !== getTodayKey()) { showToast('Pecah line hanya untuk hari ini.'); return; }
         const baseName = line.name;
         const lineAName = `${baseName}A`;
         const lineBName = `${baseName}B`;
@@ -3405,10 +3462,15 @@
         const targetA = calcAutoDailyTarget(mpA, line.wh, line.smv) ?? Math.max(1, Math.round((Number(line.target) || 0) / 2));
         const targetB = calcAutoDailyTarget(mpB, line.wh, line.smv) ?? Math.max(1, (Number(line.target) || 0) - targetA);
 
+        const splitAt = Math.max(0, getActiveHour() - 1);
+        line.fullWh = Number(line.wh) || 8;
+        line.mpBefore = totalMp;
+        line.splitAt = splitAt;
+
         // 1. Ubah line aktif menjadi sub-line A dengan output tetap aman
         line.name = lineAName;
         line.mp = mpA;
-        line.target = targetA;
+        line.target = Math.round((totalMp * splitAt + mpA * Math.max(0, line.fullWh - splitAt)) * 60 / line.smv * 0.7);
         if (!line.startHr) line.startHr = 1;
         if (!line.endHr) line.endHr = Number(line.wh) || 8;
 
@@ -3428,6 +3490,7 @@
           smv: line.smv,
           target: calcAutoDailyTarget(mpB, bWh, line.smv) ?? targetB,
           wh: bWh,
+          fullWh: line.fullWh,
           startHr: bStartHr,
           endHr: bEndHr,
           hourlyActuals: normalizeHourlyArray([], bWh)
@@ -3471,7 +3534,7 @@
           if (!line) return;
           line.hourlyActuals = normalizeHourlyArray(line.hourlyActuals, line.wh);
           const maxSlot = line.hourlyActuals.length;
-          const targetHr = Math.min(maxSlot, Math.max(1, selectedInputHour || Math.floor(getActiveHour())));
+          const targetHr = Math.min(maxSlot, Math.max(1, shownHour));
           const activeIdx = targetHr - 1;
           const prevVal = Number(line.hourlyActuals[activeIdx]) || 0;
           const nextVal = Math.max(0, prevVal + delta);
@@ -3747,6 +3810,10 @@
         const rec = getActiveRecord();
         let line = rec.lines.find(l => l.name.toUpperCase() === rawLine);
         const isNewLine = !line;
+        if (line && currentUser.role !== 'admin' && accounts.some(a => a.username !== currentUser.username && a.assignedLine === line.name)) {
+          showToast(`${line.name} sudah dipegang line leader lain.`);
+          return;
+        }
 
         const buyer = ($('setupBuyer')?.value || '').trim().toUpperCase() || 'BUYER';
         const style = ($('setupStyle')?.value || '').trim().toUpperCase() || 'STYLE';
@@ -3804,6 +3871,8 @@
         renderAll();
         showToast(isNewLine ? `${line.name} created for ${currentUser.name}.` : `${line.name} configured for ${currentUser.name}.`);
       });
+
+      window.addEventListener('online', () => syncCloud());
 
       // ==================== BOOT ====================
       try {
