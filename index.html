@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PT UNGARAN SARI GARMENTS KARANGJATI — Production Control Center (Release v1.0)</title>
-  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
-  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="USG PCC" />
   <meta name="theme-color" content="#0f172a">
@@ -362,6 +362,7 @@
           <div class="flex flex-wrap items-center gap-2">
             <button id="btnActivateDualStyle" type="button" class="px-3.5 py-1.5 rounded-full bg-sky-50 hover:bg-sky-100 border border-sky-200 text-xs font-extrabold text-[#0c2d57] transition">+ Pecah Line (Dual-Style A/B)</button>
             <button id="btnOpenAccounts" type="button" class="px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700">Manage Accounts</button>
+            <button id="btnChangePin" type="button" class="px-3.5 py-1.5 rounded-full bg-slate-100 text-xs font-extrabold text-slate-700">Ganti PIN</button>
             <button id="btnLogout" type="button" class="px-3.5 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 text-xs font-extrabold text-rose-700">Logout</button>
           </div>
         </div>
@@ -415,7 +416,7 @@
             <div class="rounded-2xl bg-slate-50/90 border border-slate-200 p-3 flex flex-col gap-2">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Pilih Jam Input (Output Jam Terpilih)</span>
-                <span id="opSelectedHourRange" class="px-2.5 py-0.5 rounded-full bg-[#0c2d57]/10 text-[#0c2d57] text-[10px] font-extrabold tabular-nums">HR 1 · 07:00 - 08:00</span>
+                <span id="opSelectedHourRange" class="px-2.5 py-0.5 rounded-full bg-[#0c2d57]/10 text-[#0c2d57] text-[10px] font-extrabold tabular-nums">HR 1 · 08:00 - 09:00</span>
               </div>
               <div id="opHourPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
             </div>
@@ -779,6 +780,11 @@
       }
       // ==END==
 
+      async function hashPin(user, pin) {
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${user.toLowerCase()}:${pin}`));
+        return 'h:' + [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+
       // ==================== STATE ====================
       let recordsByDate = {};
       let accounts = JSON.parse(JSON.stringify(INITIAL_ACCOUNTS));
@@ -810,7 +816,7 @@
       let draft = null;
 
       function getHourTimeRange(hrNum) {
-        const startH = 6 + Number(hrNum);
+        const startH = 7 + Number(hrNum);
         const endH = startH + 1;
         const pad = (n) => String(n).padStart(2, '0');
         return `${pad(startH)}:00 - ${pad(endH)}:00`;
@@ -1100,8 +1106,8 @@
           return Math.min(12, maxWh);
         }
         const h = new Date().getHours();
-        if (h < 7) return 1;
-        return Math.min(Math.min(12, maxWh), Math.max(1, h - 6));
+        if (h < 8) return 1;
+        return Math.min(Math.min(12, maxWh), Math.max(1, h - 7));
       }
 
       function calcLineMetrics(line, hrOverride) {
@@ -1115,18 +1121,12 @@
         const hr = elapsedHr;
         const exactPerHour = (Number(line.target) || 0) / wh;
         const perHour = Math.round(exactPerHour);
-        const presentTarget = Math.min(Number(line.target) || 0, Math.round(exactPerHour * hr));
+        const now = new Date();
+        const running = activeDate === getTodayKey() && hrLimit === getActiveHour() && hr < wh && (hr > 0 || startHr === 1);
+        const minuteGap = running ? (now.getHours() < 8 ? 1 : 1 - now.getMinutes() / 60) : 0;
+        const presentTarget = Math.min(Number(line.target) || 0, Math.round(exactPerHour * Math.max(0, hr - minuteGap)));
         const slots = normalizeHourlyArray(line.hourlyActuals, wh);
-        const fullSlots = Math.floor(hr);
-        const frac = hr - fullSlots;
-        let actual = 0;
-        if (startHr > 1 || hr >= wh) {
-          // Untuk sub-line hasil pecah line (startHr > 1), jumlahkan seluruh output yang sudah diinput
-          actual = slots.reduce((s, v) => s + (Number(v) || 0), 0);
-        } else {
-          for (let i = 0; i < Math.min(fullSlots, slots.length); i++) actual += slots[i];
-          if (frac > 0 && fullSlots < slots.length) actual += Math.round(slots[fullSlots] * frac);
-        }
+        const actual = slots.reduce((t, v) => t + v, 0);
 
         const mp = Math.max(1, Number(line.mp) || 1);
         const smv = Math.max(0.1, Number(line.smv) || 1);
@@ -1152,15 +1152,17 @@
         return totalAvail > 0 ? Math.min(150, Math.round((totalProd / totalAvail) * 10000) / 100) : 0;
       }
 
+      const isReal = (k) => k === activeDate || recordsByDate[k]?.logs?.length > 0 || recordsByDate[k]?.lines?.some(l => getLineFullDayActual(l) > 0);
+
       function getPeriodDateKeys(period) {
         if (activeEndDate && activeEndDate > activeDate) {
           return Object.keys(recordsByDate)
-            .filter(k => k >= activeDate && k <= activeEndDate)
+            .filter(k => k >= activeDate && k <= activeEndDate && isReal(k))
             .sort();
         }
         if (period === 'weekly') {
           return Object.keys(recordsByDate)
-            .filter(k => k <= activeDate && k >= shiftDateKey(activeDate, -6))
+            .filter(k => k <= activeDate && k >= shiftDateKey(activeDate, -6) && isReal(k))
             .sort();
         }
         if (period === 'monthly') {
@@ -1271,6 +1273,7 @@
 
       let clockDay = getTodayKey();
       let clockHour = new Date().getHours();
+      let clockMin = new Date().getMinutes();
       function updateClock() {
         const now = new Date();
         const day = getTodayKey();
@@ -1279,7 +1282,10 @@
           clockDay = day;
           clockHour = now.getHours();
           renderAll();
+        } else if (now.getMinutes() !== clockMin && !document.querySelector('select:focus')) {
+          renderAll();
         }
+        clockMin = now.getMinutes();
         if ($('liveClock')) $('liveClock').textContent = now.toTimeString().slice(0, 8);
         if ($('liveDate')) {
           $('liveDate').textContent = now.toLocaleDateString('en-US', {
@@ -1784,7 +1790,7 @@
 
           // Susun data grafik Hourly Production (All Lines) untuk PDF
           const pdfRangeKeys = isRange
-            ? Object.keys(recordsByDate).filter(k => k >= activeDate && k <= activeEndDate).sort()
+            ? Object.keys(recordsByDate).filter(k => k >= activeDate && k <= activeEndDate && isReal(k)).sort()
             : [activeDate];
           const pdfHourlySource = isRange
             ? pdfRangeKeys.flatMap(dk => (recordsByDate[dk]?.lines || []))
@@ -1863,6 +1869,11 @@
             'efficiency'
           );
 
+          const all = aggData.filter(d => d.actual < d.target || d.eff < 70);
+          if (all.length > 6) {
+            doc.addPage(); drawPageBg(); drawHeader('ATTENTION LIST');
+            doc.autoTable({ startY: M + 25, margin: { left: M, right: M, bottom: 10 }, head: [['Line', 'Target', 'Actual', 'Variance', 'EFF']], body: all.map(d => [d.name, d.target, d.actual, d.actual - d.target, formatEff(d.eff)]) });
+          }
           const pages = doc.getNumberOfPages();
           for (let p = 1; p <= pages; p++) { doc.setPage(p); drawFooter(p, pages); }
 
@@ -2049,7 +2060,7 @@
         const todayKey = getTodayKey();
         const isRange = dateFilterMode === 'range' && Boolean(activeEndDate && activeEndDate > activeDate);
         const rangeKeys = isRange
-          ? Object.keys(recordsByDate).filter(k => k >= activeDate && k <= activeEndDate).sort()
+          ? Object.keys(recordsByDate).filter(k => k >= activeDate && k <= activeEndDate && isReal(k)).sort()
           : [activeDate];
         const isToday = !isRange && activeDate === todayKey;
 
@@ -3406,17 +3417,19 @@
         if ($('loginPin')) $('loginPin').value = '';
       });
 
-      $('loginForm')?.addEventListener('submit', (e) => {
+      $('loginForm')?.addEventListener('submit', async (e) => {
         e.preventDefault();
         const u = ($('loginUsername')?.value || '').trim().toLowerCase();
         const p = ($('loginPin')?.value || '').trim();
-        const acc = accounts.find(a => a.username.toLowerCase() === u && a.pin === p);
+        const hashed = await hashPin(u, p);
+        const acc = accounts.find(a => a.username.toLowerCase() === u && (a.pin === hashed || a.pin === p && !a.pin.startsWith('h:')));
         if (!acc) {
           if ($('loginError')) $('loginError').textContent = 'Invalid username or PIN.';
           return;
         }
         if ($('loginError')) $('loginError').textContent = '';
         currentUser = acc;
+        if (acc.pin !== hashed) { acc.pin = hashed; persistState(); }
         if (acc.assignedLine) activeLineName = acc.assignedLine;
         if ($('loginPin')) $('loginPin').value = '';
         renderAll();
@@ -3427,6 +3440,18 @@
         } else {
           showToast(`Welcome, ${acc.name}`);
         }
+      });
+
+      $('btnChangePin')?.addEventListener('click', async () => {
+        if (!currentUser) return;
+        const pin = (prompt('PIN baru (4-6 angka):') || '').trim();
+        if (!/^\d{4,6}$/.test(pin)) { showToast('PIN tidak diubah.'); return; }
+        const hashed = await hashPin(currentUser.username, pin);
+        const acc = accounts.find(a => a.username === currentUser.username);
+        if (!acc) return;
+        acc.pin = hashed;
+        persistState();
+        showToast('PIN berhasil diganti.');
       });
 
       $('btnCloseLineSetupModal')?.addEventListener('click', closeFirstLoginSetupModal);
@@ -3453,6 +3478,7 @@
         }
 
         if (activeDate !== getTodayKey()) { showToast('Pecah line hanya untuk hari ini.'); return; }
+        if (!/\d$/.test(line.name)) { showToast('Nama line harus diakhiri angka untuk dipecah, mis. LINE 1.'); return; }
         const baseName = line.name;
         const lineAName = `${baseName}A`;
         const lineBName = `${baseName}B`;
@@ -3715,6 +3741,7 @@
         if (idx !== -1) {
           const removedName = rec.lines[idx].name;
           const removedInfo = getLineBaseInfo(removedName);
+          const removed = rec.lines[idx];
           rec.lines.splice(idx, 1);
 
           // Cek apakah masih ada pasangan sub-line (Dual-Style A/B) yang tersisa
@@ -3728,6 +3755,13 @@
               const remaining = siblings[0];
               const oldRemainingName = remaining.name;
               remaining.name = removedInfo.base;
+              const start = Math.min(remaining.startHr || 1, removed.startHr || 1);
+              const wh = remaining.fullWh || removed.fullWh || Math.max(remaining.wh, removed.wh);
+              const sum = normalizeHourlyArray([], wh);
+              [remaining, removed].forEach(l => l.hourlyActuals.forEach((v, i) => { const k = Math.min(sum.length - 1, Math.max(0, Math.floor((l.startHr || 1) - start) + i)); sum[k] += v; }));
+              Object.assign(remaining, { mp: remaining.mp + removed.mp, startHr: start, endHr: wh, wh, hourlyActuals: sum });
+              remaining.target = calcAutoDailyTarget(remaining.mp, wh, remaining.smv) ?? remaining.target;
+              delete remaining.mpBefore; delete remaining.splitAt; delete remaining.fullWh;
               mergedToName = remaining.name;
 
               // Pindahkan assignedLine akun Line Leader dari sub-line lama ke nama line normal
@@ -3776,7 +3810,7 @@
         $('accountsModal')?.classList.add('hidden');
         $('accountsModal')?.classList.remove('flex');
       });
-      $('createAccountForm')?.addEventListener('submit', (e) => {
+      $('createAccountForm')?.addEventListener('submit', async (e) => {
         e.preventDefault();
         const username = ($('newAccUser')?.value || '').trim().toLowerCase();
         const pin = ($('newAccPin')?.value || '').trim();
@@ -3794,9 +3828,11 @@
         }
         if (errEl) errEl.textContent = '';
 
-        accounts.push({ username, pin, name, role, assignedLine: null });
+        if (!/^\d{4,6}$/.test(pin)) { if (errEl) errEl.textContent = 'PIN harus 4-6 angka.'; return; }
+        const form = e.target;
+        accounts.push({ username, pin: await hashPin(username, pin), name, role, assignedLine: null });
         persistState();
-        e.target.reset();
+        form.reset();
         renderAccountsModalList();
         showToast(`Account ${username} (${role === 'admin' ? 'Admin IE' : 'Line Leader'}) created.`);
       });
