@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PT UNGARAN SARI GARMENTS KARANGJATI — Production Control Center (Release v1.0)</title>
-  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
-  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="USG PCC" />
   <meta name="theme-color" content="#0f172a">
@@ -3239,6 +3239,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       </div>
     </div>
 
+    <div id="oldDayNote" class="hidden glass-card rounded-2xl p-3 text-xs font-bold text-slate-600 text-center" role="status"></div>
+
     <!-- ==================== TAB 1: MAIN DASHBOARD ==================== -->
     <main id="dashboardView" class="flex flex-col gap-5">
       <div class="flex flex-wrap items-center justify-between gap-2.5">
@@ -4256,7 +4258,11 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       function getActiveRecord() {
         if (recordsByDate[activeDate]) return recordsByDate[activeDate];
         // Hanya melihat tanggal tidak membuat data. Baru disimpan di persistState() bila diedit.
-        if (virtualDay?.date !== activeDate) {
+        if (dayWaiting(activeDate)) {
+          if (virtualDay?.date !== activeDate || !virtualDay.waiting) virtualDay = { date: activeDate, rec: getEmptyDayRecord([], null, activeDate), template: null, waiting: true };
+          return virtualDay.rec;
+        }
+        if (virtualDay?.date !== activeDate || virtualDay.waiting) {
           const prevKeys = Object.keys(recordsByDate).filter(k => k < activeDate).sort();
           const latestPrev = prevKeys.length ? recordsByDate[prevKeys[prevKeys.length - 1]] : null;
           const rec = getEmptyDayRecord(Array.isArray(latestPrev?.lines) ? latestPrev.lines : [], latestPrev, activeDate);
@@ -4271,6 +4277,11 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
       function materializeVirtualDay() {
         if (!virtualDay || recordsByDate[virtualDay.date]) return;
+        if (virtualDay.waiting) {
+          virtualDay = null;
+          setTimeout(() => showToast('Belum disimpan: data tanggal ini masih dimuat. Coba lagi sebentar.'), 0);
+          return;
+        }
         if (canon(virtualDay.rec) === canon(virtualDay.template)) return;
         recordsByDate[virtualDay.date] = virtualDay.rec;
         dayTemplates[virtualDay.date] = splitDay(virtualDay.template).day;
@@ -4288,7 +4299,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       // ==================== HAK AKSES ====================
       const hasFullAccess = () => Boolean(currentUser && (currentUser.role === 'admin' || currentUser.role === 'ie'));
       // Line Leader hanya boleh mengubah data hari ini
-      const canEditDate = () => hasFullAccess() || Boolean(currentUser && activeDate === getTodayKey());
+      const canEditDate = () => !dayWaiting(activeDate) && (hasFullAccess() || Boolean(currentUser && activeDate === getTodayKey()));
 
       function resolveActiveLine(rec) {
         if (!currentUser) return null;
@@ -4435,6 +4446,130 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         else if (old) old.logs = value || [];
       }
 
+      // ==================== RIWAYAT LAMA DI PERANGKAT ====================
+      // Perangkat menyimpan DEVICE_DAYS hari terakhir. Hari yang lebih lama dan sudah ada di cloud dilepas dari
+      // perangkat, lalu diunduh lagi saat tanggalnya dibuka. oldDays = { tanggal: { idProses: qty } } menyisakan
+      // total Bottleneck per hari supaya WIP kumulatif tetap tepat.
+      const DEVICE_DAYS = [35, 21, 10, 4]; // dipersempit bertahap hanya bila memori perangkat penuh
+      let oldDays = {};
+      let oldBusy = false, oldFailedAt = 0;
+      const isOld = (date) => date in oldDays && !recordsByDate[date];
+      const bnSums = new WeakMap();
+      function bnSumOf(date) {
+        const day = base[`day:${date}`];
+        if (!bnSums.has(day)) {
+          const sum = {};
+          (day.bnLogs || []).forEach(l => { if (!l.date || l.date === date) sum[l.processId] = (sum[l.processId] || 0) + (Number(l.qty) || 0); });
+          bnSums.set(day, sum);
+        }
+        return bnSums.get(day);
+      }
+      // Id proses ditulis sekali saja, supaya ringkasan tetap kecil
+      function packOldDays(days) {
+        const ids = [], at = new Map(), d = {};
+        Object.entries(days).forEach(([date, sum]) => {
+          d[date] = Object.entries(sum).flatMap(([pid, q]) => {
+            if (!at.has(pid)) { at.set(pid, ids.length); ids.push(pid); }
+            return [at.get(pid), q];
+          });
+        });
+        return { ids, d };
+      }
+      function unpackOldDays(o) {
+        return Object.fromEntries(Object.entries(o?.d || {}).map(([date, a]) => {
+          const sum = {};
+          for (let i = 0; i < a.length; i += 2) sum[o.ids[a[i]]] = a[i + 1];
+          return [date, sum];
+        }));
+      }
+      // Hari yang boleh dilepas: lama, sudah tersinkron, dan bukan salah satu dari 5 hari data terakhir
+      function daysToRelease(local, keepDays) {
+        if (!syncPref.enabled || replaceLocal) return new Set();
+        const from = shiftDateKey(getTodayKey(), 1 - keepDays);
+        const dates = Object.keys(recordsByDate).sort();
+        const recent = new Set(dates.slice(-5));
+        return new Set(dates.filter(d => d < from && !recent.has(d) && revs[`day:${d}`] && base[`day:${d}`]
+          && !dayTemplates[d] && !(`day:${d}` in local) && !(`log:${d}` in local)));
+      }
+
+      // Tanggal lama yang dibutuhkan layar atau laporan, tetapi belum ada di perangkat
+      function oldDaysNeeded(periods) {
+        const known = Object.keys(oldDays).filter(isOld);
+        if (!known.length) return [];
+        const isRange = currentMode === 'dashboard' && dateFilterMode === 'range' && activeEndDate > activeDate;
+        const to = isRange ? activeEndDate : activeDate;
+        let from = activeDate;
+        if (!isRange) {
+          if (currentMode === 'bottleneck') from = shiftDateKey(activeDate, -29);
+          else if (periods.includes('monthly')) from = `${activeDate.slice(0, 7)}-01`;
+          if (periods.includes('weekly') && shiftDateKey(activeDate, -6) < from) from = shiftDateKey(activeDate, -6);
+        }
+        const need = new Set(known.filter(d => d >= from && d <= to));
+        // Tanggal tanpa data meniru hari-hari sebelumnya
+        if (!recordsByDate[to] && !(to in oldDays)) {
+          [...new Set([...known, ...Object.keys(recordsByDate)])].filter(d => d < to).sort().slice(-3).filter(isOld).forEach(d => need.add(d));
+        }
+        return [...need];
+      }
+      // Data tanggal ini belum lengkap di perangkat: jangan ditampilkan sebagai kosong dan jangan bisa diedit
+      function dayWaiting(date) {
+        if (recordsByDate[date]) return false;
+        if (isOld(date)) return true;
+        const prev = [...Object.keys(oldDays), ...Object.keys(recordsByDate)].filter(d => d < date).sort().pop();
+        return Boolean(prev) && isOld(prev);
+      }
+
+      async function fetchOldDays(dates) {
+        if (!cloudReady) throw new Error('offline');
+        const gen = syncGen, units = [], gone = [];
+        await runPool(dates, async (date) => {
+          const snap = await getDocFromServer(unitRef(`day:${date}`));
+          const u = snap.exists() ? unitFromDoc(snap.data()) : null;
+          if (u) units.push(u); else gone.push(date);
+        });
+        if (gen !== syncGen) throw new Error('offline');
+        gone.forEach(d => { delete oldDays[d]; });
+        units.forEach(u => { if (!recordsByDate[u.key.slice(4)]) commitUnit(u.key, u.value, u.value, u.rev); });
+        logWatchDate = null; // aktivitas tanggal ini ikut dibaca ulang
+      }
+
+      function showOldNote(count) {
+        const el = $('oldDayNote');
+        if (!el) return;
+        el.classList.toggle('hidden', !count);
+        el.textContent = !count ? '' : oldBusy || (cloudReady && !oldFailedAt)
+          ? `Memuat data lama (${count} hari)...`
+          : `Data lama (${count} hari) belum bisa dimuat, jadi angka di layar belum lengkap. Pastikan internet tersambung; aplikasi mencoba lagi sendiri.`;
+      }
+
+      // Dipanggil setiap layar digambar. Tidak melakukan apa pun bila semua data sudah ada.
+      async function loadOldDays() {
+        if (!['dashboard', 'operator', 'bottleneck'].includes(currentMode)) { showOldNote(0); return; }
+        const need = oldDaysNeeded(currentMode === 'dashboard' ? [chartPeriod, effPeriod] : []);
+        showOldNote(need.length);
+        if (!need.length || oldBusy || !cloudReady || Date.now() - oldFailedAt < 10000) return;
+        oldBusy = true;
+        let ok = false;
+        try { await fetchOldDays(need); ok = true; oldFailedAt = 0; } catch (err) {
+          oldFailedAt = Date.now();
+          console.warn('Data lama belum bisa dimuat:', err?.message);
+          setTimeout(loadOldDays, 10500);
+        }
+        oldBusy = false;
+        if (!ok) { showOldNote(need.length); return; }
+        afterRemoteChange(true, true);
+        if (!$('perfModal')?.classList.contains('hidden')) openPerfModal(currentPerfModalLine);
+      }
+
+      // Laporan hanya dibuat bila semua harinya sudah ada
+      function withOldDays(run, periods) {
+        const need = oldDaysNeeded(periods);
+        if (!need.length) return run();
+        showToast(`Memuat data lama (${need.length} hari)...`);
+        return fetchOldDays(need).then(() => { afterRemoteChange(true, true); return run(); })
+          .catch(() => showToast('Laporan belum dibuat: data lama butuh internet. Coba lagi setelah tersambung.'));
+      }
+
       const unitDirty = (key) => canon(getUnit(key)) !== canon(base[key]);
 
       function dirtyKeys() {
@@ -4466,18 +4601,24 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const today = getTodayKey();
         // Log hari lain yang sudah tersinkron tidak perlu disimpan di perangkat
         const keepBase = (k) => !k.startsWith('log:') || local[k] || [today, activeDate].includes(k.slice(4));
-        const pack = (keep, cur) => `${JSON.stringify({
-          v: 2, project: storeProject, replaceLocal, cursor: cur, revs, dayTemplates, local
+        const pack = (keep, cur, old) => `${JSON.stringify({
+          v: 2, project: storeProject, replaceLocal, cursor: cur, revs: Object.fromEntries(Object.entries(revs).filter(([k]) => keep(k))), dayTemplates, local, old
         }).slice(0, -1)},"base":{${Object.entries(base).filter(([k, v]) => keep(k) && v !== undefined).map(([k, v]) => `${JSON.stringify(k)}:${baseText(v)}`).join(',')}}}`;
         // Satu key supaya data dan dasar merge selalu tersimpan bersamaan
-        try {
-          localStorage.setItem(STORE_KEY, pack(keepBase, cursor));
-          return true;
-        } catch (_) {}
+        for (const days of DEVICE_DAYS) {
+          const out = daysToRelease(local, days);
+          const old = {};
+          Object.keys(oldDays).filter(isOld).forEach(d => { old[d] = oldDays[d]; });
+          out.forEach(d => { old[d] = bnSumOf(d); });
+          try {
+            localStorage.setItem(STORE_KEY, pack(k => keepBase(k) && !out.has(k.slice(4)), cursor, packOldDays(old)));
+            return true;
+          } catch (_) {}
+        }
         try {
           // Memori perangkat penuh: simpan yang belum terkirim saja, sisanya diunduh ulang dari cloud
           if (cloudReady) {
-            localStorage.setItem(STORE_KEY, pack(k => k === 'meta' || k in local, 0));
+            localStorage.setItem(STORE_KEY, pack(k => k === 'meta' || k in local, 0, packOldDays({})));
             return true;
           }
         } catch (_) {}
@@ -4740,6 +4881,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           });
           replaceLocal = false;
         }
+        if (full) oldDays = {}; // semua hari baru saja diunduh
         applyRemote(units);
         cloudReady = true;
         firestoreUnsub = onSnapshot(changesQuery(), (snap) => {
@@ -4760,6 +4902,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         logWatchDate = null;
         watchLog();
         tsWatch();
+        loadOldDays();
       }
 
       // Log aktivitas hanya dipantau untuk tanggal yang sedang dibuka di halaman output
@@ -4828,6 +4971,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const project = projectOf(syncPref.configJson);
         const startFresh = () => {
           recordsByDate = {};
+          oldDays = {};
           accounts = clone(INITIAL_ACCOUNTS);
           base = { meta: clone(accounts) };
           storeProject = project;
@@ -4843,6 +4987,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             storeProject = store.project || project;
             replaceLocal = Boolean(store.replaceLocal);
             dayTemplates = store.dayTemplates || {};
+            oldDays = unpackOldDays(store.old);
             const units = { ...clone(base), ...(store.local || {}) };
             Object.keys(units).sort().forEach(k => setUnit(k, units[k]));
             accounts = ensureAdmin(accounts);
@@ -7546,6 +7691,11 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           });
         });
 
+        // Hari yang tidak ada di perangkat: pakai ringkasannya
+        Object.keys(oldDays).forEach(dk => {
+          if (dk <= dateKey && isOld(dk)) Object.entries(oldDays[dk]).forEach(([pid, q]) => add(cum, pid, q));
+        });
+
         const rows = [];
         let totalWip = 0;
         let bottleneckCount = 0;
@@ -7883,6 +8033,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
       // Hanya halaman yang sedang terbuka yang digambar; halaman lain digambar saat dibuka (setMode)
       function renderAll() {
+        loadOldDays();
         if (currentMode === 'dashboard') keepScroll(renderDashboard);
         if (currentMode === 'operator') renderOperatorHub();
         else { renderSessionCard(); watchLog(); }
@@ -8887,19 +9038,19 @@ async delh(d) {
           });
         });
       });
-      $('btnExportPdf')?.addEventListener('click', () => { $('exportMenu')?.classList.add('hidden'); exportPdfReport(); });
-      $('btnExportXlsChart')?.addEventListener('click', () => { $('exportMenu')?.classList.add('hidden'); exportExcelWithChart(); });
-      $('btnExportCsv')?.addEventListener('click', () => { $('exportMenu')?.classList.add('hidden'); exportCsvReport(); });
+      $('btnExportPdf')?.addEventListener('click', () => { $('exportMenu')?.classList.add('hidden'); withOldDays(exportPdfReport, [exportPeriod]); });
+      $('btnExportXlsChart')?.addEventListener('click', () => { $('exportMenu')?.classList.add('hidden'); withOldDays(exportExcelWithChart, [exportPeriod]); });
+      $('btnExportCsv')?.addEventListener('click', () => { $('exportMenu')?.classList.add('hidden'); withOldDays(exportCsvReport, [exportPeriod]); });
 
       // Chart period toggles
       document.querySelectorAll('.dash-period-btn').forEach(btn => {
-        btn.addEventListener('click', () => { chartPeriod = btn.dataset.dashPeriod; renderDashboard(); });
+        btn.addEventListener('click', () => { chartPeriod = btn.dataset.dashPeriod; loadOldDays(); renderDashboard(); });
       });
       document.querySelectorAll('.eff-period-btn').forEach(btn => {
-        btn.addEventListener('click', () => { effPeriod = btn.dataset.effPeriod; renderDashboard(); });
+        btn.addEventListener('click', () => { effPeriod = btn.dataset.effPeriod; loadOldDays(); renderDashboard(); });
       });
       document.querySelectorAll('.pm-period-btn').forEach(btn => {
-        btn.addEventListener('click', () => { chartPeriod = btn.dataset.pmPeriod; openPerfModal(currentPerfModalLine); });
+        btn.addEventListener('click', () => { chartPeriod = btn.dataset.pmPeriod; loadOldDays(); openPerfModal(currentPerfModalLine); });
       });
       $('btnOpenAllLinesPerf')?.addEventListener('click', () => openPerfModal(null));
       $('btnClosePerfModal')?.addEventListener('click', closePerfModal);
@@ -9267,6 +9418,12 @@ async delh(d) {
         const nextProject = projectOf(cfgText) || DEFAULT_FIREBASE_CONFIG.projectId;
         if (nextProject !== storeProject) {
           if (dirtyKeys().length && !await ask('Masih ada data yang belum tersinkron ke database lama. Tetap pindah database?', 'Tetap pindah')) return;
+          const older = Object.keys(oldDays).filter(isOld);
+          if (older.length) {
+            showToast(`Mengambil ${older.length} hari data lama dulu...`);
+            try { await fetchOldDays(older); } catch (_) { showToast('Belum pindah: data lama harus diambil dulu dan butuh internet.'); return; }
+          }
+          oldDays = {};
           storeProject = nextProject;
           replaceLocal = true;
           cursor = 0;
@@ -9387,7 +9544,7 @@ async delh(d) {
         renderAll();
         showToast('Delay dicatat.');
       });
-      document.querySelectorAll('[data-bn-pdf]').forEach(b => b.addEventListener('click', exportBottleneckPdf));
+      document.querySelectorAll('[data-bn-pdf]').forEach(b => b.addEventListener('click', () => withOldDays(exportBottleneckPdf, [])));
       $('btnBnToday')?.addEventListener('click', () => { activeDate = getTodayKey(); renderAll(); });
       $('btnBnExportCsv')?.addEventListener('click', () => {
         const rec = getActiveRecord();
