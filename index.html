@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PT UNGARAN SARI GARMENTS KARANGJATI — Production Control Center (Release v1.0)</title>
-  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
-  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="USG PCC" />
   <meta name="theme-color" content="#0f172a">
@@ -48,6 +48,7 @@
       40% { transform: scale(1.06); }
       100% { transform: scale(1); }
     }
+    .pin-key { touch-action: none; user-select: none; -webkit-user-select: none; }
     .counter-bump { animation: bump 0.22s ease-out; }
     @keyframes modalIn {
       from { opacity: 0; transform: translateY(10px) scale(0.98); }
@@ -853,6 +854,10 @@ video {
   height: 1rem;
 }
 
+.h-40 {
+  height: 10rem;
+}
+
 .h-56 {
   height: 14rem;
 }
@@ -1012,10 +1017,6 @@ video {
 
 .min-w-\[64px\] {
   min-width: 64px;
-}
-
-.min-w-\[68px\] {
-  min-width: 68px;
 }
 
 .min-w-full {
@@ -1431,14 +1432,9 @@ video {
   border-color: rgb(153 246 228 / var(--tw-border-opacity, 1));
 }
 
-.border-t-emerald-500 {
+.border-t-slate-400 {
   --tw-border-opacity: 1;
-  border-top-color: rgb(16 185 129 / var(--tw-border-opacity, 1));
-}
-
-.border-t-rose-500 {
-  --tw-border-opacity: 1;
-  border-top-color: rgb(244 63 94 / var(--tw-border-opacity, 1));
+  border-top-color: rgb(148 163 184 / var(--tw-border-opacity, 1));
 }
 
 .bg-\[\#0c2d57\] {
@@ -1457,11 +1453,6 @@ video {
 .bg-amber-100 {
   --tw-bg-opacity: 1;
   background-color: rgb(254 243 199 / var(--tw-bg-opacity, 1));
-}
-
-.bg-amber-200 {
-  --tw-bg-opacity: 1;
-  background-color: rgb(253 230 138 / var(--tw-bg-opacity, 1));
 }
 
 .bg-amber-400 {
@@ -1493,11 +1484,6 @@ video {
   background-color: rgb(209 250 229 / var(--tw-bg-opacity, 1));
 }
 
-.bg-emerald-200 {
-  --tw-bg-opacity: 1;
-  background-color: rgb(167 243 208 / var(--tw-bg-opacity, 1));
-}
-
 .bg-emerald-400 {
   --tw-bg-opacity: 1;
   background-color: rgb(52 211 153 / var(--tw-bg-opacity, 1));
@@ -1527,11 +1513,6 @@ video {
   background-color: rgb(224 231 255 / var(--tw-bg-opacity, 1));
 }
 
-.bg-indigo-200 {
-  --tw-bg-opacity: 1;
-  background-color: rgb(199 210 254 / var(--tw-bg-opacity, 1));
-}
-
 .bg-indigo-50 {
   --tw-bg-opacity: 1;
   background-color: rgb(238 242 255 / var(--tw-bg-opacity, 1));
@@ -1545,11 +1526,6 @@ video {
 .bg-rose-100 {
   --tw-bg-opacity: 1;
   background-color: rgb(255 228 230 / var(--tw-bg-opacity, 1));
-}
-
-.bg-rose-200 {
-  --tw-bg-opacity: 1;
-  background-color: rgb(254 205 211 / var(--tw-bg-opacity, 1));
 }
 
 .bg-rose-50 {
@@ -1573,16 +1549,6 @@ video {
 .bg-rose-600 {
   --tw-bg-opacity: 1;
   background-color: rgb(225 29 72 / var(--tw-bg-opacity, 1));
-}
-
-.bg-sky-100 {
-  --tw-bg-opacity: 1;
-  background-color: rgb(224 242 254 / var(--tw-bg-opacity, 1));
-}
-
-.bg-sky-200 {
-  --tw-bg-opacity: 1;
-  background-color: rgb(186 230 253 / var(--tw-bg-opacity, 1));
 }
 
 .bg-sky-50 {
@@ -1635,6 +1601,16 @@ video {
 
 .bg-slate-50\/90 {
   background-color: rgb(248 250 252 / 0.9);
+}
+
+.bg-slate-600 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(71 85 105 / var(--tw-bg-opacity, 1));
+}
+
+.bg-slate-700 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(51 65 85 / var(--tw-bg-opacity, 1));
 }
 
 .bg-slate-900\/50 {
@@ -2088,6 +2064,11 @@ video {
   color: rgb(186 230 253 / var(--tw-text-opacity, 1));
 }
 
+.text-slate-200 {
+  --tw-text-opacity: 1;
+  color: rgb(226 232 240 / var(--tw-text-opacity, 1));
+}
+
 .text-slate-300 {
   --tw-text-opacity: 1;
   color: rgb(203 213 225 / var(--tw-text-opacity, 1));
@@ -2235,6 +2216,10 @@ video {
   transition-duration: 300ms;
 }
 
+.ease-out {
+  transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+}
+
 .selection\:bg-sky-200 *::-moz-selection {
   --tw-bg-opacity: 1;
   background-color: rgb(186 230 253 / var(--tw-bg-opacity, 1));
@@ -2273,11 +2258,6 @@ video {
 .selection\:text-sky-900::selection {
   --tw-text-opacity: 1;
   color: rgb(12 74 110 / var(--tw-text-opacity, 1));
-}
-
-.hover\:-translate-y-0\.5:hover {
-  --tw-translate-y: -0.125rem;
-  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }
 
 .hover\:bg-amber-100\/70:hover {
@@ -2363,6 +2343,16 @@ video {
   background-color: rgb(203 213 225 / var(--tw-bg-opacity, 1));
 }
 
+.hover\:bg-slate-700:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(51 65 85 / var(--tw-bg-opacity, 1));
+}
+
+.hover\:bg-slate-800:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(30 41 59 / var(--tw-bg-opacity, 1));
+}
+
 .hover\:bg-teal-800:hover {
   --tw-bg-opacity: 1;
   background-color: rgb(17 94 89 / var(--tw-bg-opacity, 1));
@@ -2381,12 +2371,6 @@ video {
 .hover\:text-sky-800:hover {
   --tw-text-opacity: 1;
   color: rgb(7 89 133 / var(--tw-text-opacity, 1));
-}
-
-.hover\:shadow-md:hover {
-  --tw-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-  --tw-shadow-colored: 0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);
-  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
 }
 
 .focus\:outline-none:focus {
@@ -2445,6 +2429,10 @@ video {
     height: 90px;
   }
 
+  .sm\:min-w-\[62px\] {
+    min-width: 62px;
+  }
+
   .sm\:min-w-\[64px\] {
     min-width: 64px;
   }
@@ -2455,10 +2443,6 @@ video {
 
   .sm\:min-w-\[76px\] {
     min-width: 76px;
-  }
-
-  .sm\:min-w-\[80px\] {
-    min-width: 80px;
   }
 
   .sm\:grid-cols-2 {
@@ -2679,6 +2663,76 @@ video {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+</style>
+  <style>
+    /* ==================== TEMA ==================== */
+    :root { --nv:#0c2d57; --ok:#0a8a5c; --bad:#dc2647; --mute:#5b6b80; --rad:18px; }
+    body { background:#eef3f9; color:#14243a; }
+    .glass-card { border-radius:var(--rad); background:#fff; border-color:#dfe6ee; box-shadow:0 1px 2px #0c2d570a,0 8px 24px #0c2d570f; -webkit-backdrop-filter:none; backdrop-filter:none; }
+    .text-slate-400 { color:#64748b; } .text-\[10px\] { font-size:11px; } .text-\[9px\] { font-size:10px; }
+    #dashboardView h2, #dashboardView h3 { text-transform:none; letter-spacing:0; font-size:16px; font-weight:800; }
+    #dashboardView h2, #dashboardView h3.text-slate-800 { color:var(--nv); }
+    button, select, input { touch-action:manipulation; }
+    button:focus-visible, [data-line-card]:focus-visible { outline:3px solid #f0b429; outline-offset:2px; }
+    #navTabs { position:relative; } #navTabs .mode-tab { position:relative; z-index:1; background:transparent!important; box-shadow:none!important; min-height:36px; }
+    #navPill { position:absolute; left:0; top:0; border-radius:999px; background:var(--nv); box-shadow:0 3px 10px #0c2d5740; }
+    header .hd2 { border-color:#dfe6ee; }
+
+    .kpi { position:relative; overflow:hidden; --k:#0c2d57; --ks:#dcebfa; --g1:#0c2d57; --g2:#1d5a9e; min-height:112px; }
+    .k-gr { --k:#07805a; --ks:#d6f5e7; --g1:#056646; --g2:#0a8a5f; } .k-re { --k:#d11f45; --ks:#ffe1e7; --g1:#a90f37; --g2:#d92450; }
+    .k-in { --k:#4338ca; --ks:#e5e5ff; --g1:#3730a3; --g2:#5b52dc; } .k-am { --k:#a85208; --ks:#fdeecb; --g1:#92400e; --g2:#b8600b; }
+    .kpi > .text-\[11px\] { text-transform:none; letter-spacing:0; font-size:13px; font-weight:700; color:var(--mute); padding-right:44px; }
+    .kpi .kic { position:absolute; right:14px; top:14px; width:40px; height:40px; border-radius:12px; display:grid; place-items:center; color:var(--k); background:var(--ks); }
+    .kic svg, .lc svg.i { width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+
+    .lc { position:relative; padding:16px 18px; display:flex; flex-direction:column; gap:10px; cursor:pointer; font-variant-numeric:tabular-nums; --c:var(--ok); --soft:#dcf7ea; }
+    .lc.bad { --c:var(--bad); --soft:#ffe4e9; }
+    .lc h3 { font-size:20px!important; line-height:1.2; color:#14243a!important; } .lc-by { font-size:12.5px; font-weight:600; color:var(--mute); overflow-wrap:anywhere; }
+    .lc-row { display:flex; justify-content:space-between; align-items:center; gap:10px; } .lc-ab { font-size:11px; font-weight:800; background:#dcebfa; color:#0c2d57; border-radius:6px; padding:2px 7px; vertical-align:3px; }
+    .lc-st { flex:none; padding:4px 11px; border-radius:99px; font-size:11.5px; font-weight:800; text-transform:uppercase; background:var(--soft); color:var(--c); }
+    .lc-wh { display:flex; align-items:center; gap:7px; padding:6px 10px; border-radius:10px; background:#edf3fa; color:var(--nv); font-size:12.5px; font-weight:600; } .lc-wh b { font-weight:800; font-size:13.5px; white-space:nowrap; } .lc-wh span { margin-left:auto; color:var(--mute); text-align:right; } .lc-wh svg.i { width:16px; height:16px; flex:none; }
+    .lc-pp { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 12px; font-size:12.5px; color:var(--mute); } .lc-pp span { display:grid; grid-template-columns:32px minmax(0,1fr); } .lc-pp b { color:#14243a; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .lc-pp b.hi { color:var(--ok); } .lc-pp b.lo { color:#b45309; }
+    .lc-num { font-size:32px; font-weight:800; line-height:1; letter-spacing:-.025em; } .lc-num span { font-size:15px; font-weight:700; letter-spacing:0; color:var(--mute); }
+    .lc-dt { text-align:right; font-size:11.5px; font-weight:600; color:var(--mute); } .lc-dt b { display:block; font-size:18px; line-height:1.2; font-weight:800; color:var(--nv); }
+    .lc-var { font-size:13.5px; font-weight:800; color:var(--c); } .lc-sm { font-size:12px; font-weight:600; color:var(--mute); }
+    .lc-bar { height:12px; border-radius:99px; background:#e5ebf2; overflow:hidden; } .lc-bar i { display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c)); }
+    .lc-ok { min-height:46px; display:flex; align-items:center; gap:10px; border-radius:12px; padding:7px 12px; font-size:13px; font-weight:700; background:#eef9f4; color:#07633f; } .lc-ok.na { background:#f1f5f9; color:#5b6b80; } .lc-ok svg.i { width:18px; height:18px; }
+    .lc [data-bn-alert] { min-height:46px; border-radius:12px; background:linear-gradient(100deg,#e11d48,#be123c); } .lc-end { margin-top:auto; display:flex; flex-direction:column; gap:8px; }
+    .lc-done { display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:800; color:#8a4508; background:#fdeab9; border-radius:99px; padding:3px 10px; } .lc-done svg.i { width:14px; height:14px; }
+
+
+
+    html:root body { background:#f1f5fa; }
+    html:root .kpi { border:0; background:linear-gradient(135deg,var(--g1),var(--g2)); box-shadow:0 10px 22px color-mix(in srgb,var(--g2) 28%,#0000); } html:root .kpi > * { color:#fff; } html:root .kpi .kic { background:#ffffff2e; }
+    html:root .kpi::after { content:""; position:absolute; right:-30px; bottom:-60px; width:150px; height:150px; border-radius:50%; border:22px solid #ffffff17; pointer-events:none; }
+    html:root .lc { --h1:#0a7d55; --h2:#0b8f6a; padding-top:0; overflow:hidden; } html:root .lc.idle { --h1:#475569; --h2:#64748b; --c:#475569; } html:root .lc.bad { --h1:#be123c; --h2:#d92450; } html:root .lc-hd { margin:0 -18px 2px; padding:13px 18px; background:linear-gradient(100deg,var(--h1),var(--h2)); } html:root .lc h3, html:root .lc-by { color:#fff!important; } html:root .lc-st { background:#fff; } html:root .lc-bar i { background:var(--c); }
+    html:root .lc [data-bn-alert] { background:#fff1d6; color:#8a4508; } html:root [data-bn-alert] .text-rose-100 { color:#8a4508; }
+
+    /* ==================== MOTION ==================== */
+    .mo-float { position:fixed; z-index:60; pointer-events:none; font-weight:900; font-size:22px; color:#07805a; text-shadow:0 0 8px #fff,0 0 3px #fff; } .mo-float.neg { color:#be123c; }
+    .mo-bit { position:fixed; z-index:60; pointer-events:none; width:9px; height:14px; border-radius:2px; }
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes moRise { from { opacity:0; transform:translateY(18px); } }
+      @keyframes moGrow { from { transform:scaleY(0); } }
+      @keyframes moFade { from { opacity:0; } }
+      @keyframes moSweep { from { transform:translateX(-120%) skewX(-18deg); } to { transform:translateX(420%) skewX(-18deg); } }
+      @keyframes moFlash { 0% { outline-color:var(--c); } 100% { outline-color:transparent; } }
+      .enter > *, .enter .kpi, .enter #linesGrid > * { animation:moRise .5s cubic-bezier(.2,.8,.2,1) both; }
+      /* Halaman kerja hanya memudar masuk, tanpa bergeser, supaya tombol tidak meleset dari jari */
+      section.enter > *, section.enter .kpi { animation:moFade .35s ease-out backwards; }
+      .enter > :nth-child(2) { animation-delay:.05s; } .enter > :nth-child(n+3) { animation-delay:.1s; } .enter > :nth-child(n+4) { animation-delay:.2s; }
+      .enter .kpi:nth-child(2), .enter #linesGrid > :nth-child(2) { animation-delay:.07s; } .enter .kpi:nth-child(3), .enter #linesGrid > :nth-child(3) { animation-delay:.14s; } .enter .kpi:nth-child(4), .enter #linesGrid > :nth-child(4) { animation-delay:.21s; } .enter .kpi:nth-child(5), .enter #linesGrid > :nth-child(5) { animation-delay:.28s; } .enter #linesGrid > :nth-child(6) { animation-delay:.35s; } .enter #linesGrid > :nth-child(7) { animation-delay:.42s; } .enter #linesGrid > :nth-child(n+8) { animation-delay:.49s; }
+      .enter [style^="height:"] { transform-origin:bottom; animation:moGrow .7s cubic-bezier(.2,.8,.2,1) both; animation-delay:calc(var(--i,0)*40ms + .1s); }
+      [data-line-card] { transition:transform .2s, box-shadow .2s; } button { transition-property:color,background-color,border-color,box-shadow,transform,opacity; transition-duration:.15s; } button:not(:disabled):active, [data-line-card]:active { transform:scale(.965); }
+      #navPill.go { transition:left .35s cubic-bezier(.3,1.2,.4,1), top .35s, width .35s cubic-bezier(.3,1.2,.4,1), height .35s; }
+      .fixed.inset-0 { animation:moFade .2s; } .modal-panel { animation:modalIn .32s cubic-bezier(.2,.9,.3,1.15) both; }
+      .lc-flash { outline:4px solid transparent; outline-offset:1px; animation:moFlash 1.3s ease-out; }
+      .lc-flash.bn-glow { animation:moFlash 1.3s ease-out, bnGlow 1.6s ease-in-out infinite; }
+      .enter #linesGrid > .bn-glow { animation:moRise .5s cubic-bezier(.2,.8,.2,1) both, bnGlow 1.6s ease-in-out infinite; }
+      .lc-win { overflow:hidden; } .lc-win::after { content:""; position:absolute; inset:0 auto 0 0; width:28%; background:linear-gradient(90deg,#fff0,#ffffffd9,#fff0); animation:moSweep 1.1s ease-out both; pointer-events:none; }
+      .lc-done svg.i { animation:bnBell 2.6s ease-in-out infinite; }
+    }
+    @media (max-width:639px) { header h1 { font-size:18px; } .kpi { padding:14px; min-height:104px; } .kpi .kic { width:34px; height:34px; right:10px; top:10px; } .kpi > .text-\[11px\] { font-size:12px; padding-right:36px; } .kpi .text-3xl { font-size:26px; } }
 </style>
   <script>/** @license
  *
@@ -3126,7 +3180,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         </div>
       </div>
 
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-3 border-t border-slate-200/80">
+      <div class="hd2 flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-3 border-t border-slate-200/80">
         <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2">
           <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-extrabold tracking-[0.12em] uppercase">
             <span class="relative flex h-2 w-2">
@@ -3147,7 +3201,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           </button>
         </div>
 
-        <div class="flex flex-wrap items-center justify-center gap-y-1 max-w-full p-1 rounded-3xl bg-slate-100/90 border border-slate-200 shadow-inner self-center">
+        <div id="navTabs" class="flex flex-wrap items-center justify-center gap-y-1 max-w-full p-1 rounded-3xl bg-slate-100/90 border border-slate-200 shadow-inner self-center">
+          <span id="navPill" aria-hidden="true"></span>
           <button type="button" data-mode="dashboard" class="mode-tab px-4 py-1.5 rounded-full text-xs font-extrabold transition">Main Dashboard</button>
           <button type="button" data-mode="operator" id="tabOperatorBtn" class="mode-tab px-4 py-1.5 rounded-full text-xs font-bold transition">Login</button>
           <button type="button" data-mode="bottleneck" id="tabBottleneckBtn" class="mode-tab hidden px-4 py-1.5 rounded-full text-xs font-bold transition">IE / Bottleneck &amp; Flow</button>
@@ -3239,32 +3294,32 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
       <!-- KPI Cards -->
       <section class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
-        <div class="glass-card rounded-2xl p-4 relative overflow-hidden">
-          <div class="kpi-watermark bg-sky-200"></div>
+        <div class="kpi  glass-card rounded-2xl p-4 relative overflow-hidden">
+          <div class="kic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
           <div id="kpiPlanLabel" class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Daily Plan</div>
           <div id="kpiPlan" class="text-3xl sm:text-4xl font-black text-[#0c2d57] tabular-nums mt-2 leading-none">0</div>
           <div id="kpiPlanSub" class="text-[10px] font-bold text-slate-500 mt-1.5">Total PCS Target</div>
         </div>
-        <div class="glass-card rounded-2xl p-4 relative overflow-hidden">
-          <div class="kpi-watermark bg-emerald-200"></div>
+        <div class="kpi k-gr glass-card rounded-2xl p-4 relative overflow-hidden">
+          <div class="kic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4L3 7l2 4 2-1v10h10V10l2 1 2-4-5-3a4 4 0 0 1-8 0z"/></svg></div>
           <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Actual Output</div>
           <div id="kpiActual" class="text-3xl sm:text-4xl font-black text-emerald-700 tabular-nums mt-2 leading-none">0</div>
           <div id="kpiActualSub" class="text-[10px] font-bold text-slate-500 mt-1.5">PCS Produced (Cumulative)</div>
         </div>
-        <div class="glass-card rounded-2xl p-4 relative overflow-hidden">
-          <div class="kpi-watermark bg-rose-200"></div>
+        <div class="kpi k-re glass-card rounded-2xl p-4 relative overflow-hidden">
+          <div class="kic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l6 6 4-4 8 8M21 11v6h-6"/></svg></div>
           <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Production Gap</div>
           <div id="kpiGap" class="text-3xl sm:text-4xl font-black text-rose-600 tabular-nums mt-2 leading-none">0</div>
           <div id="kpiGapSub" class="text-[10px] font-bold text-slate-500 mt-1.5">Remaining to Daily Plan</div>
         </div>
-        <div class="glass-card rounded-2xl p-4 relative overflow-hidden">
-          <div class="kpi-watermark bg-indigo-200"></div>
+        <div class="kpi k-in glass-card rounded-2xl p-4 relative overflow-hidden">
+          <div class="kic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M16 3.500A9 9 0 0 1 20.500 8H16z"/></svg></div>
           <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Achievement</div>
           <div id="kpiAchievement" class="text-3xl sm:text-4xl font-black text-indigo-700 tabular-nums mt-2 leading-none">0%</div>
           <div id="kpiAchSub" class="text-[10px] font-bold text-slate-500 mt-1.5">vs Daily Target</div>
         </div>
-        <div class="glass-card rounded-2xl p-4 relative overflow-hidden col-span-2 lg:col-span-1">
-          <div class="kpi-watermark bg-amber-200"></div>
+        <div class="kpi k-am glass-card rounded-2xl p-4 relative overflow-hidden col-span-2 lg:col-span-1">
+          <div class="kic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></div>
           <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Overall Efficiency</div>
           <div id="kpiEfficiency" class="text-3xl sm:text-4xl font-black text-emerald-700 tabular-nums mt-2 leading-none">0%</div>
           <div class="text-[10px] font-bold text-slate-500 mt-1.5">Weighted Avg (Std 70%)</div>
@@ -3284,14 +3339,14 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div class="glass-card rounded-2xl p-4 flex flex-col gap-3">
           <div class="flex items-center justify-between">
-            <h3 class="text-xs font-black uppercase tracking-wider text-rose-700">ATTENTION REQUIRED (MINUS FROM TARGET)</h3>
+            <h3 class="text-xs font-black uppercase tracking-wider text-rose-700">Attention Required (Minus from Target)</h3>
             <span id="attCountBadge" class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[11px] font-black">0</span>
           </div>
           <div id="attentionContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
         </div>
         <div class="glass-card rounded-2xl p-4 flex flex-col gap-3">
           <div class="flex items-center justify-between">
-            <h3 class="text-xs font-black uppercase tracking-wider text-amber-700">EFFICIENCY HOURLY (&lt; 70% Std)</h3>
+            <h3 class="text-xs font-black uppercase tracking-wider text-amber-700">Efficiency Hourly (&lt; 70% Std)</h3>
             <span id="effCountBadge" class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700 text-[11px] font-black">0</span>
           </div>
           <div id="effAttentionContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
@@ -3334,6 +3389,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                 <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> EFF &ge; 70%</span>
                 <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span> EFF &lt; 70%</span>
                 <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded bg-slate-300"></span> Target</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded bg-emerald-600"></span> Complete</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded bg-rose-500"></span> Attention</span>
               </div>
             </div>
             <div class="flex items-center gap-2">
@@ -3377,8 +3434,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           <p class="text-[11px] font-semibold text-slate-500 mt-1">Sign in with your assigned Username &amp; PIN</p>
         </div>
         <form id="loginForm" class="flex flex-col gap-3">
-          <input id="loginUsername" type="text" placeholder="Username" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#0c2d57]" required />
-          <input id="loginPin" type="password" maxlength="6" placeholder="PIN" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-bold tracking-widest text-center focus:outline-none focus:ring-2 focus:ring-[#0c2d57]" required />
+          <input id="loginUsername" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Username" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#0c2d57]" required />
+          <input id="loginPin" type="password" maxlength="6" inputmode="numeric" autocomplete="one-time-code" placeholder="PIN" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-bold tracking-widest text-center focus:outline-none focus:ring-2 focus:ring-[#0c2d57]" required />
           <div class="grid grid-cols-3 gap-2">
             <button type="button" data-key="1" class="pin-key py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-slate-700">1</button>
             <button type="button" data-key="2" class="pin-key py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-slate-700">2</button>
@@ -3423,6 +3480,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               </div>
               <span id="opStatusBadge" class="px-3 py-1 rounded-full text-xs font-extrabold uppercase bg-emerald-100 text-emerald-700">Complete</span>
             </div>
+
+            <div id="opClosedBanner" class="hidden rounded-xl bg-slate-600 text-white px-3.5 py-2.5"></div>
 
             <div class="flex items-baseline gap-2">
               <span id="opActualCount" class="text-5xl font-black text-[#0c2d57] tabular-nums leading-none">0</span>
@@ -3473,6 +3532,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               <button type="button" data-delta="25" class="op-delta-btn py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-sm shadow-sm">+25</button>
               <button type="button" data-delta="30" class="op-delta-btn py-3 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-black text-sm shadow-sm">+30</button>
               <button id="btnResetLine" type="button" class="col-span-3 sm:col-span-2 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs uppercase">Reset Output</button>
+              <button id="btnCloseLine" type="button" class="hidden col-span-3 sm:col-span-2 py-3 rounded-xl bg-slate-600 hover:bg-slate-700 text-white font-extrabold text-xs uppercase shadow-sm">Close Line</button>
               <button id="btnDeleteLine" type="button" class="hidden col-span-3 sm:col-span-2 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs uppercase shadow-sm">Delete Line</button>
             </div>
           </div>
@@ -3491,6 +3551,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                 <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">SPV</span><input id="editSpv" placeholder="Nama SPV" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
                 <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">MP</span><input id="editMp" type="number" min="1" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
                 <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">SMV</span><input id="editSmv" type="text" inputmode="decimal" placeholder="e.g. 14,5" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
+                <label id="editMpFromBox" class="hidden col-span-2 flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">MP berlaku</span><select id="editMpFrom" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold bg-white"></select></label>
                 <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Daily Target (Auto 70%)</span><input id="editTarget" type="number" min="1" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
                 <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Work Hours (e.g. 8,5)</span><input id="editWh" type="text" inputmode="decimal" placeholder="e.g. 8.5" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
                 <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Mulai Jam Ke-</span><input id="editStartHr" type="text" inputmode="decimal" placeholder="e.g. 1 atau 5" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
@@ -3520,19 +3581,23 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       </div>
       <!-- KPI Summary -->
       <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div class="glass-card rounded-2xl p-4">
+        <div class="kpi  glass-card rounded-2xl p-4">
+          <div class="kic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4L3 7l2 4 2-1v10h10V10l2 1 2-4-5-3a4 4 0 0 1-8 0z"/></svg></div>
           <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Active Styles</div>
           <div id="bnKpiStyles" class="text-3xl font-black text-[#0c2d57] tabular-nums mt-1 leading-none">0</div>
         </div>
-        <div class="glass-card rounded-2xl p-4">
+        <div class="kpi k-in glass-card rounded-2xl p-4">
+          <div class="kic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg></div>
           <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Total WIP (P2+)</div>
           <div id="bnKpiWip" class="text-3xl font-black text-indigo-700 tabular-nums mt-1 leading-none">0</div>
         </div>
-        <div class="glass-card rounded-2xl p-4">
+        <div class="kpi k-re glass-card rounded-2xl p-4">
+          <div class="kic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v4M12 17v.1"/></svg></div>
           <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Bottlenecks (&gt;30)</div>
           <div id="bnKpiAlerts" class="text-3xl font-black text-rose-600 tabular-nums mt-1 leading-none">0</div>
         </div>
-        <div class="glass-card rounded-2xl p-4">
+        <div class="kpi k-am glass-card rounded-2xl p-4">
+          <div class="kic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
           <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Total Delay (Min)</div>
           <div id="bnKpiDelay" class="text-3xl font-black text-amber-600 tabular-nums mt-1 leading-none">0</div>
         </div>
@@ -3671,19 +3736,23 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     <!-- ==================== TAB 5: ADMIN / MANAGE ACCOUNTS ==================== -->
     <section id="adminView" class="hidden flex-col gap-5">
       <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div class="glass-card rounded-2xl p-4">
+        <div class="kpi  glass-card rounded-2xl p-4">
+          <div class="kic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M16 4a4 4 0 0 1 0 8M22 21c0-3-1-5-3-6"/></svg></div>
           <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Total Akun</div>
           <div id="admKpiTotal" class="text-3xl font-black text-[#0c2d57] tabular-nums mt-1 leading-none">0</div>
         </div>
-        <div class="glass-card rounded-2xl p-4">
+        <div class="kpi k-in glass-card rounded-2xl p-4">
+          <div class="kic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M16 3.500A9 9 0 0 1 20.500 8H16z"/></svg></div>
           <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Admin / IE</div>
           <div id="admKpiStaff" class="text-3xl font-black text-indigo-700 tabular-nums mt-1 leading-none">0</div>
         </div>
-        <div class="glass-card rounded-2xl p-4">
+        <div class="kpi k-gr glass-card rounded-2xl p-4">
+          <div class="kic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M16 4a4 4 0 0 1 0 8M22 21c0-3-1-5-3-6"/></svg></div>
           <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Line Leader</div>
           <div id="admKpiLeader" class="text-3xl font-black text-emerald-700 tabular-nums mt-1 leading-none">0</div>
         </div>
-        <div class="glass-card rounded-2xl p-4">
+        <div class="kpi k-am glass-card rounded-2xl p-4">
+          <div class="kic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v4M12 17v.1"/></svg></div>
           <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Belum Dapat Line</div>
           <div id="admKpiUnassigned" class="text-3xl font-black text-amber-600 tabular-nums mt-1 leading-none">0</div>
         </div>
@@ -3760,6 +3829,29 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         <button id="btnConfirmReset" type="button" class="py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold uppercase transition">Reset to 0</button>
       </div>
     </div>
+  </div>
+
+  <!-- ==================== CLOSE LINE MODAL (Admin & IE) ==================== -->
+  <div id="closeLineModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="closeLineTitle">
+    <form id="closeLineForm" class="modal-panel bg-white rounded-3xl w-full max-w-sm p-6 shadow-2xl flex flex-col gap-3">
+      <div>
+        <h3 id="closeLineTitle" class="text-lg font-black text-slate-800"></h3>
+        <p id="closeLineDate" class="text-xs font-semibold text-slate-500"></p>
+      </div>
+      <label class="flex flex-col gap-1 text-[11px] font-extrabold text-slate-500">Reason
+        <select id="closeLineReason" class="px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold text-slate-800">
+          <option>No order</option><option>Day off</option><option>Machine breakdown</option><option>Operator absent</option><option>Material shortage</option><option>Maintenance</option><option>Other</option>
+        </select>
+      </label>
+      <label class="flex flex-col gap-1 text-[11px] font-extrabold text-slate-500">Note (optional)
+        <input id="closeLineNote" type="text" maxlength="100" class="px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-slate-800" />
+      </label>
+      <p class="text-[11px] font-semibold text-slate-500">The line is closed for the whole day and is not counted in target and efficiency. It opens again automatically the next day.</p>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button id="btnCancelCloseLine" type="button" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold uppercase transition">Cancel</button>
+        <button type="submit" class="py-2.5 rounded-xl bg-slate-700 hover:bg-slate-800 text-white text-xs font-extrabold uppercase transition">Close Line</button>
+      </div>
+    </form>
   </div>
 
   <!-- Konfirmasi umum (kotak konfirmasi bawaan browser diblokir di mode pratinjau) -->
@@ -3847,7 +3939,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       <div class="flex items-start justify-between gap-2">
         <div>
           <h3 id="dualTitle" class="text-lg font-black text-[#0c2d57]">Pecah Line</h3>
-          <p class="text-[11px] font-semibold text-slate-500">Output yang sudah diinput tetap di bagian A. MP dan target bagian B diambil dari line asal. Jam kerja A/B bisa diatur lewat Edit Info.</p>
+          <p class="text-[11px] font-semibold text-slate-500">Output yang sudah diinput tetap di bagian A. MP bagian B diambil dari line asal, dan target A menyesuaikan MP yang tersisa. Jam kerja A/B bisa diatur lewat Edit Info.</p>
         </div>
         <button id="btnCloseDualModal" type="button" class="px-3 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-extrabold">Close</button>
       </div>
@@ -3856,7 +3948,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         <label class="flex flex-col gap-1"><span class="text-[10px] font-bold uppercase text-slate-400">Style B</span><input id="dualStyle" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required /></label>
         <label class="flex flex-col gap-1"><span class="text-[10px] font-bold uppercase text-slate-400">MP B</span><input id="dualMp" type="number" min="1" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required /></label>
         <label class="flex flex-col gap-1"><span class="text-[10px] font-bold uppercase text-slate-400">SMV B</span><input id="dualSmv" type="text" inputmode="decimal" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required /></label>
-        <label class="col-span-2 flex flex-col gap-1"><span class="text-[10px] font-bold uppercase text-slate-400">Daily Target B</span><input id="dualTarget" type="number" min="1" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required /></label>
+        <label class="flex flex-col gap-1"><span class="text-[10px] font-bold uppercase text-slate-400">B Mulai</span><select id="dualFrom" class="px-3 py-2 rounded-xl border border-slate-300 font-bold bg-white"></select></label>
+        <label class="flex flex-col gap-1"><span class="text-[10px] font-bold uppercase text-slate-400">Daily Target B</span><input id="dualTarget" type="number" min="1" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required /></label>
         <div id="dualError" class="col-span-2 text-[11px] font-bold text-rose-600 min-h-[14px]"></div>
         <button type="submit" class="col-span-2 py-2.5 rounded-xl bg-[#0c2d57] hover:bg-sky-900 text-white text-xs font-extrabold uppercase transition">Pecah Line</button>
       </form>
@@ -3934,23 +4027,35 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         { username: 'admin.IE', pin: '1212', name: 'Admin', role: 'admin', assignedLine: null }
       ];
 
-      function getEmptyDayRecord(templateLines = [], prevRec = null) {
+      // Lembur atau pulang cepat satu hari tidak terbawa: dipakai nilai tengah dari 3 hari terakhir line itu
+      function usualWh(l, dateKey) {
+        const recent = Object.keys(recordsByDate).filter(k => k < dateKey).sort().reverse()
+          .map(k => recordsByDate[k]?.lines?.find(x => x.name === l.name)).filter(Boolean).slice(0, 3).map(lineWh);
+        if (recent.length < 2) return lineWh(l);
+        if (recent.length === 2) recent.push(8);
+        return recent.sort((a, b) => a - b)[1];
+      }
+
+      function getEmptyDayRecord(templateLines = [], prevRec = null, dateKey = getTodayKey()) {
         return {
-          lines: templateLines.map(l => ({
-            name: l.name,
-            buyer: l.buyer || '',
-            style: l.style || '',
-            leader: l.leader || '',
-            ie: l.ie || '',
-            spv: l.spv || '',
-            mp: Math.max(1, Number(l.mp) || 1),
-            smv: Math.max(0.1, Number(l.smv) || 1),
-            target: Math.max(0, Number(l.target) || 0),
-            wh: Math.min(12, Math.max(0.5, Number(l.wh) || 8)),
-            startHr: Number(l.startHr) || 1,
-            endHr: Number(l.endHr) || (Number(l.wh) || 8),
-            hourlyActuals: normalizeHourlyArray([], l.wh)
-          })),
+          lines: templateLines.map(l => {
+            const wh = Math.min(12, usualWh(l, dateKey)), mp = Math.max(1, Number(l.mp) || 1);
+            return {
+              name: l.name,
+              buyer: l.buyer || '',
+              style: l.style || '',
+              leader: l.leader || '',
+              ie: l.ie || '',
+              spv: l.spv || '',
+              mp,
+              smv: Math.max(0.1, Number(l.smv) || 1),
+              target: Math.max(0, Math.round((Number(l.target) || 0) * mp * wh / mpHours(l, lineWh(l)))),
+              wh,
+              startHr: lineStart(l),
+              endHr: endHrOf(lineStart(l), wh),
+              hourlyActuals: normalizeHourlyArray([], wh)
+            };
+          }),
           logs: [],
           // Style & proses dibawa dari hari sebelumnya (id sama) agar WIP kumulatif berlanjut
           bnStyles: clone(prevRec?.bnStyles || []),
@@ -3963,7 +4068,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       // ==================== HELPERS ====================
       const $ = (id) => document.getElementById(id);
       const fmt = (n) => Number(n || 0).toLocaleString('en-US');
-      const formatEff = (val) => `${Number(val || 0).toFixed(2)}%`;
+      // Efisiensi dibatasi 150%; di atas itu hampir pasti SMV atau MP salah isi
+      const formatEff = (val) => Number(val) >= 150 ? '>150%' : `${Number(val || 0).toFixed(2)}%`;
+      // Persen dibulatkan ke bawah supaya 699 / 700 tidak tampil 100%
+      const pctOf = (a, t) => t > 0 ? Math.floor((a * 100) / t) : 0;
       const esc = (s) => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
       const csvSafe = (val) => {
         const s = String(val ?? '');
@@ -3995,6 +4103,26 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         return Math.round(((m * h * 60) / s) * 0.70);
       }
 
+      // ==================== JAM KERJA & MP PER JAM ====================
+      const lineWh = (l) => Math.max(0.5, Number(l.wh) || 8);
+      const lineStart = (l) => Math.max(1, Number(l.startHr) || 1);
+      const endHrOf = (start, wh) => Number((start + wh - 1).toFixed(2));
+      const lineEnd = (l) => endHrOf(lineStart(l), lineWh(l)); // selalu dihitung dari mulai + lama kerja
+      // line.mpLog = { jamKe: MP } dicatat bila MP berubah di tengah hari, mis. { 0: 25, 4: 20 }
+      function mpSteps(l) {
+        const mp = Math.max(1, Number(l.mp) || 1);
+        const st = isObj(l.mpLog) ? Object.entries(l.mpLog).map(([h, v]) => [Number(h), Number(v)]).sort((a, b) => a[0] - b[0]) : [];
+        return st.length && st[0][0] === 0 && st[st.length - 1][1] === mp ? st : [[0, mp]];
+      }
+      const mpAt = (l, h) => mpSteps(l).filter(x => x[0] <= h).pop()[1];
+      const mpHours = (l, h) => mpSteps(l).reduce((t, [at, mp], i, st) => t + mp * Math.max(0, Math.min(h, st[i + 1]?.[0] ?? Infinity) - at), 0);
+      function withMpSteps(l, st) {
+        const out = { ...l, mp: st[st.length - 1][1] };
+        if (st.length > 1) out.mpLog = Object.fromEntries(st); else delete out.mpLog;
+        return out;
+      }
+      const withMpFrom = (l, mp, from) => withMpSteps(l, [...mpSteps(l).filter(x => x[0] < from), [from, mp]]);
+
       function getTodayKey() {
         const d = new Date();
         const y = d.getFullYear();
@@ -4024,6 +4152,41 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const out = [];
         for (let i = 0; i < len; i++) out.push(Math.max(0, Math.round(Number(src[i]) || 0)));
         return out;
+      }
+
+      // ==================== CLOSED LINES ====================
+      // line.closed = { reason, note, by, time }: tutup sehari penuh. Tutup lebih awal diatur lewat Work Hours.
+      const lastOutputSlot = (line) => normalizeHourlyArray(line.hourlyActuals, line.wh).reduce((m, v, i) => v > 0 ? i + 1 : m, 0);
+
+      // Line sebagaimana dihitung di laporan: null bila tutup. Output yang menyusul dari perangkat
+      // offline tetap dihitung, dengan target sampai jam output terakhir.
+      function workLine(l) {
+        if (!l.closed) return l;
+        const wh = Number(l.wh) || 8, start = lineStart(l);
+        const k = Math.min(wh, lastOutputSlot(l));
+        if (k <= 0) return null;
+        if (k >= wh) return l;
+        return { ...l, wh: k, endHr: start + k - 1, target: Math.round((Number(l.target) || 0) * mpHours(l, k) / mpHours(l, wh)), hourlyActuals: (l.hourlyActuals || []).slice(0, Math.ceil(k)) };
+      }
+      const workLines = (rec) => (rec?.lines || []).map(workLine).filter(Boolean);
+      const closedWhy = (c) => `${c.reason}${c.note ? `: ${c.note}` : ''}`;
+
+      // Ringkasan line tutup untuk laporan
+      function closedSummary(period) {
+        const map = new Map();
+        const keys = getPeriodDateKeys(period);
+        keys.forEach(dk => {
+          const seen = new Set();
+          (getDayRecord(dk)?.lines || []).filter(l => l.closed).forEach(l => {
+            const base = getLineBaseInfo(l.name).base;
+            if (seen.has(base)) return;
+            seen.add(base);
+            if (!map.has(base)) map.set(base, []);
+            map.get(base).push(l.closed);
+          });
+        });
+        return [...map.entries()].sort((a, b) => a[0].localeCompare(b[0], 'en', { numeric: true }))
+          .map(([name, list]) => keys.length > 1 ? `${name} (${list.length} day${list.length > 1 ? 's' : ''})` : `${name} (${list[0].reason})`).join(', ');
       }
 
       function getLineFullDayActual(line) {
@@ -4059,6 +4222,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       let toastTimer = null;
       const shownPins = new Set();
       let lastClockStamp = '';
+      let lastMinute = -1;
 
       // Firestore sync state (perubahan lokal digabung dengan data cloud, tidak saling menimpa)
       let syncPref = { enabled: true, configJson: JSON.stringify(DEFAULT_FIREBASE_CONFIG, null, 2) };
@@ -4083,11 +4247,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       let syncGen = 0;
       let retryTimer = null;
 
-      function getHourTimeRange(hrNum) {
-        const startH = FIRST_HOUR - 1 + Number(hrNum);
-        const endH = startH + 1;
-        const pad = (n) => String(n).padStart(2, '0');
-        return `${pad(startH)}:00 - ${pad(endH)}:00`;
+      const hourText = (h) => { const m = Math.round(h * 60); return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; };
+      function getHourTimeRange(hrNum, len = 1) {
+        const from = FIRST_HOUR - 1 + Number(hrNum);
+        return `${hourText(from)} - ${hourText(from + len)}`;
       }
 
       function getActiveRecord() {
@@ -4096,7 +4259,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         if (virtualDay?.date !== activeDate) {
           const prevKeys = Object.keys(recordsByDate).filter(k => k < activeDate).sort();
           const latestPrev = prevKeys.length ? recordsByDate[prevKeys[prevKeys.length - 1]] : null;
-          const rec = getEmptyDayRecord(Array.isArray(latestPrev?.lines) ? latestPrev.lines : [], latestPrev);
+          const rec = getEmptyDayRecord(Array.isArray(latestPrev?.lines) ? latestPrev.lines : [], latestPrev, activeDate);
           virtualDay = { date: activeDate, rec, template: clone(rec) };
         }
         return virtualDay.rec;
@@ -4120,12 +4283,6 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const r = recordsByDate[dateKey];
         return Boolean(r && ((r.lines || []).some(l => (l.hourlyActuals || []).some(v => Number(v) > 0))
           || r.bnLogs?.length || r.bnDelays?.length));
-      }
-
-      function getHourLimitFor(line, dateKey) {
-        return dateKey === getTodayKey()
-          ? getActiveHour(dateKey)
-          : Math.max(Number(line.wh) || 8, Number(line.endHr) || 0);
       }
 
       // ==================== HAK AKSES ====================
@@ -4155,7 +4312,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       }
 
       function getEditableLine(rec) {
-        return canEditDate() ? resolveActiveLine(rec) : null;
+        const line = canEditDate() ? resolveActiveLine(rec) : null;
+        return line?.closed ? null : line; // line tutup harus dibuka dulu
       }
 
       function lineNameTaken(rec, name) {
@@ -4229,6 +4387,11 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             ? `mode-tab${hiddenCls} px-4 py-1.5 rounded-full text-xs font-extrabold bg-[#0c2d57] text-white shadow-sm transition`
             : `mode-tab${hiddenCls} px-4 py-1.5 rounded-full text-xs font-bold text-slate-600 hover:bg-white transition`;
         });
+        movePill();
+        if (MO.mode !== currentMode) {
+          MO.mode = currentMode;
+          motionEnter({ dashboard: dashView, operator: opView, bottleneck: bnView, timestudy: tsView, admin: $('adminView') }[currentMode]);
+        }
         renderAll();
       }
 
@@ -4279,16 +4442,33 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         return [...touched];
       }
 
+      // Isi base selalu diganti utuh (tidak pernah diubah di tempat), jadi teksnya cukup dibuat sekali
+      const baseTexts = new WeakMap();
+      function baseText(v) {
+        if (!v || typeof v !== 'object') return JSON.stringify(v);
+        let t = baseTexts.get(v);
+        if (t === undefined) baseTexts.set(v, t = JSON.stringify(v));
+        return t;
+      }
+
+      // Data yang hanya diterima dari cloud boleh ditulis belakangan: bila aplikasi tertutup lebih dulu, data itu diunduh lagi
+      let lazySaveTimer = null;
+      function saveLocalSoon() {
+        if (!lazySaveTimer) lazySaveTimer = setTimeout(saveLocalRelease, 3000);
+      }
+      function saveLocalIfWaiting() { if (lazySaveTimer) saveLocalRelease(); }
+
       function saveLocalRelease() {
+        clearTimeout(lazySaveTimer);
+        lazySaveTimer = null;
         const local = {};
         dirtyKeys().forEach(k => { local[k] = getUnit(k); });
         const today = getTodayKey();
         // Log hari lain yang sudah tersinkron tidak perlu disimpan di perangkat
         const keepBase = (k) => !k.startsWith('log:') || local[k] || [today, activeDate].includes(k.slice(4));
-        const pack = (keep, cur) => JSON.stringify({
-          v: 2, project: storeProject, replaceLocal, cursor: cur, revs, dayTemplates, local,
-          base: Object.fromEntries(Object.entries(base).filter(([k]) => keep(k)))
-        });
+        const pack = (keep, cur) => `${JSON.stringify({
+          v: 2, project: storeProject, replaceLocal, cursor: cur, revs, dayTemplates, local
+        }).slice(0, -1)},"base":{${Object.entries(base).filter(([k, v]) => keep(k) && v !== undefined).map(([k, v]) => `${JSON.stringify(k)}:${baseText(v)}`).join(',')}}}`;
         // Satu key supaya data dan dasar merge selalu tersimpan bersamaan
         try {
           localStorage.setItem(STORE_KEY, pack(keepBase, cursor));
@@ -4380,17 +4560,18 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         return changed;
       }
 
-      function afterRemoteChange(changed) {
+      function afterRemoteChange(changed, received = false) {
         if (changed) {
           virtualDay = null;
           if (currentUser) {
             currentUser = accounts.find(a => a.username.toLowerCase() === currentUser.username.toLowerCase()) || null;
           }
         }
-        saveLocalRelease();
+        if (received) saveLocalSoon();
+        else saveLocalRelease();
         if (!changed) return;
         if ((!currentUser && currentMode !== 'dashboard') || !canOpenMode(currentMode)) setMode('operator');
-        else { updateNavTabsVisibility(); renderAll(); }
+        else { updateNavTabsVisibility(); renderWhenFree(); }
       }
 
       function applyRemote(units) {
@@ -4402,7 +4583,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           if (u.key in revs && u.rev <= revs[u.key]) return;
           changed = commitUnit(u.key, mergeUnit(u.key, baseOf(u.key), getUnit(u.key), u.value), u.value, u.rev) || changed;
         });
-        afterRemoteChange(changed);
+        afterRemoteChange(changed, true);
       }
 
       async function pushUnit(key) {
@@ -4755,59 +4936,76 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
       // ==================== METRICS & AGGREGATION ====================
       function getActiveHour(dateKey = activeDate) {
-        const todayKey = getTodayKey();
         const rec = getDayRecord(dateKey);
-        const maxWh = (rec && Array.isArray(rec.lines) && rec.lines.length)
-          ? Math.max(8, ...rec.lines.map(l => Math.max(Math.ceil(Number(l.wh) || 8), Math.ceil(Number(l.endHr) || 0))))
-          : 8;
+        const maxWh = Math.max(8, ...(rec?.lines || []).map(l => Math.ceil(lineEnd(l))));
         // Jika tanggal yang dipilih bukan hari ini (arsip), tampilkan penuh sesuai jam kerja
-        if (dateKey !== todayKey) {
-          return Math.min(12, maxWh);
-        }
-        const h = new Date().getHours();
-        return Math.min(Math.min(12, maxWh), Math.max(1, h - FIRST_HOUR + 1));
+        if (dateKey !== getTodayKey()) return maxWh;
+        return Math.min(maxWh, Math.max(1, new Date().getHours() - FIRST_HOUR + 1));
       }
 
-      function calcLineMetrics(line, hrOverride) {
-        const wh = Math.max(0.5, Number(line.wh) || 8);
-        const startHr = Math.max(1, Number(line.startHr) || 1);
-        const rawEndHr = Number(line.endHr);
-        const endHr = Number.isFinite(rawEndHr) && rawEndHr >= startHr ? rawEndHr : (startHr + wh - 1);
-        const hrLimit = hrOverride !== undefined ? hrOverride : getActiveHour();
-        const elapsedHr = startHr > 1
-          ? Math.max(0, Math.min(wh, Math.min(hrLimit, endHr) - startHr + 1))
-          : Math.min(wh, Math.max(0.5, Number(hrLimit) || 1));
-        const hr = elapsedHr;
-        const exactPerHour = (Number(line.target) || 0) / wh;
-        const perHour = Math.round(exactPerHour);
-        const presentTarget = Math.min(Number(line.target) || 0, Math.round(exactPerHour * hr));
-        const slots = normalizeHourlyArray(line.hourlyActuals, wh);
-        let actual = 0;
-        if (startHr > 1) {
-          // Untuk sub-line hasil pecah line (startHr > 1), jumlahkan seluruh output yang sudah diinput
-          actual = slots.reduce((s, v) => s + (Number(v) || 0), 0);
-        } else {
-          // Slot terakhir boleh kurang dari 1 jam (mis. WH 8,5), tetapi output-nya tetap dihitung penuh
-          for (let i = 0; i < Math.min(Math.ceil(hr), slots.length); i++) actual += slots[i];
-        }
+      // Jam yang sudah berjalan sejak HR 1 dimulai, dihitung per menit (09:30 = 1,5). Arsip dihitung penuh.
+      const DAY_DONE = 99;
+      function getElapsed(dateKey = activeDate) {
+        if (dateKey > getTodayKey()) return -DAY_DONE; // hari yang belum datang
+        if (dateKey !== getTodayKey()) return DAY_DONE;
+        const now = new Date();
+        return Math.max(0, now.getHours() + now.getMinutes() / 60 - FIRST_HOUR);
+      }
 
-        const mp = Math.max(1, Number(line.mp) || 1);
+      function calcLineMetrics(line, elapsed = getElapsed()) {
+        const wh = lineWh(line);
+        const start = lineStart(line);
+        const target = Number(line.target) || 0;
+        const hr = Math.max(0, Math.min(wh, elapsed - start + 1)); // jam kerja line yang sudah berjalan
+        const slots = normalizeHourlyArray(line.hourlyActuals, wh);
+        // Target mengikuti MP: jam dengan MP lebih sedikit mendapat target lebih kecil
+        const total = mpHours(line, wh);
+        const targetAt = (h) => target * mpHours(line, Math.min(h, wh)) / total;
+        const presentTarget = Math.min(target, Math.round(targetAt(hr)));
+        const slotTargets = slots.map((_, i) => targetAt(i + 1) - targetAt(i));
+        const slotDue = slots.map((_, i) => targetAt(Math.min(hr, i + 1)) - targetAt(Math.min(hr, i))); // bagian yang sudah berjalan
+        const perHour = Math.round(target * mpAt(line, Math.min(hr, wh - 0.01)) / total);
+        // Line yang mulai di tengah hari: seluruh output yang sudah diinput dihitung
+        const counted = start > 1 || hr >= wh || elapsed < 0 ? slots.length : Math.floor(hr) + 1;
+        const actual = slots.slice(0, counted).reduce((s, v) => s + v, 0);
         const smv = Math.max(0.1, Number(line.smv) || 1);
         const producedMins = actual * smv;
-        // Perbaikan IE: Jika sub-line mulai di tengah hari dan belum berjalan (elapsedHr = 0),
-        // availableMins = 0 (kecuali jika sudah ada output yang diinput lebih awal).
-        const effHrForAvail = startHr > 1 ? (hr > 0 ? hr : (actual > 0 ? 1 : 0)) : Math.max(0.5, hr);
-        const availableMins = mp * effHrForAvail * 60;
+        // Belum mulai: 0 menit, kecuali sudah ada output yang diinput lebih awal
+        const availableMins = 60 * (hr > 0 ? mpHours(line, hr) : actual > 0 ? mpAt(line, 0) * 0.5 : 0);
         const eff = availableMins > 0 ? Math.min(150, Math.round((producedMins / availableMins) * 10000) / 100) : 0;
-        const variance = actual - presentTarget;
-        return { wh, hr, exactPerHour, perHour, presentTarget, actual, producedMins, availableMins, eff, variance, slots };
+        const started = hr > 0 || actual > 0;
+        const hrNo = Number((start - 1 + Math.min(wh, Math.floor(hr) + 1)).toFixed(2)); // nomor HR seperti di layar
+        return { wh, hr, hrNo, started, running: hr > 0 && hr < wh, perHour, presentTarget, actual, producedMins, availableMins, eff, variance: actual - presentTarget, slots, slotTargets, slotDue };
       }
 
-      function calcOverallEfficiency(lineList, hrOverride) {
+      // Output dan target per jam, dipakai grafik di layar dan PDF. entries = [{ line, dk }].
+      // Range: target hari ini hanya sampai menit berjalan, supaya jam yang belum datang tidak terlihat kurang.
+      function hourlyProfile(entries, isRange) {
+        const today = getTodayKey(), nowHr = getActiveHour(today);
+        const n = Math.max(1, ...entries.map(({ line }) => Math.ceil(lineEnd(line))));
+        const totals = Array(n).fill(0), targets = Array(n).fill(0), due = Array(n).fill(0);
+        entries.forEach(({ line: l, dk }) => {
+          const m = calcLineMetrics(l, getElapsed(dk));
+          m.slots.forEach((v, i) => {
+            // Mulai jam desimal (mis. 5,5): satu slot terbagi ke dua jam
+            const at = lineStart(l) - 1 + i, len = Math.min(1, m.wh - i), b = Math.floor(at + 1e-9);
+            const p = Math.min(1, (b + 1 - at) / len), first = Math.round(v * p);
+            [[b, p, first], [b + 1, 1 - p, v - first]].forEach(([k, part, qty]) => {
+              if (part < 1e-6 || k >= n) return;
+              targets[k] += (isRange ? m.slotDue[i] : m.slotTargets[i]) * part;
+              due[k] += m.slotDue[i] * part;
+              if (dk !== today || k + 1 <= nowHr) totals[k] += qty;
+            });
+          });
+        });
+        return { totals, targets, due };
+      }
+
+      function calcOverallEfficiency(lineList, elapsed) {
         let totalProd = 0;
         let totalAvail = 0;
         lineList.forEach(l => {
-          const m = calcLineMetrics(l, hrOverride);
+          const m = calcLineMetrics(l, elapsed);
           totalProd += m.producedMins;
           totalAvail += m.availableMins;
         });
@@ -4866,11 +5064,11 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const keys = getPeriodDateKeys(period);
         const map = new Map();
         const activeRec = getActiveRecord();
-        activeRec.lines.forEach(l => {
+        workLines(activeRec).forEach(l => {
           const info = getLineBaseInfo(l.name);
           const groupKey = info.type === 'dual' ? info.base : l.name;
           if (!map.has(groupKey)) {
-            map.set(groupKey, { name: groupKey, buyer: l.buyer, style: l.style, leader: l.leader, ie: l.ie || '', spv: l.spv || '', mp: 0, smv: l.smv, target: 0, actual: 0, prodMins: 0, availMins: 0, days: 0, isDual: info.type === 'dual', _mpSet: new Set() });
+            map.set(groupKey, { name: groupKey, buyer: l.buyer, style: l.style, leader: l.leader, ie: l.ie || '', spv: l.spv || '', mp: 0, smv: l.smv, target: 0, present: 0, hr: 0, actual: 0, prodMins: 0, availMins: 0, days: 0, isDual: info.type === 'dual', _mpSet: new Set() });
           }
           const agg = map.get(groupKey);
           if (info.type === 'dual') agg.isDual = true;
@@ -4883,19 +5081,22 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         keys.forEach(dk => {
           const rec = getDayRecord(dk);
           if (!rec || !Array.isArray(rec.lines)) return;
-          rec.lines.forEach(l => {
+          workLines(rec).forEach(l => {
             const info = getLineBaseInfo(l.name);
             const groupKey = info.type === 'dual' ? info.base : l.name;
             if (!map.has(groupKey)) {
-              map.set(groupKey, { name: groupKey, buyer: l.buyer, style: l.style, leader: l.leader, ie: l.ie || '', spv: l.spv || '', mp: Number(l.mp) || 0, smv: l.smv, target: 0, actual: 0, prodMins: 0, availMins: 0, days: 0, isDual: info.type === 'dual', _mpSet: new Set([l.name]) });
+              map.set(groupKey, { name: groupKey, buyer: l.buyer, style: l.style, leader: l.leader, ie: l.ie || '', spv: l.spv || '', mp: Number(l.mp) || 0, smv: l.smv, target: 0, present: 0, hr: 0, actual: 0, prodMins: 0, availMins: 0, days: 0, isDual: info.type === 'dual', _mpSet: new Set([l.name]), _mpDay: dk });
             }
             const agg = map.get(groupKey);
+            if (agg._mpDay === dk && !agg._mpSet.has(l.name)) { agg._mpSet.add(l.name); agg.mp += Number(l.mp) || 0; }
             if (info.type === 'dual') agg.isDual = true;
             if (l.ie && !agg.ie) agg.ie = l.ie;
             if (l.spv && !agg.spv) agg.spv = l.spv;
             if (l.leader && !agg.leader) agg.leader = l.leader;
-            const m = calcLineMetrics(l, getHourLimitFor(l, dk));
+            const m = calcLineMetrics(l, getElapsed(dk));
             agg.target += Number(l.target) || 0;
+            agg.present += m.presentTarget;
+            if (m.started) agg.hr = Math.max(agg.hr, m.hrNo);
             agg.actual += m.actual;
             agg.prodMins += m.producedMins;
             agg.availMins += m.availableMins;
@@ -4905,10 +5106,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         });
 
         return Array.from(map.values())
-          .map(({ _mpSet, _lastDay, ...a }) => ({
+          .map(({ _mpSet, _mpDay, _lastDay, ...a }) => ({
             ...a,
             eff: a.availMins > 0 ? Math.min(150, Math.round((a.prodMins / a.availMins) * 10000) / 100) : 0,
-            isBehind: a.actual < a.target
+            isBehind: a.actual < a.present
           }))
           .sort((a, b) =>
             String(a.name || '').localeCompare(String(b.name || ''), 'en', { numeric: true, sensitivity: 'base' })
@@ -4969,7 +5170,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           renderAll();
         } else if (!lastClockStamp) {
           lastClockStamp = stamp;
-        }
+        } else if (now.getMinutes() !== lastMinute && !isEditingLineInfo && !document.hidden && ['dashboard', 'operator'].includes(currentMode)) {
+          renderWhenFree(); // target berjalan naik per menit
+        } else if (renderWaiting) renderWhenFree();
+        if (!document.hidden) lastMinute = now.getMinutes();
         if ($('liveClock')) $('liveClock').textContent = now.toTimeString().slice(0, 8);
         if ($('liveDate')) {
           $('liveDate').textContent = now.toLocaleDateString('en-US', {
@@ -5137,11 +5341,14 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           const activeHr = getActiveHour();
           const periodLabel = isRange ? meta.dataPeriodText : meta.periodLabel;
           const aggData = aggregateLinesForPeriod(exportPeriod);
+          // Line dinilai terhadap target sampai menit ini, sama dengan kartu di layar. Hari yang sudah lewat dihitung penuh.
+          const isDaily = exportPeriod === 'daily' && !isRange;
+          const goalOf = (d) => d.present;
 
           const totalPlan = aggData.reduce((s, d) => s + d.target, 0);
           const totalActual = aggData.reduce((s, d) => s + d.actual, 0);
           const totalGap = Math.max(0, totalPlan - totalActual);
-          const ach = totalPlan > 0 ? Math.round((totalActual / totalPlan) * 100) : 0;
+          const ach = pctOf(totalActual, totalPlan);
           const totalProd = aggData.reduce((s, d) => s + d.prodMins, 0);
           const totalAvail = aggData.reduce((s, d) => s + d.availMins, 0);
           const avgEff = totalAvail > 0 ? Math.min(150, Math.round((totalProd / totalAvail) * 10000) / 100) : 0;
@@ -5274,6 +5481,11 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           doc.setFontSize(7);
           doc.setTextColor(...SLATE);
           doc.text(`${aggData.length} Active Lines`, W - M, secY + 3, { align: 'right' });
+          const shutText = closedSummary(exportPeriod);
+          if (shutText) {
+            const parts = doc.splitTextToSize(`Closed: ${shutText}`, contentW - 70);
+            doc.text(parts.length > 1 ? `${parts[0]} ...` : parts[0], M + 36, secY + 3);
+          }
 
           const cols = 4;
           const cardGapX = 3.5;
@@ -5294,10 +5506,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               }
             }
             const cx = M + col * (cardW + cardGapX);
-            const variance = d.actual - d.target;
+            const goal = goalOf(d);
+            const variance = d.actual - goal;
             const isBehind = variance < 0;
-            const accent = isBehind ? ROSE : EMERALD;
-            const pct = d.target > 0 ? Math.min(100, Math.round((d.actual / d.target) * 100)) : 0;
+            const accent = !d.availMins ? SLATE : isBehind ? ROSE : EMERALD;
+            const pct = Math.min(100, pctOf(d.actual, goal));
+            const idle = !d.availMins;
 
             // Card container
             doc.setFillColor(255, 255, 255);
@@ -5314,11 +5528,11 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             doc.setTextColor(...NAVY);
             doc.text(String(d.name), cx + 3.5, curY + 7);
 
-            doc.setFillColor(...(isBehind ? [255, 228, 230] : [209, 250, 229]));
+            doc.setFillColor(...(idle ? [226, 232, 240] : isBehind ? [255, 228, 230] : [209, 250, 229]));
             doc.roundedRect(cx + cardW - 20.5, curY + 3.5, 17, 4.5, 2, 2, 'F');
             doc.setFontSize(5.5);
             doc.setTextColor(...accent);
-            doc.text(isBehind ? 'ATTENTION' : 'COMPLETE', cx + cardW - 12, curY + 6.7, { align: 'center' });
+            doc.text(idle ? 'NOT STARTED' : isBehind ? 'ATTENTION' : 'COMPLETE', cx + cardW - 12, curY + 6.7, { align: 'center' });
 
             // Buyer & Style
             doc.setFont('helvetica', 'normal');
@@ -5349,14 +5563,18 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             const actW = doc.getTextWidth(`${fmt(d.actual)} `);
             doc.setFontSize(7.5);
             doc.setTextColor(...SLATE);
-            doc.text(`/ ${fmt(d.target)}`, cx + 3.5 + actW, curY + 29);
+            doc.text(`/ ${fmt(goal)}`, cx + 3.5 + actW, curY + 29);
+            if (isDaily || goal !== d.target) {
+              doc.setFontSize(6);
+              doc.text(`${isDaily ? 'Daily' : 'Full'} Target: ${fmt(d.target)}`, cx + cardW - 3.5, curY + 29, { align: 'right' });
+            }
 
             // Variance & %
             doc.setFontSize(6.2);
             doc.setTextColor(...accent);
             doc.text(`${variance >= 0 ? '+' : ''}${fmt(variance)} PCS`, cx + 3.5, curY + 32.8);
             doc.setTextColor(...SLATE);
-            doc.text(`${pct}%`, cx + cardW - 3.5, curY + 32.8, { align: 'right' });
+            doc.text(isDaily && !idle ? `${pct}% (HR ${d.hr})` : `${pct}%`, cx + cardW - 3.5, curY + 32.8, { align: 'right' });
 
             // Progress bar
             const barY = curY + 34.2;
@@ -5372,8 +5590,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           // Attention Panels di bawah Grid Kartu
           let afterCardsY = curY + cardH + 5;
           {
-            const behindLines = aggData.filter(d => d.actual < d.target);
-            const lowEffLines = aggData.filter(d => d.eff < 70);
+            const behindLines = aggData.filter(d => d.actual < goalOf(d));
+            const lowEffLines = aggData.filter(d => d.availMins > 0 && d.eff < 70);
             const panelW = (contentW - 4) / 2;
             const panelRows = Math.ceil(Math.max(behindLines.length, lowEffLines.length, 1) / 2);
             const neededH = 11.2 + panelRows * 12;
@@ -5462,7 +5680,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                 doc.setFontSize(6.6);
                 doc.setTextColor(...accent);
                 const rightTop = mode === 'att'
-                  ? `${fmt(l.actual - l.target)} PCS`
+                  ? `${fmt(l.actual - goalOf(l))} PCS`
                   : formatEff(l.eff);
                 doc.text(rightTop, bx + bW - 2.5, by + 4.1, { align: 'right' });
 
@@ -5545,7 +5763,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                 const cx = plotX + idx * slotW + slotW / 2;
                 const bw = Math.min(9, slotW * 0.34);
                 const tH = Math.max(1, (d.target / maxV) * (plotH - 6));
-                const isBehind = d.actual < d.target;
+                const isBehind = d.actual < goalOf(d);
                 const aH = d.isFuture ? 0 : Math.max(1, (d.actual / maxV) * (plotH - 6));
 
                 doc.setFillColor(226, 232, 240);
@@ -5611,45 +5829,15 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             ? Object.keys(recordsByDate).filter(k => k >= activeDate && k <= activeEndDate && isWorkedDay(k)).sort()
             : [activeDate];
           const pdfHourlySource = isRange
-            ? pdfRangeKeys.flatMap(dk => (recordsByDate[dk]?.lines || []))
-            : (getActiveRecord().lines || []);
-          const maxPdfSlots = Math.max(
-            1,
-            ...pdfHourlySource.map(l => Math.max(Math.ceil(Number(l.wh) || 8), Math.ceil(Number(l.endHr) || 0)))
-          );
-          const pdfHrTotals = Array(maxPdfSlots).fill(0);
-          const pdfHrTargets = Array(maxPdfSlots).fill(0);
-          pdfHourlySource.forEach(l => {
-            const slots = normalizeHourlyArray(l.hourlyActuals, l.wh);
-            const rawStartHr = Math.max(1, Number(l.startHr) || 1);
-            const startIdx = Math.floor(rawStartHr) - 1;
-            const startFrac = rawStartHr - Math.floor(rawStartHr);
-            const fullDayHrLimit = Math.max(Number(l.wh) || 8, Number(l.endHr) || 0);
-            const lineExactPerHr = calcLineMetrics(l, isRange ? fullDayHrLimit : activeHr).exactPerHour;
-            for (let i = 0; i < slots.length; i++) {
-              const targetHrIdx = startIdx + i;
-              if (startFrac > 0) {
-                const wFirst = 1 - startFrac;
-                const wNext = startFrac;
-                if (targetHrIdx < maxPdfSlots) {
-                  pdfHrTargets[targetHrIdx] += lineExactPerHr * wFirst;
-                  if (isRange || (targetHrIdx + 1) <= activeHr) pdfHrTotals[targetHrIdx] += Math.round(slots[i] * wFirst);
-                }
-                if (targetHrIdx + 1 < maxPdfSlots) {
-                  pdfHrTargets[targetHrIdx + 1] += lineExactPerHr * wNext;
-                  if (isRange || (targetHrIdx + 2) <= activeHr) pdfHrTotals[targetHrIdx + 1] += Math.round(slots[i] * wNext);
-                }
-              } else if (targetHrIdx < maxPdfSlots) {
-                pdfHrTargets[targetHrIdx] += lineExactPerHr * Math.min(1, (Number(l.wh) || 8) - i);
-                if (isRange || (targetHrIdx + 1) <= activeHr) pdfHrTotals[targetHrIdx] += slots[i];
-              }
-            }
-          });
-          const hourlyItems = pdfHrTotals.map((val, idx) => ({
+            ? pdfRangeKeys.flatMap(dk => workLines(recordsByDate[dk]).map(line => ({ line, dk })))
+            : workLines(getActiveRecord()).map(line => ({ line, dk: activeDate }));
+          const pdfHourly = hourlyProfile(pdfHourlySource, isRange);
+          const hourlyItems = pdfHourly.totals.map((val, idx) => ({
             name: `HR ${idx + 1}`,
-            target: Math.round(pdfHrTargets[idx] || 0),
+            target: Math.round(pdfHourly.targets[idx]),
+            present: pdfHourly.due[idx] - 1e-6,
             actual: val,
-            isFuture: !isRange && (idx + 1) > activeHr
+            isFuture: !isRange && (activeDate > getTodayKey() || (idx + 1) > activeHr)
           }));
 
           drawBarChartCard(
@@ -5768,6 +5956,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                 <tr><th colspan="13" style="font-size:16px;">PT UNGARAN SARI GARMENTS KARANGJATI — ${periodLabel.toUpperCase()} REPORT</th></tr>
                 <tr><td colspan="13" style="font-weight:bold; background:#f0f9ff; color:#0c2d57;">Data Period: ${meta.dataPeriodText}</td></tr>
                 <tr><td colspan="13">Exported On: ${meta.exportedOnText} | Plan: ${totalPlan} PCS | Actual: ${totalAct} PCS | Overall EFF: ${formatEff(avgEff)}</td></tr>
+                ${closedSummary(exportPeriod) ? `<tr><td colspan="13">Closed Lines (not counted): ${esc(closedSummary(exportPeriod))}</td></tr>` : ''}
                 <tr><td colspan="13"></td></tr>
                 <tr>
                   <th>Line</th><th>Buyer</th><th>Style</th><th>Line Leader</th><th>IE</th><th>SPV</th>
@@ -5823,6 +6012,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             [`Data Period: ${meta.dataPeriodText}`],
             [`Period: ${periodLabel}`, `Active Hour: HR ${activeHr}`, `Plan: ${totalPlan}`, `Actual: ${totalAct}`, `Overall EFF: ${formatEff(avgEff)}`],
             [`Exported On: ${meta.exportedOnText}`],
+            ...(closedSummary(exportPeriod) ? [[`Closed Lines (not counted): ${closedSummary(exportPeriod)}`]] : []),
             [],
             ['Line', 'Buyer', 'Style', 'Line Leader', 'IE', 'SPV', 'MP', 'SMV', 'Days', `${periodLabel} Target`, 'Actual', 'Variance', 'EFF (%)']
           ];
@@ -5874,7 +6064,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       function renderDashboard() {
         syncDateModeUI();
         const rec = getActiveRecord();
-        const lines = rec.lines || [];
+        const lines = workLines(rec);
         const activeHr = getActiveHour();
         const todayKey = getTodayKey();
         const isRange = dateFilterMode === 'range' && Boolean(activeEndDate && activeEndDate > activeDate);
@@ -5900,10 +6090,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         }
 
         const totalPlan = lines.reduce((s, l) => s + (Number(l.target) || 0), 0);
-        const totalActual = lines.reduce((s, l) => s + calcLineMetrics(l, activeHr).actual, 0);
+        const totalActual = lines.reduce((s, l) => s + calcLineMetrics(l).actual, 0);
         const gap = Math.max(0, totalPlan - totalActual);
-        const ach = totalPlan > 0 ? Math.round((totalActual / totalPlan) * 100) : 0;
-        const avgEffTop = calcOverallEfficiency(lines, activeHr);
+        const ach = pctOf(totalActual, totalPlan);
+        const avgEffTop = calcOverallEfficiency(lines);
 
         $('kpiPlan').textContent = fmt(totalPlan);
         $('kpiActual').textContent = fmt(totalActual);
@@ -5922,15 +6112,18 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           kpiEffEl.textContent = formatEff(avgEffTop);
           kpiEffEl.className = `text-3xl sm:text-4xl font-black tabular-nums mt-2 leading-none ${avgEffTop < 70 ? 'text-amber-600' : 'text-emerald-700'}`;
         }
-        $('activeLinesBadge').textContent = `${lines.length} Active Lines`;
+        const fullyClosed = isRange ? [] : (rec.lines || []).filter(l => !workLine(l));
+        $('activeLinesBadge').textContent = `${lines.length} Active Lines${fullyClosed.length ? ` · ${fullyClosed.length} Closed` : ''}`;
         $('hourlyActiveBadge').textContent = isRange ? `Range: ${rangeKeys.length} Days` : `Active: HR ${activeHr}`;
 
         const bn = dashBottleneck();
+        const flowLines = new Set((getDayRecord(bn.dateKey)?.bnStyles || []).map(x => lineBase(x.lineName)));
         const grid = $('linesGrid');
         const behindList = [];
         const lowEffList = [];
 
-        if (!lines.length) {
+        const hasLines = isRange ? rangeKeys.some(dk => recordsByDate[dk]?.lines?.length) : (rec.lines || []).length > 0;
+        if (!hasLines) {
           grid.innerHTML = `
             <div class="col-span-full glass-card rounded-2xl p-8 text-center flex flex-col items-center gap-2">
               <div class="text-sm font-black text-[#0c2d57] uppercase">No Production Lines Configured for ${esc(formatDateReadable(activeDate))}</div>
@@ -5940,7 +6133,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         } else {
           const groupMap = new Map();
           const sourceEntriesForCards = isRange
-            ? rangeKeys.flatMap(dk => (recordsByDate[dk]?.lines || []).map(l => ({ line: l, dk })))
+            ? rangeKeys.flatMap(dk => workLines(recordsByDate[dk]).map(l => ({ line: l, dk })))
             : lines.map(l => ({ line: l, dk: activeDate }));
           sourceEntriesForCards.forEach(({ line: l, dk }) => {
             const info = getLineBaseInfo(l.name);
@@ -5957,14 +6150,14 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           let rangeTotalAvailMins = 0;
           if (isRange) {
             sourceEntriesForCards.forEach(({ line: sl, dk }) => {
-              const sm = calcLineMetrics(sl, getHourLimitFor(sl, dk));
+              const sm = calcLineMetrics(sl, getElapsed(dk));
               rangeTotalPlan += Number(sl.target) || 0;
               rangeTotalActual += sm.actual;
               rangeTotalProdMins += sm.producedMins;
               rangeTotalAvailMins += sm.availableMins;
             });
             const rGap = Math.max(0, rangeTotalPlan - rangeTotalActual);
-            const rAch = rangeTotalPlan > 0 ? Math.round((rangeTotalActual / rangeTotalPlan) * 100) : 0;
+            const rAch = pctOf(rangeTotalActual, rangeTotalPlan);
             const rEff = rangeTotalAvailMins > 0 ? Math.min(150, Math.round((rangeTotalProdMins / rangeTotalAvailMins) * 10000) / 100) : 0;
             $('kpiPlan').textContent = fmt(rangeTotalPlan);
             $('kpiActual').textContent = fmt(rangeTotalActual);
@@ -5977,11 +6170,37 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             $('activeLinesBadge').textContent = `${groupMap.size} Active Lines`;
           }
 
+          // Line yang tutup sehari penuh tetap terlihat sebagai kartu abu-abu
+          fullyClosed.forEach(l => {
+            const info = getLineBaseInfo(l.name);
+            const key = info.type === 'dual' ? info.base : l.name;
+            if (!groupMap.has(key)) groupMap.set(key, { shut: l });
+          });
+
           const sortedGroups = Array.from(groupMap.entries()).sort((a, b) =>
             String(a[0] || '').localeCompare(String(b[0] || ''), 'en', { numeric: true, sensitivity: 'base' })
           );
 
           grid.innerHTML = sortedGroups.map(([groupName, groupEntries]) => {
+            if (groupEntries.shut) {
+              const l = groupEntries.shut;
+              return `
+                <article data-line-card="${esc(groupName)}" data-line-closed class="cursor-pointer rounded-2xl p-4 bg-slate-100 border border-dashed border-slate-300 border-t-[4px] border-t-slate-400 flex flex-col gap-2.5 text-slate-500">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="min-w-0">
+                      <h3 class="text-lg font-black text-slate-600 leading-tight truncate">${esc(groupName)}</h3>
+                      <p class="text-[11px] font-bold truncate">${esc(l.buyer)} &middot; ${esc(l.style)}</p>
+                    </div>
+                    <span class="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-slate-600 text-white">Closed</span>
+                  </div>
+                  <div class="flex-1 flex flex-col items-center justify-center text-center gap-1 py-3">
+                    <div class="text-xl font-black text-slate-600 uppercase tracking-wider">Line Closed</div>
+                    <div class="text-xs font-bold break-words">${esc(closedWhy(l.closed))}</div>
+                  </div>
+                  <div class="text-[10px] font-semibold text-center">Not counted in target and efficiency</div>
+                </article>`;
+            }
+            const partClosed = isRange ? null : (rec.lines || []).find(l => l.closed && lineBase(l.name) === lineBase(groupName))?.closed;
             const groupLines = groupEntries.map(e => e.line);
             const isDualGroup = !isRange && (groupLines.length > 1 || getLineBaseInfo(groupLines[0].name).type === 'dual');
             let actual = 0;
@@ -5991,14 +6210,15 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             let totalProdMins = 0;
             let totalAvailMins = 0;
             let maxWh = 0;
-            let maxHr = 1;
+            let maxHr = 0;
+            let nowRate = 0;
+            const daySpan = new Map();
             const seenMpNames = new Set();
 
             groupEntries.forEach(({ line: gl, dk }) => {
-              const hrForDate = isRange ? getHourLimitFor(gl, dk) : activeHr;
-              const gm = calcLineMetrics(gl, hrForDate);
+              const gm = calcLineMetrics(gl, getElapsed(dk));
               actual += gm.actual;
-              presentTarget += isRange ? (Number(gl.target) || 0) : gm.presentTarget;
+              presentTarget += gm.presentTarget;
               dailyTarget += Number(gl.target) || 0;
               if (!isRange || !seenMpNames.has(gl.name)) {
                 seenMpNames.add(gl.name);
@@ -6007,14 +6227,19 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               totalProdMins += gm.producedMins;
               totalAvailMins += gm.availableMins;
               maxWh = Math.max(maxWh, gm.wh);
-              maxHr = Math.max(maxHr, gm.hr);
+              if (gm.started) maxHr = Math.max(maxHr, gm.hrNo);
+              if (gm.running && !isRange) nowRate += gm.perHour;
+              const sp = daySpan.get(dk) || [Infinity, 0];
+              daySpan.set(dk, [Math.min(sp[0], lineStart(gl)), Math.max(sp[1], lineEnd(gl))]);
             });
 
             const eff = totalAvailMins > 0 ? Math.min(150, Math.round((totalProdMins / totalAvailMins) * 10000) / 100) : 0;
             const variance = actual - presentTarget;
             const isBehind = variance < 0;
-            const perHour = maxWh > 0 ? Math.round(dailyTarget / maxWh) : 0;
-            const pctOfPresent = presentTarget > 0 ? Math.min(100, Math.round((actual / presentTarget) * 100)) : 0;
+            const idle = !totalAvailMins; // belum mulai kerja
+            // Sedang berjalan: jumlah target/jam bagian yang aktif. Selain itu: rata-rata selama jam kerja.
+            const perHour = nowRate || Math.round(dailyTarget / [...daySpan.values()].reduce((t, [a, b]) => t + b - a + 1, 0));
+            const pctOfPresent = Math.min(100, pctOf(actual, presentTarget));
             const combinedMeta = { actual, presentTarget, eff, variance, perHour, wh: maxWh, hr: maxHr };
 
             const primaryBuyer = [...new Set(groupLines.map(x => x.buyer).filter(Boolean))].join(' / ');
@@ -6036,7 +6261,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               ? `<div class="flex flex-col gap-1">
                   ${groupLines.map(gl => {
                     const partLabel = getLineBaseInfo(gl.name).part || gl.name;
-                    const rangeTxt = (gl.startHr && gl.endHr) ? `J${gl.startHr}-${gl.endHr}` : `${Number(gl.wh) || 8}H`;
+                    const rangeTxt = `J${lineStart(gl)}-${lineEnd(gl)}`;
                     return `<div class="flex items-start justify-between gap-2 text-[10px]">
                       <p class="font-bold text-slate-500 truncate min-w-0"><span class="text-[#0c2d57] font-extrabold">${esc(partLabel)}:</span> ${esc(gl.buyer)} &middot; ${esc(gl.style)}</p>
                       <div class="text-right shrink-0 leading-tight">
@@ -6073,51 +6298,33 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                 </div>`;
 
             if (isBehind) behindList.push({ name: groupName, buyer: primaryBuyer, style: primaryStyle, mp: totalMp, smv: smvText, m: combinedMeta });
-            if (eff < 70) lowEffList.push({ name: groupName, buyer: primaryBuyer, style: primaryStyle, mp: totalMp, smv: smvText, m: combinedMeta });
+            if (!idle && eff < 70) lowEffList.push({ name: groupName, buyer: primaryBuyer, style: primaryStyle, mp: totalMp, smv: smvText, m: combinedMeta });
 
             const lineBn = bnOfLine(bn, groupName);
+            const startOf = lineStart, endOf = lineEnd;
+            const hrSpan = (l) => `${startOf(l)}-${endOf(l)}`;
+            const hm = (h) => `${String(Math.floor(h)).padStart(2, '0')}:${String(Math.round((h % 1) * 60)).padStart(2, '0')}`;
+            const clockSpan = (l) => `${hm(FIRST_HOUR + startOf(l) - 1)}-${hm(FIRST_HOUR + endOf(l))}`;
+            const workHrs = isDualGroup ? Number((Math.max(...groupLines.map(endOf)) - Math.min(...groupLines.map(startOf)) + 1).toFixed(2)) : maxWh;
 
             return `
-              <article data-line-card="${esc(groupName)}" class="glass-card rounded-2xl p-4 cursor-pointer hover:shadow-md hover:-translate-y-0.5 transition border-t-[4px] ${lineBn.length && bn.live ? 'bn-glow' : ''} ${isBehind ? 'border-t-rose-500' : 'border-t-emerald-500'} flex flex-col gap-2.5">
-                <div class="flex items-start justify-between gap-2">
-                  <div class="min-w-0">
-                    <div class="flex items-center gap-1.5">
-                      <h3 class="text-lg font-black text-slate-800 leading-tight truncate">${esc(groupName)}</h3>
-                      ${isDualGroup ? `<span class="px-1.5 py-0.5 rounded bg-sky-100 text-[#0c2d57] text-[9px] font-extrabold uppercase shrink-0">A/B</span>` : ''}
-                    </div>
-                    ${buyerStyleHtml}
-                  </div>
-                  <div class="text-right shrink-0">
-                    <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase ${isBehind ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">
-                      ${isBehind ? 'Attention' : 'Complete'}
-                    </span>
-                    ${isDualGroup ? '' : `<div class="text-[10px] font-bold text-slate-400 mt-1">${maxWh} HRS</div>`}
-                  </div>
+              <article data-line-card="${esc(groupName)}" tabindex="0" role="button" data-act="${actual}" data-pct="${pctOfPresent}" data-done="${!isRange && dailyTarget > 0 && actual >= dailyTarget ? 1 : 0}" class="lc glass-card ${lineBn.length && bn.live ? 'bn-glow' : ''} ${idle ? 'idle' : isBehind ? 'bad' : ''}">
+                <div class="lc-hd">
+                  <div class="lc-row"><h3>${esc(groupName)}${isDualGroup ? ' <span class="lc-ab">A/B</span>' : ''}</h3><span class="lc-st">${idle ? 'Not Started' : isBehind ? 'Attention' : 'Complete'}</span></div>
+                  <div class="lc-by">${esc(primaryBuyer)} &middot; ${esc(isDualGroup ? groupLines.map(x => x.style).join(' / ') : primaryStyle)}</div>
                 </div>
-                ${bnCardHtml(lineBn, bn.live)}
-                ${dualRowsHtml}
-                ${mpSmvEffHtml}
-                <div class="flex items-baseline justify-between gap-2 pt-1">
-                  <div class="text-2xl font-black text-slate-800 tabular-nums leading-none">
-                    ${fmt(actual)} <span class="text-sm font-bold text-slate-400">/ ${fmt(presentTarget)}</span>
-                  </div>
-                  <div class="text-right">
-                    <div class="text-[10px] font-bold uppercase text-slate-400 leading-none">${isRange ? 'Range Target' : 'Daily Target'}</div>
-                    <div class="text-base font-black text-[#0c2d57] tabular-nums leading-tight">${fmt(dailyTarget)}</div>
-                  </div>
+                ${partClosed ? `<div class="rounded-xl bg-slate-600 text-white px-2.5 py-1.5 text-[11px] font-extrabold">CLOSED <span class="font-semibold text-slate-200">· ${esc(partClosed.reason)}</span></div>` : ''}
+                <div class="lc-wh">${icon('clock')}<b>${workHrs} HRS</b><span>${isRange ? `${rangeKeys.length} Days` : isDualGroup ? groupLines.map(gl => `${esc(getLineBaseInfo(gl.name).part || gl.name)}: HR ${hrSpan(gl)}`).join(' · ') : `HR ${hrSpan(groupLines[0])} · ${clockSpan(groupLines[0])}`}</span></div>
+                <div class="lc-pp"><span>LL<b title="${esc(leaderName)}">${esc(leaderName || '-')}</b></span><span>MP<b>${isDualGroup ? groupLines.map(x => x.mp).join(' / ') : totalMp}</b></span><span>IE<b title="${esc(ieName)}">${esc(ieName || '-')}</b></span><span>SMV<b>${isDualGroup ? groupLines.map(x => x.smv).join(' / ') : smvText}</b></span><span>SPV<b title="${esc(spvName)}">${esc(spvName || '-')}</b></span><span>EFF<b class="${eff < 70 ? 'lo' : 'hi'}">${formatEff(eff)}</b></span></div>
+                <div class="lc-row lc-nums">
+                  <div class="lc-num"><b>${fmt(actual)}</b> <span>/ ${fmt(presentTarget)}</span></div>
+                  <div class="lc-dt">${isRange ? 'Range Target' : 'Daily Target'}<b>${fmt(dailyTarget)}</b></div>
                 </div>
-                <div>
-                  <div class="flex items-center justify-between text-[11px] font-extrabold mb-1">
-                    <span class="${isBehind ? 'text-rose-600' : 'text-emerald-700'} tabular-nums">${isBehind ? fmt(variance) : '+' + fmt(variance)} PCS</span>
-                    <span class="text-slate-500 tabular-nums">${isRange ? `${pctOfPresent}% (${rangeKeys.length} Days)` : `${pctOfPresent}% (HR ${maxHr})`}</span>
-                  </div>
-                  <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
-                    <div class="h-full rounded-full transition-all duration-300 ${isBehind ? 'bg-rose-500' : 'bg-emerald-500'}" style="width:${pctOfPresent}%"></div>
-                  </div>
-                  <div class="flex items-center justify-between text-[10px] font-bold text-slate-400 mt-1 tabular-nums">
-                    <span>Target/Hr: ${fmt(perHour)} PCS</span>
-                    <span>${isRange ? `Range: ${esc(rangeTextShort)}` : (isDualGroup ? 'Klik untuk detail A/B' : `Target HR ${maxHr}: ${fmt(presentTarget)}`)}</span>
-                  </div>
+                <div class="lc-end">
+                  <div class="lc-row"><span class="lc-var">${isBehind ? fmt(variance) : '+' + fmt(variance)} PCS</span>${!isRange && dailyTarget > 0 && actual >= dailyTarget ? `<span class="lc-done">${icon('cup')}Target reached</span>` : ''}<span class="lc-sm lc-pc">${isRange ? `${pctOfPresent}% (${rangeKeys.length} Days)` : idle ? '-' : `${pctOfPresent}% (HR ${maxHr})`}</span></div>
+                  <div class="lc-bar"><i style="width:${pctOfPresent}%"></i></div>
+                  <div class="lc-row lc-sm"><span>Target/Hr: ${fmt(perHour)} PCS</span><span>${isRange ? `Range: ${esc(rangeTextShort)}` : idle ? 'Target: -' : `Target HR ${maxHr}: ${fmt(presentTarget)}`}</span></div>
+                  ${lineBn.length ? bnCardHtml(lineBn, bn.live) : flowLines.has(lineBase(groupName)) ? `<div class="lc-ok">${icon('check')}No bottleneck</div>` : '<div class="lc-ok na">No flow data</div>'}
                 </div>
               </article>
             `;
@@ -6125,6 +6332,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
           grid.querySelectorAll('[data-line-card]').forEach(card => {
             card.addEventListener('click', () => openPerfModal(card.dataset.lineCard));
+            card.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target === card) openPerfModal(card.dataset.lineCard); });
           });
         }
 
@@ -6173,48 +6381,14 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         // Hourly Production (All Lines)
         const hourlyBarChartEl = $('hourlyBarChart');
         const hourlySourceLines = isRange
-          ? rangeKeys.flatMap(dk => (recordsByDate[dk]?.lines || []))
+          ? rangeKeys.flatMap(dk => workLines(recordsByDate[dk]))
           : lines;
         const hasAnyOutputOrLines = hourlySourceLines.length > 0 && (hourlySourceLines.some(l => (Number(l.target) || 0) > 0) || hourlySourceLines.some(l => getLineFullDayActual(l) > 0));
         if (!hasAnyOutputOrLines) {
           hourlyBarChartEl.innerHTML = `<div class="h-56 flex items-center justify-center text-xs font-bold text-slate-400 border-b-2 border-slate-200">Belum ada data produksi per jam. Grafik akan terisi otomatis setelah data diinput.</div>`;
         } else {
-          const maxSlots = Math.max(1, ...hourlySourceLines.map(l => Math.max(Math.ceil(Number(l.wh) || 8), Math.ceil(Number(l.endHr) || 0))));
-          const hrTotals = Array(maxSlots).fill(0);
-          const hrTargets = Array(maxSlots).fill(0);
-          hourlySourceLines.forEach(l => {
-            const slots = normalizeHourlyArray(l.hourlyActuals, l.wh);
-            const rawStartHr = Math.max(1, Number(l.startHr) || 1);
-            const startIdx = Math.floor(rawStartHr) - 1;
-            const startFrac = rawStartHr - Math.floor(rawStartHr);
-            const fullDayHrLimit = Math.max(Number(l.wh) || 8, Number(l.endHr) || 0);
-            const lineExactPerHr = calcLineMetrics(l, isRange ? fullDayHrLimit : activeHr).exactPerHour;
-            for (let i = 0; i < slots.length; i++) {
-              const targetHrIdx = startIdx + i;
-              if (startFrac > 0) {
-                // Proporsional untuk startHr desimal (mis. 5.5 -> 50% di HR 5, 50% di HR 6)
-                const wFirst = 1 - startFrac;
-                const wNext = startFrac;
-                if (targetHrIdx < maxSlots) {
-                  hrTargets[targetHrIdx] += lineExactPerHr * wFirst;
-                  if (isRange || (targetHrIdx + 1) <= activeHr) {
-                    hrTotals[targetHrIdx] += Math.round(slots[i] * wFirst);
-                  }
-                }
-                if (targetHrIdx + 1 < maxSlots) {
-                  hrTargets[targetHrIdx + 1] += lineExactPerHr * wNext;
-                  if (isRange || (targetHrIdx + 2) <= activeHr) {
-                    hrTotals[targetHrIdx + 1] += Math.round(slots[i] * wNext);
-                  }
-                }
-              } else if (targetHrIdx < maxSlots) {
-                hrTargets[targetHrIdx] += lineExactPerHr * Math.min(1, (Number(l.wh) || 8) - i);
-                if (isRange || (targetHrIdx + 1) <= activeHr) {
-                  hrTotals[targetHrIdx] += slots[i];
-                }
-              }
-            }
-          });
+          const { totals: hrTotals, targets: hrTargets, due: hrDue } = hourlyProfile(isRange ? rangeKeys.flatMap(dk => workLines(recordsByDate[dk]).map(line => ({ line, dk }))) : lines.map(line => ({ line, dk: activeDate })), isRange);
+          const maxSlots = hrTotals.length;
           const displayTargetPerHr = Math.round(hrTargets[Math.min(maxSlots - 1, Math.max(0, activeHr - 1))] || 0);
           const maxHrVal = Math.max(...hrTargets.map(t => t * 1.25), ...hrTotals, 50);
 
@@ -6232,9 +6406,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                     const exactTargetThisHr = hrTargets[idx] || 0;
                     const displayTargetThisHr = Math.round(exactTargetThisHr);
                     const targetBarPct = Math.max(4, Math.round((exactTargetThisHr / maxHrVal) * 100));
-                    const isFuture = !isRange && hr > activeHr;
-                    const isBehindHr = val < exactTargetThisHr;
-                    const pctHr = exactTargetThisHr > 0 ? Math.round((val / exactTargetThisHr) * 100) : 0;
+                    const isFuture = !isRange && (activeDate > todayKey || hr > activeHr);
+                    const isBehindHr = val < hrDue[idx] - 1e-6; // jam berjalan dinilai sampai menit ini
+                    const pctHr = pctOf(val, displayTargetThisHr);
                     const hPct = isFuture ? 0 : Math.max(4, Math.round((val / maxHrVal) * 100));
                     return `
                       <div class="flex-1 min-w-[56px] sm:min-w-[64px] flex flex-col items-center justify-end h-full">
@@ -6291,12 +6465,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           allLinesEl.innerHTML = `
             <div class="overflow-x-auto pb-2 -mx-1 px-1">
               <div class="min-w-full w-max">
-                <div class="h-60 sm:h-64 flex items-end justify-between gap-2 sm:gap-4 px-1 sm:px-4 border-b-2 border-slate-300">
+                <div class="h-60 sm:h-64 flex items-end justify-between gap-2 px-1 border-b-2 border-slate-300">
                   ${periodData.map(d => {
                     const targetPct = Math.max(4, Math.round((d.target / maxVal) * 100));
                     const actualPct = Math.max(4, Math.round((d.actual / maxVal) * 100));
                     return `
-                      <div class="flex-1 min-w-[68px] sm:min-w-[80px] flex flex-col items-center justify-end h-full group cursor-pointer" data-dash-perf-line="${esc(d.name)}" title="Click to view ${esc(d.name)} chart">
+                      <div class="flex-1 min-w-[56px] sm:min-w-[62px] flex flex-col items-center justify-end h-full group cursor-pointer" data-dash-perf-line="${esc(d.name)}" title="Click to view ${esc(d.name)} chart">
                         <span class="mb-1 px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] font-black tabular-nums ${d.eff < 70 ? 'bg-amber-100 text-amber-800' : 'bg-emerald-50 text-emerald-700'}">${formatEff(d.eff)}</span>
                         <div class="w-full flex items-end justify-center gap-0.5 sm:gap-1 h-[80%]">
                           <div class="w-1/2 max-w-[26px] flex flex-col items-center justify-end h-full">
@@ -6312,9 +6486,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                     `;
                   }).join('')}
                 </div>
-                <div class="flex items-start justify-between gap-2 sm:gap-4 px-1 sm:px-4 mt-2">
+                <div class="flex items-start justify-between gap-2 px-1 mt-2">
                   ${periodData.map(d => `
-                    <div class="flex-1 min-w-[68px] sm:min-w-[80px] text-center cursor-pointer" data-dash-perf-line="${esc(d.name)}">
+                    <div class="flex-1 min-w-[56px] sm:min-w-[62px] text-center cursor-pointer" data-dash-perf-line="${esc(d.name)}">
                       <div class="text-[10px] sm:text-xs font-black text-slate-800 truncate">${esc(d.name)}</div>
                     </div>
                   `).join('')}
@@ -6357,8 +6531,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         });
         const avgEff = totalAvailableMins > 0 ? Math.min(150, Math.round((totalProducedMins / totalAvailableMins) * 10000) / 100) : 0;
         const sorted = [...effAgg].sort((a, b) => b.eff - a.eff);
-        const topLine = sorted[0];
-        const lowLine = sorted[sorted.length - 1];
+        const topLine = sorted.find(d => d.availMins > 0);
+        const lowLine = sorted.filter(d => d.availMins > 0).pop();
         const onStdCount = effAgg.filter(d => d.eff >= 70).length;
 
         $('effDashKpis').innerHTML = `
@@ -6369,7 +6543,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           </div>
           <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-center">
             <div class="text-[10px] font-bold uppercase text-slate-400">Meeting 70% Std</div>
-            <div class="text-2xl font-black text-[#0c2d57] tabular-nums">${onStdCount} / ${effAgg.length}</div>
+            <div class="text-2xl font-black text-[#0c2d57] tabular-nums">${onStdCount} / ${effAgg.filter(d => d.availMins > 0).length}</div>
             <div class="text-[9px] font-bold text-slate-400 mt-0.5">${effPeriodLabel}</div>
           </div>
           <div class="rounded-xl bg-emerald-50/80 border border-emerald-200 p-3 text-center">
@@ -6423,6 +6597,156 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             el.addEventListener('click', () => openPerfModal(el.dataset.effBar));
           });
         }
+        motionDashboard();
+      }
+
+      // ==================== MOTION ====================
+      const ICON = {
+        target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+        clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', check: '<path d="M5 12l5 5 9-10"/>',
+        cup: '<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1 5 3.500 5M17 6h3c0 3-1 5-3.500 5M12 14v4M8 20h8"/>'
+      };
+      const icon = (n) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
+
+      const noMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+      // Angka terakhir yang benar-benar terlihat, supaya yang bergerak hanya yang berubah
+      const MO = { key: '', cards: new Map(), kpi: new Map(), bars: new Map(), start: 0, mode: '', run: new WeakMap() };
+      const EASE = 'cubic-bezier(.2,.8,.2,1)';
+
+      function motionEnter(view) {
+        if (!view || noMotion()) return;
+        const at = MO.start = performance.now();
+        view.classList.remove('enter');
+        void view.offsetWidth;
+        view.classList.add('enter');
+        setTimeout(() => { if (MO.start === at) view.classList.remove('enter'); }, 1700);
+      }
+
+      function movePill(jump) {
+        const pill = $('navPill'), tab = document.querySelector(`#navTabs [data-mode="${currentMode}"]`);
+        if (!pill || !tab) return;
+        pill.classList.toggle('go', !jump && Boolean(pill.style.width));
+        Object.assign(pill.style, { left: `${tab.offsetLeft}px`, top: `${tab.offsetTop}px`, width: `${tab.offsetWidth}px`, height: `${tab.offsetHeight}px` });
+      }
+
+      // Teks akhir selalu ditulis utuh; hitungan hanya mengisi waktu di antaranya
+      function countTo(el, from, finalText) {
+        const m = String(finalText).match(/^([\d,]+)(\.\d+)?(%?)$/);
+        const id = (MO.run.get(el) || 0) + 1;
+        MO.run.set(el, id);
+        el.textContent = finalText;
+        if (!m || noMotion()) return;
+        const dec = m[2] ? m[2].length - 1 : 0, to = Number(m[1].replace(/,/g, '') + (m[2] || ''));
+        if (from === to) return;
+        const t0 = performance.now(), dur = 800;
+        const step = (t) => {
+          if (MO.run.get(el) !== id || !el.isConnected) return;
+          const k = Math.min(1, Math.max(0, (t - t0) / dur)), v = from + (to - from) * (1 - Math.pow(1 - k, 3));
+          el.textContent = k < 1 ? v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + m[3] : finalText;
+          if (k < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }
+
+      function floatText(el, text) {
+        if (noMotion() || !el) return;
+        const r = el.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > innerHeight) return;
+        const f = document.createElement('div');
+        f.className = `mo-float${text.startsWith('-') ? ' neg' : ''}`;
+        f.textContent = text;
+        f.style.left = `${r.left + r.width / 2 - 18}px`;
+        f.style.top = `${r.top - 6}px`;
+        document.body.append(f);
+        f.animate([{ opacity: 0, transform: 'translateY(10px) scale(.7)' }, { opacity: 1, transform: 'translateY(-8px) scale(1.15)', offset: .25 }, { opacity: 0, transform: 'translateY(-52px) scale(1)' }], { duration: 1200, easing: 'ease-out' }).finished.finally(() => f.remove());
+      }
+
+      function burst(el) {
+        if (noMotion() || !el) return;
+        const r = el.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > innerHeight) return;
+        for (let i = 0; i < 28; i++) {
+          const b = document.createElement('div');
+          b.className = 'mo-bit';
+          b.style.cssText = `left:${r.left + r.width / 2}px;top:${r.top + Math.min(60, r.height / 2)}px;background:${['#f0b429', '#0a8a5c', '#1d5a9e', '#dc2647'][i % 4]}`;
+          document.body.append(b);
+          const a = Math.PI * 2 * i / 28, d = 70 + (i * 37 % 80), x = Math.cos(a) * d * 1.4, y = Math.sin(a) * d - 50;
+          b.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${x}px,${y}px) rotate(${i * 40}deg)`, opacity: 1, offset: .55 }, { transform: `translate(${x * 1.15}px,${y + 130}px) rotate(${i * 80}deg)`, opacity: 0 }], { duration: 1500, easing: 'cubic-bezier(.15,.7,.4,1)' }).finished.finally(() => b.remove());
+        }
+      }
+
+      function motionDashboard() {
+        const view = $('dashboardView');
+        if (!view || view.classList.contains('hidden')) return;
+        const key = [activeDate, dateFilterMode, activeEndDate].join('|');
+        const fresh = key !== MO.key;
+        if (fresh) { MO.key = key; MO.cards.clear(); MO.bars.clear(); if (!view.classList.contains('enter')) motionEnter(view); }
+        let entering = view.classList.contains('enter');
+        if (entering && performance.now() - MO.start > 400) { view.classList.remove('enter'); entering = false; }
+
+        ['kpiPlan', 'kpiActual', 'kpiGap', 'kpiAchievement', 'kpiEfficiency'].forEach(id => {
+          const el = $(id), text = el.textContent, val = Number(text.replace(/[,%]/g, '')) || 0;
+          countTo(el, MO.kpi.get(id) ?? 0, text);
+          MO.kpi.set(id, val);
+        });
+
+        view.querySelectorAll('.lc').forEach(card => {
+          const name = card.dataset.lineCard, act = Number(card.dataset.act), pct = Number(card.dataset.pct), behind = card.classList.contains('bad'), done = card.dataset.done === '1';
+          const old = MO.cards.get(name);
+          MO.cards.set(name, { act, pct, behind, done });
+          if (noMotion() || (!old && !entering)) return;
+          const from = old || { act: 0, pct: 0 };
+          const opt = { duration: 900, easing: EASE, fill: 'backwards', delay: old ? 0 : 200 };
+          if (from.pct !== pct) {
+            card.querySelector('.lc-bar i').animate([{ width: `${from.pct}%` }, { width: `${pct}%` }], opt);
+          }
+          const num = card.querySelector('.lc-num b');
+          if (from.act !== act) countTo(num, from.act, num.textContent);
+          if (!old || old.act === act) return;
+          card.classList.add('lc-flash');
+          floatText(num, `${act > old.act ? '+' : '-'}${fmt(Math.abs(act - old.act))}`);
+          if (old.behind && !behind) card.classList.add('lc-win');
+          if (!old.done && done) { card.classList.add('lc-win'); burst(card); showToast(`${name} reached its daily target!`); }
+        });
+
+        ['hourlyBarChart', 'allLinesDashChart', 'effDashChart'].forEach(id => {
+          const bars = [...$(id).querySelectorAll('[style^="height:"]')];
+          const now = bars.map(b => b.style.height), old = MO.bars.get(id);
+          MO.bars.set(id, now);
+          bars.forEach((b, i) => {
+            b.style.setProperty('--i', String(i));
+            if (!noMotion() && !entering && old && old.length === now.length && old[i] !== now[i]) b.animate([{ height: old[i] }, { height: now[i] }], { duration: 700, easing: EASE });
+          });
+        });
+      }
+
+      function initMotion() {
+        movePill(true);
+        if (window.ResizeObserver && $('navTabs')) new ResizeObserver(() => movePill(true)).observe($('navTabs'));
+        document.fonts?.ready.then(() => movePill(true));
+        // Grafik di jendela ikut tumbuh saat jendela dibuka
+        document.querySelectorAll('.fixed.inset-0[id]').forEach(m => {
+          let open = !m.classList.contains('hidden');
+          new MutationObserver(() => {
+            const now = !m.classList.contains('hidden');
+            if (now === open) return;
+            open = now;
+            const panel = m.querySelector('#perfModalChart')?.parentElement;
+            if (!now || !panel || noMotion()) return;
+            panel.querySelectorAll('[style*="height:"]').forEach((b, i) => b.animate([{ transform: 'scaleY(0)', transformOrigin: 'bottom' }, { transform: 'scaleY(1)', transformOrigin: 'bottom' }], { duration: 600, delay: i * 40, easing: EASE, fill: 'backwards' }));
+          }).observe(m, { attributes: true, attributeFilter: ['class'] });
+        });
+        // Halaman Output: angka melayang dari tombol yang ditekan, perayaan saat target harian tercapai
+        let before = null;
+        const read = () => ({ n: Number($('opActualCount').textContent.replace(/,/g, '')) || 0, t: Number($('opTargetCount').textContent.replace(/[^\d]/g, '')) || 0 });
+        document.addEventListener('click', (e) => { before = e.target.closest?.('.op-delta-btn') ? read() : null; }, true);
+        document.addEventListener('click', (e) => {
+          const btn = e.target.closest?.('.op-delta-btn');
+          if (!btn || !before) return;
+          const now = read(), d = now.n - before.n;
+          if (d) floatText(btn, `${d > 0 ? '+' : ''}${d}`);
+          if (now.t > 0 && before.n < now.t && now.n >= now.t) { burst($('opActualCount')); showToast(`${$('opLineTitle').textContent} reached its daily target!`); }
+        });
       }
 
       // ==================== OPERATOR HUB ====================
@@ -6460,6 +6784,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const isIe = currentUser.role === 'ie';
         const isFullLineAccess = isAdmin || isIe;
         const editable = canEditDate();
+        $('opClosedBanner')?.classList.add('hidden');
         const isPastDate = activeDate < getTodayKey();
         const pastBanner = $('pastDateWarningBanner');
         if (pastBanner) {
@@ -6477,7 +6802,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           const pills = $('adminLinePills');
           pills.innerHTML = rec.lines.length
             ? rec.lines.map(l => `
-                <button type="button" data-select-line="${esc(l.name)}" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap shrink-0 transition ${l.name === activeLineName ? 'bg-[#0c2d57] text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-sky-50'}">${esc(l.name)}</button>
+                <button type="button" data-select-line="${esc(l.name)}" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap shrink-0 transition ${l.name === activeLineName ? 'bg-[#0c2d57] text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-sky-50'}">${esc(l.name)}${l.closed ? ' · Closed' : ''}</button>
               `).join('')
             : `<span class="text-xs font-semibold text-slate-400">No lines created yet. Line Leaders will create lines on first login.</span>`;
           pills.querySelectorAll('[data-select-line]').forEach(b => {
@@ -6502,16 +6827,21 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           if (hourPillsEl) hourPillsEl.innerHTML = '';
           $('opLineTitle').textContent = 'NO LINE';
           const canCreate = isFullLineAccess || (editable && !currentUser.assignedLine);
-          $('opLineMeta').innerHTML = canCreate
+          const metaHtml = canCreate
             ? 'No line assigned or created for this date. <button id="btnInlineCreateLine" type="button" class="ml-1 underline font-extrabold text-[#0c2d57] hover:text-sky-800">Click here to Create / Setup Line</button>'
             : 'Line Anda belum tersedia pada tanggal ini. Hubungi Admin.';
-          $('btnInlineCreateLine')?.addEventListener('click', openFirstLoginSetupModal);
+          // Jangan buat ulang tombol yang mungkin sedang ditekan
+          if (!(canCreate && $('btnInlineCreateLine'))) {
+            $('opLineMeta').innerHTML = metaHtml;
+            $('btnInlineCreateLine')?.addEventListener('click', openFirstLoginSetupModal);
+          }
           $('opActivityLog').innerHTML = '';
           $('lineInfoForm')?.querySelectorAll('input').forEach(el => { el.value = ''; el.disabled = true; });
           editFormKey = null;
           $('opActualCount').textContent = '0';
           $('opTargetCount').textContent = '/ 0 PCS';
           $('btnDeleteLine')?.classList.add('hidden');
+          $('btnCloseLine')?.classList.add('hidden');
           document.querySelectorAll('.op-delta-btn, #btnResetLine').forEach(btn => {
             btn.disabled = true;
             btn.classList.add('opacity-40', 'cursor-not-allowed');
@@ -6519,13 +6849,30 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           return;
         }
         activeLineName = line.name;
-        if (!editable) isEditingLineInfo = false;
-        $('btnToggleEditLineInfo')?.classList.toggle('hidden', !editable);
+        const canInput = editable && !line.closed;
+        // Angka yang tampil mengikuti jam tutup, sama dengan Main Dashboard
+        const shown = workLine(line) || { ...line, target: 0, hourlyActuals: [] };
+        const closedBox = $('opClosedBanner');
+        if (closedBox && line.closed) {
+          const c = line.closed;
+          closedBox.classList.remove('hidden');
+          closedBox.innerHTML = `
+            <div class="text-sm font-black uppercase">Line closed</div>
+            <div class="text-xs font-semibold text-slate-200 break-words">${esc(closedWhy(c))}</div>
+            <div class="text-[10px] font-semibold text-slate-300 mt-0.5">By ${esc(c.by?.name || '-')} (${esc(c.by?.username || '-')}) at ${esc(c.time)}. ${isFullLineAccess ? 'Press Reopen Line to enter output again.' : 'Contact IE or Admin to reopen.'}</div>`;
+        }
+        const closeBtn = $('btnCloseLine');
+        if (closeBtn) {
+          closeBtn.classList.toggle('hidden', !isFullLineAccess);
+          closeBtn.textContent = line.closed ? 'Reopen Line' : 'Close Line';
+        }
+        if (!canInput) isEditingLineInfo = false;
+        $('btnToggleEditLineInfo')?.classList.toggle('hidden', !canInput);
 
         // Tampilkan tombol aktivasi Dual-Style hanya untuk line normal
         const lineInfo = getLineBaseInfo(line.name);
         const isNormalLine = lineInfo.type === 'normal';
-        btnDual?.classList.toggle('hidden', !isNormalLine || !editable);
+        btnDual?.classList.toggle('hidden', !isNormalLine || !canInput);
 
         // Tampilkan tab Dual-Style (A/B) di atas counter output
         if (subSwitchBar) {
@@ -6563,28 +6910,28 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             subSwitchBar.classList.add('hidden');
           }
         }
-        const m = calcLineMetrics(line, getActiveHour());
+        const m = calcLineMetrics(shown);
         const isBehind = m.variance < 0;
-        const pct = line.target > 0 ? Math.min(100, Math.round((m.actual / line.target) * 100)) : 0;
+        const pct = Math.min(100, pctOf(m.actual, shown.target));
 
         $('opLineTitle').textContent = line.name;
         $('opLineMeta').textContent = `${line.buyer} · ${line.style} · LL: ${line.leader}${line.ie ? ` · IE: ${line.ie}` : ''}${line.spv ? ` · SPV: ${line.spv}` : ''} · MP:${line.mp} · SMV:${line.smv} · EFF:${formatEff(m.eff)}`;
         const opStatusBadge = $('opStatusBadge');
         if (opStatusBadge) {
-          opStatusBadge.textContent = isBehind ? 'Attention' : 'Complete';
-          opStatusBadge.className = `px-3 py-1 rounded-full text-xs font-extrabold uppercase ${isBehind ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}`;
+          opStatusBadge.textContent = line.closed ? 'Closed' : !m.started ? 'Not Started' : isBehind ? 'Attention' : 'Complete';
+          opStatusBadge.className = `px-3 py-1 rounded-full text-xs font-extrabold uppercase ${line.closed ? 'bg-slate-600 text-white' : isBehind ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}`;
         }
         $('opActualCount').textContent = fmt(m.actual);
-        $('opTargetCount').textContent = `/ ${fmt(line.target)} PCS`;
+        $('opTargetCount').textContent = `/ ${fmt(shown.target)} PCS`;
         const opProgressBar = $('opProgressBar');
         if (opProgressBar) {
           opProgressBar.style.width = `${pct}%`;
           opProgressBar.className = `h-full rounded-full transition-all duration-300 ${isBehind ? 'bg-rose-500' : 'bg-emerald-500'}`;
         }
-        $('opGapText').textContent = `Gap: ${fmt(Math.max(0, (Number(line.target) || 0) - m.actual))} PCS`;
+        $('opGapText').textContent = `Gap: ${fmt(Math.max(0, (Number(shown.target) || 0) - m.actual))} PCS`;
         $('opAchievedPct').textContent = `${pct}%`;
         $('opTargetPerHour').textContent = fmt(m.perHour);
-        $('opPresentLabel').textContent = `Target (HR ${m.hr})`;
+        $('opPresentLabel').textContent = `Target (HR ${m.hrNo})`;
         $('opPresentTarget').textContent = fmt(m.presentTarget);
         const opVarianceBox = $('opVarianceBox');
         if (opVarianceBox) {
@@ -6604,7 +6951,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const selRangeEl = $('opSelectedHourRange');
         if (selRangeEl) {
           const isCurrentHr = selectedInputHour === activeHrNow;
-          selRangeEl.textContent = `HR ${selDisplayHr} · ${getHourTimeRange(selDisplayHr)}${isCurrentHr ? ' (Jam Saat Ini)' : ' (Koreksi)'}`;
+          selRangeEl.textContent = `HR ${selDisplayHr} · ${getHourTimeRange(selDisplayHr, Math.min(1, lineWh(line) - selectedInputHour + 1))}${isCurrentHr ? ' (Jam Saat Ini)' : ' (Koreksi)'}`;
         }
         if (hourPillsEl) {
           hourPillsEl.innerHTML = Array.from({ length: maxHourSlot }, (_, idx) => {
@@ -6623,7 +6970,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                   <span class="text-[11px] font-black">HR ${displayHr}</span>
                   ${isNow ? `<span class="w-1.5 h-1.5 rounded-full ${isSel ? 'bg-emerald-400' : 'bg-emerald-500'}" title="Jam saat ini"></span>` : ''}
                 </div>
-                <div class="text-[9px] font-bold tabular-nums ${isSel ? 'text-sky-200' : 'text-slate-400'}">${getHourTimeRange(displayHr)}</div>
+                <div class="text-[9px] font-bold tabular-nums ${isSel ? 'text-sky-200' : 'text-slate-400'}">${getHourTimeRange(displayHr, Math.min(1, lineWh(line) - idx))}</div>
                 <div class="text-[10px] font-extrabold tabular-nums mt-0.5 ${isSel ? 'text-amber-300' : 'text-emerald-700'}">${fmt(val)} pcs</div>
               </button>
             `;
@@ -6638,9 +6985,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
         $('btnDeleteLine')?.classList.toggle('hidden', !isAdmin);
         document.querySelectorAll('.op-delta-btn, #btnResetLine').forEach(btn => {
-          btn.disabled = !editable;
-          btn.classList.toggle('opacity-40', !editable);
-          btn.classList.toggle('cursor-not-allowed', !editable);
+          btn.disabled = !canInput;
+          btn.classList.toggle('opacity-40', !canInput);
+          btn.classList.toggle('cursor-not-allowed', !canInput);
         });
 
         const editFields = [
@@ -6654,12 +7001,13 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           ['editTarget', line.target],
           ['editWh', line.wh],
           ['editStartHr', line.startHr ?? 1],
-          ['editEndHr', line.endHr ?? line.wh ?? 8]
+          ['editEndHr', lineEnd(line)]
         ];
         // Saat sedang diedit, jangan timpa isian dengan render ulang dari sinkronisasi
         const formKey = isEditingLineInfo ? `${activeDate}|${line.name}` : null;
         const keepTyped = formKey !== null && formKey === editFormKey;
         editFormKey = formKey;
+        if (!keepTyped) { delete $('editTarget').dataset.manual; $('editMpFromBox').classList.add('hidden'); }
         editFields.forEach(([id, val]) => {
           const el = $(id);
           if (!el) return;
@@ -6679,6 +7027,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           toggleBtn.className = isEditingLineInfo
             ? 'px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-[11px] font-extrabold uppercase'
             : 'px-3 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-700 text-[11px] font-extrabold uppercase';
+          toggleBtn.classList.toggle('hidden', !canInput);
         }
         $('btnSaveLineInfo')?.classList.toggle('hidden', !isEditingLineInfo);
 
@@ -6867,6 +7216,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         if ($('setupMp')) $('setupMp').value = 25;
         if ($('setupSmv')) $('setupSmv').value = 12;
         if ($('setupWh')) $('setupWh').value = 8;
+        delete $('setupTarget')?.dataset.manual;
         const autoTarget = calcAutoDailyTarget(25, 8, 12);
         if ($('setupTarget')) $('setupTarget').value = autoTarget ?? 400;
         const m = $('firstLoginSetupModal');
@@ -6888,7 +7238,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const kpisEl = $('perfModalKpis');
         const chartEl = $('perfModalChart');
         if (!kpisEl || !chartEl) return;
-        const rec = getActiveRecord();
+        const rawRec = getActiveRecord();
+        const rec = { lines: workLines(rawRec) };
         const activeHr = getActiveHour();
         const isRangeModal = dateFilterMode === 'range' && Boolean(activeEndDate && activeEndDate > activeDate);
         const rangeTextModal = `${formatDateReadable(activeDate)} - ${formatDateReadable(activeEndDate)}`;
@@ -6918,7 +7269,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           const totalProd = data.reduce((s, d) => s + d.prodMins, 0);
           const totalAvail = data.reduce((s, d) => s + d.availMins, 0);
           const avgEff = totalAvail > 0 ? Math.min(150, Math.round((totalProd / totalAvail) * 10000) / 100) : 0;
-          const ach = totalPlan > 0 ? Math.round((totalAct / totalPlan) * 100) : 0;
+          const ach = pctOf(totalAct, totalPlan);
 
           $('perfModalSub').textContent = `Karangjati Overview · ${periodLabel}`;
           $('perfModalTitle').textContent = 'All Lines Performance';
@@ -6962,12 +7313,13 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         } else if (isRangeModal || chartPeriod !== 'daily') {
           // Mingguan / bulanan / range untuk satu line: tampilkan per hari
           const days = getPeriodDateKeys(chartPeriod).map(dk => {
-            const members = (getDayRecord(dk)?.lines || []).filter(l => l.name === lineName || getLineBaseInfo(l.name).base === lineName);
+            const members = workLines(getDayRecord(dk)).filter(l => l.name === lineName || getLineBaseInfo(l.name).base === lineName);
             if (!members.length) return null;
-            const d = { dk, target: 0, actual: 0, prod: 0, avail: 0 };
+            const d = { dk, target: 0, present: 0, actual: 0, prod: 0, avail: 0 };
             members.forEach(l => {
-              const lm = calcLineMetrics(l, getHourLimitFor(l, dk));
+              const lm = calcLineMetrics(l, getElapsed(dk));
               d.target += Number(l.target) || 0;
+              d.present += lm.presentTarget;
               d.actual += lm.actual;
               d.prod += lm.producedMins;
               d.avail += lm.availableMins;
@@ -6983,13 +7335,13 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           const kpi = (label, val, cls) => `<div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">${label}</div><div class="text-lg font-black ${cls} tabular-nums">${val}</div></div>`;
           kpisEl.innerHTML = kpi('Total Target', fmt(totT), 'text-slate-800')
             + kpi('Total Actual', fmt(totA), 'text-[#0c2d57]')
-            + kpi('Achievement', `${totT > 0 ? Math.round((totA / totT) * 100) : 0}%`, 'text-emerald-700')
+            + kpi('Achievement', `${pctOf(totA, totT)}%`, 'text-emerald-700')
             + kpi('Avg Efficiency', formatEff(effP), effP < 70 ? 'text-amber-600' : 'text-emerald-700');
           const maxD = Math.max(20, ...days.map(d => Math.max(d.target, d.actual)));
           chartEl.innerHTML = days.length ? `
             <div class="overflow-x-auto pb-2"><div class="min-w-full w-max h-56 flex items-end justify-between gap-2 px-2 border-b-2 border-slate-300">
               ${days.map(d => {
-                const low = d.actual < d.target;
+                const low = d.actual < d.present;
                 return `
                   <div class="flex-1 min-w-[56px] sm:min-w-[64px] flex flex-col items-center justify-end h-full" title="Target ${fmt(d.target)} PCS">
                     <span class="text-[10px] font-black tabular-nums mb-1 ${low ? 'text-rose-600' : 'text-emerald-700'}">${fmt(d.actual)}</span>
@@ -7010,7 +7362,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           if (dualMembers.length > 1) {
             let totalAct = 0, totalPresentTgt = 0, totalDailyTgt = 0, totalProd = 0, totalAvail = 0, totalMp = 0;
             const memberCards = dualMembers.map(dm => {
-              const dmM = calcLineMetrics(dm, activeHr);
+              const dmM = calcLineMetrics(dm);
               totalAct += dmM.actual;
               totalPresentTgt += dmM.presentTarget;
               totalDailyTgt += Number(dm.target) || 0;
@@ -7018,10 +7370,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               totalAvail += dmM.availableMins;
               totalMp += Number(dm.mp) || 0;
               const isBehindDm = dmM.variance < 0;
-              const pctDm = dmM.presentTarget > 0 ? Math.min(100, Math.round((dmM.actual / dmM.presentTarget) * 100)) : 0;
-              const dmStartHr = Number(dm.startHr) || 1;
-              const dmEndHr = Number(dm.endHr) || (Number(dm.wh) || 8);
-              const dmRangeTxt = `J${dmStartHr}-${dmEndHr} (${dm.wh}H)`;
+              const pctDm = Math.min(100, pctOf(dmM.actual, dmM.presentTarget));
+              const dmRangeTxt = `J${lineStart(dm)}-${lineEnd(dm)} (${dm.wh}H)`;
               return `
                 <div class="rounded-2xl bg-white border border-slate-200 p-4 flex flex-col gap-2.5 shadow-sm">
                   <div class="flex items-start justify-between gap-2">
@@ -7076,11 +7426,18 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           } else {
             const line = rec.lines.find(l => l.name === lineName) || dualMembers[0];
             if (!line) {
-              chartEl.innerHTML = `<div class="h-56 flex items-center justify-center text-xs font-bold text-slate-400">Line not found.</div>`;
+              const shut = rawRec.lines.find(l => l.closed && lineBase(l.name) === lineBase(lineName));
+              $('perfModalSub').textContent = formatDateReadable(activeDate);
+              $('perfModalTitle').textContent = lineName;
+              $('perfChartCaption').textContent = '';
+              kpisEl.innerHTML = '';
+              chartEl.innerHTML = `<div class="h-40 flex flex-col items-center justify-center gap-1 text-center text-xs font-bold text-slate-500">${shut
+                ? `<span class="text-lg font-black text-slate-700">LINE CLOSED</span><span>${esc(closedWhy(shut.closed))}</span><span class="text-slate-400">Not counted in target and efficiency.</span>`
+                : 'Line not found.'}</div>`;
             } else {
-              const m = calcLineMetrics(line, activeHr);
+              const m = calcLineMetrics(line);
               const isBehind = m.variance < 0;
-              const pct = m.presentTarget > 0 ? Math.min(100, Math.round((m.actual / m.presentTarget) * 100)) : 0;
+              const pct = Math.min(100, pctOf(m.actual, m.presentTarget));
               $('perfModalSub').textContent = `${line.buyer || '-'} · ${line.style || '-'} · LL: ${line.leader || '-'} · MP:${line.mp} · SMV:${line.smv}`;
               $('perfModalTitle').textContent = `${line.name} — Hourly Performance`;
               $('perfChartCaption').textContent = `Actual vs Target per Hour (Date: ${formatDateReadable(activeDate)})`;
@@ -7096,11 +7453,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                   ${m.slots.map((val, idx) => {
                     const hr = Number((Math.max(1, Number(line.startHr) || 1) + idx).toFixed(1));
                     const hPct = Math.max(4, Math.round((val / maxSlotVal) * 100));
-                    const isLow = val < m.perHour;
+                    const isLow = val < m.slotDue[idx] - 1e-6;
+                    const isNext = m.hr < m.wh && idx > Math.floor(m.hr);
                     return `
                       <div class="flex-1 flex flex-col items-center justify-end h-full">
                         <span class="text-[10px] font-black tabular-nums mb-1 ${isLow ? 'text-rose-600' : 'text-emerald-700'}">${fmt(val)}</span>
-                        <div class="w-full max-w-[36px] rounded-t-md ${isLow ? 'bg-rose-500' : 'bg-emerald-500'}" style="height:${hPct}%;"></div>
+                        <div class="w-full max-w-[36px] rounded-t-md ${isNext && !val ? 'bg-slate-200' : isLow ? 'bg-rose-500' : 'bg-emerald-500'}" style="height:${hPct}%;"></div>
                         <span class="text-[10px] font-extrabold text-slate-500 mt-1">HR ${hr}</span>
                       </div>
                     `;
@@ -7116,7 +7474,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
         const pillsEl = $('perfModalPills');
         if (pillsEl) {
-          const allNames = [...new Set((rec.lines || []).map(l => getLineBaseInfo(l.name).base))];
+          const allNames = [...new Set((rawRec.lines || []).map(l => getLineBaseInfo(l.name).base))];
           pillsEl.innerHTML = [
             `<button type="button" data-pm-select="" class="px-3 py-1 rounded-full text-[10px] font-extrabold whitespace-nowrap ${!lineName ? 'bg-[#0c2d57] text-white' : 'bg-slate-100 text-slate-600'}">All Lines</button>`,
             ...allNames.map(nm => `<button type="button" data-pm-select="${esc(nm)}" class="px-3 py-1 rounded-full text-[10px] font-extrabold whitespace-nowrap ${lineName === nm ? 'bg-[#0c2d57] text-white' : 'bg-slate-100 text-slate-600'}">${esc(nm)}</button>`)
@@ -7256,7 +7614,11 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const dateKey = isRange ? activeEndDate : activeDate;
         let rec = isRange ? getDayRecord(dateKey) : getActiveRecord();
         if (!rec) rec = recordsByDate[Object.keys(recordsByDate).filter(k => k <= dateKey).sort().pop()] || getActiveRecord();
-        return { ...computeBottleneckMetrics(rec, dateKey), dateKey, isRange, live: dateKey === getTodayKey() };
+        const m = computeBottleneckMetrics(rec, dateKey);
+        // Barang yang menumpuk tetap tercatat di halaman Bottleneck, tetapi line tutup tidak memberi peringatan
+        const shut = new Set((getDayRecord(dateKey)?.lines || []).filter(l => l.closed).map(l => lineBase(l.name)));
+        const allBottlenecks = m.allBottlenecks.filter(b => !shut.has(lineBase(b.lineName)));
+        return { ...m, allBottlenecks, topBottlenecks: allBottlenecks.slice(0, 10), bottleneckCount: allBottlenecks.length, dateKey, isRange, live: dateKey === getTodayKey() };
       }
 
       const lineBase = (name) => getLineBaseInfo(name).base;
@@ -7498,13 +7860,36 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         }
       }
 
+      // Pembaruan dari jam atau perangkat lain menunggu jari diangkat, supaya tombol yang ditekan tidak terganti
+      let pressAt = 0, renderWaiting = false;
+      const pressing = () => Date.now() - pressAt < 3000;
+      function renderWhenFree() {
+        if (pressing()) renderWaiting = true;
+        else { renderWaiting = false; renderAll(); }
+      }
+      document.addEventListener('pointerdown', () => { pressAt = Date.now(); }, true);
+      ['pointerup', 'pointercancel'].forEach(ev => document.addEventListener(ev, () => setTimeout(() => {
+        pressAt = 0;
+        if (renderWaiting) renderWhenFree();
+      }, 80), true));
+
+      // Grafik digambar ulang tiap menit dan tiap ada output baru; posisi gulirnya dikembalikan
+      function keepScroll(draw) {
+        const boxes = () => ['hourlyBarChart', 'allLinesDashChart', 'effDashChart'].map(id => $(id)?.querySelector('.overflow-x-auto'));
+        const at = boxes().map(e => e?.scrollLeft || 0);
+        draw();
+        boxes().forEach((e, i) => { if (e && at[i]) e.scrollLeft = at[i]; });
+      }
+
+      // Hanya halaman yang sedang terbuka yang digambar; halaman lain digambar saat dibuka (setMode)
       function renderAll() {
-        renderDashboard();
-        renderOperatorHub();
-        renderBottleneckView();
-        renderAdminView();
+        if (currentMode === 'dashboard') keepScroll(renderDashboard);
+        if (currentMode === 'operator') renderOperatorHub();
+        else { renderSessionCard(); watchLog(); }
+        if (currentMode === 'bottleneck') renderBottleneckView();
+        renderAdminView(); // di luar halaman Admin hanya mengosongkan daftar akun
         // Time Study tidak bergantung pada data line; jangan render ulang saat sedang diisi
-        if (!$('tsFullApp')?.firstElementChild) renderTimeStudyView();
+        if (currentMode === 'timestudy' && !$('tsFullApp')?.firstElementChild) renderTimeStudyView();
       }
 
       // ==================== IE TIME STUDY ENGINE (FULL FEATURED FROM Time_Study_App.html) ====================
@@ -8521,10 +8906,13 @@ async delh(d) {
 
       // Login keypad & form
       document.querySelectorAll('.pin-key').forEach(btn => {
-        btn.addEventListener('click', () => {
+        const press = () => {
           const inp = $('loginPin');
           if (inp && inp.value.length < 6) inp.value += btn.dataset.key;
-        });
+        };
+        let handled = false;
+        btn.addEventListener('pointerdown', (e) => { if (e.button === 0) { handled = true; press(); } });
+        btn.addEventListener('click', (e) => { if (!handled || e.detail === 0) press(); handled = false; });
       });
       $('btnPinClear')?.addEventListener('click', () => { if ($('loginPin')) $('loginPin').value = ''; });
       $('loginForm')?.addEventListener('submit', (e) => {
@@ -8567,14 +8955,65 @@ async delh(d) {
         });
       });
 
+      // ---- Angka wajib & target otomatis di formulir ----
+      function badNumbers(mpId, smvId, whId) {
+        if (!(Number($(mpId)?.value) >= 1)) return 'MP harus diisi, minimal 1.';
+        if (!(parseDecimal($(smvId)?.value, 0) >= 0.1)) return 'SMV harus diisi angka, minimal 0,1.';
+        if (!(parseDecimal($(whId)?.value, 0) >= 0.5 && parseDecimal($(whId)?.value, 0) <= 12)) return 'Work Hours harus 0,5 sampai 12.';
+        return '';
+      }
+      // Jam ke berapa perubahan mulai berlaku: jam penuh terdekat dari sekarang (0 = dari awal)
+      function nearestSlot(line) {
+        if (activeDate !== getTodayKey()) return 0;
+        const h = Math.round(calcLineMetrics(line).hr);
+        return h < Math.ceil(lineWh(line)) ? h : 0;
+      }
+      const slotOptions = (line, all) => Array.from({ length: Math.ceil(lineWh(line)) }, (_, i) => {
+        const hr = Number((lineStart(line) + i).toFixed(2));
+        return `<option value="${i}">${i ? `Mulai HR ${hr} (${getHourTimeRange(hr).slice(0, 5)})` : all}</option>`;
+      }).join('');
+      // Isi yang diketik sendiri tidak ditimpa hitungan otomatis; kosongkan untuk kembali otomatis
+      ['editTarget', 'setupTarget', 'dualTarget'].forEach(id => $(id)?.addEventListener('input', (e) => {
+        if (e.target.value) e.target.dataset.manual = '1'; else delete e.target.dataset.manual;
+      }));
+      const setAuto = (id, v) => { if (v && !$(id).dataset.manual) $(id).value = v; };
+      function autoEdit(src) {
+        const line = getEditableLine(getActiveRecord());
+        if (!line || !isEditingLineInfo) return;
+        const num = (id) => parseDecimal($(id).value, 0), show = (v) => String(Number(v.toFixed(2)));
+        if (src === 'editEndHr') { if (num('editEndHr') >= num('editStartHr')) $('editWh').value = show(num('editEndHr') - Math.max(1, num('editStartHr')) + 1); }
+        else if ((src === 'editWh' || src === 'editStartHr') && num('editWh') > 0) $('editEndHr').value = show(Math.max(1, num('editStartHr')) + num('editWh') - 1);
+        const mp = Math.floor(num('editMp')), moved = mp >= 1 && mp !== Number(line.mp);
+        const box = $('editMpFromBox');
+        const steps = mpSteps(line), kind = moved ? 'baru' : steps.length > 1 ? 'riwayat' : '';
+        if (box.classList.contains('hidden') || box.dataset.kind !== kind) {
+          box.dataset.kind = kind;
+          $('editMpFrom').innerHTML = moved ? slotOptions(line, 'Seharian (koreksi)')
+            : `<option value="">Tetap: ${steps.map(([h, v]) => `${v} MP dari HR ${Number((lineStart(line) + h).toFixed(2))}`).join(', ')}</option><option value="0">Seharian ${line.mp} MP (koreksi)</option>`;
+          $('editMpFrom').value = moved ? String(nearestSlot(line)) : '';
+        }
+        box.classList.toggle('hidden', !kind);
+        const wh = num('editWh');
+        const allDay = kind === 'riwayat' && $('editMpFrom').value === '0';
+        const same = !moved && !allDay && num('editSmv') === Number(line.smv) && wh === lineWh(line);
+        const next = moved || allDay ? withMpFrom(line, mp, Number($('editMpFrom').value) || 0) : line;
+        if (mp >= 1 && wh > 0) setAuto('editTarget', same ? $('editTarget').dataset.orig : calcAutoDailyTarget(mpHours(next, wh) / wh, wh, $('editSmv').value));
+      }
+      ['editMp', 'editSmv', 'editWh', 'editStartHr', 'editEndHr'].forEach(id => $(id)?.addEventListener('input', () => autoEdit(id)));
+      $('editMpFrom')?.addEventListener('change', () => autoEdit('editMpFrom'));
+      ['setupMp', 'setupSmv', 'setupWh'].forEach(id => $(id)?.addEventListener('input', () => setAuto('setupTarget', calcAutoDailyTarget($('setupMp').value, $('setupWh').value, $('setupSmv').value))));
+
       // Line info edit
-      $('btnToggleEditLineInfo')?.addEventListener('click', () => { isEditingLineInfo = !isEditingLineInfo; renderOperatorHub(); });
+      $('btnToggleEditLineInfo')?.addEventListener('click', () => { isEditingLineInfo = !isEditingLineInfo; renderOperatorHub(); if (isEditingLineInfo) autoEdit(); });
       $('lineInfoForm')?.addEventListener('submit', (e) => {
         e.preventDefault();
         const rec = getActiveRecord();
         const line = getEditableLine(rec);
         if (!line) return;
-        const oldWh = Number(line.wh) || 8;
+        const bad = badNumbers('editMp', 'editSmv', 'editWh') || (parseDecimal($('editEndHr')?.value, 0) < parseDecimal($('editStartHr')?.value, 1) ? 'Sampai Jam harus setelah Mulai Jam.' : '')
+          || (!(parseDecimal($('editStartHr')?.value, 0) >= 1) ? 'Mulai Jam harus angka, minimal 1.' : '')
+          || (parseDecimal($('editStartHr')?.value, 1) + parseDecimal($('editWh')?.value, 8) - 1 > 24 - FIRST_HOUR ? 'Jam kerja melewati tengah malam (HR 16). Cek Mulai Jam dan Work Hours.' : '');
+        if (bad) { showToast(bad); return; }
         const wh = Math.min(12, Math.max(0.5, parseDecimal($('editWh')?.value, 8)));
         const lost = (line.hourlyActuals || []).slice(Math.ceil(wh)).reduce((t, v) => t + (Number(v) || 0), 0);
         if (lost > 0) {
@@ -8590,16 +9029,22 @@ async delh(d) {
         if (edited('editLeader')) line.leader = $('editLeader').value;
         if (edited('editIe')) line.ie = $('editIe').value;
         if (edited('editSpv')) line.spv = $('editSpv').value;
-        if (edited('editMp')) line.mp = Math.max(1, Number($('editMp').value) || 1);
+        const mpFrom = Number($('editMpFrom')?.value) || 0;
+        const mpAllDay = !$('editMpFromBox').classList.contains('hidden') && $('editMpFrom').value === '0' && mpSteps(line).length > 1;
+        const mpMoved = edited('editMp') && Math.floor(Number($('editMp').value)) !== Number(line.mp);
+        if (mpMoved || mpAllDay) {
+          const next = withMpFrom(line, Math.floor(Number($('editMp').value)), mpFrom);
+          line.mp = next.mp;
+          if (next.mpLog) line.mpLog = next.mpLog; else delete line.mpLog;
+        }
         if (edited('editSmv')) line.smv = Math.max(0.1, parseDecimal($('editSmv').value, 1));
         if (edited('editTarget')) line.target = Math.max(1, Number($('editTarget').value) || 1);
         if (edited('editWh')) line.wh = wh;
         if (edited('editStartHr')) line.startHr = Math.max(1, parseDecimal($('editStartHr').value, 1));
-        if (edited('editEndHr')) line.endHr = parseDecimal($('editEndHr').value, line.wh);
-        else if (edited('editWh') && (Number(line.startHr) || 1) === 1 && Number(line.endHr) === oldWh) line.endHr = line.wh;
-        line.endHr = Math.max(Number(line.startHr) || 1, Number(line.endHr) || line.wh);
+        line.endHr = lineEnd(line);
         isEditingLineInfo = false;
-        const changes = Object.keys(FIELDS).filter(k => String(beforeEdit[k] ?? '') !== String(line[k] ?? '')).map(k => `${FIELDS[k]}: ${beforeEdit[k] || '-'} → ${line[k] || '-'}`);
+        const changes = Object.keys(FIELDS).filter(k => String(beforeEdit[k] ?? '') !== String(line[k] ?? '')).map(k => `${FIELDS[k]}: ${beforeEdit[k] || '-'} → ${line[k] || '-'}${k === 'mp' && mpFrom ? ` (mulai HR ${Number((lineStart(line) + mpFrom).toFixed(2))})` : ''}`);
+        if (mpAllDay && !mpMoved) changes.unshift(`MP ${line.mp} berlaku seharian`);
         if (changes.length) logActivity(rec, line.name, changes.join(', '));
         persistState();
         renderAll();
@@ -8654,11 +9099,80 @@ async delh(d) {
         showToast('Line dihapus.');
       });
 
+      // Close / Reopen Line: hanya Admin dan IE. Line A/B ditutup bersama karena satu line fisik.
+      let closing = null; // { base, date }
+      const showCloseModal = (show) => {
+        $('closeLineModal')?.classList.toggle('hidden', !show);
+        $('closeLineModal')?.classList.toggle('flex', show);
+        if (!show) closing = null;
+      };
+      const sameLine = (rec, base) => rec.lines.filter(l => lineBase(l.name) === base);
+      const hasOutput = (members) => members.some(l => lastOutputSlot(l) > 0);
+      $('btnCloseLine')?.addEventListener('click', async () => {
+        if (!hasFullAccess()) return;
+        const line = resolveActiveLine(getActiveRecord());
+        if (!line) return;
+        const base = lineBase(line.name), date = activeDate;
+        if (line.closed) {
+          if (!await ask(`Reopen ${base} on ${formatDateReadable(date)}? Its full target will be counted again.`, 'Reopen', 'Cancel')) return;
+          if (activeDate !== date || !hasFullAccess()) return;
+          const rec = getActiveRecord();
+          sameLine(rec, base).filter(l => l.closed).forEach(l => { l.closed = null; logActivity(rec, l.name, 'Line reopened'); });
+          persistState();
+          renderAll();
+          showToast(`${base} reopened.`);
+          return;
+        }
+        if (hasOutput(sameLine(getActiveRecord(), base))) {
+          showToast(`${base} already has output on this date, so it cannot be closed. If it stops early, change Work Hours in Edit Info.`);
+          return;
+        }
+        $('closeLineTitle').textContent = `Close ${base}`;
+        $('closeLineDate').textContent = formatDateReadable(date);
+        $('closeLineReason').selectedIndex = 0;
+        $('closeLineNote').value = '';
+        showCloseModal(true);
+        closing = { base, date };
+      });
+      $('btnCancelCloseLine')?.addEventListener('click', () => showCloseModal(false));
+      $('closeLineModal')?.addEventListener('click', (e) => { if (e.target.id === 'closeLineModal') showCloseModal(false); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && closing) showCloseModal(false); });
+      $('closeLineForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const job = closing;
+        if (!job || !hasFullAccess() || activeDate !== job.date) { showCloseModal(false); return; }
+        const rec = getActiveRecord();
+        const members = sameLine(rec, job.base);
+        // Output bisa masuk dari perangkat lain selama jendela ini terbuka
+        if (!members.length || hasOutput(members)) {
+          showCloseModal(false);
+          showToast('New output was just recorded for this line, so it cannot be closed.');
+          return;
+        }
+        const closed = {
+          reason: $('closeLineReason').value, note: $('closeLineNote').value.trim(),
+          by: { username: currentUser.username, name: currentUser.name }, time: new Date().toTimeString().slice(0, 5)
+        };
+        members.forEach(l => { l.closed = { ...closed }; logActivity(rec, l.name, `Line closed · ${closedWhy(closed)}`); });
+        showCloseModal(false);
+        persistState();
+        renderAll();
+        showToast(`${job.base} closed.`);
+      });
+
       // Dual-Style (Pecah Line)
       const toggleDualModal = (show) => {
         $('dualStyleModal')?.classList.toggle('hidden', !show);
         $('dualStyleModal')?.classList.toggle('flex', show);
       };
+      // Target B: bagian menit kerja B dari line asal, disesuaikan dengan SMV B
+      function autoDual() {
+        const line = getEditableLine(getActiveRecord()), smv = parseDecimal($('dualSmv').value, 0);
+        if (!line || !(smv > 0)) return;
+        const share = (Number($('dualMp').value) || 0) * (lineWh(line) - Number($('dualFrom').value)) / mpHours(line, lineWh(line));
+        setAuto('dualTarget', Math.round(line.target * share * line.smv / smv));
+      }
+      ['dualMp', 'dualSmv', 'dualFrom'].forEach(id => $(id)?.addEventListener('input', autoDual));
       $('btnActivateDualStyle')?.addEventListener('click', () => {
         const line = getEditableLine(getActiveRecord());
         if (!line || getLineBaseInfo(line.name).type !== 'normal') return;
@@ -8669,7 +9183,10 @@ async delh(d) {
         $('dualStyle').value = '';
         $('dualMp').value = Math.floor(line.mp / 2);
         $('dualSmv').value = line.smv;
-        $('dualTarget').value = Math.floor(line.target / 2);
+        $('dualFrom').innerHTML = slotOptions(line, `Dari awal (HR ${lineStart(line)})`);
+        $('dualFrom').value = String(nearestSlot(line));
+        delete $('dualTarget').dataset.manual;
+        autoDual();
         $('dualError').textContent = '';
         toggleDualModal(true);
       });
@@ -8683,11 +9200,16 @@ async delh(d) {
         const target = Math.floor(Number($('dualTarget').value) || 0);
         const smv = parseDecimal($('dualSmv').value, 0);
         if (mp < 1 || mp >= line.mp) { $('dualError').textContent = `MP B harus 1 sampai ${line.mp - 1}.`; return; }
-        if (target < 1 || target >= line.target) { $('dualError').textContent = `Target B harus 1 sampai ${line.target - 1}.`; return; }
+        if (target < 1) { $('dualError').textContent = 'Target B minimal 1.'; return; }
         if (smv < 0.1) { $('dualError').textContent = 'SMV B minimal 0,1.'; return; }
         const base = line.name;
-        const partB = { ...clone(line), name: `${base}B`, buyer: $('dualBuyer').value.trim(), style: $('dualStyle').value.trim(), mp, smv, target, hourlyActuals: normalizeHourlyArray([], line.wh) };
-        const partA = { ...line, name: `${base}A`, mp: line.mp - mp, target: line.target - target };
+        const from = Number($('dualFrom').value) || 0, whB = Number((lineWh(line) - from).toFixed(2)), startB = Number((lineStart(line) + from).toFixed(2));
+        const partB = { ...clone(line), name: `${base}B`, buyer: $('dualBuyer').value.trim(), style: $('dualStyle').value.trim(), mp, smv, target, wh: whB, startHr: startB, endHr: endHrOf(startB, whB), hourlyActuals: normalizeHourlyArray([], whB) };
+        delete partB.mpLog;
+        // MP bagian A baru berkurang saat B mulai, jadi jam sebelumnya tetap dihitung dengan MP penuh
+        const less = (v) => Math.max(1, v - mp), old = mpSteps(line);
+        const partA = { ...withMpSteps(line, [...old.filter(x => x[0] < from), [from, less(mpAt(line, from))], ...old.filter(x => x[0] > from).map(x => [x[0], less(x[1])])]), name: `${base}A` };
+        partA.target = Math.max(1, Math.round(line.target * mpHours(partA, lineWh(line)) / mpHours(line, lineWh(line))));
         rec.lines.splice(rec.lines.indexOf(line), 1, partA, partB);
         (rec.logs || []).forEach(l => { if (l.line === base) l.line = partA.name; });
         accounts.forEach(a => { if (a.assignedLine === base) a.assignedLine = partA.name; });
@@ -8712,6 +9234,8 @@ async delh(d) {
           showToast(hasFullAccess() ? `${name} sudah ada.` : `${name} sudah ada. Minta Admin menetapkan line ini untuk Anda.`);
           return;
         }
+        const bad = badNumbers('setupMp', 'setupSmv', 'setupWh');
+        if (bad) { showToast(bad); return; }
         const mp = Math.max(1, Number($('setupMp')?.value) || 25);
         const smv = Math.max(0.1, parseDecimal($('setupSmv')?.value, 12));
         const wh = Math.min(12, Math.max(0.5, parseDecimal($('setupWh')?.value, 8)));
@@ -8896,8 +9420,11 @@ async delh(d) {
       } catch (_) {}
       updateClock();
       setInterval(updateClock, 1000);
+      initMotion();
       setMode(bootMode);
       if (TS.ph === 'run' && TS.start && !TS.end) tsTick();
+      document.addEventListener('visibilitychange', () => { if (document.hidden) saveLocalIfWaiting(); });
+      window.addEventListener('pagehide', saveLocalIfWaiting);
       window.addEventListener('online', () => { retrySync(); tsWatch(); });
       initFirestoreSync();
     })();
