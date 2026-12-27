@@ -9566,6 +9566,73 @@ async delh(d) {
         showToast('CSV Bottleneck & Flow diunduh.');
       });
 
+      // ==================== UPDATE OTOMATIS ====================
+      // Bila file di server lebih baru daripada halaman ini, muat ulang saat tidak ada yang sedang memakai.
+      // Yang dibandingkan adalah waktu file, jadi tidak perlu mengganti nomor versi di mana pun.
+      const UPDATE_KEY = 'usg_update';
+      const CHECK_EVERY = 5 * 60000, IDLE_FOR = 60000, TYPED_FOR = 10 * 60000, RETRY_AFTER = 30 * 60000;
+      const pageTime = Date.parse(document.lastModified) || Date.now();
+      let lastUse = Date.now(), lastCheck = Date.now(), checking = false;
+      const typed = new Map(); // isian yang belum disimpan
+
+      function safeToReload() {
+        const now = Date.now();
+        if (now - lastUse < IDLE_FOR || isEditingLineInfo || flushing || oldBusy) return false;
+        if (currentMode === 'timestudy' || (TS.ph === 'run' && TS.start && !TS.end)) return false;
+        if ([...document.querySelectorAll('div[id$="Modal"]')].some(m => !m.classList.contains('hidden'))) return false;
+        for (const [el, at] of typed) {
+          if (!el.isConnected || !el.value || now - at > TYPED_FOR) typed.delete(el);
+          else if (el.offsetParent) return false;
+        }
+        return true;
+      }
+
+      async function checkUpdate() {
+        if (checking || !location.protocol.startsWith('http') || Date.now() - lastCheck < CHECK_EVERY || !safeToReload()) return;
+        checking = true;
+        lastCheck = Date.now();
+        try {
+          const res = await fetch(location.pathname, { method: 'HEAD', cache: 'no-store' });
+          const fileTime = res.ok ? Date.parse(res.headers.get('last-modified')) : NaN;
+          if (!(fileTime > pageTime)) return;
+          // Server kadang masih memberi halaman lama sesudah dimuat ulang: jangan berulang-ulang
+          const last = JSON.parse(sessionStorage.getItem(UPDATE_KEY) || 'null');
+          if (last?.file === fileTime && Date.now() - last.at < RETRY_AFTER) return;
+          if (!safeToReload() || !saveLocalRelease()) return;
+          sessionStorage.setItem(UPDATE_KEY, JSON.stringify({
+            file: fileTime, at: Date.now(), from: pageTime,
+            view: { date: activeDate === getTodayKey() ? '' : activeDate, end: activeEndDate, filter: dateFilterMode, line: activeLineName, chart: chartPeriod, eff: effPeriod, y: scrollY }
+          }));
+          location.reload();
+        } catch (_) { /* tidak ada internet: dicoba lagi nanti */ } finally { checking = false; }
+      }
+
+      // Setelah dimuat ulang, kembali ke tampilan yang sama
+      function restoreView() {
+        try {
+          const u = JSON.parse(sessionStorage.getItem(UPDATE_KEY) || 'null');
+          if (!u?.view) return null;
+          sessionStorage.setItem(UPDATE_KEY, JSON.stringify({ file: u.file, at: u.at }));
+          const v = u.view;
+          if (v.date) activeDate = v.date;
+          if (v.filter === 'range' && v.end) { dateFilterMode = 'range'; activeEndDate = v.end; }
+          activeLineName = v.line || activeLineName;
+          chartPeriod = v.chart || chartPeriod;
+          effPeriod = v.eff || effPeriod;
+          return () => {
+            scrollTo(0, v.y || 0);
+            if (pageTime > u.from) showToast('Aplikasi sudah diperbarui ke versi terbaru.');
+          };
+        } catch (_) { return null; }
+      }
+
+      function initAutoUpdate() {
+        ['pointerdown', 'keydown', 'wheel', 'touchmove'].forEach(t => document.addEventListener(t, () => { lastUse = Date.now(); }, { capture: true, passive: true }));
+        document.addEventListener('input', (e) => { lastUse = Date.now(); if (e.target.matches?.('input, textarea')) typed.set(e.target, Date.now()); }, true);
+        setInterval(checkUpdate, 30000);
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) checkUpdate(); });
+      }
+
       // ==================== BOOT ====================
       loadLocalRelease();
       let bootMode = 'dashboard';
@@ -9577,8 +9644,11 @@ async delh(d) {
       } catch (_) {}
       updateClock();
       setInterval(updateClock, 1000);
+      const afterUpdate = restoreView();
       initMotion();
       setMode(bootMode);
+      afterUpdate?.();
+      initAutoUpdate();
       if (TS.ph === 'run' && TS.start && !TS.end) tsTick();
       document.addEventListener('visibilitychange', () => { if (document.hidden) saveLocalIfWaiting(); });
       window.addEventListener('pagehide', saveLocalIfWaiting);
