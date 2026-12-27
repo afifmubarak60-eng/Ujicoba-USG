@@ -2677,6 +2677,7 @@ video {
     #navTabs { position:relative; } #navTabs .mode-tab { position:relative; z-index:1; background:transparent!important; box-shadow:none!important; min-height:36px; }
     #navPill { position:absolute; left:0; top:0; border-radius:999px; background:var(--nv); box-shadow:0 3px 10px #0c2d5740; }
     header .hd2 { border-color:#dfe6ee; }
+    #askModal { z-index:60; } #toast { z-index:70; }
 
     .kpi { position:relative; overflow:hidden; --k:#0c2d57; --ks:#dcebfa; --g1:#0c2d57; --g2:#1d5a9e; min-height:112px; }
     .k-gr { --k:#07805a; --ks:#d6f5e7; --g1:#056646; --g2:#0a8a5f; } .k-re { --k:#d11f45; --ks:#ffe1e7; --g1:#a90f37; --g2:#d92450; }
@@ -4259,7 +4260,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         if (recordsByDate[activeDate]) return recordsByDate[activeDate];
         // Hanya melihat tanggal tidak membuat data. Baru disimpan di persistState() bila diedit.
         if (dayWaiting(activeDate)) {
-          if (virtualDay?.date !== activeDate || !virtualDay.waiting) virtualDay = { date: activeDate, rec: getEmptyDayRecord([], null, activeDate), template: null, waiting: true };
+          if (virtualDay?.date !== activeDate || !virtualDay.waiting) virtualDay = { date: activeDate, rec: getEmptyDayRecord([], null, activeDate), template: getEmptyDayRecord([], null, activeDate), waiting: true };
           return virtualDay.rec;
         }
         if (virtualDay?.date !== activeDate || virtualDay.waiting) {
@@ -4278,6 +4279,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       function materializeVirtualDay() {
         if (!virtualDay || recordsByDate[virtualDay.date]) return;
         if (virtualDay.waiting) {
+          if (canon(virtualDay.rec) === canon(virtualDay.template)) return;
           virtualDay = null;
           setTimeout(() => showToast('Belum disimpan: data tanggal ini masih dimuat. Coba lagi sebentar.'), 0);
           return;
@@ -4537,7 +4539,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const el = $('oldDayNote');
         if (!el) return;
         el.classList.toggle('hidden', !count);
-        el.textContent = !count ? '' : oldBusy || (cloudReady && !oldFailedAt)
+        el.textContent = !count ? '' : !syncPref.enabled
+          ? `Data lama (${count} hari) hanya ada di database, jadi angka di layar belum lengkap. Nyalakan sinkronisasi untuk membukanya.`
+          : oldBusy || (cloudReady && !oldFailedAt)
           ? `Memuat data lama (${count} hari)...`
           : `Data lama (${count} hari) belum bisa dimuat, jadi angka di layar belum lengkap. Pastikan internet tersambung; aplikasi mencoba lagi sendiri.`;
       }
@@ -4562,12 +4566,21 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       }
 
       // Laporan hanya dibuat bila semua harinya sudah ada
-      function withOldDays(run, periods) {
+      async function withOldDays(run, periods) {
         const need = oldDaysNeeded(periods);
-        if (!need.length) return run();
-        showToast(`Memuat data lama (${need.length} hari)...`);
-        return fetchOldDays(need).then(() => { afterRemoteChange(true, true); return run(); })
-          .catch(() => showToast('Laporan belum dibuat: data lama butuh internet. Coba lagi setelah tersambung.'));
+        if (need.length) {
+          if (!syncPref.enabled) { showToast('Laporan belum dibuat: data lama hanya ada di database. Nyalakan sinkronisasi dulu.'); return; }
+          const wanted = () => [activeDate, activeEndDate, dateFilterMode, exportPeriod].join('|');
+          const asked = wanted();
+          showToast(`Memuat data lama (${need.length} hari)...`);
+          try { await fetchOldDays(need); } catch (_) {
+            showToast('Laporan belum dibuat: data lama butuh internet. Coba lagi setelah tersambung.');
+            return;
+          }
+          afterRemoteChange(true, true);
+          if (wanted() !== asked) { showToast('Laporan dibatalkan karena tanggal atau periode diganti. Tekan ekspor lagi.'); return; }
+        }
+        await run();
       }
 
       const unitDirty = (key) => canon(getUnit(key)) !== canon(base[key]);
@@ -4617,7 +4630,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         }
         try {
           // Memori perangkat penuh: simpan yang belum terkirim saja, sisanya diunduh ulang dari cloud
-          if (cloudReady) {
+          if (cloudReady && syncPref.enabled) {
             localStorage.setItem(STORE_KEY, pack(k => k === 'meta' || k in local, 0, packOldDays({})));
             return true;
           }
@@ -4983,7 +4996,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             revs = store.revs || {};
             // Revisi tanpa isi dasar tidak dipakai, supaya unit itu diunduh ulang
             Object.keys(revs).forEach(k => { if (!(k in base)) delete revs[k]; });
-            cursor = Number(store.cursor) || 0;
+            // Tanpa ringkasan hari lama (ditulis versi sebelumnya): unduh ulang semua hari supaya tidak ada yang terlewat
+            cursor = store.old ? Number(store.cursor) || 0 : 0;
             storeProject = store.project || project;
             replaceLocal = Boolean(store.replaceLocal);
             dayTemplates = store.dayTemplates || {};
@@ -9410,19 +9424,28 @@ async delh(d) {
         $('syncConfigModal')?.classList.remove('hidden'); $('syncConfigModal')?.classList.add('flex');
       });
       $('btnCloseSyncModal')?.addEventListener('click', () => { $('syncConfigModal')?.classList.add('hidden'); $('syncConfigModal')?.classList.remove('flex'); });
-      $('btnSaveSyncConfig')?.addEventListener('click', async () => {
-        if (currentUser?.role !== 'admin') return;
-        // Pindah database: data lokal diganti isi database baru (atau dikirim bila database itu kosong)
-        const cfgText = ($('firebaseConfigInput')?.value || '').trim();
+      const saveSyncConfig = async () => {
+        // Isi formulir dibaca sekali di awal: formulir bisa berubah selama menunggu
+        const configJson = $('firebaseConfigInput')?.value || '';
+        const enabled = Boolean($('syncEnabledToggle')?.checked);
+        const cfgText = configJson.trim();
         if (cfgText && !projectOf(cfgText)) { showToast('Konfigurasi Firebase bukan JSON yang valid.'); return; }
         const nextProject = projectOf(cfgText) || DEFAULT_FIREBASE_CONFIG.projectId;
-        if (nextProject !== storeProject) {
-          if (dirtyKeys().length && !await ask('Masih ada data yang belum tersinkron ke database lama. Tetap pindah database?', 'Tetap pindah')) return;
-          const older = Object.keys(oldDays).filter(isOld);
-          if (older.length) {
-            showToast(`Mengambil ${older.length} hari data lama dulu...`);
-            try { await fetchOldDays(older); } catch (_) { showToast('Belum pindah: data lama harus diambil dulu dan butuh internet.'); return; }
+        const moving = nextProject !== storeProject;
+        const turningOff = syncPref.enabled && !enabled;
+        if (moving && dirtyKeys().length && !await ask('Masih ada data yang belum tersinkron ke database lama. Tetap pindah database?', 'Tetap pindah')) return;
+        const older = moving || turningOff ? Object.keys(oldDays).filter(isOld) : [];
+        if (older.length) {
+          showToast(`Mengambil ${older.length} hari data lama dulu...`);
+          try { await fetchOldDays(older); } catch (_) {
+            const go = moving
+              ? await ask(`${older.length} hari data lama tidak bisa diambil dari database lama, jadi tidak ikut pindah. Tetap pindah database?`, 'Tetap pindah')
+              : await ask(`${older.length} hari data lama hanya ada di database dan tidak bisa dibuka selama sinkronisasi mati. Tetap matikan?`, 'Tetap matikan');
+            if (!go) return;
           }
+        }
+        // Pindah database: data lokal diganti isi database baru (atau dikirim bila database itu kosong)
+        if (moving) {
           oldDays = {};
           storeProject = nextProject;
           replaceLocal = true;
@@ -9432,13 +9455,26 @@ async delh(d) {
           base = { meta: clone(accounts) };
           Object.entries(recordsByDate).forEach(([date, rec]) => { base[`day:${date}`] = clone(splitDay(rec).day); });
           touched.clear();
-          saveLocalRelease();
         }
-        syncPref.enabled = Boolean($('syncEnabledToggle')?.checked);
-        syncPref.configJson = $('firebaseConfigInput')?.value || '';
+        syncPref.enabled = enabled;
+        syncPref.configJson = configJson;
+        if (!saveLocalRelease() && turningOff && !moving) {
+          syncPref.enabled = true;
+          saveLocalRelease();
+          showToast('Sinkronisasi tetap menyala: memori perangkat tidak cukup untuk menyimpan semua data.');
+          return;
+        }
         localStorage.setItem(SYNC_PREF_KEY, JSON.stringify(syncPref));
         $('syncConfigModal')?.classList.add('hidden'); $('syncConfigModal')?.classList.remove('flex');
         initFirestoreSync();
+        renderAll();
+      };
+      $('btnSaveSyncConfig')?.addEventListener('click', async (e) => {
+        if (currentUser?.role !== 'admin') return;
+        const btn = e.currentTarget;
+        if (btn.disabled) return;
+        btn.disabled = true;
+        try { await saveSyncConfig(); } finally { btn.disabled = false; }
       });
 
       // Bottleneck & Flow listeners
@@ -9546,7 +9582,7 @@ async delh(d) {
       });
       document.querySelectorAll('[data-bn-pdf]').forEach(b => b.addEventListener('click', () => withOldDays(exportBottleneckPdf, [])));
       $('btnBnToday')?.addEventListener('click', () => { activeDate = getTodayKey(); renderAll(); });
-      $('btnBnExportCsv')?.addEventListener('click', () => {
+      $('btnBnExportCsv')?.addEventListener('click', () => withOldDays(() => {
         const rec = getActiveRecord();
         const metrics = computeBottleneckMetrics(rec);
         const rows = [
@@ -9564,7 +9600,7 @@ async delh(d) {
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
         showToast('CSV Bottleneck & Flow diunduh.');
-      });
+      }, []));
 
       // ==================== UPDATE OTOMATIS ====================
       // Bila file di server lebih baru daripada halaman ini, muat ulang saat tidak ada yang sedang memakai.
