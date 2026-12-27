@@ -2695,7 +2695,7 @@ video {
     .lc-pp { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 12px; font-size:12.5px; color:var(--mute); } .lc-pp span { display:grid; grid-template-columns:32px minmax(0,1fr); } .lc-pp b { color:#14243a; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .lc-pp b.hi { color:var(--ok); } .lc-pp b.lo { color:#b45309; }
     .lc-num { font-size:32px; font-weight:800; line-height:1; letter-spacing:-.025em; } .lc-num span { font-size:15px; font-weight:700; letter-spacing:0; color:var(--mute); }
     .lc-dt { text-align:right; font-size:11.5px; font-weight:600; color:var(--mute); } .lc-dt b { display:block; font-size:18px; line-height:1.2; font-weight:800; color:var(--nv); }
-    .lc-var { font-size:13.5px; font-weight:800; color:var(--c); } .lc-sm { font-size:12px; font-weight:600; color:var(--mute); }
+    .lc-var { font-size:13.5px; font-weight:800; color:var(--c); } .lc-sm { font-size:12px; font-weight:600; color:var(--mute); } .lc-tg { flex-wrap:wrap; row-gap:2px; } .lc-tg span { white-space:nowrap; }
     .lc-bar { height:12px; border-radius:99px; background:#e5ebf2; overflow:hidden; } .lc-bar i { display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c)); }
     .lc-ok { min-height:46px; display:flex; align-items:center; gap:10px; border-radius:12px; padding:7px 12px; font-size:13px; font-weight:700; background:#eef9f4; color:#07633f; } .lc-ok.na { background:#f1f5f9; color:#5b6b80; } .lc-ok svg.i { width:18px; height:18px; }
     .lc [data-bn-alert] { min-height:46px; border-radius:12px; background:linear-gradient(100deg,#e11d48,#be123c); } .lc-end { margin-top:auto; display:flex; flex-direction:column; gap:8px; }
@@ -3503,8 +3503,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
             <div class="grid grid-cols-3 gap-2.5">
               <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center">
-                <div class="text-[10px] font-bold uppercase text-slate-400">Target / Hr</div>
-                <div id="opTargetPerHour" class="text-lg font-black text-slate-800 tabular-nums">0</div>
+                <div class="text-[10px] font-bold uppercase text-slate-400">Target / Min</div>
+                <div class="text-lg font-black text-slate-800 tabular-nums"><span id="opTargetPerMin">0</span> <span class="text-[10px] font-bold text-slate-400 whitespace-nowrap"><span id="opTargetPerHour">0</span>/Hr</span></div>
               </div>
               <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center">
                 <div id="opPresentLabel" class="text-[10px] font-bold uppercase text-slate-400">Target (HR 1)</div>
@@ -4071,6 +4071,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       // ==================== HELPERS ====================
       const $ = (id) => document.getElementById(id);
       const fmt = (n) => Number(n || 0).toLocaleString('en-US');
+      // Target berjalan naik per menit: labelnya memakai jam:menit, lajunya per menit
+      const perMin = (perHour) => Number((perHour / 60).toFixed(2)).toLocaleString('en-US');
+      const clockNow = () => new Date().toTimeString().slice(0, 5);
       // Efisiensi dibatasi 150%; di atas itu hampir pasti SMV atau MP salah isi
       const formatEff = (val) => Number(val) >= 150 ? '>150%' : `${Number(val || 0).toFixed(2)}%`;
       // Persen dibulatkan ke bawah supaya 699 / 700 tidak tampil 100%
@@ -6482,7 +6485,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                 <div class="lc-end">
                   <div class="lc-row"><span class="lc-var">${isBehind ? fmt(variance) : '+' + fmt(variance)} PCS</span>${!isRange && dailyTarget > 0 && actual >= dailyTarget ? `<span class="lc-done">${icon('cup')}Target reached</span>` : ''}<span class="lc-sm lc-pc">${isRange ? `${pctOfPresent}% (${rangeKeys.length} Days)` : idle ? '-' : `${pctOfPresent}% (HR ${maxHr})`}</span></div>
                   <div class="lc-bar"><i style="width:${pctOfPresent}%"></i></div>
-                  <div class="lc-row lc-sm"><span>Target/Hr: ${fmt(perHour)} PCS</span><span>${isRange ? `Range: ${esc(rangeTextShort)}` : idle ? 'Target: -' : `Target HR ${maxHr}: ${fmt(presentTarget)}`}</span></div>
+                  <div class="lc-row lc-sm lc-tg"><span>Target/Min: ${perMin(perHour)} (${fmt(perHour)}/Hr)</span><span>${isRange ? `Range: ${esc(rangeTextShort)}` : idle ? 'Target: -' : nowRate ? `Target ${clockNow()}: ${fmt(presentTarget)}` : `Target HR ${maxHr}: ${fmt(presentTarget)}`}</span></div>
                   ${lineBn.length ? bnCardHtml(lineBn, bn.live) : flowLines.has(lineBase(groupName)) ? `<div class="lc-ok">${icon('check')}No bottleneck</div>` : '<div class="lc-ok na">No flow data</div>'}
                 </div>
               </article>
@@ -7089,8 +7092,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         }
         $('opGapText').textContent = `Gap: ${fmt(Math.max(0, (Number(shown.target) || 0) - m.actual))} PCS`;
         $('opAchievedPct').textContent = `${pct}%`;
+        $('opTargetPerMin').textContent = perMin(m.perHour);
         $('opTargetPerHour').textContent = fmt(m.perHour);
-        $('opPresentLabel').textContent = `Target (HR ${m.hrNo})`;
+        $('opPresentLabel').textContent = m.running ? `Target ${clockNow()} (HR ${m.hrNo})` : `Target (HR ${m.hrNo})`;
         $('opPresentTarget').textContent = fmt(m.presentTarget);
         const opVarianceBox = $('opVarianceBox');
         if (opVarianceBox) {
@@ -7623,7 +7627,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                     `;
                   }).join('')}
                 </div>
-                <div class="text-[10px] font-bold text-slate-400 mt-2">Achievement vs Present Target: ${pct}% · Target/Hr: ${fmt(m.perHour)} PCS</div>
+                <div class="text-[10px] font-bold text-slate-400 mt-2">Achievement vs Present Target${m.running ? ` (${clockNow()})` : ''}: ${pct}% · Target/Min: ${perMin(m.perHour)} (${fmt(m.perHour)}/Hr) PCS</div>
               `;
             }
           }
