@@ -2696,7 +2696,7 @@ video {
     .lc-pp { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 12px; font-size:12.5px; color:var(--mute); } .lc-pp span { display:grid; grid-template-columns:32px minmax(0,1fr); } .lc-pp b { color:#14243a; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .lc-pp b.hi { color:var(--ok); } .lc-pp b.lo { color:#b45309; }
     .lc-num { font-size:32px; font-weight:800; line-height:1; letter-spacing:-.025em; } .lc-num span { font-size:15px; font-weight:700; letter-spacing:0; color:var(--mute); }
     .lc-dt { text-align:right; font-size:11.5px; font-weight:600; color:var(--mute); } .lc-dt b { display:block; font-size:18px; line-height:1.2; font-weight:800; color:var(--nv); }
-    .lc-var { font-size:13.5px; font-weight:800; color:var(--c); } .lc-sm { font-size:12px; font-weight:600; color:var(--mute); } .lc-tg { flex-wrap:wrap; row-gap:2px; } .lc-tg span { white-space:nowrap; } .lc-pd b { color:#0e7490; font-size:13.5px; font-weight:800; } .kpi-u { font-size:13px; line-height:1; font-weight:700; letter-spacing:0; white-space:nowrap; } .lc-wh em { display:block; font-style:normal; font-size:11.5px; } .lc-wh em.on { color:#a85208; font-weight:800; }
+    .lc-var { font-size:13.5px; font-weight:800; color:var(--c); } .lc-sm { font-size:12px; font-weight:600; color:var(--mute); } .lc-tg { flex-wrap:wrap; row-gap:2px; } .lc-tg span { white-space:nowrap; } .lc-pd b { color:#0e7490; font-size:13.5px; font-weight:800; } .pd-tx { color:#0e7490; } .pd-bar { background:linear-gradient(to top,#0e7490,#38bdd8); } .kpi-u { font-size:13px; line-height:1; font-weight:700; letter-spacing:0; white-space:nowrap; } .lc-wh em { display:block; font-style:normal; font-size:11.5px; } .lc-wh em.on { color:#a85208; font-weight:800; }
     .lc-bar { height:12px; border-radius:99px; background:#e5ebf2; overflow:hidden; } .lc-bar i { display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c)); }
     .lc-ok { min-height:46px; display:flex; align-items:center; gap:10px; border-radius:12px; padding:7px 12px; font-size:13px; font-weight:700; background:#eef9f4; color:#07633f; } .lc-ok.na { background:#f1f5f9; color:#5b6b80; } .lc-ok svg.i { width:18px; height:18px; }
     .lc [data-bn-alert] { min-height:46px; border-radius:12px; background:linear-gradient(100deg,#e11d48,#be123c); } .lc-end { margin-top:auto; display:flex; flex-direction:column; gap:8px; }
@@ -3433,6 +3433,24 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         </div>
         <div id="effDashKpis" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
         <div id="effDashChart" class="pt-4"></div>
+      </section>
+
+      <!-- Productivity Dashboard -->
+      <section id="pdDashboard" class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col gap-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-black text-slate-800 uppercase tracking-wider">Productivity Dashboard</h3>
+            <p id="pdDashSubtitle" class="text-[11px] font-semibold text-slate-500"></p>
+          </div>
+          <div id="pdPeriodToggle" class="inline-flex items-center p-0.5 rounded-full bg-slate-100 border border-slate-200 self-start sm:self-auto">
+            <button type="button" data-pd-period="daily" class="pd-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider">Daily</button>
+            <button type="button" data-pd-period="weekly" class="pd-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider">Weekly</button>
+            <button type="button" data-pd-period="monthly" class="pd-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider">Monthly</button>
+          </div>
+          <span id="pdRangeBadge" class="hidden px-3 py-1 rounded-full bg-[#0c2d57]/10 text-[#0c2d57] text-[10px] font-extrabold uppercase tracking-wider self-start sm:self-auto"></span>
+        </div>
+        <div id="pdDashKpis" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        <div id="pdDashChart" class="pt-4"></div>
       </section>
     </main>
 
@@ -4322,6 +4340,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       let seenSlot = { key: '', hr: 0 };
       let chartPeriod = 'daily';
       let effPeriod = 'daily';
+      let pdPeriod = 'daily';
       let exportPeriod = 'daily';
       let currentPerfModalLine = null;
       let selectedInputHour = null;
@@ -4654,7 +4673,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       // Dipanggil setiap layar digambar. Tidak melakukan apa pun bila semua data sudah ada.
       async function loadOldDays() {
         if (!['dashboard', 'operator', 'bottleneck'].includes(currentMode)) { showOldNote(0); return; }
-        const need = oldDaysNeeded(currentMode === 'dashboard' ? [chartPeriod, effPeriod] : []);
+        const need = oldDaysNeeded(currentMode === 'dashboard' ? [chartPeriod, effPeriod, pdPeriod] : []);
         showOldNote(need.length);
         if (!need.length || oldBusy || !cloudReady || Date.now() - oldFailedAt < 10000) return;
         oldBusy = true;
@@ -5328,6 +5347,19 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         return [activeDate];
       }
 
+      // Ringkasan Efficiency dan Productivity Dashboard, dipakai di layar dan PDF
+      function efficiencySummary(rows) {
+        const prod = rows.reduce((t, d) => t + d.prodMins, 0), avail = rows.reduce((t, d) => t + d.availMins, 0);
+        const sorted = [...rows].sort((a, b) => b.eff - a.eff), active = sorted.filter(d => d.availMins > 0);
+        return {
+          prod, avail, sorted, active, onStd: rows.filter(d => d.eff >= 70).length, top: active[0], low: active[active.length - 1],
+          avg: avail > 0 ? Math.min(150, Math.round((prod / avail) * 10000) / 100) : 0
+        };
+      }
+      function productivitySummary(rows) {
+        const total = totalProductivity(rows), sorted = rows.filter(d => d.shift > 0).sort((a, b) => b.productivity - a.productivity);
+        return { ...total, sorted, unset: rows.filter(d => !d.machines).length, above: sorted.filter(d => d.productivity >= total.value - 1e-9).length, top: sorted[0], low: sorted[sorted.length - 1] };
+      }
       // Productivity gabungan dari hasil rekap
       function totalProductivity(rows) {
         const out = rows.reduce((t, d) => t + d.prodOut, 0), shift = rows.reduce((t, d) => t + d.shift, 0);
@@ -6045,7 +6077,38 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           drawHeader('PRODUCTION & EFFICIENCY CHARTS');
 
           const chartW = contentW;
-          const drawBarChartCard = (x, y, w, h, title, subtitle, items, mode) => {
+          const GREEN_BOX = [[236, 253, 245], [167, 243, 208], EMERALD], AMBER_BOX = [[255, 251, 235], [253, 230, 138], AMBER], CYAN = [14, 116, 144];
+          // Kartu KPI di atas grafik: { label, value, sub, color, box }
+          const drawKpiRow = (x, y, w, kpis) => {
+            const gap = 3.5, kw = (w - gap * (kpis.length - 1)) / kpis.length;
+            kpis.forEach((k, i) => {
+              const kx = x + i * (kw + gap), mid = kx + kw / 2;
+              doc.setFillColor(...(k.box ? k.box[0] : BG));
+              doc.setDrawColor(...(k.box ? k.box[1] : BORDER));
+              doc.roundedRect(kx, y, kw, 14.5, 2, 2, 'FD');
+              doc.setFont('helvetica', 'bold');
+              doc.setFontSize(5.8);
+              doc.setTextColor(...(k.box ? k.box[2] : SLATE));
+              doc.text(k.label, mid, y + 4.2, { align: 'center' });
+              doc.setFontSize(10.5);
+              doc.setTextColor(...k.color);
+              doc.text(k.value, mid, y + 9, { align: 'center', maxWidth: kw - 4 });
+              doc.setFont('helvetica', 'normal');
+              doc.setFontSize(5.8);
+              doc.setTextColor(...SLATE);
+              doc.text(k.sub, mid, y + 12.6, { align: 'center' });
+            });
+          };
+          const drawBarValue = (text, cx, y, color) => {
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(6.5);
+            const tw = doc.getTextWidth(text) + 1;
+            doc.setFillColor(255, 255, 255);
+            doc.rect(cx - tw / 2, y - 2.1, tw, 2.7, 'F');
+            doc.setTextColor(...color);
+            doc.text(text, cx, y, { align: 'center' });
+          };
+          const drawBarChartCard = (x, y, w, h, title, subtitle, items, mode, kpis = null, avg = 0) => {
             doc.setFillColor(255, 255, 255);
             doc.setDrawColor(...BORDER);
             doc.roundedRect(x, y, w, h, 3, 3, 'FD');
@@ -6060,9 +6123,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             doc.text(subtitle, x + 5, y + 10.5);
 
             const plotX = x + 10;
-            const plotY = y + 17;
+            const plotY = y + 17 + (kpis ? 17 : 0);
             const plotW = w - 20;
-            const plotH = h - 27;
+            const plotH = h - 27 - (kpis ? 17 : 0);
+            if (kpis) drawKpiRow(x + 5, y + 13.5, w - 10, kpis);
 
             doc.setDrawColor(...BORDER);
             doc.setLineWidth(0.35);
@@ -6104,7 +6168,32 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
                 doc.setTextColor(...NAVY);
                 doc.setFontSize(6.2);
-                doc.text(String(d.name), cx, plotY + plotH + 4.3, { align: 'center' });
+                doc.text(doc.getTextWidth(String(d.name)) > slotW - 0.5 ? String(d.name).replace(/^LINE\s*/i, 'L') : String(d.name), cx, plotY + plotH + 4.3, { align: 'center' });
+              });
+            } else if (mode === 'productivity') {
+              const maxP = Math.max(1, ...items.map(d => d.productivity)) * 1.05;
+              const avgY = plotY + plotH - (avg / maxP) * (plotH - 6);
+              doc.setDrawColor(...AMBER);
+              doc.setLineDashPattern([2, 1.5], 0);
+              doc.line(plotX, avgY, plotX + plotW, avgY);
+              doc.setLineDashPattern([], 0);
+              doc.setFont('helvetica', 'bold');
+              doc.setFontSize(5.5);
+              doc.setTextColor(...AMBER);
+              doc.text(['AVG', prodText(avg)], plotX - 1, avgY - 0.6, { align: 'right' });
+              items.forEach((d, idx) => {
+                const cx = plotX + idx * slotW + slotW / 2, bw = Math.min(18, slotW * 0.52), low = d.productivity < avg - 1e-9;
+                const pH = Math.max(1, (d.productivity / maxP) * (plotH - 6));
+                doc.setFillColor(...(low ? [245, 158, 11] : CYAN));
+                doc.roundedRect(cx - bw / 2, plotY + plotH - pH, bw, pH, 1, 1, 'F');
+                drawBarValue(prodText(d.productivity), cx, plotY + plotH - pH - 1.5, low ? AMBER : CYAN);
+                doc.setTextColor(...NAVY);
+                doc.setFontSize(6.8);
+                doc.text(String(d.name), cx, plotY + plotH + 4.5, { align: 'center' });
+                doc.setFont('helvetica', 'normal');
+                doc.setFontSize(5.4);
+                doc.setTextColor(...SLATE);
+                doc.text(`${fmt(d.machines)} MC`, cx, plotY + plotH + 7.3, { align: 'center' });
               });
             } else {
               const maxEff = Math.max(100, ...items.map(d => d.eff));
@@ -6114,9 +6203,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               doc.line(plotX, stdY, plotX + plotW, stdY);
               doc.setLineDashPattern([], 0);
               doc.setFont('helvetica', 'bold');
-              doc.setFontSize(6.5);
+              doc.setFontSize(5.5);
               doc.setTextColor(...AMBER);
-              doc.text('STD 70%', plotX + plotW - 1, stdY - 1.5, { align: 'right' });
+              doc.text(['STD', '70%'], plotX - 1, stdY - 0.6, { align: 'right' });
 
               items.forEach((d, idx) => {
                 const cx = plotX + idx * slotW + slotW / 2;
@@ -6127,10 +6216,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                 doc.setFillColor(...(isLow ? [245, 158, 11] : EMERALD));
                 doc.roundedRect(cx - bw / 2, plotY + plotH - eH, bw, eH, 1, 1, 'F');
 
-                doc.setFont('helvetica', 'bold');
-                doc.setFontSize(6.5);
-                doc.setTextColor(...(isLow ? AMBER : EMERALD));
-                doc.text(formatEff(d.eff), cx, plotY + plotH - eH - 1.5, { align: 'center' });
+                drawBarValue(formatEff(d.eff), cx, plotY + plotH - eH - 1.5, isLow ? AMBER : EMERALD);
 
                 doc.setTextColor(...NAVY);
                 doc.setFontSize(6.8);
@@ -6141,7 +6227,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
           // Baris atas halaman 2: Hourly Production (kiri) & All Lines Performance (kanan)
           const row1Y = M + 25;
-          const rowH = (H - row1Y - 14 - 5) / 2;
+          const bothH = H - row1Y - 14 - 5;
+          const rowH = bothH / 2 - 9; // baris bawah lebih tinggi karena berisi kartu KPI
           const halfW = (chartW - 4) / 2;
 
           // Susun data grafik Hourly Production (All Lines) untuk PDF
@@ -6183,17 +6270,48 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           );
 
           // Baris bawah halaman 2: Efficiency Dashboard penuh lebar
-          const sortedEff = [...aggData].sort((a, b) => b.eff - a.eff);
+          const effSum = efficiencySummary(aggData), lineKpi = (d, text) => d ? `${d.name} (${text})` : '-';
           drawBarChartCard(
             M,
             row1Y + rowH + 5,
             chartW,
-            rowH,
+            bothH - rowH,
             'EFFICIENCY DASHBOARD',
-            `Weighted Average Efficiency per Line  |  Overall: ${formatEff(avgEff)}  |  Standard: 70%`,
-            sortedEff,
-            'efficiency'
+            `${periodLabel}  |  Weighted Average (Total Produced Mins / Total Available Mins)  |  Standard: 70%`,
+            effSum.sorted,
+            'efficiency',
+            [
+              { label: 'OVERALL EFFICIENCY', value: formatEff(effSum.avg), sub: `${fmt(Math.round(effSum.prod))} / ${fmt(Math.round(effSum.avail))} mins`, color: effSum.avg < 70 ? AMBER : EMERALD },
+              { label: 'MEETING 70% STD', value: `${effSum.onStd} / ${effSum.active.length}`, sub: periodLabel, color: NAVY },
+              { label: 'HIGHEST LINE', value: lineKpi(effSum.top, formatEff(effSum.top?.eff)), sub: effSum.top ? `MP:${effSum.top.mp} · SMV:${effSum.top.smv}` : '', color: EMERALD, box: GREEN_BOX },
+              { label: 'LOWEST LINE', value: lineKpi(effSum.low, formatEff(effSum.low?.eff)), sub: effSum.low ? `MP:${effSum.low.mp} · SMV:${effSum.low.smv}` : '', color: AMBER, box: AMBER_BOX }
+            ]
           );
+
+          // ==================== HALAMAN 3: PRODUCTIVITY DASHBOARD ====================
+          const pdSum = productivitySummary(aggData), pdSub = (d) => d ? `${fmt(d.machines)} MC · ${fmt(d.prodOut)} pcs` : '';
+          if (pdSum.sorted.length) {
+            doc.addPage();
+            drawPageBg();
+            drawHeader('PRODUCTIVITY DASHBOARD');
+            drawBarChartCard(
+              M,
+              row1Y,
+              chartW,
+              115,
+              'PRODUCTIVITY DASHBOARD',
+              `${periodLabel}  |  Output / Sewing Machines (1 shift = 8 hours)  |  ${PD_UNIT}${pdSum.unset ? `  |  ${pdSum.unset} line not set` : ''}`,
+              pdSum.sorted,
+              'productivity',
+              [
+                { label: 'OVERALL PRODUCTIVITY', value: prodText(pdSum.value), sub: `${PD_UNIT} · ${fmt(pdSum.out)} pcs`, color: CYAN },
+                { label: 'ABOVE AVERAGE', value: `${pdSum.above} / ${pdSum.sorted.length}`, sub: periodLabel, color: NAVY },
+                { label: 'HIGHEST LINE', value: lineKpi(pdSum.top, prodText(pdSum.top.productivity)), sub: pdSub(pdSum.top), color: EMERALD, box: GREEN_BOX },
+                { label: 'LOWEST LINE', value: lineKpi(pdSum.low, prodText(pdSum.low.productivity)), sub: pdSub(pdSum.low), color: AMBER, box: AMBER_BOX }
+              ],
+              pdSum.value
+            );
+          }
 
           const pageCount = doc.getNumberOfPages();
           for (let pg = 1; pg <= pageCount; pg++) {
@@ -6656,7 +6774,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                   <div class="lc-row"><span class="lc-var">${isBehind ? fmt(variance) : '+' + fmt(variance)} PCS</span>${!isRange && dailyTarget > 0 && actual >= dailyTarget ? `<span class="lc-done">${icon('cup')}Target reached</span>` : ''}<span class="lc-sm lc-pc">${isRange ? `${pctOfPresent}% (${rangeKeys.length} Days)` : idle ? '-' : `${pctOfPresent}% (HR ${maxHr})`}</span></div>
                   <div class="lc-bar"><i style="width:${pctOfPresent}%"></i></div>
                   <div class="lc-row lc-sm lc-tg"><span>Target/Min: ${perMin(perHour)} (${fmt(perHour)}/Hr)</span><span>${isRange ? `Range: ${esc(rangeTextShort)}` : idle ? 'Target: -' : resting ? `Target (break): ${fmt(presentTarget)}` : nowRate ? `Target ${clockNow()}: ${fmt(presentTarget)}` : `Target HR ${maxHr}: ${fmt(presentTarget)}`}</span></div>
-                  <div class="lc-row lc-sm lc-tg lc-pd"><span>Productivity <b>${prodText(pd.value)}</b>${pd.value === null ? '' : ` ${PD_UNIT}`}</span><span>${pd.unset && !pd.shift ? 'Machines not set' : `${fmt(Math.max(...groupLines.map(machinesOf)))} MC · ${shiftText(pd.shift)} shift`}</span></div>
+                  <div class="lc-row lc-sm lc-tg lc-pd"><span>Productivity <b>${prodText(pd.value)}</b>${pd.value === null ? '' : ` ${PD_UNIT}`}</span><span>${pd.unset && !pd.shift ? 'Machines not set' : `${fmt(Math.max(...groupLines.map(machinesOf)))} MC`}</span></div>
                   ${lineBn.length ? bnCardHtml(lineBn, bn.live) : flowLines.has(lineBase(groupName)) ? `<div class="lc-ok">${icon('check')}No bottleneck</div>` : '<div class="lc-ok na">No flow data</div>'}
                 </div>
               </article>
@@ -6856,17 +6974,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         }
 
         const effAgg = aggregateLinesForPeriod(effPeriod);
-        let totalProducedMins = 0;
-        let totalAvailableMins = 0;
-        effAgg.forEach(d => {
-          totalProducedMins += d.prodMins;
-          totalAvailableMins += d.availMins;
-        });
-        const avgEff = totalAvailableMins > 0 ? Math.min(150, Math.round((totalProducedMins / totalAvailableMins) * 10000) / 100) : 0;
-        const sorted = [...effAgg].sort((a, b) => b.eff - a.eff);
-        const topLine = sorted.find(d => d.availMins > 0);
-        const lowLine = sorted.filter(d => d.availMins > 0).pop();
-        const onStdCount = effAgg.filter(d => d.eff >= 70).length;
+        const { prod: totalProducedMins, avail: totalAvailableMins, avg: avgEff, sorted, active: effActive, onStd: onStdCount, top: topLine, low: lowLine } = efficiencySummary(effAgg);
 
         $('effDashKpis').innerHTML = `
           <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-center">
@@ -6876,7 +6984,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           </div>
           <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-center">
             <div class="text-[10px] font-bold uppercase text-slate-400">Meeting 70% Std</div>
-            <div class="text-2xl font-black text-[#0c2d57] tabular-nums">${onStdCount} / ${effAgg.filter(d => d.availMins > 0).length}</div>
+            <div class="text-2xl font-black text-[#0c2d57] tabular-nums">${onStdCount} / ${effActive.length}</div>
             <div class="text-[9px] font-bold text-slate-400 mt-0.5">${effPeriodLabel}</div>
           </div>
           <div class="rounded-xl bg-emerald-50/80 border border-emerald-200 p-3 text-center">
@@ -6930,7 +7038,68 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             el.addEventListener('click', () => openPerfModal(el.dataset.effBar));
           });
         }
+        renderProductivityDashboard(isRange, rangeTextShort, effAgg);
         motionDashboard();
+      }
+
+      // ==================== PRODUCTIVITY DASHBOARD ====================
+      function renderProductivityDashboard(isRange, rangeText, effRows) {
+        $('pdPeriodToggle').classList.toggle('hidden', isRange);
+        $('pdRangeBadge').classList.toggle('hidden', !isRange);
+        $('pdRangeBadge').textContent = isRange ? rangeText : '';
+        document.querySelectorAll('.pd-period-btn').forEach(btn => {
+          btn.className = `pd-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider ${btn.dataset.pdPeriod === pdPeriod ? 'bg-[#0c2d57] text-white shadow-sm' : 'text-slate-600 hover:bg-white'} transition`;
+        });
+        const label = isRange ? `Range (${rangeText})` : pdPeriod === 'weekly' ? 'Weekly (7 Days)' : pdPeriod === 'monthly' ? 'Monthly' : 'Daily';
+        const p = productivitySummary(isRange || pdPeriod === effPeriod ? effRows : aggregateLinesForPeriod(pdPeriod));
+        $('pdDashSubtitle').textContent = `${label} · Output ÷ Sewing Machines (1 shift = 8 hours) · ${PD_UNIT}${p.unset ? ` · ${p.unset} line not set` : ''}`;
+        const kpi = (box, head, big, title, value, sub) => `
+          <div class="rounded-xl ${box} border p-3 text-center">
+            <div class="text-[10px] font-bold uppercase ${head}">${title}</div>
+            <div class="${big} tabular-nums">${value}</div>
+            <div class="text-[9px] font-bold text-slate-500 mt-0.5 tabular-nums">${sub}</div>
+          </div>`;
+        const lineSub = (d) => d ? `${fmt(d.machines)} MC · ${fmt(d.prodOut)} pcs` : '';
+        const lineText = (d) => d ? `${esc(d.name)} (${prodText(d.productivity)})` : '-';
+        $('pdDashKpis').innerHTML = kpi('bg-slate-50 border-slate-200', 'text-slate-400', 'text-2xl font-black pd-tx', 'Overall Productivity', prodText(p.value), p.sorted.length ? `${PD_UNIT} · ${fmt(p.out)} pcs` : PD_UNIT)
+          + kpi('bg-slate-50 border-slate-200', 'text-slate-400', 'text-2xl font-black text-[#0c2d57]', 'Above Average', `${p.above} / ${p.sorted.length}`, label)
+          + kpi('bg-emerald-50/80 border-emerald-200', 'text-emerald-700', 'text-base font-black text-emerald-800 mt-0.5', 'Highest Line', lineText(p.top), lineSub(p.top))
+          + kpi('bg-amber-50/80 border-amber-200', 'text-amber-700', 'text-base font-black text-amber-800 mt-0.5', 'Lowest Line', lineText(p.low), lineSub(p.low));
+        const el = $('pdDashChart');
+        if (!p.sorted.length) {
+          el.innerHTML = `<div class="h-56 flex items-center justify-center text-center text-xs font-bold text-slate-400 border-b-2 border-slate-200">No productivity records yet. Set the number of sewing machines in Line Information.</div>`;
+          return;
+        }
+        const max = Math.max(1, p.top.productivity * 1.12);
+        el.innerHTML = `
+          <div class="overflow-x-auto pb-2 -mx-1 px-1">
+            <div class="min-w-full w-max">
+              <div class="relative h-56 flex items-end justify-between gap-2 sm:gap-4 px-2 border-b-2 border-slate-300">
+                <div class="absolute left-0 right-0 border-t-2 border-dashed border-amber-500/80 z-10 pointer-events-none" style="bottom:${Math.round((p.value / max) * 100)}%">
+                  <span class="absolute -top-5 right-1 px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-extrabold">Average: ${prodText(p.value)}</span>
+                </div>
+                ${p.sorted.map(d => {
+                  const low = d.productivity < p.value - 1e-9;
+                  return `
+                    <div class="flex-1 min-w-[64px] sm:min-w-[76px] flex flex-col items-center justify-end h-full relative z-20 cursor-pointer group" data-pd-bar="${esc(d.name)}">
+                      <span class="bg-white px-1 rounded text-[10px] sm:text-[11px] font-black tabular-nums mb-1 ${low ? 'text-amber-700' : 'pd-tx'}">${prodText(d.productivity)}</span>
+                      <div class="w-full max-w-[48px] rounded-t-lg shadow-sm transition-all duration-300 ${low ? 'bg-gradient-to-t from-amber-500 to-amber-300' : 'pd-bar'} group-hover:brightness-110" style="height:${Math.max(4, Math.round((d.productivity / max) * 100))}%"></div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+              <div class="flex items-start justify-between gap-2 sm:gap-4 px-2 mt-2">
+                ${p.sorted.map(d => `
+                  <div class="flex-1 min-w-[64px] sm:min-w-[76px] text-center cursor-pointer" data-pd-bar="${esc(d.name)}">
+                    <div class="text-[10px] font-extrabold text-slate-700 truncate">${esc(d.name)}</div>
+                    <div class="text-[9px] font-semibold text-slate-400 tabular-nums">${fmt(d.machines)} MC</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+        el.querySelectorAll('[data-pd-bar]').forEach(b => b.addEventListener('click', () => openPerfModal(b.dataset.pdBar)));
       }
 
       // ==================== MOTION ====================
@@ -7042,7 +7211,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           if (!old.done && done) { card.classList.add('lc-win'); burst(card); showToast(`${name} reached its daily target!`); }
         });
 
-        ['hourlyBarChart', 'allLinesDashChart', 'effDashChart'].forEach(id => {
+        ['hourlyBarChart', 'allLinesDashChart', 'effDashChart', 'pdDashChart'].forEach(id => {
           const bars = [...$(id).querySelectorAll('[style^="height:"]')];
           const now = bars.map(b => b.style.height), old = MO.bars.get(id);
           MO.bars.set(id, now);
@@ -7816,7 +7985,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
         const pdKeys = isRangeModal || chartPeriod !== 'daily' ? getPeriodDateKeys(chartPeriod) : [activeDate];
         const pdLine = productivityOf(pdKeys.map(dk => ({ lines: workLines(getDayRecord(dk)).filter(l => !lineName || lineBase(l.name) === lineBase(lineName)), elapsed: getElapsed(dk) })));
-        if (pdLine.value !== null) $('perfModalSub').textContent += ` · Productivity ${prodUnit(pdLine.value)} (${fmt(pdLine.out)} pcs ÷ ${shiftText(pdLine.shift)} machine-shift)`;
+        if (pdLine.value !== null) $('perfModalSub').textContent += ` · Productivity ${prodUnit(pdLine.value)}`;
 
         renderPerfBottleneck();
 
@@ -8173,16 +8342,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         box.classList.toggle('flex', list.length > 0);
         const styleIds = [...new Set(list.map(b => b.styleId))];
         box.innerHTML = styleIds.map(sid => {
-          const flow = bn.rows.filter(r => r.styleId === sid);
           const stuck = list.filter(b => b.styleId === sid);
           return `
             <div class="rounded-2xl border border-rose-200 bg-rose-50 p-3 sm:p-4 flex flex-col gap-2.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2 text-rose-700"><span class="${bn.live ? 'bn-bell' : ''}">${BELL}</span><h4 class="text-xs font-black uppercase tracking-wider">Bottleneck · ${esc(stuck[0].lineName)} · ${esc(stuck[0].styleCode)}</h4></div>
                 ${hasFullAccess() && !bn.isRange ? `<button type="button" data-bn-goto="${esc(sid)}" class="px-3 py-1.5 rounded-full bg-[#0c2d57] text-white text-[10px] font-extrabold uppercase">Buka Bottleneck &amp; Flow</button>` : ''}
-              </div>
-              <div class="flex flex-wrap items-center gap-1.5">
-                ${flow.map((r, i) => `${i ? '<span class="text-slate-400 font-black">→</span>' : ''}<span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold border ${r.status === 'Bottleneck' ? 'bg-rose-600 border-rose-600 text-white' : 'bg-white border-slate-200 text-slate-600'}">P${esc(r.seq)}: ${esc(r.processName)}</span>`).join('')}
               </div>
               ${stuck.map(b => `
                 <div data-bn-detail class="rounded-xl bg-white border border-rose-200 p-3 flex items-center justify-between gap-3">
@@ -8384,7 +8549,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
       // Grafik digambar ulang tiap menit dan tiap ada output baru; posisi gulirnya dikembalikan
       function keepScroll(draw) {
-        const boxes = () => ['hourlyBarChart', 'allLinesDashChart', 'effDashChart'].map(id => $(id)?.querySelector('.overflow-x-auto'));
+        const boxes = () => ['hourlyBarChart', 'allLinesDashChart', 'effDashChart', 'pdDashChart'].map(id => $(id)?.querySelector('.overflow-x-auto'));
         const at = boxes().map(e => e?.scrollLeft || 0);
         draw();
         boxes().forEach((e, i) => { if (e && at[i]) e.scrollLeft = at[i]; });
@@ -9405,6 +9570,9 @@ async delh(d) {
       document.querySelectorAll('.dash-period-btn').forEach(btn => {
         btn.addEventListener('click', () => { chartPeriod = btn.dataset.dashPeriod; loadOldDays(); renderDashboard(); });
       });
+      document.querySelectorAll('.pd-period-btn').forEach(btn => {
+        btn.addEventListener('click', () => { pdPeriod = btn.dataset.pdPeriod; loadOldDays(); renderDashboard(); });
+      });
       document.querySelectorAll('.eff-period-btn').forEach(btn => {
         btn.addEventListener('click', () => { effPeriod = btn.dataset.effPeriod; loadOldDays(); renderDashboard(); });
       });
@@ -10051,7 +10219,7 @@ async delh(d) {
           if (!safeToReload() || !saveLocalRelease()) return;
           sessionStorage.setItem(UPDATE_KEY, JSON.stringify({
             file: fileTime, at: Date.now(), from: pageTime,
-            view: { date: activeDate === getTodayKey() ? '' : activeDate, end: activeEndDate, filter: dateFilterMode, line: activeLineName, chart: chartPeriod, eff: effPeriod, y: scrollY }
+            view: { date: activeDate === getTodayKey() ? '' : activeDate, end: activeEndDate, filter: dateFilterMode, line: activeLineName, chart: chartPeriod, eff: effPeriod, pd: pdPeriod, y: scrollY }
           }));
           location.reload();
         } catch (_) { /* tidak ada internet: dicoba lagi nanti */ } finally { checking = false; }
@@ -10069,6 +10237,7 @@ async delh(d) {
           activeLineName = v.line || activeLineName;
           chartPeriod = v.chart || chartPeriod;
           effPeriod = v.eff || effPeriod;
+          pdPeriod = v.pd || pdPeriod;
           return () => {
             scrollTo(0, v.y || 0);
             if (pageTime > u.from) showToast('Aplikasi sudah diperbarui ke versi terbaru.');
