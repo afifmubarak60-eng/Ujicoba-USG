@@ -2677,11 +2677,12 @@ video {
     #navTabs { position:relative; } #navTabs .mode-tab { position:relative; z-index:1; background:transparent!important; box-shadow:none!important; min-height:36px; }
     #navPill { position:absolute; left:0; top:0; border-radius:999px; background:var(--nv); box-shadow:0 3px 10px #0c2d5740; }
     header .hd2 { border-color:#dfe6ee; }
+    @media (min-width:768px) { #kpiRow { grid-template-columns:repeat(3,minmax(0,1fr)); } } @media (min-width:1560px) { #kpiRow { grid-template-columns:repeat(6,minmax(0,1fr)); } }
     #askModal { z-index:60; } #toast { z-index:70; }
 
     .kpi { position:relative; overflow:hidden; --k:#0c2d57; --ks:#dcebfa; --g1:#0c2d57; --g2:#1d5a9e; min-height:112px; }
     .k-gr { --k:#07805a; --ks:#d6f5e7; --g1:#056646; --g2:#0a8a5f; } .k-re { --k:#d11f45; --ks:#ffe1e7; --g1:#a90f37; --g2:#d92450; }
-    .k-in { --k:#4338ca; --ks:#e5e5ff; --g1:#3730a3; --g2:#5b52dc; } .k-am { --k:#a85208; --ks:#fdeecb; --g1:#92400e; --g2:#b8600b; }
+    .k-in { --k:#4338ca; --ks:#e5e5ff; --g1:#3730a3; --g2:#5b52dc; } .k-cy { --k:#0e7490; --ks:#cff3fa; --g1:#155e75; --g2:#0e7fa0; } .k-am { --k:#a85208; --ks:#fdeecb; --g1:#92400e; --g2:#b8600b; }
     .kpi > .text-\[11px\] { text-transform:none; letter-spacing:0; font-size:13px; font-weight:700; color:var(--mute); padding-right:44px; }
     .kpi .kic { position:absolute; right:14px; top:14px; width:40px; height:40px; border-radius:12px; display:grid; place-items:center; color:var(--k); background:var(--ks); }
     .kic svg, .lc svg.i { width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
@@ -2695,7 +2696,7 @@ video {
     .lc-pp { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 12px; font-size:12.5px; color:var(--mute); } .lc-pp span { display:grid; grid-template-columns:32px minmax(0,1fr); } .lc-pp b { color:#14243a; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .lc-pp b.hi { color:var(--ok); } .lc-pp b.lo { color:#b45309; }
     .lc-num { font-size:32px; font-weight:800; line-height:1; letter-spacing:-.025em; } .lc-num span { font-size:15px; font-weight:700; letter-spacing:0; color:var(--mute); }
     .lc-dt { text-align:right; font-size:11.5px; font-weight:600; color:var(--mute); } .lc-dt b { display:block; font-size:18px; line-height:1.2; font-weight:800; color:var(--nv); }
-    .lc-var { font-size:13.5px; font-weight:800; color:var(--c); } .lc-sm { font-size:12px; font-weight:600; color:var(--mute); } .lc-tg { flex-wrap:wrap; row-gap:2px; } .lc-tg span { white-space:nowrap; }
+    .lc-var { font-size:13.5px; font-weight:800; color:var(--c); } .lc-sm { font-size:12px; font-weight:600; color:var(--mute); } .lc-tg { flex-wrap:wrap; row-gap:2px; } .lc-tg span { white-space:nowrap; } .lc-pd b { color:#0e7490; font-size:13.5px; font-weight:800; } .lc-wh em { display:block; font-style:normal; font-size:11.5px; } .lc-wh em.on { color:#a85208; font-weight:800; }
     .lc-bar { height:12px; border-radius:99px; background:#e5ebf2; overflow:hidden; } .lc-bar i { display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c)); }
     .lc-ok { min-height:46px; display:flex; align-items:center; gap:10px; border-radius:12px; padding:7px 12px; font-size:13px; font-weight:700; background:#eef9f4; color:#07633f; } .lc-ok.na { background:#f1f5f9; color:#5b6b80; } .lc-ok svg.i { width:18px; height:18px; }
     .lc [data-bn-alert] { min-height:46px; border-radius:12px; background:linear-gradient(100deg,#e11d48,#be123c); } .lc-end { margin-top:auto; display:flex; flex-direction:column; gap:8px; }
@@ -3296,7 +3297,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       </div>
 
       <!-- KPI Cards -->
-      <section class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
+      <section id="kpiRow" class="grid grid-cols-2 gap-3 sm:gap-4">
         <div class="kpi  glass-card rounded-2xl p-4 relative overflow-hidden">
           <div class="kic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
           <div id="kpiPlanLabel" class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Daily Plan</div>
@@ -3321,11 +3322,17 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           <div id="kpiAchievement" class="text-3xl sm:text-4xl font-black text-indigo-700 tabular-nums mt-2 leading-none">0%</div>
           <div id="kpiAchSub" class="text-[10px] font-bold text-slate-500 mt-1.5">vs Daily Target</div>
         </div>
-        <div class="kpi k-am glass-card rounded-2xl p-4 relative overflow-hidden col-span-2 lg:col-span-1">
+        <div class="kpi k-am glass-card rounded-2xl p-4 relative overflow-hidden">
           <div class="kic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></div>
           <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Overall Efficiency</div>
           <div id="kpiEfficiency" class="text-3xl sm:text-4xl font-black text-emerald-700 tabular-nums mt-2 leading-none">0%</div>
           <div class="text-[10px] font-bold text-slate-500 mt-1.5">Weighted Avg (Std 70%)</div>
+        </div>
+        <div class="kpi k-cy glass-card rounded-2xl p-4 relative overflow-hidden">
+          <div class="kic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 20v-4h10V9H7V5h12v15M8 9v4"/></svg></div>
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Productivity</div>
+          <div id="kpiProductivity" class="text-3xl sm:text-4xl font-black tabular-nums mt-2 leading-none">-</div>
+          <div id="kpiProductivitySub" class="text-[10px] font-bold text-slate-500 mt-1.5">PCS / Machine-Shift</div>
         </div>
       </section>
 
@@ -3559,6 +3566,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                 <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Work Hours (e.g. 8,5)</span><input id="editWh" type="text" inputmode="decimal" placeholder="e.g. 8.5" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
                 <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Mulai Jam Ke-</span><input id="editStartHr" type="text" inputmode="decimal" placeholder="e.g. 1 atau 5" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
                 <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Sampai Jam Ke-</span><input id="editEndHr" type="text" inputmode="decimal" placeholder="e.g. 8 atau 8.5" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
+                <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Istirahat Mulai</span><input id="editBreakAt" type="time" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
+                <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Lama Istirahat (menit)</span><input id="editBreakMin" type="number" inputmode="numeric" min="0" max="240" step="5" placeholder="0 = tanpa" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
+                <div id="editBreakHint" class="col-span-2 text-[11px] font-semibold text-slate-500"></div>
+                <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Mesin Jahit</span><input id="editMachines" type="number" inputmode="numeric" min="0" max="500" placeholder="e.g. 25" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
+                <label id="editOtBox" class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Mesin Lembur (di atas 8 jam)</span><input id="editOtMachines" type="number" inputmode="numeric" min="0" max="500" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
+                <div id="editMachineHint" class="col-span-2 text-[11px] font-semibold text-slate-500"></div>
               </div>
               <button id="btnSaveLineInfo" type="submit" class="hidden w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold uppercase">Save Changes</button>
             </form>
@@ -4056,6 +4069,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               wh,
               startHr: lineStart(l),
               endHr: endHrOf(lineStart(l), wh),
+              ...usualBreak(l, dateKey),
+              ...(machinesOf(l) ? { machines: machinesOf(l) } : {}),
               hourlyActuals: normalizeHourlyArray([], wh)
             };
           }),
@@ -4114,6 +4129,54 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       const lineStart = (l) => Math.max(1, Number(l.startHr) || 1);
       const endHrOf = (start, wh) => Number((start + wh - 1).toFixed(2));
       const lineEnd = (l) => endHrOf(lineStart(l), lineWh(l)); // selalu dihitung dari mulai + lama kerja
+      // ---- Istirahat per line: line.breakAt ("12:00") dan line.breakMin (menit) ----
+      // HR dihitung dari jam kerja bersih: saat istirahat target dan menit kerja berhenti, sesudahnya HR berikutnya dimulai.
+      const clockHours = (t) => /^\d{1,2}:\d{2}$/.test(t || '') ? Number(t.split(':')[0]) + Number(t.split(':')[1]) / 60 : NaN;
+      function breakOf(l) {
+        const at = clockHours(l?.breakAt) - FIRST_HOUR, len = (Number(l?.breakMin) || 0) / 60;
+        return at >= 0 && len > 0 ? { at, len } : null;
+      }
+      // Jam sejak 08:00 menurut jam dinding → jam kerja (tanpa istirahat), dan sebaliknya
+      function toWork(l, clock) {
+        const b = breakOf(l);
+        return b && clock > b.at ? Number((clock - Math.min(b.len, clock - b.at)).toFixed(9)) : clock;
+      }
+      function toClock(l, work, isEnd = false) {
+        const b = breakOf(l);
+        return b && (isEnd ? work > b.at + 1e-6 : work >= b.at - 1e-6) ? work + b.len : work;
+      }
+      function onBreak(l, clock) {
+        const b = breakOf(l);
+        return Boolean(b) && clock >= b.at && clock < b.at + b.len && b.at > lineStart(l) - 1 && b.at < lineStart(l) - 1 + lineWh(l);
+      }
+      const breakText = (l) => { const b = breakOf(l); return b ? `${hourText(FIRST_HOUR + b.at)}-${hourText(FIRST_HOUR + b.at + b.len)}` : ''; };
+      const workSpan = (l) => `${hourText(FIRST_HOUR + toClock(l, lineStart(l) - 1))}-${hourText(FIRST_HOUR + toClock(l, lineStart(l) - 1 + lineWh(l), true))}`;
+      // Nomor HR yang sedang berjalan; saat istirahat tetap HR yang baru selesai
+      const hrAt = (l, clock) => { const w = toWork(l, clock); return Math.max(1, onBreak(l, clock) ? Math.ceil(w) : Math.floor(w) + 1); };
+      // Istirahat diubah setelah ada output: output dan catatan MP tetap di jam dinding yang sama
+      function withBreak(l, breakAt, breakMin) {
+        const next = { ...l, breakAt, breakMin }, first = lineStart(l) - 1, wh = lineWh(l);
+        const slots = normalizeHourlyArray(l.hourlyActuals, wh), out = slots.map(() => 0);
+        slots.forEach((v, i) => {
+          if (!v) return;
+          const clock = toClock(l, first + i + Math.min(1, wh - i) / 2), w = toWork(next, clock) - first;
+          out[Math.min(out.length - 1, Math.max(0, onBreak(next, clock) ? Math.ceil(w) - 1 : Math.floor(w + 1e-6)))] += v;
+        });
+        next.hourlyActuals = out;
+        const st = mpSteps(l);
+        if (st.length < 2) return next;
+        const moved = new Map([[0, st[0][1]]]);
+        st.slice(1).forEach(([h, v]) => moved.set(Math.min(Math.ceil(wh) - 1, Math.max(0, Math.round(toWork(next, toClock(l, first + h)) - first))), v));
+        return withMpSteps(next, [...moved].sort((a, b) => a[0] - b[0]));
+      }
+      // Hari baru memakai istirahat hari kerja terakhir. Jumat mengikuti Jumat sebelumnya, karena istirahatnya biasanya berbeda.
+      const isFriday = (dateKey) => { const [y, m, d] = dateKey.split('-').map(Number); return new Date(y, m - 1, d).getDay() === 5; };
+      function usualBreak(l, dateKey) {
+        const day = Object.keys(recordsByDate).filter(k => k < dateKey && isFriday(k) === isFriday(dateKey)).sort().reverse()
+          .find(k => recordsByDate[k]?.lines?.some(x => x.name === l.name && x.breakAt !== undefined));
+        const src = day ? recordsByDate[day].lines.find(x => x.name === l.name) : l;
+        return breakOf(src) ? { breakAt: src.breakAt, breakMin: src.breakMin } : src.breakAt !== undefined ? { breakAt: '', breakMin: 0 } : {};
+      }
       // line.mpLog = { jamKe: MP } dicatat bila MP berubah di tengah hari, mis. { 0: 25, 4: 20 }
       function mpSteps(l) {
         const mp = Math.max(1, Number(l.mp) || 1);
@@ -4218,6 +4281,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       let currentMode = 'dashboard';
       let activeLineName = '';
       let isEditingLineInfo = false;
+      let seenSlot = { key: '', hr: 0 };
       let chartPeriod = 'daily';
       let effPeriod = 'daily';
       let exportPeriod = 'daily';
@@ -4254,9 +4318,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       let retryTimer = null;
 
       const hourText = (h) => { const m = Math.round(h * 60); return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; };
-      function getHourTimeRange(hrNum, len = 1) {
-        const from = FIRST_HOUR - 1 + Number(hrNum);
-        return `${hourText(from)} - ${hourText(from + len)}`;
+      function getHourTimeRange(hrNum, len = 1, line = null) {
+        const from = Number(hrNum) - 1;
+        return `${hourText(FIRST_HOUR + toClock(line, from))} - ${hourText(FIRST_HOUR + toClock(line, from + len, true))}`;
       }
 
       function getActiveRecord() {
@@ -5102,7 +5166,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const maxWh = Math.max(8, ...(rec?.lines || []).map(l => Math.ceil(lineEnd(l))));
         // Jika tanggal yang dipilih bukan hari ini (arsip), tampilkan penuh sesuai jam kerja
         if (dateKey !== getTodayKey()) return maxWh;
-        return Math.min(maxWh, Math.max(1, new Date().getHours() - FIRST_HOUR + 1));
+        const now = getElapsed(dateKey), list = rec?.lines?.length ? rec.lines : [null];
+        return Math.min(maxWh, Math.max(...list.map(l => l ? hrAt(l, now) : Math.floor(now) + 1)));
       }
 
       // Jam yang sudah berjalan sejak HR 1 dimulai, dihitung per menit (09:30 = 1,5). Arsip dihitung penuh.
@@ -5118,7 +5183,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const wh = lineWh(line);
         const start = lineStart(line);
         const target = Number(line.target) || 0;
-        const hr = Math.max(0, Math.min(wh, elapsed - start + 1)); // jam kerja line yang sudah berjalan
+        const hr = Math.max(0, Math.min(wh, toWork(line, elapsed) - start + 1)); // jam kerja line yang sudah berjalan, tanpa istirahat
+        const resting = onBreak(line, elapsed);
         const slots = normalizeHourlyArray(line.hourlyActuals, wh);
         // Target mengikuti MP: jam dengan MP lebih sedikit mendapat target lebih kecil
         const total = mpHours(line, wh);
@@ -5136,8 +5202,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const availableMins = 60 * (hr > 0 ? mpHours(line, hr) : actual > 0 ? mpAt(line, 0) * 0.5 : 0);
         const eff = availableMins > 0 ? Math.min(150, Math.round((producedMins / availableMins) * 10000) / 100) : 0;
         const started = hr > 0 || actual > 0;
-        const hrNo = Number((start - 1 + Math.min(wh, Math.floor(hr) + 1)).toFixed(2)); // nomor HR seperti di layar
-        return { wh, hr, hrNo, started, running: hr > 0 && hr < wh, perHour, presentTarget, actual, producedMins, availableMins, eff, variance: actual - presentTarget, slots, slotTargets, slotDue };
+        const hrNo = Number((start - 1 + Math.min(wh, resting ? Math.ceil(hr) : Math.floor(hr) + 1)).toFixed(2)); // nomor HR seperti di layar
+        return { wh, hr, hrNo, started, running: hr > 0 && hr < wh, resting, perHour, presentTarget, actual, producedMins, availableMins, eff, variance: actual - presentTarget, slots, slotTargets, slotDue };
       }
 
       // Output dan target per jam, dipakai grafik di layar dan PDF. entries = [{ line, dk }].
@@ -5162,6 +5228,34 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         });
         return { totals, targets, due };
       }
+
+      // ==================== PRODUCTIVITY ====================
+      // Output dibagi mesin-shift. Satu shift = 8 jam: mesin jahit x jam kerja / 8, sesudah jam ke-8 memakai mesin lembur.
+      // Contoh 25 mesin 8 jam + 10 mesin lembur 2 jam = 25 + (10 x 2 / 8) = 27,5. Bagian A/B memakai mesin line yang sama.
+      const SHIFT_HOURS = 8;
+      const machinesOf = (l) => Math.max(0, Number(l.machines) || 0);
+      const otMachinesOf = (l) => l.otMachines === undefined || l.otMachines === '' ? machinesOf(l) : Math.max(0, Number(l.otMachines) || 0);
+      const machineShift = (machines, ot, hours) => (machines * Math.min(hours, SHIFT_HOURS) + ot * Math.max(0, hours - SHIFT_HOURS)) / SHIFT_HOURS;
+      const workHoursOf = (parts) => Math.max(...parts.map(lineEnd)) - Math.min(...parts.map(lineStart)) + 1;
+      // days = [{ lines, elapsed }]. Line yang jumlah mesinnya belum diisi tidak ikut dihitung.
+      function productivityOf(days) {
+        const r = { out: 0, shift: 0, unset: new Set() };
+        days.forEach(({ lines, elapsed }) => {
+          const teams = new Map();
+          lines.forEach(l => { const k = lineBase(l.name); teams.set(k, [...(teams.get(k) || []), l]); });
+          teams.forEach((parts, name) => {
+            const src = parts.find(machinesOf);
+            if (!src) { r.unset.add(name); return; }
+            const out = parts.reduce((t, l) => t + calcLineMetrics(l, elapsed).actual, 0);
+            const ran = Math.min(workHoursOf(parts), toWork(parts[0], elapsed) - Math.min(...parts.map(lineStart)) + 1);
+            r.out += out;
+            r.shift += machineShift(machinesOf(src), otMachinesOf(src), ran > 0 ? ran : out > 0 ? 0.5 : 0);
+          });
+        });
+        return { ...r, unset: r.unset.size, value: r.shift > 0 ? r.out / r.shift : null };
+      }
+      const prodText = (v) => v === null || v === undefined ? '-' : v.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+      const shiftText = (v) => Number(v.toFixed(2)).toLocaleString('en-US');
 
       function calcOverallEfficiency(lineList, elapsed) {
         let totalProd = 0;
@@ -5192,6 +5286,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             .sort();
         }
         return [activeDate];
+      }
+
+      // Productivity gabungan dari hasil rekap
+      function totalProductivity(rows) {
+        const out = rows.reduce((t, d) => t + d.prodOut, 0), shift = rows.reduce((t, d) => t + d.shift, 0);
+        return { out, shift, value: shift > 0 ? out / shift : null };
       }
 
       function getExportMeta(period) {
@@ -5230,7 +5330,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           const info = getLineBaseInfo(l.name);
           const groupKey = info.type === 'dual' ? info.base : l.name;
           if (!map.has(groupKey)) {
-            map.set(groupKey, { name: groupKey, buyer: l.buyer, style: l.style, leader: l.leader, ie: l.ie || '', spv: l.spv || '', mp: 0, smv: l.smv, target: 0, present: 0, hr: 0, actual: 0, prodMins: 0, availMins: 0, days: 0, isDual: info.type === 'dual', _mpSet: new Set() });
+            map.set(groupKey, { name: groupKey, buyer: l.buyer, style: l.style, leader: l.leader, ie: l.ie || '', spv: l.spv || '', mp: 0, smv: l.smv, target: 0, present: 0, hr: 0, actual: 0, prodMins: 0, availMins: 0, prodOut: 0, shift: 0, machines: 0, days: 0, isDual: info.type === 'dual', _mpSet: new Set() });
           }
           const agg = map.get(groupKey);
           if (info.type === 'dual') agg.isDual = true;
@@ -5247,7 +5347,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             const info = getLineBaseInfo(l.name);
             const groupKey = info.type === 'dual' ? info.base : l.name;
             if (!map.has(groupKey)) {
-              map.set(groupKey, { name: groupKey, buyer: l.buyer, style: l.style, leader: l.leader, ie: l.ie || '', spv: l.spv || '', mp: Number(l.mp) || 0, smv: l.smv, target: 0, present: 0, hr: 0, actual: 0, prodMins: 0, availMins: 0, days: 0, isDual: info.type === 'dual', _mpSet: new Set([l.name]), _mpDay: dk });
+              map.set(groupKey, { name: groupKey, buyer: l.buyer, style: l.style, leader: l.leader, ie: l.ie || '', spv: l.spv || '', mp: Number(l.mp) || 0, smv: l.smv, target: 0, present: 0, hr: 0, actual: 0, prodMins: 0, availMins: 0, prodOut: 0, shift: 0, machines: 0, days: 0, isDual: info.type === 'dual', _mpSet: new Set([l.name]), _mpDay: dk });
             }
             const agg = map.get(groupKey);
             if (agg._mpDay === dk && !agg._mpSet.has(l.name)) { agg._mpSet.add(l.name); agg.mp += Number(l.mp) || 0; }
@@ -5264,6 +5364,14 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             agg.availMins += m.availableMins;
             // Dual-Style A & B pada hari yang sama dihitung 1 hari
             if (agg._lastDay !== dk) { agg.days += 1; agg._lastDay = dk; }
+            if (machinesOf(l)) agg.machines = machinesOf(l);
+          });
+          const parts = new Map();
+          workLines(rec).forEach(l => { const k = getLineBaseInfo(l.name).type === 'dual' ? getLineBaseInfo(l.name).base : l.name; parts.set(k, [...(parts.get(k) || []), l]); });
+          parts.forEach((lines, k) => {
+            const p = productivityOf([{ lines, elapsed: getElapsed(dk) }]);
+            map.get(k).prodOut += p.out;
+            map.get(k).shift += p.shift;
           });
         });
 
@@ -5271,6 +5379,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           .map(({ _mpSet, _mpDay, _lastDay, ...a }) => ({
             ...a,
             eff: a.availMins > 0 ? Math.min(150, Math.round((a.prodMins / a.availMins) * 10000) / 100) : 0,
+            productivity: a.shift > 0 ? a.prodOut / a.shift : null,
             isBehind: a.actual < a.present
           }))
           .sort((a, b) =>
@@ -5515,6 +5624,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           const totalAvail = aggData.reduce((s, d) => s + d.availMins, 0);
           const avgEff = totalAvail > 0 ? Math.min(150, Math.round((totalProd / totalAvail) * 10000) / 100) : 0;
 
+          const totalPd = totalProductivity(aggData);
+
           const { jsPDF } = window.jspdf;
           const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
           const W = doc.internal.pageSize.getWidth();  // 297
@@ -5596,17 +5707,18 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           drawPageBg();
           drawHeader('MAIN DASHBOARD REPORT');
 
-          // 5 KPI Cards dengan lingkaran watermark pastel persis seperti Dashboard
+          // 6 KPI Cards dengan lingkaran watermark pastel persis seperti Dashboard
           const kpiY = M + 24;
           const kpiGap = 3.5;
-          const kpiW = (contentW - kpiGap * 4) / 5;
+          const kpiW = (contentW - kpiGap * 5) / 6;
           const kpiH = 22;
           const kpis = [
             { label: isRange ? 'RANGE PLAN' : 'DAILY PLAN', value: fmt(totalPlan), sub: 'Total PCS Target', color: NAVY, wm: [224, 242, 254] },
             { label: 'ACTUAL OUTPUT', value: fmt(totalActual), sub: isRange ? 'Total Produced' : `PCS Produced (up to HR ${activeHr})`, color: EMERALD, wm: [209, 250, 229] },
             { label: 'PRODUCTION GAP', value: fmt(totalGap), sub: 'Remaining to Daily Plan', color: ROSE, wm: [255, 228, 230] },
             { label: 'ACHIEVEMENT', value: `${ach}%`, sub: 'vs Daily Target', color: INDIGO, wm: [224, 231, 255] },
-            { label: 'OVERALL EFFICIENCY', value: formatEff(avgEff), sub: 'Weighted Avg (Std 70%)', color: avgEff < 70 ? AMBER : EMERALD, wm: [254, 243, 199] }
+            { label: 'OVERALL EFFICIENCY', value: formatEff(avgEff), sub: 'Weighted Avg (Std 70%)', color: avgEff < 70 ? AMBER : EMERALD, wm: [254, 243, 199] },
+            { label: 'PRODUCTIVITY', value: prodText(totalPd.value), sub: totalPd.shift ? `PCS / Machine · ${shiftText(totalPd.shift)} shift` : 'PCS / Machine-Shift', color: [14, 116, 144], wm: [207, 243, 250] }
           ];
           kpis.forEach((k, i) => {
             const x = M + i * (kpiW + kpiGap);
@@ -5653,7 +5765,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           const cardGapX = 3.5;
           const cardGapY = 3.5;
           const cardW = (contentW - cardGapX * (cols - 1)) / cols;
-          const cardH = 38;
+          const cardH = 41.2;
           let curY = secY + 5.5;
 
           aggData.forEach((d, idx) => {
@@ -5716,30 +5828,36 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             doc.setFont('helvetica', 'bold');
             doc.setTextColor(...(d.eff < 70 ? AMBER : EMERALD));
             doc.text(`EFF : ${formatEff(d.eff)}`, rx, curY + 22.2);
+            doc.setFont('helvetica', 'normal');
+            doc.setTextColor(...TEXT);
+            doc.text(`MC : ${d.machines || '-'}`, cx + 3.5, curY + 25.4);
+            doc.setFont('helvetica', 'bold');
+            doc.setTextColor(14, 116, 144);
+            doc.text(`PRODUCTIVITY: ${prodText(d.productivity)}`, rx, curY + 25.4);
 
             // Actual / Target big numbers
             doc.setFont('helvetica', 'bold');
             doc.setFontSize(11);
             doc.setTextColor(...NAVY);
-            doc.text(`${fmt(d.actual)}`, cx + 3.5, curY + 29);
+            doc.text(`${fmt(d.actual)}`, cx + 3.5, curY + 32.2);
             const actW = doc.getTextWidth(`${fmt(d.actual)} `);
             doc.setFontSize(7.5);
             doc.setTextColor(...SLATE);
-            doc.text(`/ ${fmt(goal)}`, cx + 3.5 + actW, curY + 29);
+            doc.text(`/ ${fmt(goal)}`, cx + 3.5 + actW, curY + 32.2);
             if (isDaily || goal !== d.target) {
               doc.setFontSize(6);
-              doc.text(`${isDaily ? 'Daily' : 'Full'} Target: ${fmt(d.target)}`, cx + cardW - 3.5, curY + 29, { align: 'right' });
+              doc.text(`${isDaily ? 'Daily' : 'Full'} Target: ${fmt(d.target)}`, cx + cardW - 3.5, curY + 32.2, { align: 'right' });
             }
 
             // Variance & %
             doc.setFontSize(6.2);
             doc.setTextColor(...accent);
-            doc.text(`${variance >= 0 ? '+' : ''}${fmt(variance)} PCS`, cx + 3.5, curY + 32.8);
+            doc.text(`${variance >= 0 ? '+' : ''}${fmt(variance)} PCS`, cx + 3.5, curY + 36);
             doc.setTextColor(...SLATE);
-            doc.text(isDaily && !idle ? `${pct}% (HR ${d.hr})` : `${pct}%`, cx + cardW - 3.5, curY + 32.8, { align: 'right' });
+            doc.text(isDaily && !idle ? `${pct}% (HR ${d.hr})` : `${pct}%`, cx + cardW - 3.5, curY + 36, { align: 'right' });
 
             // Progress bar
-            const barY = curY + 34.2;
+            const barY = curY + 37.4;
             const barW = cardW - 7;
             doc.setFillColor(226, 232, 240);
             doc.roundedRect(cx + 3.5, barY, barW, 2.2, 1, 1, 'F');
@@ -6062,6 +6180,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           const totalAvail = aggData.reduce((s, d) => s + d.availMins, 0);
           const avgEff = totalAvail > 0 ? Math.min(150, Math.round((totalProd / totalAvail) * 10000) / 100) : 0;
 
+          const totalPd = totalProductivity(aggData);
+
           const maxVal = Math.max(100, ...aggData.map(d => Math.max(d.target, d.actual)));
           const barWidth = 28;
           const gapW = 24;
@@ -6098,6 +6218,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                 <td>${d.actual}</td>
                 <td>=K${r}-J${r}</td>
                 <td>${formatEff(d.eff)}</td>
+                <td>${d.shift ? Number(d.shift.toFixed(2)) : '-'}</td>
+                <td>${d.shift ? Number(d.productivity.toFixed(1)) : '-'}</td>
               </tr>
             `;
           }).join('');
@@ -6115,14 +6237,14 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             </style></head>
             <body>
               <table>
-                <tr><th colspan="13" style="font-size:16px;">PT UNGARAN SARI GARMENTS KARANGJATI — ${periodLabel.toUpperCase()} REPORT</th></tr>
-                <tr><td colspan="13" style="font-weight:bold; background:#f0f9ff; color:#0c2d57;">Data Period: ${meta.dataPeriodText}</td></tr>
-                <tr><td colspan="13">Exported On: ${meta.exportedOnText} | Plan: ${totalPlan} PCS | Actual: ${totalAct} PCS | Overall EFF: ${formatEff(avgEff)}</td></tr>
-                ${closedSummary(exportPeriod) ? `<tr><td colspan="13">Closed Lines (not counted): ${esc(closedSummary(exportPeriod))}</td></tr>` : ''}
-                <tr><td colspan="13"></td></tr>
+                <tr><th colspan="15" style="font-size:16px;">PT UNGARAN SARI GARMENTS KARANGJATI — ${periodLabel.toUpperCase()} REPORT</th></tr>
+                <tr><td colspan="15" style="font-weight:bold; background:#f0f9ff; color:#0c2d57;">Data Period: ${meta.dataPeriodText}</td></tr>
+                <tr><td colspan="15">Exported On: ${meta.exportedOnText} | Plan: ${totalPlan} PCS | Actual: ${totalAct} PCS | Overall EFF: ${formatEff(avgEff)} | Productivity: ${prodText(totalPd.value)}</td></tr>
+                ${closedSummary(exportPeriod) ? `<tr><td colspan="15">Closed Lines (not counted): ${esc(closedSummary(exportPeriod))}</td></tr>` : ''}
+                <tr><td colspan="15"></td></tr>
                 <tr>
                   <th>Line</th><th>Buyer</th><th>Style</th><th>Line Leader</th><th>IE</th><th>SPV</th>
-                  <th>MP</th><th>SMV</th><th>Days</th><th>Target</th><th>Actual</th><th>Variance (Formula)</th><th>EFF</th>
+                  <th>MP</th><th>SMV</th><th>Days</th><th>Target</th><th>Actual</th><th>Variance (Formula)</th><th>EFF</th><th>Machine-Shift</th><th>Productivity</th>
                 </tr>
                 ${tableRows}
                 <tr>
@@ -6131,6 +6253,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                   <th>${sumActualFormula}</th>
                   <th>=K${totalRowIdx}-J${totalRowIdx}</th>
                   <th>${formatEff(avgEff)}</th>
+                  <th>${totalPd.shift ? Number(totalPd.shift.toFixed(2)) : '-'}</th>
+                  <th>${totalPd.shift ? Number(totalPd.value.toFixed(1)) : '-'}</th>
                 </tr>
               </table>
               <br/>
@@ -6172,17 +6296,17 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             ['PT UNGARAN SARI GARMENTS KARANGJATI - BUSANA APPAREL GROUP'],
             [`SEWING PRODUCTION REPORT (${periodLabel.toUpperCase()})`],
             [`Data Period: ${meta.dataPeriodText}`],
-            [`Period: ${periodLabel}`, `Active Hour: HR ${activeHr}`, `Plan: ${totalPlan}`, `Actual: ${totalAct}`, `Overall EFF: ${formatEff(avgEff)}`],
+            [`Period: ${periodLabel}`, `Active Hour: HR ${activeHr}`, `Plan: ${totalPlan}`, `Actual: ${totalAct}`, `Overall EFF: ${formatEff(avgEff)}`, `Productivity: ${prodText(totalProductivity(aggData).value)}`],
             [`Exported On: ${meta.exportedOnText}`],
             ...(closedSummary(exportPeriod) ? [[`Closed Lines (not counted): ${closedSummary(exportPeriod)}`]] : []),
             [],
-            ['Line', 'Buyer', 'Style', 'Line Leader', 'IE', 'SPV', 'MP', 'SMV', 'Days', `${periodLabel} Target`, 'Actual', 'Variance', 'EFF (%)']
+            ['Line', 'Buyer', 'Style', 'Line Leader', 'IE', 'SPV', 'MP', 'SMV', 'Days', `${periodLabel} Target`, 'Actual', 'Variance', 'EFF (%)', 'Machine-Shift', 'Productivity']
           ];
 
           aggData.forEach(d => {
             csvRows.push([
               d.name, d.buyer, d.style, d.leader, d.ie || '-', d.spv || '-',
-              d.mp, d.smv, d.days, d.target, d.actual, d.actual - d.target, formatEff(d.eff)
+              d.mp, d.smv, d.days, d.target, d.actual, d.actual - d.target, formatEff(d.eff), d.shift ? Number(d.shift.toFixed(2)) : '-', d.shift ? Number(d.productivity.toFixed(1)) : '-'
             ]);
           });
 
@@ -6274,6 +6398,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           kpiEffEl.textContent = formatEff(avgEffTop);
           kpiEffEl.className = `text-3xl sm:text-4xl font-black tabular-nums mt-2 leading-none ${avgEffTop < 70 ? 'text-amber-600' : 'text-emerald-700'}`;
         }
+        const pdt = productivityOf(isRange ? rangeKeys.map(dk => ({ lines: workLines(recordsByDate[dk]), elapsed: getElapsed(dk) })) : [{ lines, elapsed: getElapsed() }]);
+        $('kpiProductivity').textContent = prodText(pdt.value);
+        $('kpiProductivitySub').textContent = pdt.value === null ? 'PCS / Machine-Shift' : `PCS / Machine · ${shiftText(pdt.shift)} shift${pdt.unset ? ` · ${pdt.unset} line not set` : ''}`;
         const fullyClosed = isRange ? [] : (rec.lines || []).filter(l => !workLine(l));
         $('activeLinesBadge').textContent = `${lines.length} Active Lines${fullyClosed.length ? ` · ${fullyClosed.length} Closed` : ''}`;
         $('hourlyActiveBadge').textContent = isRange ? `Range: ${rangeKeys.length} Days` : `Active: HR ${activeHr}`;
@@ -6374,6 +6501,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             let maxWh = 0;
             let maxHr = 0;
             let nowRate = 0;
+            let restingNow = 0, workingNow = 0;
             const daySpan = new Map();
             const seenMpNames = new Set();
 
@@ -6390,7 +6518,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               totalAvailMins += gm.availableMins;
               maxWh = Math.max(maxWh, gm.wh);
               if (gm.started) maxHr = Math.max(maxHr, gm.hrNo);
-              if (gm.running && !isRange) nowRate += gm.perHour;
+              if (gm.running && !isRange) { nowRate += gm.perHour; if (gm.resting) restingNow += 1; else workingNow += 1; }
               const sp = daySpan.get(dk) || [Infinity, 0];
               daySpan.set(dk, [Math.min(sp[0], lineStart(gl)), Math.max(sp[1], lineEnd(gl))]);
             });
@@ -6465,8 +6593,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             const lineBn = bnOfLine(bn, groupName);
             const startOf = lineStart, endOf = lineEnd;
             const hrSpan = (l) => `${startOf(l)}-${endOf(l)}`;
-            const hm = (h) => `${String(Math.floor(h)).padStart(2, '0')}:${String(Math.round((h % 1) * 60)).padStart(2, '0')}`;
-            const clockSpan = (l) => `${hm(FIRST_HOUR + startOf(l) - 1)}-${hm(FIRST_HOUR + endOf(l))}`;
+            const clockSpan = workSpan;
+            const resting = restingNow > 0 && !workingNow;
+            const pd = productivityOf([...new Set(groupEntries.map(e => e.dk))].map(dk => ({ lines: groupEntries.filter(e => e.dk === dk).map(e => e.line), elapsed: getElapsed(dk) })));
+            const breaks = isRange ? '' : [...new Set(groupLines.map(breakText).filter(Boolean))].join(' / ');
             const workHrs = isDualGroup ? Number((Math.max(...groupLines.map(endOf)) - Math.min(...groupLines.map(startOf)) + 1).toFixed(2)) : maxWh;
 
             return `
@@ -6476,7 +6606,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                   <div class="lc-by">${esc(primaryBuyer)} &middot; ${esc(isDualGroup ? groupLines.map(x => x.style).join(' / ') : primaryStyle)}</div>
                 </div>
                 ${partClosed ? `<div class="rounded-xl bg-slate-600 text-white px-2.5 py-1.5 text-[11px] font-extrabold">CLOSED <span class="font-semibold text-slate-200">· ${esc(partClosed.reason)}</span></div>` : ''}
-                <div class="lc-wh">${icon('clock')}<b>${workHrs} HRS</b><span>${isRange ? `${rangeKeys.length} Days` : isDualGroup ? groupLines.map(gl => `${esc(getLineBaseInfo(gl.name).part || gl.name)}: HR ${hrSpan(gl)}`).join(' · ') : `HR ${hrSpan(groupLines[0])} · ${clockSpan(groupLines[0])}`}</span></div>
+                <div class="lc-wh">${icon('clock')}<b>${workHrs} HRS</b><span>${isRange ? `${rangeKeys.length} Days` : isDualGroup ? groupLines.map(gl => `${esc(getLineBaseInfo(gl.name).part || gl.name)}: HR ${hrSpan(gl)}`).join(' · ') : `HR ${hrSpan(groupLines[0])} · ${clockSpan(groupLines[0])}`}${breaks ? `<em class="${resting ? 'on' : ''}">${resting ? 'On break' : 'Break'} ${breaks}</em>` : ''}</span></div>
                 <div class="lc-pp"><span>LL<b title="${esc(leaderName)}">${esc(leaderName || '-')}</b></span><span>MP<b>${isDualGroup ? groupLines.map(x => x.mp).join(' / ') : totalMp}</b></span><span>IE<b title="${esc(ieName)}">${esc(ieName || '-')}</b></span><span>SMV<b>${isDualGroup ? groupLines.map(x => x.smv).join(' / ') : smvText}</b></span><span>SPV<b title="${esc(spvName)}">${esc(spvName || '-')}</b></span><span>EFF<b class="${eff < 70 ? 'lo' : 'hi'}">${formatEff(eff)}</b></span></div>
                 <div class="lc-row lc-nums">
                   <div class="lc-num"><b>${fmt(actual)}</b> <span>/ ${fmt(presentTarget)}</span></div>
@@ -6485,7 +6615,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                 <div class="lc-end">
                   <div class="lc-row"><span class="lc-var">${isBehind ? fmt(variance) : '+' + fmt(variance)} PCS</span>${!isRange && dailyTarget > 0 && actual >= dailyTarget ? `<span class="lc-done">${icon('cup')}Target reached</span>` : ''}<span class="lc-sm lc-pc">${isRange ? `${pctOfPresent}% (${rangeKeys.length} Days)` : idle ? '-' : `${pctOfPresent}% (HR ${maxHr})`}</span></div>
                   <div class="lc-bar"><i style="width:${pctOfPresent}%"></i></div>
-                  <div class="lc-row lc-sm lc-tg"><span>Target/Min: ${perMin(perHour)} (${fmt(perHour)}/Hr)</span><span>${isRange ? `Range: ${esc(rangeTextShort)}` : idle ? 'Target: -' : nowRate ? `Target ${clockNow()}: ${fmt(presentTarget)}` : `Target HR ${maxHr}: ${fmt(presentTarget)}`}</span></div>
+                  <div class="lc-row lc-sm lc-tg"><span>Target/Min: ${perMin(perHour)} (${fmt(perHour)}/Hr)</span><span>${isRange ? `Range: ${esc(rangeTextShort)}` : idle ? 'Target: -' : resting ? `Target (break): ${fmt(presentTarget)}` : nowRate ? `Target ${clockNow()}: ${fmt(presentTarget)}` : `Target HR ${maxHr}: ${fmt(presentTarget)}`}</span></div>
+                  <div class="lc-row lc-sm lc-tg lc-pd"><span>Productivity <b>${prodText(pd.value)}</b></span><span>${pd.unset && !pd.shift ? 'Machines not set' : `${fmt(Math.max(...groupLines.map(machinesOf)))} MC · ${shiftText(pd.shift)} shift`}</span></div>
                   ${lineBn.length ? bnCardHtml(lineBn, bn.live) : flowLines.has(lineBase(groupName)) ? `<div class="lc-ok">${icon('check')}No bottleneck</div>` : '<div class="lc-ok na">No flow data</div>'}
                 </div>
               </article>
@@ -7077,7 +7208,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const pct = Math.min(100, pctOf(m.actual, shown.target));
 
         $('opLineTitle').textContent = line.name;
-        $('opLineMeta').textContent = `${line.buyer} · ${line.style} · LL: ${line.leader}${line.ie ? ` · IE: ${line.ie}` : ''}${line.spv ? ` · SPV: ${line.spv}` : ''} · MP:${line.mp} · SMV:${line.smv} · EFF:${formatEff(m.eff)}`;
+        $('opLineMeta').textContent = `${line.buyer} · ${line.style} · LL: ${line.leader}${line.ie ? ` · IE: ${line.ie}` : ''}${line.spv ? ` · SPV: ${line.spv}` : ''} · MP:${line.mp} · SMV:${line.smv} · EFF:${formatEff(m.eff)}${machinesOf(line) ? ` · MC:${machinesOf(line)} · Productivity:${prodText(productivityOf([{ lines: workLines(rec).filter(l => lineBase(l.name) === lineBase(line.name)), elapsed: getElapsed() }]).value)}` : ''}${breakText(line) ? ` · Break ${breakText(line)}` : ''}`;
         const opStatusBadge = $('opStatusBadge');
         if (opStatusBadge) {
           opStatusBadge.textContent = line.closed ? 'Closed' : !m.started ? 'Not Started' : isBehind ? 'Attention' : 'Complete';
@@ -7094,7 +7225,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         $('opAchievedPct').textContent = `${pct}%`;
         $('opTargetPerMin').textContent = perMin(m.perHour);
         $('opTargetPerHour').textContent = fmt(m.perHour);
-        $('opPresentLabel').textContent = m.running ? `Target ${clockNow()} (HR ${m.hrNo})` : `Target (HR ${m.hrNo})`;
+        $('opPresentLabel').textContent = m.resting ? `Break · Target (HR ${m.hrNo})` : m.running ? `Target ${clockNow()} (HR ${m.hrNo})` : `Target (HR ${m.hrNo})`;
         $('opPresentTarget').textContent = fmt(m.presentTarget);
         const opVarianceBox = $('opVarianceBox');
         if (opVarianceBox) {
@@ -7105,7 +7236,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         // Render Hour Selector Pills dengan rentang waktu
         const maxHourSlot = Math.max(1, Math.min(12, Math.ceil(Number(line.wh) || 8)));
         const startHrOffset = Math.max(1, Number(line.startHr) || 1);
-        const activeHrNow = Math.min(maxHourSlot, Math.max(1, Math.floor(getActiveHour() - startHrOffset + 1)));
+        const nowClock = getElapsed(), nowIn = toWork(line, nowClock) - startHrOffset + 1;
+        const activeHrNow = Math.min(maxHourSlot, Math.max(1, m.resting ? Math.ceil(nowIn) : Math.floor(nowIn) + 1));
+        // HR bisa berganti di tengah jam (setelah istirahat 30 menit): pilihan jam ikut pindah
+        const slotKey = `${activeDate}|${line.name}`;
+        if (seenSlot.key === slotKey && seenSlot.hr !== activeHrNow) selectedInputHour = null;
+        seenSlot = { key: slotKey, hr: activeHrNow };
         if (!selectedInputHour || selectedInputHour < 1 || selectedInputHour > maxHourSlot) {
           selectedInputHour = activeHrNow;
         }
@@ -7114,7 +7250,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const selRangeEl = $('opSelectedHourRange');
         if (selRangeEl) {
           const isCurrentHr = selectedInputHour === activeHrNow;
-          selRangeEl.textContent = `HR ${selDisplayHr} · ${getHourTimeRange(selDisplayHr, Math.min(1, lineWh(line) - selectedInputHour + 1))}${isCurrentHr ? ' (Jam Saat Ini)' : ' (Koreksi)'}`;
+          selRangeEl.textContent = `HR ${selDisplayHr} · ${getHourTimeRange(selDisplayHr, Math.min(1, lineWh(line) - selectedInputHour + 1), line)}${isCurrentHr ? ' (Jam Saat Ini)' : ' (Koreksi)'}`;
         }
         if (hourPillsEl) {
           hourPillsEl.innerHTML = Array.from({ length: maxHourSlot }, (_, idx) => {
@@ -7133,7 +7269,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                   <span class="text-[11px] font-black">HR ${displayHr}</span>
                   ${isNow ? `<span class="w-1.5 h-1.5 rounded-full ${isSel ? 'bg-emerald-400' : 'bg-emerald-500'}" title="Jam saat ini"></span>` : ''}
                 </div>
-                <div class="text-[9px] font-bold tabular-nums ${isSel ? 'text-sky-200' : 'text-slate-400'}">${getHourTimeRange(displayHr, Math.min(1, lineWh(line) - idx))}</div>
+                <div class="text-[9px] font-bold tabular-nums ${isSel ? 'text-sky-200' : 'text-slate-400'}">${getHourTimeRange(displayHr, Math.min(1, lineWh(line) - idx), line)}</div>
                 <div class="text-[10px] font-extrabold tabular-nums mt-0.5 ${isSel ? 'text-amber-300' : 'text-emerald-700'}">${fmt(val)} pcs</div>
               </button>
             `;
@@ -7164,12 +7300,17 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           ['editTarget', line.target],
           ['editWh', line.wh],
           ['editStartHr', line.startHr ?? 1],
-          ['editEndHr', lineEnd(line)]
+          ['editEndHr', lineEnd(line)],
+          ['editBreakAt', breakOf(line) ? line.breakAt : ''],
+          ['editBreakMin', breakOf(line) ? line.breakMin : ''],
+          ['editMachines', machinesOf(line) || ''],
+          ['editOtMachines', line.otMachines ?? '']
         ];
         // Saat sedang diedit, jangan timpa isian dengan render ulang dari sinkronisasi
         const formKey = isEditingLineInfo ? `${activeDate}|${line.name}` : null;
         const keepTyped = formKey !== null && formKey === editFormKey;
         editFormKey = formKey;
+        if (!isEditingLineInfo) { $('editBreakHint').textContent = ''; $('editMachineHint').textContent = ''; $('editOtBox').classList.toggle('hidden', workHoursOf(teamOf(rec, line)) <= SHIFT_HOURS); }
         if (!keepTyped) { delete $('editTarget').dataset.manual; $('editMpFromBox').classList.add('hidden'); }
         editFields.forEach(([id, val]) => {
           const el = $(id);
@@ -7632,6 +7773,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             }
           }
         }
+
+        const pdKeys = isRangeModal || chartPeriod !== 'daily' ? getPeriodDateKeys(chartPeriod) : [activeDate];
+        const pdLine = productivityOf(pdKeys.map(dk => ({ lines: workLines(getDayRecord(dk)).filter(l => !lineName || lineBase(l.name) === lineBase(lineName)), elapsed: getElapsed(dk) })));
+        if (pdLine.value !== null) $('perfModalSub').textContent += ` · Productivity ${prodText(pdLine.value)} (${fmt(pdLine.out)} pcs ÷ ${shiftText(pdLine.shift)} machine-shift)`;
 
         renderPerfBottleneck();
 
@@ -9139,13 +9284,38 @@ async delh(d) {
       }
       const slotOptions = (line, all) => Array.from({ length: Math.ceil(lineWh(line)) }, (_, i) => {
         const hr = Number((lineStart(line) + i).toFixed(2));
-        return `<option value="${i}">${i ? `Mulai HR ${hr} (${getHourTimeRange(hr).slice(0, 5)})` : all}</option>`;
+        return `<option value="${i}">${i ? `Mulai HR ${hr} (${getHourTimeRange(hr, 1, line).slice(0, 5)})` : all}</option>`;
       }).join('');
       // Isi yang diketik sendiri tidak ditimpa hitungan otomatis; kosongkan untuk kembali otomatis
       ['editTarget', 'setupTarget', 'dualTarget'].forEach(id => $(id)?.addEventListener('input', (e) => {
         if (e.target.value) e.target.dataset.manual = '1'; else delete e.target.dataset.manual;
       }));
       const setAuto = (id, v) => { if (v && !$(id).dataset.manual) $(id).value = v; };
+      // Istirahat dari formulir: { breakAt, breakMin } atau { error }
+      function typedBreak() {
+        const at = $('editBreakAt').value.slice(0, 5), min = Math.round(Number($('editBreakMin').value) || 0);
+        if (!min && !at) return { breakAt: '', breakMin: 0 };
+        if (min < 0 || min > 240) return { error: 'Lama istirahat harus 0 sampai 240 menit.' };
+        if (!min) return $('editBreakMin').value === '' ? { error: 'Isi lama istirahat (menit), atau kosongkan jam istirahatnya.' } : { breakAt: '', breakMin: 0 };
+        if (!at) return { error: 'Isi jam mulai istirahat, mis. 12:00.' };
+        return { breakAt: at, breakMin: min };
+      }
+      const teamOf = (rec, line) => rec.lines.filter(l => lineBase(l.name) === lineBase(line.name)); // line beserta bagian A/B-nya
+      const typedWork = (line) => ({ ...line, startHr: parseDecimal($('editStartHr').value, 1), wh: parseDecimal($('editWh').value, 8) });
+      const typedHours = (line) => Number(workHoursOf(teamOf(getActiveRecord(), line).map(l => l === line ? typedWork(line) : l)).toFixed(2));
+      function showMachineHint(line) {
+        const hours = typedHours(line), over = Number(Math.max(0, hours - SHIFT_HOURS).toFixed(2));
+        const mc = Number($('editMachines').value) || 0, ot = $('editOtMachines').value === '' ? mc : Number($('editOtMachines').value) || 0;
+        $('editOtBox').classList.toggle('hidden', !over);
+        $('editOtMachines').placeholder = mc ? `kosong = ${mc}` : '';
+        $('editMachineHint').textContent = !mc ? 'Isi jumlah mesin jahit untuk menghitung productivity.'
+          : `Mesin-shift: ${hours >= SHIFT_HOURS ? mc : `${mc} × ${hours} ÷ 8`}${over ? ` + (${ot} × ${over} ÷ 8)` : ''}${over || hours < SHIFT_HOURS ? ` = ${shiftText(machineShift(mc, ot, hours))}` : ''}`;
+      }
+      function showBreakHint(line) {
+        const b = typedBreak();
+        const l = { ...line, ...(b.error ? {} : b), startHr: parseDecimal($('editStartHr').value, 1), wh: parseDecimal($('editWh').value, 8) };
+        $('editBreakHint').textContent = b.error || `Jam kerja ${workSpan(l)}${breakOf(l) ? `, istirahat ${breakText(l)}. Target berhenti selama istirahat.` : ' tanpa istirahat.'}`;
+      }
       function autoEdit(src) {
         const line = getEditableLine(getActiveRecord());
         if (!line || !isEditingLineInfo) return;
@@ -9166,9 +9336,11 @@ async delh(d) {
         const allDay = kind === 'riwayat' && $('editMpFrom').value === '0';
         const same = !moved && !allDay && num('editSmv') === Number(line.smv) && wh === lineWh(line);
         const next = moved || allDay ? withMpFrom(line, mp, Number($('editMpFrom').value) || 0) : line;
+        showBreakHint(line);
+        showMachineHint(line);
         if (mp >= 1 && wh > 0) setAuto('editTarget', same ? $('editTarget').dataset.orig : calcAutoDailyTarget(mpHours(next, wh) / wh, wh, $('editSmv').value));
       }
-      ['editMp', 'editSmv', 'editWh', 'editStartHr', 'editEndHr'].forEach(id => $(id)?.addEventListener('input', () => autoEdit(id)));
+      ['editMp', 'editSmv', 'editWh', 'editStartHr', 'editEndHr', 'editBreakAt', 'editBreakMin', 'editMachines', 'editOtMachines'].forEach(id => $(id)?.addEventListener('input', () => autoEdit(id)));
       $('editMpFrom')?.addEventListener('change', () => autoEdit('editMpFrom'));
       ['setupMp', 'setupSmv', 'setupWh'].forEach(id => $(id)?.addEventListener('input', () => setAuto('setupTarget', calcAutoDailyTarget($('setupMp').value, $('setupWh').value, $('setupSmv').value))));
 
@@ -9179,9 +9351,20 @@ async delh(d) {
         const rec = getActiveRecord();
         const line = getEditableLine(rec);
         if (!line) return;
-        const bad = badNumbers('editMp', 'editSmv', 'editWh') || (parseDecimal($('editEndHr')?.value, 0) < parseDecimal($('editStartHr')?.value, 1) ? 'Sampai Jam harus setelah Mulai Jam.' : '')
+        const newBreak = typedBreak();
+        const breakEdited = ['editBreakAt', 'editBreakMin'].some(id => $(id).value !== $(id).dataset.orig);
+        const planned = { ...line, ...(newBreak.error ? {} : newBreak), startHr: parseDecimal($('editStartHr')?.value, 1), wh: parseDecimal($('editWh')?.value, 8) };
+        const team = [planned, ...rec.lines.filter(l => l !== line && lineBase(l.name) === lineBase(line.name))]; // bagian A/B istirahat bersama
+        const restAt = breakOf(planned)?.at ?? -1;
+        const restOk = !breakEdited || newBreak.error || !newBreak.breakMin || team.some(l => restAt > lineStart(l) - 1 && restAt < lineStart(l) - 1 + lineWh(l));
+        const count = (id) => $(id).value === '' ? '' : Math.floor(Number($(id).value));
+        const mc = count('editMachines'), otMc = count('editOtMachines'), useOt = typedHours(line) > SHIFT_HOURS;
+        const badMc = [mc, useOt ? otMc : ''].some(v => v !== '' && !(v >= 0 && v <= 500)) || $('editMachines').validity.badInput || $('editOtMachines').validity.badInput ? 'Jumlah mesin harus 0 sampai 500.'
+          : useOt && otMc !== '' && otMc > (mc || 0) ? 'Mesin lembur tidak boleh lebih banyak dari mesin jahit.' : '';
+        const bad = badMc || badNumbers('editMp', 'editSmv', 'editWh') || (parseDecimal($('editEndHr')?.value, 0) < parseDecimal($('editStartHr')?.value, 1) ? 'Sampai Jam harus setelah Mulai Jam.' : '')
           || (!(parseDecimal($('editStartHr')?.value, 0) >= 1) ? 'Mulai Jam harus angka, minimal 1.' : '')
-          || (parseDecimal($('editStartHr')?.value, 1) + parseDecimal($('editWh')?.value, 8) - 1 > 24 - FIRST_HOUR ? 'Jam kerja melewati tengah malam (HR 16). Cek Mulai Jam dan Work Hours.' : '');
+          || (parseDecimal($('editStartHr')?.value, 1) + parseDecimal($('editWh')?.value, 8) - 1 > 24 - FIRST_HOUR || toClock(planned, lineStart(planned) - 1 + lineWh(planned), true) > 24 - FIRST_HOUR + 1e-6 ? 'Jam kerja melewati tengah malam. Cek Mulai Jam, Work Hours, dan istirahat.' : '')
+          || (breakEdited && newBreak.error) || (restOk ? '' : 'Istirahat harus di dalam jam kerja line.');
         if (bad) { showToast(bad); return; }
         const wh = Math.min(12, Math.max(0.5, parseDecimal($('editWh')?.value, 8)));
         const lost = (line.hourlyActuals || []).slice(Math.ceil(wh)).reduce((t, v) => t + (Number(v) || 0), 0);
@@ -9190,7 +9373,7 @@ async delh(d) {
           return;
         }
         // Hanya kolom yang diubah yang ditulis, supaya perubahan pengguna lain tidak tertimpa
-        const FIELDS = { buyer: 'Buyer', style: 'Style', leader: 'Line Leader', ie: 'IE', spv: 'SPV', mp: 'MP', smv: 'SMV', target: 'Target', wh: 'Jam Kerja', startHr: 'Mulai Jam', endHr: 'Sampai Jam' };
+        const FIELDS = { breakAt: 'Istirahat', breakMin: 'Lama Istirahat', machines: 'Mesin Jahit', otMachines: 'Mesin Lembur', buyer: 'Buyer', style: 'Style', leader: 'Line Leader', ie: 'IE', spv: 'SPV', mp: 'MP', smv: 'SMV', target: 'Target', wh: 'Jam Kerja', startHr: 'Mulai Jam', endHr: 'Sampai Jam' };
         const beforeEdit = { ...line };
         const edited = (id) => $(id) && $(id).value !== $(id).dataset.orig;
         if (edited('editBuyer')) line.buyer = $('editBuyer').value;
@@ -9211,6 +9394,18 @@ async delh(d) {
         if (edited('editWh')) line.wh = wh;
         if (edited('editStartHr')) line.startHr = Math.max(1, parseDecimal($('editStartHr').value, 1));
         line.endHr = lineEnd(line);
+        if (breakEdited) rec.lines.filter(l => lineBase(l.name) === lineBase(line.name)).forEach(l => {
+          const before = breakText(l);
+          const next = withBreak(l, newBreak.breakAt, newBreak.breakMin);
+          Object.assign(l, next);
+          if (!next.mpLog) delete l.mpLog;
+          if (l !== line && before !== breakText(l)) logActivity(rec, l.name, `Istirahat: ${before || '-'} → ${breakText(l) || '-'}`);
+        });
+        // Mesin dipakai bersama oleh bagian A/B
+        teamOf(rec, line).forEach(l => {
+          if (edited('editMachines')) l.machines = mc || 0;
+          if (useOt && edited('editOtMachines')) { if (otMc === '') delete l.otMachines; else l.otMachines = otMc; }
+        });
         isEditingLineInfo = false;
         const changes = Object.keys(FIELDS).filter(k => String(beforeEdit[k] ?? '') !== String(line[k] ?? '')).map(k => `${FIELDS[k]}: ${beforeEdit[k] || '-'} → ${line[k] || '-'}${k === 'mp' && mpFrom ? ` (mulai HR ${Number((lineStart(line) + mpFrom).toFixed(2))})` : ''}`);
         if (mpAllDay && !mpMoved) changes.unshift(`MP ${line.mp} berlaku seharian`);
