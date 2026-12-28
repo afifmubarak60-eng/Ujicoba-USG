@@ -2696,7 +2696,7 @@ video {
     .lc-pp { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 12px; font-size:12.5px; color:var(--mute); } .lc-pp span { display:grid; grid-template-columns:32px minmax(0,1fr); } .lc-pp b { color:#14243a; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .lc-pp b.hi { color:var(--ok); } .lc-pp b.lo { color:#b45309; }
     .lc-num { font-size:32px; font-weight:800; line-height:1; letter-spacing:-.025em; } .lc-num span { font-size:15px; font-weight:700; letter-spacing:0; color:var(--mute); }
     .lc-dt { text-align:right; font-size:11.5px; font-weight:600; color:var(--mute); } .lc-dt b { display:block; font-size:18px; line-height:1.2; font-weight:800; color:var(--nv); }
-    .lc-var { font-size:13.5px; font-weight:800; color:var(--c); } .lc-sm { font-size:12px; font-weight:600; color:var(--mute); } .lc-tg { flex-wrap:wrap; row-gap:2px; } .lc-tg span { white-space:nowrap; } .lc-pd b { color:#0e7490; font-size:13.5px; font-weight:800; } .lc-wh em { display:block; font-style:normal; font-size:11.5px; } .lc-wh em.on { color:#a85208; font-weight:800; }
+    .lc-var { font-size:13.5px; font-weight:800; color:var(--c); } .lc-sm { font-size:12px; font-weight:600; color:var(--mute); } .lc-tg { flex-wrap:wrap; row-gap:2px; } .lc-tg span { white-space:nowrap; } .lc-pd b { color:#0e7490; font-size:13.5px; font-weight:800; } .kpi-u { font-size:13px; line-height:1; font-weight:700; letter-spacing:0; white-space:nowrap; } .lc-wh em { display:block; font-style:normal; font-size:11.5px; } .lc-wh em.on { color:#a85208; font-weight:800; }
     .lc-bar { height:12px; border-radius:99px; background:#e5ebf2; overflow:hidden; } .lc-bar i { display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c)); }
     .lc-ok { min-height:46px; display:flex; align-items:center; gap:10px; border-radius:12px; padding:7px 12px; font-size:13px; font-weight:700; background:#eef9f4; color:#07633f; } .lc-ok.na { background:#f1f5f9; color:#5b6b80; } .lc-ok svg.i { width:18px; height:18px; }
     .lc [data-bn-alert] { min-height:46px; border-radius:12px; background:linear-gradient(100deg,#e11d48,#be123c); } .lc-end { margin-top:auto; display:flex; flex-direction:column; gap:8px; }
@@ -3331,8 +3331,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         <div class="kpi k-cy glass-card rounded-2xl p-4 relative overflow-hidden">
           <div class="kic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 20v-4h10V9H7V5h12v15M8 9v4"/></svg></div>
           <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Productivity</div>
-          <div id="kpiProductivity" class="text-3xl sm:text-4xl font-black tabular-nums mt-2 leading-none">-</div>
-          <div id="kpiProductivitySub" class="text-[10px] font-bold text-slate-500 mt-1.5">PCS / Machine-Shift</div>
+          <div class="text-3xl sm:text-4xl font-black tabular-nums mt-2 leading-none"><span id="kpiProductivity">-</span> <span class="kpi-u">pcs/machine</span></div>
+          <div id="kpiProductivitySub" class="text-[10px] font-bold text-slate-500 mt-1.5">Output ÷ machine-shift</div>
         </div>
       </section>
 
@@ -5255,6 +5255,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         return { ...r, unset: r.unset.size, value: r.shift > 0 ? r.out / r.shift : null };
       }
       const prodText = (v) => v === null || v === undefined ? '-' : v.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+      const PD_UNIT = 'pcs/machine';
+      const prodUnit = (v) => v === null || v === undefined ? '-' : `${prodText(v)} ${PD_UNIT}`;
       const shiftText = (v) => Number(v.toFixed(2)).toLocaleString('en-US');
 
       function calcOverallEfficiency(lineList, elapsed) {
@@ -5718,7 +5720,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             { label: 'PRODUCTION GAP', value: fmt(totalGap), sub: 'Remaining to Daily Plan', color: ROSE, wm: [255, 228, 230] },
             { label: 'ACHIEVEMENT', value: `${ach}%`, sub: 'vs Daily Target', color: INDIGO, wm: [224, 231, 255] },
             { label: 'OVERALL EFFICIENCY', value: formatEff(avgEff), sub: 'Weighted Avg (Std 70%)', color: avgEff < 70 ? AMBER : EMERALD, wm: [254, 243, 199] },
-            { label: 'PRODUCTIVITY', value: prodText(totalPd.value), sub: totalPd.shift ? `PCS / Machine · ${shiftText(totalPd.shift)} shift` : 'PCS / Machine-Shift', color: [14, 116, 144], wm: [207, 243, 250] }
+            { label: 'PRODUCTIVITY', value: prodText(totalPd.value), sub: totalPd.shift ? `${PD_UNIT} (${shiftText(totalPd.shift)} shift)` : PD_UNIT, color: [14, 116, 144], wm: [207, 243, 250] }
           ];
           kpis.forEach((k, i) => {
             const x = M + i * (kpiW + kpiGap);
@@ -5833,7 +5835,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             doc.text(`MC : ${d.machines || '-'}`, cx + 3.5, curY + 25.4);
             doc.setFont('helvetica', 'bold');
             doc.setTextColor(14, 116, 144);
-            doc.text(`PRODUCTIVITY: ${prodText(d.productivity)}`, rx, curY + 25.4);
+            doc.text(`PROD: ${prodUnit(d.productivity)}`, rx, curY + 25.4);
 
             // Actual / Target big numbers
             doc.setFont('helvetica', 'bold');
@@ -6239,12 +6241,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               <table>
                 <tr><th colspan="15" style="font-size:16px;">PT UNGARAN SARI GARMENTS KARANGJATI — ${periodLabel.toUpperCase()} REPORT</th></tr>
                 <tr><td colspan="15" style="font-weight:bold; background:#f0f9ff; color:#0c2d57;">Data Period: ${meta.dataPeriodText}</td></tr>
-                <tr><td colspan="15">Exported On: ${meta.exportedOnText} | Plan: ${totalPlan} PCS | Actual: ${totalAct} PCS | Overall EFF: ${formatEff(avgEff)} | Productivity: ${prodText(totalPd.value)}</td></tr>
+                <tr><td colspan="15">Exported On: ${meta.exportedOnText} | Plan: ${totalPlan} PCS | Actual: ${totalAct} PCS | Overall EFF: ${formatEff(avgEff)} | Productivity: ${prodUnit(totalPd.value)}</td></tr>
                 ${closedSummary(exportPeriod) ? `<tr><td colspan="15">Closed Lines (not counted): ${esc(closedSummary(exportPeriod))}</td></tr>` : ''}
                 <tr><td colspan="15"></td></tr>
                 <tr>
                   <th>Line</th><th>Buyer</th><th>Style</th><th>Line Leader</th><th>IE</th><th>SPV</th>
-                  <th>MP</th><th>SMV</th><th>Days</th><th>Target</th><th>Actual</th><th>Variance (Formula)</th><th>EFF</th><th>Machine-Shift</th><th>Productivity</th>
+                  <th>MP</th><th>SMV</th><th>Days</th><th>Target</th><th>Actual</th><th>Variance (Formula)</th><th>EFF</th><th>Machine-Shift</th><th>Productivity (${PD_UNIT})</th>
                 </tr>
                 ${tableRows}
                 <tr>
@@ -6296,11 +6298,11 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             ['PT UNGARAN SARI GARMENTS KARANGJATI - BUSANA APPAREL GROUP'],
             [`SEWING PRODUCTION REPORT (${periodLabel.toUpperCase()})`],
             [`Data Period: ${meta.dataPeriodText}`],
-            [`Period: ${periodLabel}`, `Active Hour: HR ${activeHr}`, `Plan: ${totalPlan}`, `Actual: ${totalAct}`, `Overall EFF: ${formatEff(avgEff)}`, `Productivity: ${prodText(totalProductivity(aggData).value)}`],
+            [`Period: ${periodLabel}`, `Active Hour: HR ${activeHr}`, `Plan: ${totalPlan}`, `Actual: ${totalAct}`, `Overall EFF: ${formatEff(avgEff)}`, `Productivity: ${prodUnit(totalProductivity(aggData).value)}`],
             [`Exported On: ${meta.exportedOnText}`],
             ...(closedSummary(exportPeriod) ? [[`Closed Lines (not counted): ${closedSummary(exportPeriod)}`]] : []),
             [],
-            ['Line', 'Buyer', 'Style', 'Line Leader', 'IE', 'SPV', 'MP', 'SMV', 'Days', `${periodLabel} Target`, 'Actual', 'Variance', 'EFF (%)', 'Machine-Shift', 'Productivity']
+            ['Line', 'Buyer', 'Style', 'Line Leader', 'IE', 'SPV', 'MP', 'SMV', 'Days', `${periodLabel} Target`, 'Actual', 'Variance', 'EFF (%)', 'Machine-Shift', `Productivity (${PD_UNIT})`]
           ];
 
           aggData.forEach(d => {
@@ -6400,7 +6402,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         }
         const pdt = productivityOf(isRange ? rangeKeys.map(dk => ({ lines: workLines(recordsByDate[dk]), elapsed: getElapsed(dk) })) : [{ lines, elapsed: getElapsed() }]);
         $('kpiProductivity').textContent = prodText(pdt.value);
-        $('kpiProductivitySub').textContent = pdt.value === null ? 'PCS / Machine-Shift' : `PCS / Machine · ${shiftText(pdt.shift)} shift${pdt.unset ? ` · ${pdt.unset} line not set` : ''}`;
+        $('kpiProductivitySub').textContent = pdt.value === null ? 'Output ÷ machine-shift' : `Output ÷ ${shiftText(pdt.shift)} shift${pdt.unset ? ` · ${pdt.unset} line not set` : ''}`;
         const fullyClosed = isRange ? [] : (rec.lines || []).filter(l => !workLine(l));
         $('activeLinesBadge').textContent = `${lines.length} Active Lines${fullyClosed.length ? ` · ${fullyClosed.length} Closed` : ''}`;
         $('hourlyActiveBadge').textContent = isRange ? `Range: ${rangeKeys.length} Days` : `Active: HR ${activeHr}`;
@@ -6616,7 +6618,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                   <div class="lc-row"><span class="lc-var">${isBehind ? fmt(variance) : '+' + fmt(variance)} PCS</span>${!isRange && dailyTarget > 0 && actual >= dailyTarget ? `<span class="lc-done">${icon('cup')}Target reached</span>` : ''}<span class="lc-sm lc-pc">${isRange ? `${pctOfPresent}% (${rangeKeys.length} Days)` : idle ? '-' : `${pctOfPresent}% (HR ${maxHr})`}</span></div>
                   <div class="lc-bar"><i style="width:${pctOfPresent}%"></i></div>
                   <div class="lc-row lc-sm lc-tg"><span>Target/Min: ${perMin(perHour)} (${fmt(perHour)}/Hr)</span><span>${isRange ? `Range: ${esc(rangeTextShort)}` : idle ? 'Target: -' : resting ? `Target (break): ${fmt(presentTarget)}` : nowRate ? `Target ${clockNow()}: ${fmt(presentTarget)}` : `Target HR ${maxHr}: ${fmt(presentTarget)}`}</span></div>
-                  <div class="lc-row lc-sm lc-tg lc-pd"><span>Productivity <b>${prodText(pd.value)}</b></span><span>${pd.unset && !pd.shift ? 'Machines not set' : `${fmt(Math.max(...groupLines.map(machinesOf)))} MC · ${shiftText(pd.shift)} shift`}</span></div>
+                  <div class="lc-row lc-sm lc-tg lc-pd"><span>Productivity <b>${prodText(pd.value)}</b>${pd.value === null ? '' : ` ${PD_UNIT}`}</span><span>${pd.unset && !pd.shift ? 'Machines not set' : `${fmt(Math.max(...groupLines.map(machinesOf)))} MC · ${shiftText(pd.shift)} shift`}</span></div>
                   ${lineBn.length ? bnCardHtml(lineBn, bn.live) : flowLines.has(lineBase(groupName)) ? `<div class="lc-ok">${icon('check')}No bottleneck</div>` : '<div class="lc-ok na">No flow data</div>'}
                 </div>
               </article>
@@ -7208,7 +7210,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const pct = Math.min(100, pctOf(m.actual, shown.target));
 
         $('opLineTitle').textContent = line.name;
-        $('opLineMeta').textContent = `${line.buyer} · ${line.style} · LL: ${line.leader}${line.ie ? ` · IE: ${line.ie}` : ''}${line.spv ? ` · SPV: ${line.spv}` : ''} · MP:${line.mp} · SMV:${line.smv} · EFF:${formatEff(m.eff)}${machinesOf(line) ? ` · MC:${machinesOf(line)} · Productivity:${prodText(productivityOf([{ lines: workLines(rec).filter(l => lineBase(l.name) === lineBase(line.name)), elapsed: getElapsed() }]).value)}` : ''}${breakText(line) ? ` · Break ${breakText(line)}` : ''}`;
+        $('opLineMeta').textContent = `${line.buyer} · ${line.style} · LL: ${line.leader}${line.ie ? ` · IE: ${line.ie}` : ''}${line.spv ? ` · SPV: ${line.spv}` : ''} · MP:${line.mp} · SMV:${line.smv} · EFF:${formatEff(m.eff)}${machinesOf(line) ? ` · MC:${machinesOf(line)} · Productivity:${prodUnit(productivityOf([{ lines: workLines(rec).filter(l => lineBase(l.name) === lineBase(line.name)), elapsed: getElapsed() }]).value)}` : ''}${breakText(line) ? ` · Break ${breakText(line)}` : ''}`;
         const opStatusBadge = $('opStatusBadge');
         if (opStatusBadge) {
           opStatusBadge.textContent = line.closed ? 'Closed' : !m.started ? 'Not Started' : isBehind ? 'Attention' : 'Complete';
@@ -7776,7 +7778,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
         const pdKeys = isRangeModal || chartPeriod !== 'daily' ? getPeriodDateKeys(chartPeriod) : [activeDate];
         const pdLine = productivityOf(pdKeys.map(dk => ({ lines: workLines(getDayRecord(dk)).filter(l => !lineName || lineBase(l.name) === lineBase(lineName)), elapsed: getElapsed(dk) })));
-        if (pdLine.value !== null) $('perfModalSub').textContent += ` · Productivity ${prodText(pdLine.value)} (${fmt(pdLine.out)} pcs ÷ ${shiftText(pdLine.shift)} machine-shift)`;
+        if (pdLine.value !== null) $('perfModalSub').textContent += ` · Productivity ${prodUnit(pdLine.value)} (${fmt(pdLine.out)} pcs ÷ ${shiftText(pdLine.shift)} machine-shift)`;
 
         renderPerfBottleneck();
 
