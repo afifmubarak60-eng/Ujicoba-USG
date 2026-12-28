@@ -3640,7 +3640,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           </div>
           <button type="button" id="btnBnDeleteStyle" class="self-start px-3 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-[10px] font-extrabold uppercase">Hapus style terpilih</button>
           <button type="button" id="btnBnAddProcess" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold uppercase">+ Tambah Proses</button>
-          <div id="bnFlowPreview" class="flex flex-wrap items-center gap-1.5 pt-1"></div>
+          <button type="button" id="btnBnImport" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold uppercase">Import Excel (.xlsx)</button>
+          <input id="bnImportFile" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" class="hidden" />
+          <div id="bnFlowHint" class="hidden text-[11px] font-semibold text-slate-500">Sentuh proses untuk mengedit, memindah urutan, atau menghapus.</div>
+          <div id="bnFlowPreview" class="flex flex-wrap items-center gap-1.5 pt-1 overflow-y-auto" style="max-height:260px"></div>
         </div>
       </div>
 
@@ -3866,6 +3869,41 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       <div class="grid grid-cols-2 gap-2 pt-1">
         <button id="btnCancelCloseLine" type="button" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold uppercase transition">Cancel</button>
         <button type="submit" class="py-2.5 rounded-xl bg-slate-700 hover:bg-slate-800 text-white text-xs font-extrabold uppercase transition">Close Line</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="bnEditModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="bnEditTitle">
+    <form id="bnEditForm" class="modal-panel bg-white rounded-3xl w-full max-w-sm p-6 shadow-2xl flex flex-col gap-4">
+      <h3 id="bnEditTitle" class="text-lg font-black text-slate-800">Edit Proses</h3>
+      <label class="flex flex-col gap-1 text-[11px] font-extrabold text-slate-500">Nama Proses<input id="bnEditName" type="text" maxlength="120" class="px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-slate-800 bg-white" /></label>
+      <div class="grid grid-cols-2 gap-2">
+        <label class="flex flex-col gap-1 text-[11px] font-extrabold text-slate-500">SMV (menit)<input id="bnEditSmv" type="text" inputmode="decimal" class="px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-slate-800 bg-white" /></label>
+        <label class="flex flex-col gap-1 text-[11px] font-extrabold text-slate-500">Urutan<select id="bnEditSeq" class="px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-slate-800 bg-white"></select></label>
+      </div>
+      <p id="bnEditError" class="text-xs font-bold text-rose-600"></p>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button id="btnBnEditCancel" type="button" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold uppercase transition">Batal</button>
+        <button type="submit" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold uppercase transition">Simpan</button>
+      </div>
+      <button id="btnBnEditDelete" type="button" class="py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-extrabold uppercase transition">Hapus Proses</button>
+    </form>
+  </div>
+
+  <div id="bnImportModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="bnImportTitle">
+    <form id="bnImportForm" style="max-width:34rem" class="modal-panel bg-white rounded-3xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl flex flex-col gap-4">
+      <div>
+        <h3 id="bnImportTitle" class="text-lg font-black text-slate-800">Import Proses</h3>
+        <p id="bnImportInfo" class="text-[11px] font-semibold text-slate-500 break-words"></p>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <label class="flex flex-col gap-1 text-[11px] font-extrabold text-slate-500">Satuan waktu di file<select id="bnImportUnit" class="px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-slate-800 bg-white"><option value="60">Detik</option><option value="1">Menit</option></select></label>
+        <label id="bnImportModeBox" class="flex flex-col gap-1 text-[11px] font-extrabold text-slate-500">Proses yang sudah ada<select id="bnImportMode" class="px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-slate-800 bg-white"><option value="add">Tetap, tambah di akhir</option><option value="replace">Ganti semua</option></select></label>
+      </div>
+      <div id="bnImportList" class="flex flex-col gap-1 overflow-y-auto text-xs font-semibold text-slate-600 rounded-xl bg-slate-50 border border-slate-200 p-3" style="max-height:300px"></div>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button id="btnBnImportCancel" type="button" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold uppercase transition">Batal</button>
+        <button id="btnBnImportSave" type="submit" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold uppercase transition">Masukkan</button>
       </div>
     </form>
   </div>
@@ -7818,6 +7856,173 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         if (!Array.isArray(rec.bnDelays)) rec.bnDelays = [];
       }
 
+      // ---- Edit, pindah urutan, dan hapus proses ----
+      const showModal = (id, on) => { $(id).classList.toggle('hidden', !on); $(id).classList.toggle('flex', on); };
+      const procsOf = (rec, styleId) => rec.bnProcesses.filter(p => p.styleId === styleId).sort((a, b) => Number(a.seq) - Number(b.seq));
+      async function deleteProcess(pid) {
+        const dk = activeDate, asked = getActiveRecord().bnProcesses.find(p => p.id === pid);
+        if (!asked || !await ask(`Hapus proses P${asked.seq} ${asked.name} beserta output-nya pada ${formatDateReadable(dk)}?`)) return false;
+        if (activeDate !== dk || !hasFullAccess()) return false;
+        const rec = getActiveRecord(), proc = rec.bnProcesses.find(p => p.id === pid);
+        if (!proc) return false;
+        const style = rec.bnStyles.find(s => s.id === proc.styleId);
+        if (style) logActivity(rec, style.lineName, `Bottleneck: ${style.code} proses P${proc.seq} ${proc.name} dihapus`);
+        rec.bnProcesses = rec.bnProcesses.filter(p => p.id !== pid);
+        rec.bnLogs = rec.bnLogs.filter(l => l.processId !== pid);
+        persistState();
+        renderAll();
+        return true;
+      }
+      let editProc = null; // { pid, dk, name, smv, seq } saat jendela dibuka
+      function openProcessEdit(pid) {
+        const rec = getActiveRecord(), proc = rec.bnProcesses.find(p => p.id === pid);
+        if (!proc || !hasFullAccess()) return;
+        const style = rec.bnStyles.find(s => s.id === proc.styleId);
+        editProc = { pid, dk: activeDate, name: proc.name, smv: String(proc.smv), seq: String(proc.seq) };
+        $('bnEditTitle').textContent = `Edit P${proc.seq}${style ? ` · ${style.lineName} · ${style.code}` : ''}`;
+        $('bnEditName').value = editProc.name;
+        $('bnEditSmv').value = editProc.smv;
+        $('bnEditSeq').innerHTML = procsOf(rec, proc.styleId).map(p => `<option value="${esc(String(p.seq))}">P${esc(String(p.seq))}${p.id === pid ? ' (sekarang)' : ''}</option>`).join('');
+        $('bnEditSeq').value = editProc.seq;
+        $('bnEditError').textContent = '';
+        showModal('bnEditModal', true);
+      }
+      function saveProcessEdit() {
+        const name = $('bnEditName').value.trim(), smv = parseDecimal($('bnEditSmv').value, 0), seq = $('bnEditSeq').value;
+        if (!name) { $('bnEditError').textContent = 'Nama proses harus diisi.'; return; }
+        if (!(smv >= 0.01)) { $('bnEditError').textContent = 'SMV harus angka, minimal 0,01.'; return; }
+        const rec = getActiveRecord(), proc = editProc && activeDate === editProc.dk && hasFullAccess() && rec.bnProcesses.find(p => p.id === editProc.pid);
+        if (!proc) { showModal('bnEditModal', false); showToast('Proses ini sudah tidak ada atau tanggalnya berganti.'); return; }
+        const style = rec.bnStyles.find(s => s.id === proc.styleId), notes = [], old = proc.seq;
+        if (name !== editProc.name && name !== proc.name) { notes.push(`nama: ${proc.name} → ${name}`); proc.name = name; }
+        if ($('bnEditSmv').value !== editProc.smv && smv !== Number(proc.smv)) { notes.push(`SMV: ${proc.smv} → ${smv}`); proc.smv = smv; }
+        if (seq !== editProc.seq) {
+          // Nomor urut yang ada tetap dipakai, hanya isinya yang bergeser
+          const list = procsOf(rec, proc.styleId), slots = list.map(p => p.seq), to = slots.findIndex(x => String(x) === seq);
+          if (to >= 0 && list[to] !== proc) {
+            list.splice(list.indexOf(proc), 1);
+            list.splice(to, 0, proc);
+            list.forEach((p, i) => { if (p.seq !== slots[i]) p.seq = slots[i]; });
+            notes.push(`urutan: P${old} → P${proc.seq}`);
+          }
+        }
+        showModal('bnEditModal', false);
+        if (!notes.length) { showToast('Tidak ada yang berubah.'); return; }
+        if (style) logActivity(rec, style.lineName, `Bottleneck: ${style.code} P${old} ${editProc.name}: ${notes.join(', ')}`);
+        persistState();
+        renderAll();
+        showToast('Proses diperbarui.');
+      }
+
+      // ---- Import proses dari Excel ----
+      // .xlsx adalah zip berisi XML. Dibaca langsung di perangkat, tidak dikirim ke mana pun.
+      async function readXlsx(file) {
+        const buf = await file.arrayBuffer(), dv = new DataView(buf), u8 = new Uint8Array(buf), files = {};
+        let end = buf.byteLength - 22;
+        while (end >= 0 && dv.getUint32(end, true) !== 0x06054b50) end -= 1;
+        if (end < 0) throw new Error('Bukan file .xlsx.');
+        let at = dv.getUint32(end + 16, true);
+        for (let n = dv.getUint16(end + 10, true); n > 0; n--) {
+          const nameLen = dv.getUint16(at + 28, true), name = new TextDecoder().decode(u8.subarray(at + 46, at + 46 + nameLen));
+          files[name] = { how: dv.getUint16(at + 10, true), size: dv.getUint32(at + 20, true), from: dv.getUint32(at + 42, true) };
+          at += 46 + nameLen + dv.getUint16(at + 30, true) + dv.getUint16(at + 32, true);
+        }
+        const xml = async (name) => {
+          const f = files[name];
+          if (!f) return null;
+          const start = f.from + 30 + dv.getUint16(f.from + 26, true) + dv.getUint16(f.from + 28, true);
+          const raw = new Blob([u8.subarray(start, start + f.size)]);
+          if (f.how && typeof DecompressionStream === 'undefined') throw new Error('Perangkat ini belum mendukung. Perbarui iPadOS/iOS atau pakai komputer.');
+          const text = await new Response(f.how ? raw.stream().pipeThrough(new DecompressionStream('deflate-raw')) : raw).text();
+          return new DOMParser().parseFromString(text, 'application/xml');
+        };
+        const all = (el, tag) => [...el.getElementsByTagNameNS('*', tag)];
+        const textOf = (el) => all(el, 't').filter(t => t.parentNode.localName !== 'rPh').map(t => t.textContent).join('');
+        const shared = await xml('xl/sharedStrings.xml'), strings = shared ? all(shared, 'si').map(textOf) : [];
+        const sheets = [];
+        for (const name of Object.keys(files).filter(n => /^xl\/worksheets\/[^/]+\.xml$/.test(n)).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }))) {
+          sheets.push(all(await xml(name), 'row').map(r => {
+            const row = [];
+            all(r, 'c').forEach((c, i) => {
+              const col = (c.getAttribute('r') || '').replace(/\d+/g, ''), idx = col ? [...col].reduce((t, ch) => t * 26 + ch.charCodeAt(0) - 64, 0) - 1 : i;
+              const v = all(c, 'v')[0]?.textContent ?? '', type = c.getAttribute('t');
+              row[idx] = type === 's' ? strings[Number(v)] ?? '' : type === 'inlineStr' ? textOf(c) : v;
+            });
+            return row;
+          }));
+        }
+        return sheets;
+      }
+      // Baris judul harus punya kolom nama proses dan kolom SAM/SMV
+      function findProcesses(sheets) {
+        const clean = (v) => String(v ?? '').replace(/[\u201c\u201d]/g, '"').replace(/[\u2018\u2019]/g, "'").replace(/[\u2013\u2014]/g, '-').replace(/\s+/g, ' ').trim();
+        for (const rows of sheets) {
+          for (let h = 0; h < Math.min(rows.length, 30); h++) {
+            const head = Array.from(rows[h], clean), col = (re) => head.findIndex(x => re.test(x));
+            const nameCol = [/^(opr|operation|process|proses) ?name$/i, /^(nama )?(proses|process|operation|operasi)$/i, /^nama (proses|operasi)$/i].map(col).find(i => i >= 0) ?? -1, timeCol = col(/^(sam|smv)\b/i);
+            if (nameCol < 0 || timeCol < 0) continue;
+            const list = [], skipped = [];
+            rows.slice(h + 1).forEach((r, i) => {
+              const name = clean(r[nameCol]).slice(0, 120), time = parseDecimal(clean(r[timeCol]), 0);
+              if (!name) return;
+              if (time > 0) list.push({ name, time }); else skipped.push(name);
+            });
+            if (list.length) return { list, skipped, head: head[timeCol] };
+          }
+        }
+        return null;
+      }
+      const smvOf = (time, unit) => Math.max(0.01, Number((time / unit).toFixed(4)));
+      let importing = null; // { list, skipped, file, styleId, dk }
+      function renderImport() {
+        const unit = Number($('bnImportUnit').value), rec = getActiveRecord(), style = rec.bnStyles.find(s => s.id === importing.styleId);
+        const list = importing.list.map(x => ({ name: x.name, smv: smvOf(x.time, unit) })), total = list.reduce((t, x) => t + x.smv, 0);
+        $('bnImportTitle').textContent = `Import ${list.length} proses ke ${style?.lineName || '-'} · ${style?.code || '-'}`;
+        $('bnImportInfo').textContent = `${importing.file} · total SMV ${total.toFixed(2)} menit${importing.skipped.length ? ` · ${importing.skipped.length} baris tanpa waktu dilewati: ${importing.skipped.slice(0, 3).join(', ')}` : ''}`;
+        $('bnImportModeBox').classList.toggle('hidden', !procsOf(rec, importing.styleId).length);
+        $('bnImportList').innerHTML = list.map((x, i) => `<div class="flex items-start justify-between gap-2"><span>${i + 1}. ${esc(x.name)}</span><b class="tabular-nums shrink-0">${x.smv}</b></div>`).join('');
+      }
+      async function startImport(file) {
+        const styleId = $('bnProcStyleSelect').value;
+        try {
+          const found = findProcesses(await readXlsx(file));
+          if (!found) { showToast('Kolom nama proses dan SAM/SMV tidak ditemukan di file ini.'); return; }
+          if (found.list.length > 200) { showToast('Maksimal 200 proses dalam satu file.'); return; }
+          importing = { ...found, file: file.name, styleId, dk: activeDate };
+          // SMV satu proses jarang di atas 5 menit, jadi angka besar berarti detik
+          const mid = found.list.map(x => x.time).sort((a, b) => a - b)[Math.floor(found.list.length / 2)];
+          $('bnImportUnit').value = mid > 5 ? '60' : '1';
+          $('bnImportMode').value = 'add';
+          renderImport();
+          showModal('bnImportModal', true);
+        } catch (err) {
+          console.warn('Import Excel:', err);
+          showToast(/[Pp]erangkat|xlsx/.test(err?.message || '') ? err.message : 'File Excel ini tidak bisa dibaca.');
+        }
+      }
+      async function saveImport() {
+        const job = importing, unit = Number($('bnImportUnit').value);
+        const usable = () => activeDate === job.dk && hasFullAccess() && getActiveRecord().bnStyles.find(s => s.id === job.styleId);
+        const before = procsOf(getActiveRecord(), job.styleId), replace = before.length > 0 && $('bnImportMode').value === 'replace';
+        if (replace && !await ask(`Ganti ${before.length} proses yang ada beserta output-nya pada ${formatDateReadable(job.dk)}?`, 'Ya, ganti')) return;
+        const style = usable();
+        if (!style) { showModal('bnImportModal', false); showToast('Style sudah tidak ada atau tanggalnya berganti.'); return; }
+        const rec = getActiveRecord();
+        if (replace) {
+          const gone = new Set(procsOf(rec, style.id).map(p => p.id));
+          rec.bnProcesses = rec.bnProcesses.filter(p => !gone.has(p.id));
+          rec.bnLogs = rec.bnLogs.filter(l => !gone.has(l.processId));
+        }
+        const last = Math.max(0, ...procsOf(rec, style.id).map(p => Number(p.seq) || 0));
+        job.list.forEach((x, i) => rec.bnProcesses.push({ id: `${bnUid('pr')}${i}`, styleId: style.id, seq: last + i + 1, name: x.name, smv: smvOf(x.time, unit) }));
+        logActivity(rec, style.lineName, `Bottleneck: ${style.code} import ${job.list.length} proses dari Excel${replace ? ` (mengganti ${before.length} proses)` : ''}`);
+        showModal('bnImportModal', false);
+        persistState();
+        if ([...$('bnHourlyStyleSelect').options].some(o => o.value === style.id)) $('bnHourlyStyleSelect').value = style.id;
+        renderAll();
+        showToast(`${job.list.length} proses dimasukkan ke ${style.lineName} ${style.code}.`);
+      }
+
       const BN_LIMIT = 30; // WIP di atas angka ini = bottleneck
       const bnKey = (line, code, seq) => `${line}|${code}|${Number(seq)}`;
       const bnLogsOf = (rec, pid, hour) => (rec.bnLogs || []).filter(l => l.processId === pid && Number(l.hour) === hour);
@@ -8073,8 +8278,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const flowProcs = rec.bnProcesses.filter(p => p.styleId === activeProcStyleId).sort((a, b) => a.seq - b.seq);
         if ($('bnFlowPreview')) {
           $('bnFlowPreview').innerHTML = flowProcs.length
-            ? flowProcs.map((p, i) => `${i > 0 ? '<span class="text-slate-400 font-black">→</span>' : ''}<span class="px-2.5 py-1 rounded-full bg-sky-50 border border-sky-200 text-[#0c2d57] text-[10px] font-extrabold">P${p.seq}: ${esc(p.name)}</span>`).join('')
+            ? flowProcs.map((p, i) => `${i > 0 ? '<span class="text-slate-400 font-black">→</span>' : ''}<button type="button" data-bn-edit-proc="${esc(p.id)}" class="px-2.5 py-1 rounded-full bg-sky-50 hover:bg-sky-100 border border-sky-200 text-[#0c2d57] text-[10px] font-extrabold text-left">P${p.seq}: ${esc(p.name)} · ${p.smv}</button>`).join('')
             : '<span class="text-[11px] text-slate-400 italic">Belum ada proses pada style ini.</span>';
+          $('bnFlowHint').classList.toggle('hidden', !flowProcs.length);
         }
 
         // Hourly table
@@ -8102,7 +8308,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                     <td class="p-2 border border-slate-200"><input type="number" min="0" data-bn-pid="${esc(r.processId)}" data-bn-slot="${activeDate}-${hour}" value="${curQty}" class="w-20 px-2 py-1 rounded-lg border border-slate-300 font-bold text-center" /></td>
                     <td class="p-2 border border-slate-200 font-black tabular-nums">${r.isP1 ? '-' : fmt(r.wip)}${r.over ? `<div class="text-[10px] font-bold text-amber-700 whitespace-nowrap">Cek angka: lebih ${fmt(r.over)} dari ${r.prevLabel ? esc(r.prevLabel.split(' ')[0]) : 'order'}</div>` : ''}</td>
                     <td class="p-2 border border-slate-200"><span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${badgeCls}">${esc(r.status)}</span></td>
-                    <td class="p-2 border border-slate-200"><button type="button" data-bn-del-proc="${esc(r.processId)}" class="px-2 py-1 rounded bg-rose-50 text-rose-700 text-[10px] font-extrabold">Hapus</button></td>
+                    <td class="p-2 border border-slate-200 whitespace-nowrap"><button type="button" data-bn-edit-proc="${esc(r.processId)}" class="px-2 py-1 rounded bg-sky-50 text-[#0c2d57] text-[10px] font-extrabold">Edit</button> <button type="button" data-bn-del-proc="${esc(r.processId)}" class="px-2 py-1 rounded bg-rose-50 text-rose-700 text-[10px] font-extrabold">Hapus</button></td>
                   </tr>
                 `;
               }).join('')
@@ -8113,23 +8319,11 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             if (v !== undefined) inp.value = v;
           });
           $('bnHourlyBody').querySelectorAll('[data-bn-del-proc]').forEach(btn => {
-            btn.addEventListener('click', async () => {
-              const pid = btn.dataset.bnDelProc, dk = activeDate;
-              const asked = rec.bnProcesses.find(p => p.id === pid);
-              if (!asked || !await ask(`Hapus proses P${asked.seq} ${asked.name} beserta output-nya pada ${formatDateReadable(dk)}?`)) return;
-              if (activeDate !== dk || !hasFullAccess()) return;
-              const rec2 = getActiveRecord();
-              const proc = rec2.bnProcesses.find(p => p.id === pid);
-              if (!proc) return;
-              const procStyle = rec2.bnStyles.find(s => s.id === proc.styleId);
-              if (procStyle) logActivity(rec2, procStyle.lineName, `Bottleneck: ${procStyle.code} proses P${proc.seq} ${proc.name} dihapus`);
-              rec2.bnProcesses = rec2.bnProcesses.filter(p => p.id !== pid);
-              rec2.bnLogs = rec2.bnLogs.filter(l => l.processId !== pid);
-              persistState();
-              renderAll();
-            });
+            btn.addEventListener('click', () => deleteProcess(btn.dataset.bnDelProc));
           });
         }
+
+        document.querySelectorAll('#bottleneckView [data-bn-edit-proc]').forEach(btn => btn.addEventListener('click', () => openProcessEdit(btn.dataset.bnEditProc)));
 
         // Delay table
         if ($('bnDelayBody')) {
@@ -9728,6 +9922,25 @@ async delh(d) {
         persistState();
         renderAll();
         showToast(`Proses P${seq} ditambahkan.`);
+      });
+      $('bnEditForm')?.addEventListener('submit', (e) => { e.preventDefault(); saveProcessEdit(); });
+      $('btnBnEditCancel')?.addEventListener('click', () => showModal('bnEditModal', false));
+      $('btnBnEditDelete')?.addEventListener('click', async () => { if (editProc && activeDate === editProc.dk && await deleteProcess(editProc.pid)) { showModal('bnEditModal', false); showToast('Proses dihapus.'); } });
+      $('btnBnImport')?.addEventListener('click', () => {
+        if (!getActiveRecord().bnStyles?.some(s => s.id === $('bnProcStyleSelect').value)) { showToast('Tambah style dulu di kotak nomor 1, lalu pilih stylenya.'); return; }
+        $('bnImportFile').value = '';
+        $('bnImportFile').click();
+      });
+      $('bnImportFile')?.addEventListener('change', (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) startImport(f); });
+      ['bnEditName', 'bnEditSmv'].forEach(id => $(id)?.addEventListener('input', () => { $('bnEditError').textContent = ''; }));
+      $('bnImportUnit')?.addEventListener('change', renderImport);
+      $('btnBnImportCancel')?.addEventListener('click', () => showModal('bnImportModal', false));
+      $('bnImportForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = $('btnBnImportSave');
+        if (btn.disabled) return;
+        btn.disabled = true;
+        try { await saveImport(); } finally { btn.disabled = false; }
       });
       $('bnProcStyleSelect')?.addEventListener('change', renderBottleneckView);
       $('bnHourlyStyleSelect')?.addEventListener('change', renderBottleneckView);
