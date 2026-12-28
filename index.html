@@ -3527,7 +3527,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             <div class="rounded-2xl bg-slate-50/90 border border-slate-200 p-3 flex flex-col gap-2">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Pilih Jam Input (Output Jam Terpilih)</span>
-                <span id="opSelectedHourRange" class="px-2.5 py-0.5 rounded-full bg-[#0c2d57]/10 text-[#0c2d57] text-[10px] font-extrabold tabular-nums">HR 1 · 08:00 - 09:00</span>
+                <span id="opSelectedHourRange" class="px-2.5 py-0.5 rounded-full bg-[#0c2d57]/10 text-[#0c2d57] text-[10px] font-extrabold tabular-nums">HR 1 · 07:00 - 08:00</span>
               </div>
               <div id="opHourPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
             </div>
@@ -4020,7 +4020,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       'use strict';
 
       // ==================== RELEASE CONSTANTS ====================
-      const FIRST_HOUR = 8; // HR 1 dimulai jam 08:00
+      const FIRST_HOUR = 7; // HR 1 dimulai jam 07:00
       const RELEASE_STORAGE_KEY = 'pt_usg_karangjati_release_v1';
       const SYNC_PREF_KEY = 'pt_usg_karangjati_release_v1_sync';
       const LEGACY_BASE_KEY = 'pt_usg_karangjati_release_v1_base';
@@ -4136,7 +4136,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const at = clockHours(l?.breakAt) - FIRST_HOUR, len = (Number(l?.breakMin) || 0) / 60;
         return at >= 0 && len > 0 ? { at, len } : null;
       }
-      // Jam sejak 08:00 menurut jam dinding → jam kerja (tanpa istirahat), dan sebaliknya
+      // Jam sejak HR 1 dimulai menurut jam dinding → jam kerja (tanpa istirahat), dan sebaliknya
       function toWork(l, clock) {
         const b = breakOf(l);
         return b && clock > b.at ? Number((clock - Math.min(b.len, clock - b.at)).toFixed(9)) : clock;
@@ -5170,7 +5170,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         return Math.min(maxWh, Math.max(...list.map(l => l ? hrAt(l, now) : Math.floor(now) + 1)));
       }
 
-      // Jam yang sudah berjalan sejak HR 1 dimulai, dihitung per menit (09:30 = 1,5). Arsip dihitung penuh.
+      // Jam yang sudah berjalan sejak HR 1 dimulai, dihitung per menit (08:30 = 1,5). Arsip dihitung penuh.
       const DAY_DONE = 99;
       function getElapsed(dateKey = activeDate) {
         if (dateKey > getTodayKey()) return -DAY_DONE; // hari yang belum datang
