@@ -3265,6 +3265,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           <span id="dashDateStatusBadge" class="hidden px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[10px] font-extrabold uppercase tracking-wider">Archive Date</span>
         </div>
         <div class="flex flex-wrap items-center gap-2">
+          <button id="btnHoliday" type="button" class="hidden px-4 py-2 rounded-full text-xs font-extrabold bg-white hover:bg-slate-100 border border-slate-300 text-[#0c2d57] shadow-sm transition">Holiday</button>
           <div class="relative">
             <button id="btnDashExport" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-extrabold bg-[#0c2d57] hover:bg-sky-900 text-white shadow-sm transition active:scale-95">
               <span>Export</span>
@@ -3294,6 +3295,11 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             </div>
           </div>
         </div>
+      </div>
+
+      <div id="holidayBanner" class="hidden rounded-2xl bg-slate-600 text-white p-4 text-center">
+        <div id="holidayTitle" class="text-lg font-black break-words"></div>
+        <div id="holidayInfo" class="text-xs font-semibold text-slate-200"></div>
       </div>
 
       <!-- KPI Cards -->
@@ -3838,6 +3844,11 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       <div id="perfModalBn" class="hidden flex-col gap-3"></div>
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div id="perfModalPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+        <div id="pmMetricToggle" class="inline-flex items-center p-0.5 rounded-full bg-slate-100 border border-slate-200">
+          <button type="button" data-pm-metric="output" class="pm-metric-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase">Output</button>
+          <button type="button" data-pm-metric="efficiency" class="pm-metric-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase">Efficiency</button>
+          <button type="button" data-pm-metric="productivity" class="pm-metric-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase">Productivity</button>
+        </div>
         <div id="pmPeriodToggle" class="inline-flex items-center p-0.5 rounded-full bg-slate-100 border border-slate-200">
           <button type="button" data-pm-period="daily" class="pm-period-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase">Daily</button>
           <button type="button" data-pm-period="weekly" class="pm-period-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase">Weekly</button>
@@ -3887,6 +3898,23 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       <div class="grid grid-cols-2 gap-2 pt-1">
         <button id="btnCancelCloseLine" type="button" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold uppercase transition">Cancel</button>
         <button type="submit" class="py-2.5 rounded-xl bg-slate-700 hover:bg-slate-800 text-white text-xs font-extrabold uppercase transition">Close Line</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="holidayModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="holidayModalTitle">
+    <form id="holidayForm" class="modal-panel bg-white rounded-3xl w-full max-w-sm p-6 shadow-2xl flex flex-col gap-3">
+      <div>
+        <h3 id="holidayModalTitle" class="text-lg font-black text-slate-800">Factory Holiday</h3>
+        <p id="holidayDate" class="text-xs font-semibold text-slate-500"></p>
+      </div>
+      <label class="flex flex-col gap-1 text-[11px] font-extrabold text-slate-500">Holiday name (optional)
+        <input id="holidayNote" type="text" maxlength="60" placeholder="e.g. Natal" class="px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-slate-800" />
+      </label>
+      <p id="holidayText" class="text-[11px] font-semibold text-slate-500"></p>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button id="btnCancelHoliday" type="button" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold uppercase transition">Cancel</button>
+        <button type="submit" class="py-2.5 rounded-xl bg-slate-700 hover:bg-slate-800 text-white text-xs font-extrabold uppercase transition">Set Holiday</button>
       </div>
     </form>
   </div>
@@ -4297,12 +4325,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       const closedWhy = (c) => `${c.reason}${c.note ? `: ${c.note}` : ''}`;
 
       // Ringkasan line tutup untuk laporan
+      const holidayOf = (rec) => (rec?.lines || []).find(l => l.closed?.holiday)?.closed || null;
       function closedSummary(period) {
-        const map = new Map();
-        const keys = getPeriodDateKeys(period);
+        const map = new Map(), keys = getPeriodDateKeys(period), many = getPeriodDateKeys(period, true).length > 1;
         keys.forEach(dk => {
           const seen = new Set();
-          (getDayRecord(dk)?.lines || []).filter(l => l.closed).forEach(l => {
+          (getDayRecord(dk)?.lines || []).filter(l => l.closed && !l.closed.holiday).forEach(l => {
             const base = getLineBaseInfo(l.name).base;
             if (seen.has(base)) return;
             seen.add(base);
@@ -4310,8 +4338,13 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             map.get(base).push(l.closed);
           });
         });
-        return [...map.entries()].sort((a, b) => a[0].localeCompare(b[0], 'en', { numeric: true }))
-          .map(([name, list]) => keys.length > 1 ? `${name} (${list.length} day${list.length > 1 ? 's' : ''})` : `${name} (${list[0].reason})`).join(', ');
+        // Hari libur ditulis sekali per tanggal, bukan per line
+        const holidays = getPeriodDateKeys(period, true).filter(dk => holidayOf(getDayRecord(dk))).map(dk => {
+          const lines = getDayRecord(dk).lines, open = lines.some(l => !l.closed);
+          return `${closedWhy(holidayOf(getDayRecord(dk)))}${many ? ` ${formatDateReadable(dk)}` : ''} (${open ? `${new Set(lines.filter(l => l.closed?.holiday).map(l => getLineBaseInfo(l.name).base)).size} lines` : 'all lines'})`;
+        });
+        return [...holidays, ...[...map.entries()].sort((a, b) => a[0].localeCompare(b[0], 'en', { numeric: true }))
+          .map(([name, list]) => keys.length > 1 ? `${name} (${list.length} day${list.length > 1 ? 's' : ''})` : `${name} (${list[0].reason})`)].join(', ');
       }
 
       function getLineFullDayActual(line) {
@@ -4341,6 +4374,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       let chartPeriod = 'daily';
       let effPeriod = 'daily';
       let pdPeriod = 'daily';
+      let pmPeriod = 'daily'; // periode dan isi jendela detail, terpisah dari grafik di dashboard
+      let pmMetric = 'output'; // 'output' | 'efficiency' | 'productivity'
       let exportPeriod = 'daily';
       let currentPerfModalLine = null;
       let selectedInputHour = null;
@@ -4673,7 +4708,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       // Dipanggil setiap layar digambar. Tidak melakukan apa pun bila semua data sudah ada.
       async function loadOldDays() {
         if (!['dashboard', 'operator', 'bottleneck'].includes(currentMode)) { showOldNote(0); return; }
-        const need = oldDaysNeeded(currentMode === 'dashboard' ? [chartPeriod, effPeriod, pdPeriod] : []);
+        const need = oldDaysNeeded(currentMode === 'dashboard' ? [chartPeriod, effPeriod, pdPeriod, pmPeriod] : []);
         showOldNote(need.length);
         if (!need.length || oldBusy || !cloudReady || Date.now() - oldFailedAt < 10000) return;
         oldBusy = true;
@@ -5327,21 +5362,21 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         return totalAvail > 0 ? Math.min(150, Math.round((totalProd / totalAvail) * 10000) / 100) : 0;
       }
 
-      function getPeriodDateKeys(period) {
+      function getPeriodDateKeys(period, withEmpty = false) {
         if (dateFilterMode === 'range' && activeEndDate && activeEndDate > activeDate) {
           return Object.keys(recordsByDate)
-            .filter(k => k >= activeDate && k <= activeEndDate && isWorkedDay(k))
+            .filter(k => k >= activeDate && k <= activeEndDate && (withEmpty || isWorkedDay(k)))
             .sort();
         }
         if (period === 'weekly') {
           return Object.keys(recordsByDate)
-            .filter(k => k <= activeDate && k >= shiftDateKey(activeDate, -6) && isWorkedDay(k))
+            .filter(k => k <= activeDate && k >= shiftDateKey(activeDate, -6) && (withEmpty || isWorkedDay(k)))
             .sort();
         }
         if (period === 'monthly') {
           const prefix = activeDate.slice(0, 7);
           return Object.keys(recordsByDate)
-            .filter(k => k.startsWith(prefix) && k <= activeDate && isWorkedDay(k))
+            .filter(k => k.startsWith(prefix) && k <= activeDate && (withEmpty || isWorkedDay(k)))
             .sort();
         }
         return [activeDate];
@@ -6533,6 +6568,15 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             : isToday ? '' : `Archive · ${formatDateReadable(activeDate)}`;
         }
 
+        const holiday = isRange ? null : holidayOf(rec);
+        $('btnHoliday').classList.toggle('hidden', currentUser?.role !== 'admin' || isRange);
+        $('btnHoliday').textContent = holiday ? 'Cancel Holiday' : 'Holiday';
+        $('holidayBanner').classList.toggle('hidden', !holiday);
+        if (holiday) {
+          $('holidayTitle').textContent = `HOLIDAY${holiday.note ? ` · ${holiday.note}` : ''}`;
+          $('holidayInfo').textContent = `${formatDateReadable(activeDate)} · Not counted in target, efficiency, and productivity${lines.length ? ` · ${lines.length} line still working` : ''} · Set by ${holiday.by?.name || '-'}, ${holiday.time || ''}`;
+        }
+
         const totalPlan = lines.reduce((s, l) => s + (Number(l.target) || 0), 0);
         const totalActual = lines.reduce((s, l) => s + calcLineMetrics(l).actual, 0);
         const gap = Math.max(0, totalPlan - totalActual);
@@ -6782,8 +6826,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           }).join('');
 
           grid.querySelectorAll('[data-line-card]').forEach(card => {
-            card.addEventListener('click', () => openPerfModal(card.dataset.lineCard));
-            card.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target === card) openPerfModal(card.dataset.lineCard); });
+            card.addEventListener('click', () => showPerf(card.dataset.lineCard));
+            card.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target === card) showPerf(card.dataset.lineCard); });
           });
         }
 
@@ -6806,7 +6850,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               </div>
             `).join('');
         attEl.querySelectorAll('[data-att-line]').forEach(el => {
-          el.addEventListener('click', () => openPerfModal(el.dataset.attLine));
+          el.addEventListener('click', () => showPerf(el.dataset.attLine));
         });
 
         $('effCountBadge').textContent = lowEffList.length;
@@ -6826,7 +6870,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               </div>
             `).join('');
         effEl.querySelectorAll('[data-eff-line]').forEach(el => {
-          el.addEventListener('click', () => openPerfModal(el.dataset.effLine));
+          el.addEventListener('click', () => showPerf(el.dataset.effLine, 'efficiency', 'daily'));
         });
 
         // Hourly Production (All Lines)
@@ -6948,7 +6992,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             </div>
           `;
           allLinesEl.querySelectorAll('[data-dash-perf-line]').forEach(el => {
-            el.addEventListener('click', () => openPerfModal(el.dataset.dashPerfLine));
+            el.addEventListener('click', () => showPerf(el.dataset.dashPerfLine));
           });
         }
 
@@ -7035,7 +7079,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             </div>
           `;
           effDashChart.querySelectorAll('[data-eff-bar]').forEach(el => {
-            el.addEventListener('click', () => openPerfModal(el.dataset.effBar));
+            el.addEventListener('click', () => showPerf(el.dataset.effBar, 'efficiency', effPeriod));
           });
         }
         renderProductivityDashboard(isRange, rangeTextShort, effAgg);
@@ -7099,7 +7143,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             </div>
           </div>
         `;
-        el.querySelectorAll('[data-pd-bar]').forEach(b => b.addEventListener('click', () => openPerfModal(b.dataset.pdBar)));
+        el.querySelectorAll('[data-pd-bar]').forEach(b => b.addEventListener('click', () => showPerf(b.dataset.pdBar, 'productivity', pdPeriod)));
       }
 
       // ==================== MOTION ====================
@@ -7744,6 +7788,98 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       }
 
       // ==================== PERFORMANCE MODAL ====================
+      // Jendela detail mengikuti grafik yang disentuh: isi dan periodenya
+      function showPerf(lineName, metric = 'output', period = chartPeriod) {
+        pmMetric = metric;
+        pmPeriod = period;
+        openPerfModal(lineName);
+        loadOldDays();
+      }
+
+      // Output, menit, dan mesin-shift per HR. Jumlah semua HR sama dengan angka harian line itu.
+      function hourlyRates(lines, elapsed) {
+        const n = Math.ceil(Math.max(...lines.map(lineEnd))), first = Math.min(...lines.map(lineStart)) - 1, end = first + workHoursOf(lines);
+        const clock = toWork(lines[0], elapsed), rows = Array.from({ length: n }, () => ({ out: 0, prod: 0, avail: 0, shift: 0 }));
+        lines.forEach(l => {
+          const m = calcLineMetrics(l, elapsed), smv = Math.max(0.1, Number(l.smv) || 1);
+          m.slots.forEach((v, i) => {
+            const at = lineStart(l) - 1 + i, len = Math.min(1, m.wh - i), b = Math.floor(at + 1e-9), p = Math.min(1, (b + 1 - at) / len), part = Math.round(v * p);
+            const mins = 60 * (mpHours(l, Math.min(m.hr, i + len)) - mpHours(l, Math.min(m.hr, i)));
+            [[b, part, mins * p], [b + 1, v - part, mins * (1 - p)]].forEach(([k, out, avail]) => {
+              if (!rows[k]) return;
+              rows[k].out += out;
+              rows[k].prod += out * smv;
+              rows[k].avail += avail;
+            });
+          });
+        });
+        const src = lines.find(machinesOf), ran = Math.max(0, Math.min(end, clock) - first);
+        const shiftTo = (h) => src ? machineShift(machinesOf(src), otMachinesOf(src), Math.min(ran, Math.max(0, h - first))) : 0;
+        return rows.map((r, k) => ({
+          ...r, hr: k + 1, shift: shiftTo(k + 1) - shiftTo(k),
+          state: clock >= Math.min(k + 1, end) - 1e-9 ? 'done' : clock > k ? 'now' : 'next'
+        })).slice(Math.floor(first + 1e-9));
+      }
+
+      function renderPerfMetric(lineName, periodLabel, isRange) {
+        const isEff = pmMetric === 'efficiency', word = isEff ? 'Efficiency' : 'Productivity', text = (v) => v === null ? '-' : isEff ? formatEff(v) : prodText(v);
+        const rate = (r) => isEff ? (r.avail > 0 ? Math.min(150, Math.round((r.prod / r.avail) * 10000) / 100) : null) : r.shift > 0 ? r.out / r.shift : null;
+        const multi = isRange || pmPeriod !== 'daily', keys = multi ? getPeriodDateKeys(pmPeriod) : [activeDate];
+        // Bagian A/B memakai mesin yang sama, jadi productivity selalu untuk seluruh line
+        const base = lineName && lineBase(lineName), mine = (l) => !lineName || (isEff && l.name === lineName) || (lineBase(l.name) === base && (!isEff || base === lineName));
+        const of = (dk) => workLines(getDayRecord(dk)).filter(mine);
+        const sumOf = (lines, elapsed) => {
+          const p = productivityOf([{ lines, elapsed }]);
+          return lines.map(l => calcLineMetrics(l, elapsed)).reduce((t, m) => ({ ...t, prod: t.prod + m.producedMins, avail: t.avail + m.availableMins }), { prod: 0, avail: 0, out: p.out, shift: p.shift });
+        };
+        const days = keys.map(dk => ({ dk, lines: of(dk) })).filter(d => d.lines.length).map(d => ({ ...d, ...sumOf(d.lines, getElapsed(d.dk)) }));
+        const total = days.reduce((t, d) => ({ prod: t.prod + d.prod, avail: t.avail + d.avail, out: t.out + d.out, shift: t.shift + d.shift }), { prod: 0, avail: 0, out: 0, shift: 0 });
+        const all = rate(total);
+        const unit = !lineName ? 'line' : multi ? 'day' : 'hour';
+        const items = !lineName
+          ? aggregateLinesForPeriod(pmPeriod).map(d => ({ name: d.name, pick: d.name, state: 'done', value: isEff ? (d.availMins > 0 ? d.eff : null) : d.productivity })).filter(d => d.value !== null).sort((a, b) => b.value - a.value)
+          : multi
+            ? days.map(d => ({ name: `${d.dk.slice(8)}/${d.dk.slice(5, 7)}`, state: 'done', value: rate(d) }))
+            : days.length ? hourlyRates(days[0].lines, getElapsed(activeDate)).map(r => ({ name: `HR ${r.hr}`, state: r.state, value: r.state === 'next' ? null : rate(r) })) : [];
+        const ref = isEff ? 70 : all, done = items.filter(x => x.state === 'done' && x.value !== null), low = (x) => x.value < ref - 1e-9;
+        const best = [...done].sort((a, b) => b.value - a.value), pick = (x) => x ? `${esc(x.name)} (${text(x.value)})` : '-';
+
+        $('perfModalSub').textContent = `${multi ? periodLabel : formatDateReadable(activeDate)} · ${isEff ? 'Produced Mins ÷ Available Mins · Standard 70%' : `Output ÷ Sewing Machines (1 shift = 8 hours) · ${PD_UNIT}`}`;
+        $('perfModalTitle').textContent = `${!lineName ? 'All Lines' : isEff ? lineName : base} — ${{ line: '', day: 'Daily ', hour: 'Hourly ' }[unit]}${word}`;
+        $('perfChartCaption').textContent = `${word} per ${unit}${unit === 'hour' && items.some(x => x.state === 'now') ? ` · grey = hour in progress, calculated up to ${clockNow()}` : ''}`;
+        const kpi = (label, val, cls) => `<div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">${label}</div><div class="text-base sm:text-lg font-black ${cls} tabular-nums">${val}</div></div>`;
+        const Unit = unit[0].toUpperCase() + unit.slice(1);
+        $('perfModalKpis').innerHTML = kpi(word, `${text(all)}${isEff || all === null ? '' : ` <span class="text-[10px] font-bold text-slate-400">${PD_UNIT}</span>`}`, isEff ? (all === null || all < 70 ? 'text-amber-600' : 'text-emerald-700') : 'pd-tx')
+          + kpi(isEff ? 'Meeting 70% Std' : 'Above Average', `${done.filter(x => !low(x)).length} / ${done.length}`, 'text-[#0c2d57]')
+          + kpi(`Highest ${Unit}`, pick(best[0]), 'text-emerald-700')
+          + kpi(`Lowest ${Unit}`, pick(best[best.length - 1]), 'text-amber-600');
+
+        const chart = $('perfModalChart');
+        if (!items.some(x => x.value !== null)) {
+          const shut = lineName && !multi && (getDayRecord(activeDate)?.lines || []).find(l => l.closed && lineBase(l.name) === base);
+          chart.innerHTML = `<div class="h-56 flex flex-col items-center justify-center gap-1 text-center text-xs font-bold text-slate-400">${shut
+            ? `<span class="text-lg font-black text-slate-700">LINE CLOSED</span><span>${esc(closedWhy(shut.closed))}</span>`
+            : !isEff && total.avail > 0 && !total.shift ? 'Set the number of sewing machines in Line Information.' : 'No data for this period.'}</div>`;
+          return;
+        }
+        const max = Math.max(isEff ? 100 : 1, (ref || 0) * 1.25, ...done.map(x => x.value * 1.12));
+        chart.innerHTML = `
+          <div class="overflow-x-auto pb-2 -mx-1 px-1"><div class="min-w-full w-max">
+            <div class="relative h-56 flex items-end justify-between gap-2 px-2 border-b-2 border-slate-300">
+              ${ref ? `<div class="absolute left-0 right-0 border-t-2 border-dashed border-amber-500/80 z-10 pointer-events-none" style="bottom:${Math.round((ref / max) * 100)}%"><span class="absolute -top-5 right-1 px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-extrabold">${isEff ? 'Target: 70%' : `Average: ${prodText(ref)}`}</span></div>` : ''}
+              ${items.map(x => `
+                <div class="flex-1 min-w-[56px] sm:min-w-[64px] flex flex-col items-center justify-end h-full relative z-20 ${x.pick ? 'cursor-pointer' : ''}" ${x.pick ? `data-pm-pick="${esc(x.pick)}"` : ''} data-pm-state="${x.state}">
+                  <span class="bg-white px-1 rounded text-[10px] font-black tabular-nums mb-1 ${x.state !== 'done' || x.value === null ? 'text-slate-400' : low(x) ? 'text-amber-700' : isEff ? 'text-emerald-700' : 'pd-tx'}">${text(x.value)}</span>
+                  <div class="w-full max-w-[44px] rounded-t-lg ${x.state !== 'done' || x.value === null ? 'bg-slate-300' : low(x) ? 'bg-gradient-to-t from-amber-500 to-amber-300' : isEff ? 'bg-gradient-to-t from-emerald-600 to-emerald-400' : 'pd-bar'}" style="height:${x.value === null ? 1 : Math.min(88, Math.max(2, Math.round((x.value / max) * 100)))}%"></div>
+                </div>`).join('')}
+            </div>
+            <div class="flex items-start justify-between gap-2 px-2 mt-2">
+              ${items.map(x => `<div class="flex-1 min-w-[56px] sm:min-w-[64px] text-center text-[10px] font-extrabold text-slate-600 truncate ${x.pick ? 'cursor-pointer' : ''}" ${x.pick ? `data-pm-pick="${esc(x.pick)}"` : ''}>${esc(x.name)}</div>`).join('')}
+            </div>
+          </div></div>`;
+        chart.querySelectorAll('[data-pm-pick]').forEach(el => el.addEventListener('click', () => openPerfModal(el.dataset.pmPick)));
+      }
+
       function openPerfModal(lineName = null) {
         currentPerfModalLine = lineName;
         const modal = $('perfModal');
@@ -7765,18 +7901,24 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         }
 
         document.querySelectorAll('.pm-period-btn').forEach(btn => {
-          const active = btn.dataset.pmPeriod === chartPeriod;
+          const active = btn.dataset.pmPeriod === pmPeriod;
           btn.className = active
             ? 'pm-period-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase bg-[#0c2d57] text-white shadow-sm transition'
             : 'pm-period-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase text-slate-600 hover:bg-white transition';
         });
 
+        document.querySelectorAll('.pm-metric-btn').forEach(btn => {
+          btn.className = `pm-metric-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase ${btn.dataset.pmMetric === pmMetric ? 'bg-[#0c2d57] text-white shadow-sm' : 'text-slate-600 hover:bg-white'} transition`;
+        });
+
         const periodLabel = isRangeModal
           ? rangeTextModal
-          : (chartPeriod === 'weekly' ? 'Weekly (7 Days)' : chartPeriod === 'monthly' ? 'Monthly' : 'Daily');
+          : (pmPeriod === 'weekly' ? 'Weekly (7 Days)' : pmPeriod === 'monthly' ? 'Monthly' : 'Daily');
 
-        if (!lineName) {
-          const data = aggregateLinesForPeriod(chartPeriod);
+        if (pmMetric !== 'output') {
+          renderPerfMetric(lineName, periodLabel, isRangeModal);
+        } else if (!lineName) {
+          const data = aggregateLinesForPeriod(pmPeriod);
           const totalPlan = data.reduce((s, d) => s + d.target, 0);
           const totalAct = data.reduce((s, d) => s + d.actual, 0);
           const totalProd = data.reduce((s, d) => s + d.prodMins, 0);
@@ -7823,9 +7965,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               el.addEventListener('click', () => openPerfModal(el.dataset.pmBar));
             });
           }
-        } else if (isRangeModal || chartPeriod !== 'daily') {
+        } else if (isRangeModal || pmPeriod !== 'daily') {
           // Mingguan / bulanan / range untuk satu line: tampilkan per hari
-          const days = getPeriodDateKeys(chartPeriod).map(dk => {
+          const days = getPeriodDateKeys(pmPeriod).map(dk => {
             const members = workLines(getDayRecord(dk)).filter(l => l.name === lineName || getLineBaseInfo(l.name).base === lineName);
             if (!members.length) return null;
             const d = { dk, target: 0, present: 0, actual: 0, prod: 0, avail: 0 };
@@ -7983,9 +8125,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           }
         }
 
-        const pdKeys = isRangeModal || chartPeriod !== 'daily' ? getPeriodDateKeys(chartPeriod) : [activeDate];
+        const pdKeys = isRangeModal || pmPeriod !== 'daily' ? getPeriodDateKeys(pmPeriod) : [activeDate];
         const pdLine = productivityOf(pdKeys.map(dk => ({ lines: workLines(getDayRecord(dk)).filter(l => !lineName || lineBase(l.name) === lineBase(lineName)), elapsed: getElapsed(dk) })));
-        if (pdLine.value !== null) $('perfModalSub').textContent += ` · Productivity ${prodUnit(pdLine.value)}`;
+        if (pmMetric === 'output' && pdLine.value !== null) $('perfModalSub').textContent += ` · Productivity ${prodUnit(pdLine.value)}`;
 
         renderPerfBottleneck();
 
@@ -8010,6 +8152,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         if (!modal) return;
         modal.classList.add('hidden');
         modal.classList.remove('flex');
+        pmPeriod = 'daily'; // data lama untuk jendela ini tidak perlu dimuat lagi
       }
 
       // ==================== BOTTLENECK & ONE-PIECE FLOW ENGINE ====================
@@ -8385,7 +8528,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                   <div class="text-sm font-black text-rose-600 tabular-nums">WIP: ${fmt(b.wip)} PCS</div>
                 </div>
               `).join('');
-          el.querySelectorAll('[data-bn-line]').forEach(x => x.addEventListener('click', () => openPerfModal(cardNameOf(x.dataset.bnLine))));
+          el.querySelectorAll('[data-bn-line]').forEach(x => x.addEventListener('click', () => showPerf(cardNameOf(x.dataset.bnLine))));
         }
         bnSeen = new Set(bn.allBottlenecks.map(b => b.processId));
         if (!$('perfModal')?.classList.contains('hidden')) renderPerfBottleneck(bn);
@@ -9577,9 +9720,12 @@ async delh(d) {
         btn.addEventListener('click', () => { effPeriod = btn.dataset.effPeriod; loadOldDays(); renderDashboard(); });
       });
       document.querySelectorAll('.pm-period-btn').forEach(btn => {
-        btn.addEventListener('click', () => { chartPeriod = btn.dataset.pmPeriod; loadOldDays(); openPerfModal(currentPerfModalLine); });
+        btn.addEventListener('click', () => { pmPeriod = btn.dataset.pmPeriod; loadOldDays(); openPerfModal(currentPerfModalLine); });
       });
-      $('btnOpenAllLinesPerf')?.addEventListener('click', () => openPerfModal(null));
+      document.querySelectorAll('.pm-metric-btn').forEach(btn => {
+        btn.addEventListener('click', () => { pmMetric = btn.dataset.pmMetric; openPerfModal(currentPerfModalLine); });
+      });
+      $('btnOpenAllLinesPerf')?.addEventListener('click', () => showPerf(null));
       $('btnClosePerfModal')?.addEventListener('click', closePerfModal);
 
       // Login keypad & form
@@ -9842,6 +9988,7 @@ async delh(d) {
         if (!line) return;
         const base = lineBase(line.name), date = activeDate;
         if (line.closed) {
+          if (line.closed.holiday && currentUser?.role !== 'admin') { showToast('This line is closed for a factory holiday. Only Admin can reopen it.'); return; }
           if (!await ask(`Reopen ${base} on ${formatDateReadable(date)}? Its full target will be counted again.`, 'Reopen', 'Cancel')) return;
           if (activeDate !== date || !hasFullAccess()) return;
           const rec = getActiveRecord();
@@ -9886,6 +10033,48 @@ async delh(d) {
         persistState();
         renderAll();
         showToast(`${job.base} closed.`);
+      });
+
+      // Holiday: semua line tanpa output pada tanggal ini ditutup sekaligus. Khusus Admin.
+      let holidayFor = null;
+      const showHoliday = (on) => { showModal('holidayModal', on); if (!on) holidayFor = null; };
+      $('btnHoliday')?.addEventListener('click', async () => {
+        if (currentUser?.role !== 'admin') return;
+        const date = activeDate, rec = getActiveRecord();
+        if (!canEditDate()) { showToast('Data for this date is still loading. Please try again.'); return; }
+        if (holidayOf(rec)) {
+          if (!await ask(`Cancel the holiday on ${formatDateReadable(date)} and reopen all lines?`, 'Reopen all', 'Back')) return;
+          if (activeDate !== date || currentUser?.role !== 'admin') return;
+          getActiveRecord().lines.filter(l => l.closed?.holiday).forEach(l => { l.closed = null; logActivity(getActiveRecord(), l.name, 'Holiday cancelled, line reopened'); });
+          persistState();
+          renderAll();
+          showToast('Holiday cancelled. All lines are open.');
+          return;
+        }
+        if (date > getTodayKey()) { showToast('A holiday can be set on the day itself or afterwards, not in advance.'); return; }
+        if (!rec.lines.length) { showToast('There are no lines on this date.'); return; }
+        const busy = new Set(rec.lines.filter(l => !l.closed && hasOutput([l])).map(l => lineBase(l.name)));
+        $('holidayDate').textContent = formatDateReadable(date);
+        $('holidayNote').value = '';
+        $('holidayText').textContent = `All lines are closed for this date and not counted in target, efficiency, and productivity.${busy.size ? ` ${[...busy].join(', ')} already ha${busy.size > 1 ? 've' : 's'} output and will stay open.` : ''} Work continues automatically the next day.`;
+        holidayFor = date;
+        showModal('holidayModal', true);
+      });
+      $('btnCancelHoliday')?.addEventListener('click', () => showHoliday(false));
+      $('holidayForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const date = holidayFor, rec = getActiveRecord();
+        showHoliday(false);
+        if (!date || activeDate !== date || currentUser?.role !== 'admin' || !canEditDate()) return;
+        const closed = { reason: 'Holiday', note: $('holidayNote').value.trim(), holiday: true, by: { username: currentUser.username, name: currentUser.name }, time: new Date().toTimeString().slice(0, 5) };
+        // Output bisa masuk dari perangkat lain selama jendela terbuka: line itu tetap buka
+        const busy = new Set(rec.lines.filter(l => hasOutput([l])).map(l => lineBase(l.name)));
+        const shut = rec.lines.filter(l => !l.closed && !busy.has(lineBase(l.name)));
+        if (!shut.length) { showToast('All lines already have output or are closed on this date.'); return; }
+        shut.forEach(l => { l.closed = { ...closed }; logActivity(rec, l.name, `Line closed · ${closedWhy(closed)}`); });
+        persistState();
+        renderAll();
+        showToast(`Holiday set. ${new Set(shut.map(l => lineBase(l.name))).size} lines closed.`);
       });
 
       // Dual-Style (Pecah Line)
