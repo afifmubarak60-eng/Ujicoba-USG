@@ -4526,13 +4526,18 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         '2026-01-01': 'Tahun Baru', '2026-01-16': 'Isra Mikraj', '2026-02-17': 'Tahun Baru Imlek', '2026-03-19': 'Nyepi', '2026-03-21': 'Idul Fitri', '2026-03-22': 'Idul Fitri',
         '2026-04-03': 'Wafat Yesus Kristus', '2026-04-05': 'Paskah', '2026-05-01': 'Hari Buruh', '2026-05-14': 'Kenaikan Yesus Kristus', '2026-05-27': 'Idul Adha', '2026-05-31': 'Waisak',
         '2026-06-01': 'Hari Lahir Pancasila', '2026-06-16': 'Tahun Baru Islam', '2026-08-17': 'Hari Kemerdekaan', '2026-08-25': 'Maulid Nabi', '2026-12-25': 'Natal',
-        '2027-01-01': 'Tahun Baru', '2027-01-05': 'Isra Mikraj', '2027-02-06': 'Tahun Baru Imlek', '2027-03-08': 'Nyepi', '2027-03-10': 'Idul Fitri', '2027-03-11': 'Idul Fitri',
+        '2027-01-01': 'Tahun Baru', '2027-01-05': 'Isra Mikraj', '2027-02-06': 'Tahun Baru Imlek', '2027-03-08': 'Nyepi', '2027-03-09': 'Cuti Bersama Idul Fitri', '2027-03-10': 'Idul Fitri', '2027-03-11': 'Idul Fitri', '2027-03-12': 'Cuti Bersama Idul Fitri',
         '2027-03-26': 'Wafat Yesus Kristus', '2027-03-28': 'Paskah', '2027-05-01': 'Hari Buruh', '2027-05-06': 'Kenaikan Yesus Kristus', '2027-05-17': 'Idul Adha', '2027-05-20': 'Waisak',
         '2027-06-01': 'Hari Lahir Pancasila', '2027-06-06': 'Tahun Baru Islam', '2027-08-15': 'Maulid Nabi', '2027-08-17': 'Hari Kemerdekaan', '2027-12-25': 'Natal', '2027-12-26': 'Isra Mikraj'
       };
       const FIXED_HOLIDAYS = { '01-01': 'Tahun Baru', '05-01': 'Hari Buruh', '06-01': 'Hari Lahir Pancasila', '08-17': 'Hari Kemerdekaan', '12-25': 'Natal' };
-      // Cuti bersama tidak otomatis libur: pabrik memutuskan sendiri, Admin menekan Holiday bila libur
-      const JOINT_LEAVE = { '2027-02-05': 'Imlek', '2027-03-09': 'Idul Fitri', '2027-03-12': 'Idul Fitri', '2027-03-15': 'Idul Fitri', '2027-03-25': 'Paskah', '2027-05-18': 'Idul Adha', '2027-05-19': 'Waisak', '2027-12-24': 'Natal' };
+      // Cuti bersama yang tidak diliburkan di kalender pabrik (yang diliburkan masuk daftar di atas): tetap hari kerja, kecuali Admin menekan Holiday
+      const JOINT_LEAVE = { '2027-02-05': 'Imlek', '2027-03-15': 'Idul Fitri', '2027-03-25': 'Paskah', '2027-05-18': 'Idul Adha', '2027-05-19': 'Waisak', '2027-12-24': 'Natal' };
+      const yearWorkDays = (year) => {
+        let n = 0;
+        for (let d = `${year}-01-01`; d.startsWith(year); d = shiftDateKey(d, 1)) if (!calendarOff(d)) n += 1;
+        return n;
+      };
       const holidayListed = (dk) => Object.keys(NATIONAL_HOLIDAYS).some(k => k.startsWith(dk.slice(0, 4)));
       const nationalHoliday = (dk) => NATIONAL_HOLIDAYS[dk] || (holidayListed(dk) ? '' : FIXED_HOLIDAYS[dk.slice(5)] || '');
       const weekDayOf = (dk) => { const [y, m, d] = dk.split('-').map(Number); return new Date(y, m - 1, d).getDay(); };
@@ -11013,7 +11018,7 @@ async delh(d) {
         const days = Array.from({ length: last }, (_, i) => `${calMonth}-${String(i + 1).padStart(2, '0')}`).map(dk => ({ dk, ...dayStatus(dk) }));
         const tone = (d) => d.extra ? 'cal-x' : !d.off ? 'cal-w' : [0, 6].includes(weekDayOf(d.dk)) && !nationalHoliday(d.dk) ? 'cal-o' : 'cal-h';
         $('calTitle').textContent = new Date(y, m - 1, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
-        $('calSum').textContent = `${days.filter(d => !d.off).length} working days`;
+        $('calSum').textContent = `${days.filter(d => !d.off).length} working days${holidayListed(calMonth) ? ` · ${yearWorkDays(calMonth.slice(0, 4))} in ${calMonth.slice(0, 4)}` : ''}`;
         $('calGrid').innerHTML = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(x => `<b>${x}</b>`).join('') + '<span></span>'.repeat(lead)
           + days.map(d => `<button type="button" data-cal="${d.dk}" class="${tone(d)} ${JOINT_LEAVE[d.dk] ? 'cal-j' : ''} ${d.dk === getTodayKey() ? 'now' : ''} ${d.dk === activeDate ? 'sel' : ''}" title="${esc(d.why || 'Working day')}">${Number(d.dk.slice(8))}</button>`).join('');
         const notes = days.filter(d => nationalHoliday(d.dk) || JOINT_LEAVE[d.dk] || d.extra || (d.off && ![0, 6].includes(weekDayOf(d.dk))));
