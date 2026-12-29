@@ -2692,7 +2692,7 @@ video {
     .pd-ot { color:#6d28d9; } .pd-mc { font-size:11px; font-weight:700; color:var(--mute); white-space:nowrap; font-variant-numeric:tabular-nums; } .pd-mc.pd-ot { color:#6d28d9; } @media (min-width:640px) { .pd-kpis { grid-template-columns:repeat(3,minmax(0,1fr)); } }
     .pace-b { background:#d1fae5; color:#047857; } .pace-b-idle { background:#e2e8f0; color:#475569; } .pace-b-yellow { background:#fef08a; color:#713f12; } .pace-b-orange { background:#fed7aa; color:#9a3412; } .pace-b-red { background:#ffe4e6; color:#be123c; }
     .cal { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:5px; text-align:center; } .cal b { font-size:11.5px; font-weight:800; color:var(--mute); padding:4px 0; } .cal button { min-height:44px; border-radius:10px; font-size:14px; font-weight:800; border:2px solid transparent; font-variant-numeric:tabular-nums; } .cal button.now { border-color:#0c2d57; } .cal button.sel { box-shadow:0 0 0 2px #fff,0 0 0 4px #0ea5e9; }
-    .cal-w { background:#e8f5ee; color:#14533c; } .cal-o { background:#e2e8f0; color:#5b6b80; } .cal-h { background:#fecdd3; color:#9f1239; } .cal-x { background:#fde68a; color:#713f12; } .cal-j { text-decoration:underline; text-underline-offset:3px; } .cal-nav { width:44px; height:44px; border-radius:50%; background:#eef2f7; color:#0c2d57; font-size:22px; font-weight:800; line-height:1; }
+    .cal-w { background:#e8f5ee; color:#14533c; } .cal-o { background:#e2e8f0; color:#5b6b80; } .cal-h { background:#fecdd3; color:#9f1239; } .cal-x { background:#fde68a; color:#713f12; } .cal-nav { width:44px; height:44px; border-radius:50%; background:#eef2f7; color:#0c2d57; font-size:22px; font-weight:800; line-height:1; }
     .pr-list { display:flex; flex-direction:column; gap:8px; } .pr { display:flex; align-items:center; gap:12px; min-width:0; } .pr-ph { flex:none; width:84px; height:84px; border-radius:12px; overflow:hidden; display:grid; place-items:center; background:#eef2f7; } .pr-ph img { width:100%; height:100%; object-fit:contain; background:#fff; } .pr-ph svg { width:34px; height:34px; fill:none; stroke:#94a3b8; stroke-width:1.6; stroke-linejoin:round; }
     .lc .pr + .pr .pr-ph, .lc .pr:not(:last-child) .pr-ph { width:56px; height:56px; } .lc .pr:not(:only-child) .pr-tx { gap:0; }
     .pr-tx { min-width:0; display:flex; flex-direction:column; gap:2px; } .pr-tx b { font-size:15px; font-weight:800; color:#14243a; overflow-wrap:anywhere; line-height:1.25; } .pr-tx span, .pr-tx small { font-size:12.5px; font-weight:600; color:var(--mute); } .pr-tx em { font-style:normal; font-weight:800; color:#0c2d57; background:#dcebfa; border-radius:6px; padding:1px 7px; margin-right:3px; white-space:nowrap; }
@@ -4521,18 +4521,17 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       }
 
       // ==================== KALENDER KERJA ====================
-      // Hari kerja Senin-Jumat. Libur nasional dari SKB 3 Menteri; tahun yang daftarnya belum ada memakai libur bertanggal tetap.
+      // Hari kerja Senin-Jumat. Libur 2026 dari SKB 3 Menteri, libur 2027 dari kalender pabrik; tahun yang daftarnya belum ada memakai libur bertanggal tetap.
       const NATIONAL_HOLIDAYS = {
         '2026-01-01': 'Tahun Baru', '2026-01-16': 'Isra Mikraj', '2026-02-17': 'Tahun Baru Imlek', '2026-03-19': 'Nyepi', '2026-03-21': 'Idul Fitri', '2026-03-22': 'Idul Fitri',
         '2026-04-03': 'Wafat Yesus Kristus', '2026-04-05': 'Paskah', '2026-05-01': 'Hari Buruh', '2026-05-14': 'Kenaikan Yesus Kristus', '2026-05-27': 'Idul Adha', '2026-05-31': 'Waisak',
         '2026-06-01': 'Hari Lahir Pancasila', '2026-06-16': 'Tahun Baru Islam', '2026-08-17': 'Hari Kemerdekaan', '2026-08-25': 'Maulid Nabi', '2026-12-25': 'Natal',
-        '2027-01-01': 'Tahun Baru', '2027-01-05': 'Isra Mikraj', '2027-02-06': 'Tahun Baru Imlek', '2027-03-08': 'Nyepi', '2027-03-09': 'Cuti Bersama Idul Fitri', '2027-03-10': 'Idul Fitri', '2027-03-11': 'Idul Fitri', '2027-03-12': 'Cuti Bersama Idul Fitri',
-        '2027-03-26': 'Wafat Yesus Kristus', '2027-03-28': 'Paskah', '2027-05-01': 'Hari Buruh', '2027-05-06': 'Kenaikan Yesus Kristus', '2027-05-17': 'Idul Adha', '2027-05-20': 'Waisak',
-        '2027-06-01': 'Hari Lahir Pancasila', '2027-06-06': 'Tahun Baru Islam', '2027-08-15': 'Maulid Nabi', '2027-08-17': 'Hari Kemerdekaan', '2027-12-25': 'Natal', '2027-12-26': 'Isra Mikraj'
+        '2027-01-01': 'Tahun Baru', '2027-01-05': 'Isra Mikraj', '2027-02-06': 'Tahun Baru Imlek', '2027-03-07': 'Nyepi',
+        '2027-03-10': 'Idul Fitri', '2027-03-11': 'Idul Fitri', '2027-03-26': "Jum'at Agung", '2027-05-01': 'Hari Buruh',
+        '2027-05-06': 'Kenaikan Yesus Kristus', '2027-05-16': 'Idul Adha', '2027-05-20': 'Waisak', '2027-06-01': 'Hari Lahir Pancasila', '2027-06-06': 'Tahun Baru Hijriyah', '2027-08-15': 'Maulid Nabi',
+        '2027-08-17': 'Hari Kemerdekaan', '2027-12-25': 'Natal, Isra Mikraj'
       };
       const FIXED_HOLIDAYS = { '01-01': 'Tahun Baru', '05-01': 'Hari Buruh', '06-01': 'Hari Lahir Pancasila', '08-17': 'Hari Kemerdekaan', '12-25': 'Natal' };
-      // Cuti bersama yang tidak diliburkan di kalender pabrik (yang diliburkan masuk daftar di atas): tetap hari kerja, kecuali Admin menekan Holiday
-      const JOINT_LEAVE = { '2027-02-05': 'Imlek', '2027-03-15': 'Idul Fitri', '2027-03-25': 'Paskah', '2027-05-18': 'Idul Adha', '2027-05-19': 'Waisak', '2027-12-24': 'Natal' };
       const yearWorkDays = (year) => {
         let n = 0;
         for (let d = `${year}-01-01`; d.startsWith(year); d = shiftDateKey(d, 1)) if (!calendarOff(d)) n += 1;
@@ -11020,9 +11019,9 @@ async delh(d) {
         $('calTitle').textContent = new Date(y, m - 1, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
         $('calSum').textContent = `${days.filter(d => !d.off).length} working days${holidayListed(calMonth) ? ` · ${yearWorkDays(calMonth.slice(0, 4))} in ${calMonth.slice(0, 4)}` : ''}`;
         $('calGrid').innerHTML = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(x => `<b>${x}</b>`).join('') + '<span></span>'.repeat(lead)
-          + days.map(d => `<button type="button" data-cal="${d.dk}" class="${tone(d)} ${JOINT_LEAVE[d.dk] ? 'cal-j' : ''} ${d.dk === getTodayKey() ? 'now' : ''} ${d.dk === activeDate ? 'sel' : ''}" title="${esc(d.why || 'Working day')}">${Number(d.dk.slice(8))}</button>`).join('');
-        const notes = days.filter(d => nationalHoliday(d.dk) || JOINT_LEAVE[d.dk] || d.extra || (d.off && ![0, 6].includes(weekDayOf(d.dk))));
-        $('calList').innerHTML = notes.map(d => `<div><b class="text-[#0c2d57]">${Number(d.dk.slice(8))} ${new Date(y, m - 1, 1).toLocaleDateString('en-US', { month: 'short' })}</b> · ${esc(d.extra ? `Open for work (${d.why})` : d.off ? d.why : `Cuti bersama ${JOINT_LEAVE[d.dk]}: still a working day unless Admin sets Holiday`)}</div>`).join('')
+          + days.map(d => `<button type="button" data-cal="${d.dk}" class="${tone(d)} ${d.dk === getTodayKey() ? 'now' : ''} ${d.dk === activeDate ? 'sel' : ''}" title="${esc(d.why || 'Working day')}">${Number(d.dk.slice(8))}</button>`).join('');
+        const notes = days.filter(d => nationalHoliday(d.dk) || d.extra || (d.off && ![0, 6].includes(weekDayOf(d.dk))));
+        $('calList').innerHTML = notes.map(d => `<div><b class="text-[#0c2d57]">${Number(d.dk.slice(8))} ${new Date(y, m - 1, 1).toLocaleDateString('en-US', { month: 'short' })}</b> · ${esc(d.extra ? `Open for work (${d.why})` : d.why)}</div>`).join('')
           + (holidayListed(calMonth) ? '' : '<div>The official holiday list for this year is not in the app yet. Only fixed-date holidays are shown.</div>');
       }
       function moveCalendar(step) {
