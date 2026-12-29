@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PT UNGARAN SARI GARMENTS KARANGJATI — Production Control Center (Release v1.0)</title>
+  <title>PT UNGARAN SARI GARMENTS KARANGJATI — Production Control Center (Release v2.0)</title>
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
   <link rel="manifest" href="./manifest.json">
@@ -55,25 +55,19 @@
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
     .modal-panel { animation: modalIn 0.2s ease-out forwards; }
-    /* Notifikasi bottleneck pada kartu line */
-    @keyframes bnGlow {
+    /* Animasi kartu line yang berstatus Critical */
+    @keyframes critGlow {
       0%, 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.45); }
       50% { box-shadow: 0 0 0 7px rgba(225, 29, 72, 0.10); }
     }
-    @keyframes bnBell {
+    @keyframes critBell {
       0%, 55%, 100% { transform: rotate(0); }
       8%, 24%, 40% { transform: rotate(16deg); }
       16%, 32%, 48% { transform: rotate(-16deg); }
     }
-    @keyframes bnPop {
-      0% { opacity: 0; transform: translateY(-10px) scale(0.92); }
-      60% { opacity: 1; transform: translateY(0) scale(1.04); }
-      100% { opacity: 1; transform: none; }
-    }
-    .bn-glow { animation: bnGlow 1.6s ease-in-out infinite; }
-    .bn-bell { animation: bnBell 1.6s ease-in-out infinite; transform-origin: 50% 10%; }
-    .bn-pop { animation: bnPop 0.5s ease-out; }
-    @media (prefers-reduced-motion: reduce) { .bn-glow, .bn-bell, .bn-pop { animation: none; } }
+    .crit-glow { animation: critGlow 1.6s ease-in-out infinite; }
+    .crit-bell { animation: critBell 1.6s ease-in-out infinite; transform-origin: 50% 10%; }
+    @media (prefers-reduced-motion: reduce) { .crit-glow, .crit-bell { animation: none; } }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
@@ -2704,6 +2698,7 @@ video {
     .pr-tx { min-width:0; display:flex; flex-direction:column; gap:2px; } .pr-tx b { font-size:15px; font-weight:800; color:#14243a; overflow-wrap:anywhere; line-height:1.25; } .pr-tx span, .pr-tx small { font-size:12.5px; font-weight:600; color:var(--mute); } .pr-tx em { font-style:normal; font-weight:800; color:#0c2d57; background:#dcebfa; border-radius:6px; padding:1px 7px; margin-right:3px; white-space:nowrap; }
     #perfModalProduct { display:flex; flex-wrap:wrap; gap:12px 24px; } #perfModalProduct.hidden { display:none; } #perfModalProduct .pr-ph { width:min(200px,42vw); height:min(200px,42vw); } #perfModalProduct .pr-ph svg { width:64px; height:64px; } #perfModalProduct .pr-tx b { font-size:18px; }
     #editPhotoBox .pr-ph { width:96px; height:96px; } .ph-btn { display:inline-flex; align-items:center; min-height:40px; padding:0 14px; border-radius:10px; border:1px solid #cbd5e1; background:#fff; font-size:12px; font-weight:800; color:#0c2d57; cursor:pointer; }
+    .lc-st .crit-bell { display:inline-block; margin-right:5px; vertical-align:-2px; } .lc-st .crit-bell svg { width:13px; height:13px; display:block; }
     #askModal { z-index:60; } #toast { z-index:70; }
 
     .kpi { position:relative; overflow:hidden; --k:#0c2d57; --ks:#dcebfa; --g1:#0c2d57; --g2:#1d5a9e; min-height:112px; }
@@ -2758,10 +2753,10 @@ video {
       #navPill.go { transition:left .35s cubic-bezier(.3,1.2,.4,1), top .35s, width .35s cubic-bezier(.3,1.2,.4,1), height .35s; }
       .fixed.inset-0 { animation:moFade .2s; } .modal-panel { animation:modalIn .32s cubic-bezier(.2,.9,.3,1.15) both; }
       .lc-flash { outline:4px solid transparent; outline-offset:1px; animation:moFlash 1.3s ease-out; }
-      .lc-flash.bn-glow { animation:moFlash 1.3s ease-out, bnGlow 1.6s ease-in-out infinite; }
-      .enter #linesGrid > .bn-glow { animation:moRise .5s cubic-bezier(.2,.8,.2,1) both, bnGlow 1.6s ease-in-out infinite; }
+      .lc-flash.crit-glow { animation:moFlash 1.3s ease-out, critGlow 1.6s ease-in-out infinite; }
+      .enter #linesGrid > .crit-glow { animation:moRise .5s cubic-bezier(.2,.8,.2,1) both, critGlow 1.6s ease-in-out infinite; }
       .lc-win { overflow:hidden; } .lc-win::after { content:""; position:absolute; inset:0 auto 0 0; width:28%; background:linear-gradient(90deg,#fff0,#ffffffd9,#fff0); animation:moSweep 1.1s ease-out both; pointer-events:none; }
-      .lc-done svg.i { animation:bnBell 2.6s ease-in-out infinite; }
+      .lc-done svg.i { animation:critBell 2.6s ease-in-out infinite; }
     }
     @media (max-width:639px) { header h1 { font-size:18px; } .kpi { padding:14px; min-height:104px; } .kpi .kic { width:34px; height:34px; right:10px; top:10px; } .kpi > .text-\[11px\] { font-size:12px; padding-right:36px; } .kpi .text-3xl { font-size:26px; } }
 </style>
@@ -3224,7 +3219,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             Sewing
           </span>
           <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-[#0c2d57] text-[11px] font-extrabold uppercase tracking-wider">
-            Release v1.0
+            Release v2.0
           </span>
           <button id="btnSyncConfig" type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 text-[11px] font-extrabold uppercase tracking-wider transition" title="Configure Cloud Sync">
             <span id="syncStatusDot" class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
@@ -4487,7 +4482,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         delete out.partLabel;
         out.hourlyActuals = normalizeHourlyArray([...Array(shift).fill(0), ...normalizeHourlyArray(keep.hourlyActuals, keep.wh)], wh);
         out.target = Math.max(1, Math.round((Number(keep.target) || 0) * mpHours(out, wh) / mpHours(keep, lineWh(keep))));
-        out.joined = { part: keep.name, gone: gone.name, shift, startHr: first, wh: Math.min(12, Number((end - first + 1).toFixed(2))) };
+        delete out.split;
+        out.joined = { part: keep.name, gone: gone.name, split: keep.split || '', shift, startHr: first, wh: Math.min(12, Number((end - first + 1).toFixed(2))) };
         return out;
       }
       // Perangkat lain mungkin masih mengisi bagian yang lama: samakan dulu bentuknya, supaya outputnya masuk ke line yang utuh
@@ -4496,7 +4492,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         if (!joins.length) return recs;
         return recs.map(r => !Array.isArray(r?.lines) ? r : joins.reduce((rec, w) => {
           const { part, gone, shift } = w.joined, old = rec.lines.find(l => l.name === part);
-          if (!old || rec.lines.some(l => l.name === w.name)) return rec;
+          if (!old || (old.split || '') !== (w.joined.split || '') || rec.lines.some(l => l.name === w.name)) return rec;
           return { ...rec, lines: rec.lines.filter(l => l.name !== gone).map(l => l === old ? { ...l, name: w.name, hourlyActuals: [...Array(shift).fill(0), ...(l.hourlyActuals || [])] } : l) };
         }, r));
       }
@@ -7216,6 +7212,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             const pace = idle ? 'idle' : paceLevel(actual, presentTarget);
             // Sedang berjalan: jumlah target/jam bagian yang aktif. Selain itu: rata-rata selama jam kerja.
             const perHour = nowRate || Math.round(dailyTarget / [...daySpan.values()].reduce((t, [a, b]) => t + b - a + 1, 0));
+            // Animasi hanya saat line sedang berjalan, dan sesudah satu jam pertama karena output baru diisi per jam
+            const critical = pace === 'red' && nowRate > 0 && presentTarget >= perHour;
             const pctOfPresent = Math.min(100, pctOf(actual, presentTarget));
             const combinedMeta = { actual, presentTarget, eff, variance, perHour, wh: maxWh, hr: maxHr };
 
@@ -7287,9 +7285,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             const workHrs = isDualGroup ? Number((Math.max(...groupLines.map(endOf)) - Math.min(...groupLines.map(startOf)) + 1).toFixed(2)) : maxWh;
 
             return `
-              <article data-line-card="${esc(groupName)}" tabindex="0" role="button" data-act="${actual}" data-pct="${pctOfPresent}" data-done="${!isRange && dailyTarget > 0 && actual >= dailyTarget ? 1 : 0}" class="lc glass-card ${lineBn.length && bn.live ? 'bn-glow' : ''} ${idle ? 'idle' : isBehind ? `bad pace-${pace}` : ''}">
+              <article data-line-card="${esc(groupName)}" tabindex="0" role="button" data-act="${actual}" data-pct="${pctOfPresent}" data-done="${!isRange && dailyTarget > 0 && actual >= dailyTarget ? 1 : 0}" class="lc glass-card ${critical ? 'crit-glow' : ''} ${idle ? 'idle' : isBehind ? `bad pace-${pace}` : ''}">
                 <div class="lc-hd">
-                  <div class="lc-row"><h3>${esc(groupName)}${isDualGroup ? ' <span class="lc-ab">STARTUP</span>' : ''}</h3><span class="lc-st">${PACE_WORD[pace]}</span></div>
+                  <div class="lc-row"><h3>${esc(groupName)}${isDualGroup ? ' <span class="lc-ab">STARTUP</span>' : ''}</h3><span class="lc-st">${critical ? `<span class="crit-bell" aria-hidden="true">${BELL}</span>` : ''}${PACE_WORD[pace]}</span></div>
                   <div class="lc-by">${esc(primaryBuyer)}${isDualGroup ? groupLines.map(x => `<br>${esc(partName(x))}: ${esc(x.style)}`).join('') : ` &middot; ${esc(primaryStyle)}`}</div>
                 </div>
                 ${partClosed ? `<div class="rounded-xl bg-slate-600 text-white px-2.5 py-1.5 text-[11px] font-extrabold">CLOSED <span class="font-semibold text-slate-200">· ${esc(partClosed.reason)}</span></div>` : ''}
@@ -7306,7 +7304,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                   <div class="lc-bar"><i style="width:${pctOfPresent}%"></i></div>
                   <div class="lc-row lc-sm lc-tg"><span>Target/Min: ${perMin(perHour)} (${fmt(perHour)}/Hr)</span><span>${isRange ? `Range: ${esc(rangeTextShort)}` : idle ? 'Target: -' : resting ? `Target (break): ${fmt(presentTarget)}` : nowRate ? `Target ${clockNow()}: ${fmt(presentTarget)}` : `Target HR ${maxHr}: ${fmt(presentTarget)}`}</span></div>
                   <div class="lc-row lc-sm lc-tg lc-pd"><span>Productivity <b>${prodText(pd.value)}</b>${pd.value === null ? '' : ` ${PD_UNIT}`}</span><span>${pd.unset && !pd.shift ? 'Machines not set' : `${fmt(Math.max(...groupLines.map(machinesOf)))} MC`}</span></div>
-                  ${lineBn.length ? bnCardHtml(lineBn, bn.live) : flowLines.has(lineBase(groupName)) ? `<div class="lc-ok">${icon('check')}No bottleneck</div>` : '<div class="lc-ok na">No flow data</div>'}
+                  ${lineBn.length ? bnCardHtml(lineBn) : flowLines.has(lineBase(groupName)) ? `<div class="lc-ok">${icon('check')}No bottleneck</div>` : '<div class="lc-ok na">No flow data</div>'}
                 </div>
               </article>
             `;
@@ -9271,16 +9269,14 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
       const lineBase = (name) => getLineBaseInfo(name).base;
       const bnOfLine = (bn, name) => bn.allBottlenecks.filter(b => lineBase(b.lineName) === lineBase(name));
-      let bnSeen = new Set();
       const BELL = '<svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22Zm7-6v-5a7 7 0 0 0-5.5-6.84V3.5a1.5 1.5 0 0 0-3 0v.66A7 7 0 0 0 5 11v5l-2 2v1h18v-1l-2-2Z"/></svg>';
 
-      function bnCardHtml(list, live) {
+      function bnCardHtml(list) {
         if (!list.length) return '';
         const top = list[0];
-        const fresh = live && list.some(b => !bnSeen.has(b.processId));
         return `
-          <div data-bn-alert class="${fresh ? 'bn-pop ' : ''}flex items-center gap-2 rounded-xl bg-rose-600 text-white px-2.5 py-2">
-            <span class="${live ? 'bn-bell ' : ''}shrink-0">${BELL}</span>
+          <div data-bn-alert class="flex items-center gap-2 rounded-xl bg-rose-600 text-white px-2.5 py-2">
+            <span class="shrink-0">${BELL}</span>
             <div class="min-w-0 flex-1 leading-tight">
               <div class="text-[9px] font-extrabold uppercase tracking-wider text-rose-100">Bottleneck${list.length > 1 ? ` · ${list.length} proses` : ''}</div>
               <div class="text-xs font-black truncate">${esc(top.label)} · ${esc(top.processName)}</div>
@@ -9305,7 +9301,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           return `
             <div class="rounded-2xl border border-rose-200 bg-rose-50 p-3 sm:p-4 flex flex-col gap-2.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-2 text-rose-700"><span class="${bn.live ? 'bn-bell' : ''}">${BELL}</span><h4 class="text-xs font-black uppercase tracking-wider">Bottleneck · ${esc(stuck[0].lineName)} · ${esc(stuck[0].styleCode)}</h4></div>
+                <div class="flex items-center gap-2 text-rose-700"><span>${BELL}</span><h4 class="text-xs font-black uppercase tracking-wider">Bottleneck · ${esc(stuck[0].lineName)} · ${esc(stuck[0].styleCode)}</h4></div>
                 ${hasFullAccess() && !bn.isRange ? `<button type="button" data-bn-goto="${esc(sid)}" class="px-3 py-1.5 rounded-full bg-[#0c2d57] text-white text-[10px] font-extrabold uppercase">Buka Bottleneck &amp; Flow</button>` : ''}
               </div>
               ${stuck.map(b => `
@@ -9346,7 +9342,6 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               `).join('');
           el.querySelectorAll('[data-bn-line]').forEach(x => x.addEventListener('click', () => showPerf(cardNameOf(x.dataset.bnLine))));
         }
-        bnSeen = new Set(bn.allBottlenecks.map(b => b.processId));
         if (!$('perfModal')?.classList.contains('hidden')) renderPerfBottleneck(bn);
       }
 
@@ -10879,6 +10874,35 @@ async delh(d) {
         if (line) { const before = getLineFullDayActual(line); line.hourlyActuals = normalizeHourlyArray([], line.wh); logActivity(rec, line.name, `Reset output: ${before} → 0`); persistState(); renderAll(); showToast('Output direset ke 0.'); }
         $('resetConfirmModal')?.classList.add('hidden'); $('resetConfirmModal')?.classList.remove('flex');
       });
+      // Bagian yang tersisa diganti line utuh; riwayat, style bottleneck, dan akun ikut pindah nama
+      function adoptWhole(rec, keep, goneName, whole) {
+        const parts = [keep.name, goneName];
+        rec.lines = rec.lines.filter(l => l === keep || l.name !== goneName).map(l => l === keep ? whole : l);
+        (rec.logs || []).forEach(l => { if (parts.includes(l.line)) l.line = whole.name; });
+        (rec.bnStyles || []).forEach(x => { if (parts.includes(x.lineName)) x.lineName = whole.name; });
+        accounts.forEach(a => { if (parts.includes(a.assignedLine)) a.assignedLine = whole.name; });
+        if (parts.includes(activeLineName)) activeLineName = whole.name;
+      }
+      // Sisa startup yang bagian lainnya dihapus dengan versi lama: langsung dijadikan utuh hari ini, lewat perangkat IE atau Admin.
+      // Output, MP, target, dan jam kerjanya tidak diubah.
+      function healLoneParts() {
+        const today = getTodayKey(), rec = recordsByDate[today];
+        if (!hasFullAccess() || activeDate !== today || !rec || isEditingLineInfo || savingInfo || pressing() || (syncPref.enabled && !cloudReady)) return;
+        if ([...document.querySelectorAll('div[id$="Modal"]')].some(m => !m.classList.contains('hidden'))) return;
+        const lone = (rec.lines || []).filter(l => getLineBaseInfo(l.name).type === 'dual' && !siblingOf(rec.lines, l) && !rec.lines.some(x => x.name === lineBase(l.name)));
+        if (!lone.length) return;
+        lone.forEach(l => {
+          const { base, part } = getLineBaseInfo(l.name), gone = `${base}${part === 'A' ? 'B' : 'A'}`, whole = { ...l, name: base };
+          delete whole.partLabel;
+          delete whole.split;
+          whole.joined = { part: l.name, gone, split: l.split || '', shift: 0, startHr: 1, wh: Math.min(12, lineEnd(l)) };
+          adoptWhole(rec, l, gone, whole);
+          logActivity(rec, base, `${base} menjadi line utuh karena bagian startup lainnya sudah dihapus`);
+        });
+        persistState();
+        renderAll();
+      }
+      setInterval(healLoneParts, 3000);
       let deleting = null; // { name, date }
       const showDeleteLine = (show) => {
         $('deleteLineModal').classList.toggle('hidden', !show);
@@ -10906,11 +10930,8 @@ async delh(d) {
         const keep = siblingOf(rec.lines, line);
         let done = 'Line dihapus.';
         if (keep) {
-          const whole = joinParts(keep, line, joinFrom(keep)), parts = [keep.name, line.name];
-          rec.lines = rec.lines.filter(l => l !== line).map(l => l === keep ? whole : l);
-          (rec.logs || []).forEach(l => { if (parts.includes(l.line)) l.line = whole.name; });
-          (rec.bnStyles || []).forEach(x => { if (parts.includes(x.lineName)) x.lineName = whole.name; });
-          accounts.forEach(a => { if (parts.includes(a.assignedLine)) a.assignedLine = whole.name; });
+          const whole = joinParts(keep, line, joinFrom(keep));
+          adoptWhole(rec, keep, line.name, whole);
           logActivity(rec, whole.name, `${partName(line)} ${line.style || ''} dihapus, ${partName(keep)} ${keep.style || ''} menjadi ${whole.name} utuh (${whole.mp} MP)`);
           activeLineName = whole.name;
           done = `${whole.name} utuh lagi dengan ${whole.mp} MP.`;
@@ -11124,6 +11145,7 @@ async delh(d) {
         const less = (v) => Math.max(1, v - mp), old = mpSteps(line);
         const partA = { ...withMpSteps(line, [...old.filter(x => x[0] < from), [from, less(mpAt(line, from))], ...old.filter(x => x[0] > from).map(x => [x[0], less(x[1])])]), name: `${base}A` };
         delete partA.joined;
+        partA.split = partB.split = bnUid('sp');
         partA.buyer = $('dualBuyerA').value.trim();
         partA.style = $('dualStyleA').value.trim();
         setPartLabel(partA, $('dualLabelA').value);
