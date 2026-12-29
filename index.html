@@ -2694,6 +2694,7 @@ video {
     .pc-b { flex:1; max-width:calc(var(--pw) / 2 - 2px); height:100%; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; } .pc-b span { margin-bottom:3px; font-size:11.5px; font-weight:800; white-space:nowrap; font-variant-numeric:tabular-nums; } .pc-b span.tg { color:#5b6b80; } .pc-b span.hi { color:#07694a; } .pc-b span.lo { color:#be123c; } .pc-b i { display:block; width:100%; max-width:36px; border-radius:6px 6px 0 0; }
     .pc-n { display:flex; justify-content:space-between; gap:10px; padding:6px 8px 0; } .pc-n div { flex:1; min-width:var(--pw); text-align:center; font-size:11.5px; font-weight:800; color:#475569; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .pc-k { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:4px 14px; margin-bottom:12px; font-size:11.5px; font-weight:700; color:var(--mute); } .pc-k span { display:inline-flex; align-items:center; gap:5px; } .pc-k i { width:11px; height:11px; border-radius:3px; }
+    .pm-team { display:grid; grid-template-columns:repeat(auto-fit,minmax(132px,1fr)); gap:8px; } .pm-team.hidden { display:none; } .pm-team > div { min-width:0; padding:8px 12px; border-radius:12px; background:#edf3fa; font-size:11.5px; font-weight:600; color:var(--mute); } .pm-team b { display:block; font-size:14px; font-weight:800; color:#14243a; overflow-wrap:anywhere; } .pm-team .pn { text-align:left; }
     #askModal { z-index:60; } #toast { z-index:70; }
 
     .kpi { position:relative; overflow:hidden; --k:#0c2d57; --ks:#dcebfa; --g1:#0c2d57; --g2:#1d5a9e; min-height:112px; }
@@ -2724,6 +2725,9 @@ video {
     html:root .kpi { border:0; background:linear-gradient(135deg,var(--g1),var(--g2)); box-shadow:0 10px 22px color-mix(in srgb,var(--g2) 28%,#0000); } html:root .kpi > * { color:#fff; } html:root .kpi .kic { background:#ffffff2e; }
     html:root .kpi::after { content:""; position:absolute; right:-30px; bottom:-60px; width:150px; height:150px; border-radius:50%; border:22px solid #ffffff17; pointer-events:none; }
     html:root .lc { --h1:#0a7d55; --h2:#0b8f6a; padding-top:0; overflow:hidden; } html:root .lc.idle { --h1:#475569; --h2:#64748b; --c:#475569; } html:root .lc.bad { --h1:#be123c; --h2:#d92450; } html:root .lc-hd { margin:0 -18px 2px; padding:13px 18px; background:linear-gradient(100deg,var(--h1),var(--h2)); } html:root .lc h3, html:root .lc-by { color:#fff!important; } html:root .lc-st { background:#fff; } html:root .lc-bar i { background:var(--c); }
+    html:root .lc.pace-yellow { --h1:#facc15; --h2:#fde047; --c:#8a5a00; --soft:#fef3c7; } html:root .lc.pace-orange { --h1:#f97316; --h2:#fb923c; --c:#b83a08; --soft:#ffedd5; }
+    html:root .lc.pace-yellow h3, html:root .lc.pace-yellow .lc-by, html:root .lc.pace-orange h3, html:root .lc.pace-orange .lc-by { color:#14243a!important; } html:root .lc.pace-yellow .lc-bar i, html:root .lc.pace-orange .lc-bar i { background:var(--h1); }
+    .pace-key { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:12px; font-weight:700; color:var(--mute); } .pace-key span { display:inline-flex; align-items:center; gap:5px; white-space:nowrap; } .pace-key i { width:12px; height:12px; border-radius:4px; }
     html:root .lc [data-bn-alert] { background:#fff1d6; color:#8a4508; } html:root [data-bn-alert] .text-rose-100 { color:#8a4508; }
 
     /* ==================== MOTION ==================== */
@@ -3378,6 +3382,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           <h2 class="text-sm sm:text-base font-black text-slate-800 uppercase tracking-wider">Line Performance</h2>
           <span id="activeLinesBadge" class="px-3 py-1 rounded-full bg-white border border-slate-200 text-[11px] font-extrabold text-[#0c2d57]">0 Active Lines</span>
         </div>
+        <div class="pace-key" aria-label="Arti warna kartu, dibanding target sampai sekarang"><span><i style="background:#0a7d55"></i>100%</span><span><i style="background:#facc15"></i>80-99%</span><span><i style="background:#f97316"></i>70-79%</span><span><i style="background:#be123c"></i>&lt; 70%</span></div>
         <div id="linesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
       </section>
 
@@ -3910,6 +3915,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         </div>
         <button id="btnClosePerfModal" type="button" class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700">Close</button>
       </div>
+      <div id="perfModalTeam" class="pm-team hidden"></div>
       <div id="perfModalBn" class="hidden flex-col gap-3"></div>
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div id="perfModalPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
@@ -4310,6 +4316,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       // Efisiensi dibatasi 150%; di atas itu hampir pasti SMV atau MP salah isi
       const formatEff = (val) => Number(val) >= 150 ? '>150%' : `${Number(val || 0).toFixed(2)}%`;
       // Persen dibulatkan ke bawah supaya 699 / 700 tidak tampil 100%
+      // Warna kartu line menurut output dibanding target sampai sekarang: 100% hijau, 80-99% kuning, 70-79% oranye, di bawah 70% merah
+      const paceLevel = (actual, target) => {
+        if (actual >= target) return 'ok';
+        const pct = pctOf(actual, target);
+        return pct >= 80 ? 'yellow' : pct >= 70 ? 'orange' : 'red';
+      };
       const pctOf = (a, t) => t > 0 ? Math.floor((a * 100) / t) : 0;
       const esc = (s) => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
       const csvSafe = (val) => {
@@ -6059,7 +6071,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             const goal = goalOf(d);
             const variance = d.actual - goal;
             const isBehind = variance < 0;
-            const accent = !d.availMins ? SLATE : isBehind ? ROSE : EMERALD;
+            const pace = !d.availMins ? 'idle' : paceLevel(d.actual, goal);
+            const accent = { idle: SLATE, ok: EMERALD, yellow: [138, 90, 0], orange: [184, 58, 8], red: ROSE }[pace]; // tulisan
+            const accentBar = { yellow: [250, 204, 21], orange: [249, 115, 22] }[pace] || accent;
+            const accentSoft = { idle: [226, 232, 240], ok: [209, 250, 229], yellow: [254, 243, 199], orange: [255, 237, 213], red: [255, 228, 230] }[pace];
             const pct = Math.min(100, pctOf(d.actual, goal));
             const idle = !d.availMins;
 
@@ -6069,7 +6084,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             doc.roundedRect(cx, curY, cardW, cardH, 2.5, 2.5, 'FD');
 
             // Top accent bar (seperti kartu Main Dashboard)
-            doc.setFillColor(...accent);
+            doc.setFillColor(...accentBar);
             doc.roundedRect(cx, curY, cardW, 1.8, 0.9, 0.9, 'F');
 
             // Line Name + Status Badge
@@ -6078,7 +6093,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             doc.setTextColor(...NAVY);
             doc.text(String(d.name), cx + 3.5, curY + 7);
 
-            doc.setFillColor(...(idle ? [226, 232, 240] : isBehind ? [255, 228, 230] : [209, 250, 229]));
+            doc.setFillColor(...accentSoft);
             doc.roundedRect(cx + cardW - 20.5, curY + 3.5, 17, 4.5, 2, 2, 'F');
             doc.setFontSize(5.5);
             doc.setTextColor(...accent);
@@ -6138,7 +6153,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             doc.setFillColor(226, 232, 240);
             doc.roundedRect(cx + 3.5, barY, barW, 2.2, 1, 1, 'F');
             if (pct > 0) {
-              doc.setFillColor(...accent);
+              doc.setFillColor(...accentBar);
               doc.roundedRect(cx + 3.5, barY, (barW * pct) / 100, 2.2, 1, 1, 'F');
             }
           });
@@ -6980,7 +6995,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             const workHrs = isDualGroup ? Number((Math.max(...groupLines.map(endOf)) - Math.min(...groupLines.map(startOf)) + 1).toFixed(2)) : maxWh;
 
             return `
-              <article data-line-card="${esc(groupName)}" tabindex="0" role="button" data-act="${actual}" data-pct="${pctOfPresent}" data-done="${!isRange && dailyTarget > 0 && actual >= dailyTarget ? 1 : 0}" class="lc glass-card ${lineBn.length && bn.live ? 'bn-glow' : ''} ${idle ? 'idle' : isBehind ? 'bad' : ''}">
+              <article data-line-card="${esc(groupName)}" tabindex="0" role="button" data-act="${actual}" data-pct="${pctOfPresent}" data-done="${!isRange && dailyTarget > 0 && actual >= dailyTarget ? 1 : 0}" class="lc glass-card ${lineBn.length && bn.live ? 'bn-glow' : ''} ${idle ? 'idle' : isBehind ? `bad pace-${paceLevel(actual, presentTarget)}` : ''}">
                 <div class="lc-hd">
                   <div class="lc-row"><h3>${esc(groupName)}${isDualGroup ? ' <span class="lc-ab">STARTUP</span>' : ''}</h3><span class="lc-st">${idle ? 'Not Started' : isBehind ? 'Attention' : 'Complete'}</span></div>
                   <div class="lc-by">${esc(primaryBuyer)}${isDualGroup ? groupLines.map(x => `<br>${esc(partName(x))}: ${esc(x.style)}`).join('') : ` &middot; ${esc(primaryStyle)}`}</div>
@@ -8385,6 +8400,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const pdLine = productivityOf(pdKeys.map(dk => ({ lines: workLines(getDayRecord(dk)).filter(l => !lineName || lineBase(l.name) === lineBase(lineName)), elapsed: getElapsed(dk) })));
         if (pmMetric === 'output' && pdLine.value !== null) $('perfModalSub').textContent += ` · Productivity ${prodUnit(pdLine.value)}`;
 
+        renderPerfTeam(lineName, isRangeModal);
         renderPerfBottleneck();
 
         const pillsEl = $('perfModalPills');
@@ -8401,6 +8417,19 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
         modal.classList.remove('hidden');
         modal.classList.add('flex');
+      }
+
+      // Nama yang tertera di kartu line, ditampilkan juga di jendela detailnya
+      function renderPerfTeam(lineName, isRange) {
+        const el = $('perfModalTeam');
+        const all = lineName ? (isRange ? getPeriodDateKeys(pmPeriod) : [activeDate]).flatMap(dk => workLines(getDayRecord(dk))) : [];
+        const exact = all.filter(l => l.name === lineName), team = exact.length ? exact : all.filter(l => lineBase(l.name) === lineBase(lineName));
+        el.classList.toggle('hidden', !team.length);
+        el.innerHTML = team.length ? Object.entries(PERSON_ROLES).map(([k, role]) => `<div>${role}<b>${personButtons(k, namesOf(team, k))}</b></div>`).join('') : '';
+        el.querySelectorAll('[data-person]').forEach(b => b.addEventListener('click', () => {
+          closePerfModal();
+          openPerson(b.dataset.personRole, b.dataset.person);
+        }));
       }
 
       function closePerfModal() {
