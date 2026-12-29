@@ -3242,7 +3242,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         </div>
       </div>
       <div class="flex flex-wrap items-center gap-2">
-        <span id="sessionLineTools"><button id="btnActivateDualStyle" type="button" class="px-3.5 py-1.5 rounded-full bg-sky-50 hover:bg-sky-100 border border-sky-200 text-xs font-extrabold text-[#0c2d57] transition">+ Pecah Line (Dual-Style A/B)</button></span>
+        <span id="sessionLineTools"><button id="btnActivateDualStyle" type="button" class="px-3.5 py-1.5 rounded-full bg-sky-50 hover:bg-sky-100 border border-sky-200 text-xs font-extrabold text-[#0c2d57] transition">+ Startup (Old Style / New Style)</button></span>
         <button id="btnLogout" type="button" class="px-3.5 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 text-xs font-extrabold text-rose-700">Logout</button>
       </div>
     </div>
@@ -3621,6 +3621,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                 <button id="btnToggleEditLineInfo" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 text-[11px] font-extrabold uppercase">Edit Info</button>
               </div>
               <div class="grid grid-cols-2 gap-2 text-xs">
+                <label id="editPartBox" class="hidden col-span-2 flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Nama Bagian Startup</span><input id="editPartLabel" maxlength="30" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /><span id="editPartHint" class="text-[11px] font-semibold text-slate-500"></span></label>
                 <label class="col-span-2 flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Buyer</span><input id="editBuyer" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
                 <label class="col-span-2 flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Style</span><input id="editStyle" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
                 <label class="col-span-2 flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Line Leader</span><input id="editLeader" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
@@ -4089,25 +4090,32 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     </div>
   </div>
 
-  <!-- ==================== DUAL-STYLE (PECAH LINE) MODAL ==================== -->
+  <!-- ==================== STARTUP (OLD STYLE / NEW STYLE) MODAL ==================== -->
   <div id="dualStyleModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 items-center justify-center p-4">
-    <div class="modal-panel bg-white rounded-3xl w-full max-w-md p-6 shadow-2xl flex flex-col gap-4">
+    <div class="modal-panel bg-white rounded-3xl w-full max-w-md max-h-[90vh] overflow-y-auto p-6 shadow-2xl flex flex-col gap-4">
       <div class="flex items-start justify-between gap-2">
         <div>
-          <h3 id="dualTitle" class="text-lg font-black text-[#0c2d57]">Pecah Line</h3>
-          <p class="text-[11px] font-semibold text-slate-500">Output yang sudah diinput tetap di bagian A. MP bagian B diambil dari line asal, dan target A menyesuaikan MP yang tersisa. Jam kerja A/B bisa diatur lewat Edit Info.</p>
+          <h3 id="dualTitle" class="text-lg font-black text-[#0c2d57]">Startup</h3>
+          <p class="text-[11px] font-semibold text-slate-500">Startup adalah pergantian style di satu line. Selama startup, kedua style berjalan bersamaan dan outputnya diisi terpisah.</p>
         </div>
         <button id="btnCloseDualModal" type="button" class="px-3 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-extrabold">Close</button>
       </div>
       <form id="dualStyleForm" class="grid grid-cols-2 gap-2.5 text-xs">
-        <label class="flex flex-col gap-1"><span class="text-[10px] font-bold uppercase text-slate-400">Buyer B</span><input id="dualBuyer" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required /></label>
-        <label class="flex flex-col gap-1"><span class="text-[10px] font-bold uppercase text-slate-400">Style B</span><input id="dualStyle" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required /></label>
-        <label class="flex flex-col gap-1"><span class="text-[10px] font-bold uppercase text-slate-400">MP B</span><input id="dualMp" type="number" min="1" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required /></label>
-        <label class="flex flex-col gap-1"><span class="text-[10px] font-bold uppercase text-slate-400">SMV B</span><input id="dualSmv" type="text" inputmode="decimal" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required /></label>
-        <label class="flex flex-col gap-1"><span class="text-[10px] font-bold uppercase text-slate-400">B Mulai</span><select id="dualFrom" class="px-3 py-2 rounded-xl border border-slate-300 font-bold bg-white"></select></label>
-        <label class="flex flex-col gap-1"><span class="text-[10px] font-bold uppercase text-slate-400">Daily Target B</span><input id="dualTarget" type="number" min="1" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required /></label>
+        <div class="col-span-2 rounded-xl bg-slate-50 border border-slate-200 p-3 text-[11px] font-semibold text-slate-600"><b class="text-slate-800">Old Style</b>: style yang sedang diselesaikan. Output yang sudah diinput tetap di sini, dengan MP yang tersisa (<b id="dualOldMp" class="tabular-nums"></b>).</div>
+        <label class="flex flex-col gap-1"><span class="text-[10px] font-bold uppercase text-slate-400">Nama</span><input id="dualLabelA" maxlength="30" placeholder="Old Style" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" /></label>
+        <label class="flex flex-col gap-1"><span class="text-[10px] font-bold uppercase text-slate-400">Buyer</span><input id="dualBuyerA" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required /></label>
+        <label class="col-span-2 flex flex-col gap-1"><span class="text-[10px] font-bold uppercase text-slate-400">Style</span><input id="dualStyleA" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required /></label>
+        <div class="col-span-2 rounded-xl bg-sky-50 border border-sky-200 p-3 text-[11px] font-semibold text-slate-600"><b class="text-[#0c2d57]">New Style</b>: style baru yang mulai dikerjakan, memakai sebagian MP dari line ini.</div>
+        <label class="flex flex-col gap-1"><span class="text-[10px] font-bold uppercase text-slate-400">Nama</span><input id="dualLabelB" maxlength="30" placeholder="New Style" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" /></label>
+        <label class="flex flex-col gap-1"><span class="text-[10px] font-bold uppercase text-slate-400">Buyer</span><input id="dualBuyer" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required /></label>
+        <label class="flex flex-col gap-1"><span class="text-[10px] font-bold uppercase text-slate-400">Style</span><input id="dualStyle" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required /></label>
+        <label class="flex flex-col gap-1"><span class="text-[10px] font-bold uppercase text-slate-400">MP</span><input id="dualMp" type="number" min="1" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required /></label>
+        <label class="flex flex-col gap-1"><span class="text-[10px] font-bold uppercase text-slate-400">SMV</span><input id="dualSmv" type="text" inputmode="decimal" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required /></label>
+        <label class="flex flex-col gap-1"><span class="text-[10px] font-bold uppercase text-slate-400">Mulai</span><select id="dualFrom" class="px-3 py-2 rounded-xl border border-slate-300 font-bold bg-white"></select></label>
+        <label class="col-span-2 flex flex-col gap-1"><span class="text-[10px] font-bold uppercase text-slate-400">Daily Target</span><input id="dualTarget" type="number" min="1" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required /></label>
+        <p class="col-span-2 text-[11px] font-semibold text-slate-500">Semua isian ini, termasuk namanya, bisa diubah lagi lewat Edit Info di masing-masing bagian.</p>
         <div id="dualError" class="col-span-2 text-[11px] font-bold text-rose-600 min-h-[14px]"></div>
-        <button type="submit" class="col-span-2 py-2.5 rounded-xl bg-[#0c2d57] hover:bg-sky-900 text-white text-xs font-extrabold uppercase transition">Pecah Line</button>
+        <button type="submit" class="col-span-2 py-2.5 rounded-xl bg-[#0c2d57] hover:bg-sky-900 text-white text-xs font-extrabold uppercase transition">Mulai Startup</button>
       </form>
     </div>
   </div>
@@ -4203,6 +4211,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               leader: l.leader || '',
               ie: l.ie || '',
               spv: l.spv || '',
+              ...(l.partLabel ? { partLabel: l.partLabel } : {}),
               ...(l.srIe ? { srIe: l.srIe } : {}),
               ...(l.chiefSpv ? { chiefSpv: l.chiefSpv } : {}),
               mp,
@@ -4429,6 +4438,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         return arr.reduce((s, v) => s + v, 0);
       }
 
+      // Startup = pergantian style di satu line. Data memakai nama LINE 1A (Old Style) dan LINE 1B (New Style);
+      // yang tampil di layar adalah keterangannya, bisa diganti lewat line.partLabel.
+      const PART_LABELS = { A: 'Old Style', B: 'New Style' };
+      const partName = (l) => String(l?.partLabel || '').trim() || PART_LABELS[getLineBaseInfo(l?.name).part] || '';
+      const labelOf = (l) => getLineBaseInfo(l.name).type === 'dual' ? `${getLineBaseInfo(l.name).base} · ${partName(l)}` : l.name;
+      const lineLabel = (name, rec = getActiveRecord()) => labelOf((rec?.lines || []).find(l => l.name === name) || { name });
       // Helper untuk mengenali base name dari Dual-Style (A/B)
       function getLineBaseInfo(name) {
         const str = String(name || '').trim().toUpperCase();
@@ -6899,11 +6914,11 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             return `
               <article data-line-card="${esc(groupName)}" tabindex="0" role="button" data-act="${actual}" data-pct="${pctOfPresent}" data-done="${!isRange && dailyTarget > 0 && actual >= dailyTarget ? 1 : 0}" class="lc glass-card ${lineBn.length && bn.live ? 'bn-glow' : ''} ${idle ? 'idle' : isBehind ? 'bad' : ''}">
                 <div class="lc-hd">
-                  <div class="lc-row"><h3>${esc(groupName)}${isDualGroup ? ' <span class="lc-ab">A/B</span>' : ''}</h3><span class="lc-st">${idle ? 'Not Started' : isBehind ? 'Attention' : 'Complete'}</span></div>
-                  <div class="lc-by">${esc(primaryBuyer)} &middot; ${esc(isDualGroup ? groupLines.map(x => x.style).join(' / ') : primaryStyle)}</div>
+                  <div class="lc-row"><h3>${esc(groupName)}${isDualGroup ? ' <span class="lc-ab">STARTUP</span>' : ''}</h3><span class="lc-st">${idle ? 'Not Started' : isBehind ? 'Attention' : 'Complete'}</span></div>
+                  <div class="lc-by">${esc(primaryBuyer)}${isDualGroup ? groupLines.map(x => `<br>${esc(partName(x))}: ${esc(x.style)}`).join('') : ` &middot; ${esc(primaryStyle)}`}</div>
                 </div>
                 ${partClosed ? `<div class="rounded-xl bg-slate-600 text-white px-2.5 py-1.5 text-[11px] font-extrabold">CLOSED <span class="font-semibold text-slate-200">· ${esc(partClosed.reason)}</span></div>` : ''}
-                <div class="lc-wh">${icon('clock')}<b>${workHrs} HRS</b><span>${isRange ? `${rangeKeys.length} Days` : isDualGroup ? groupLines.map(gl => `${esc(getLineBaseInfo(gl.name).part || gl.name)}: HR ${hrSpan(gl)}`).join(' · ') : `HR ${hrSpan(groupLines[0])} · ${clockSpan(groupLines[0])}`}${breaks ? `<em class="${resting ? 'on' : ''}">${resting ? 'On break' : 'Break'} ${breaks}</em>` : ''}</span></div>
+                <div class="lc-wh">${icon('clock')}<b>${workHrs} HRS</b><span>${isRange ? `${rangeKeys.length} Days` : isDualGroup ? groupLines.map(gl => `${esc(partName(gl))}: <span style="white-space:nowrap">HR ${hrSpan(gl)}</span>`).join('<br>') : `HR ${hrSpan(groupLines[0])} · ${clockSpan(groupLines[0])}`}${breaks ? `<em class="${resting ? 'on' : ''}">${resting ? 'On break' : 'Break'} ${breaks}</em>` : ''}</span></div>
                 <div class="lc-pp"><span>LL<b>${personButtons('leader', leaderName)}</b></span><span>MP<b>${isDualGroup ? groupLines.map(x => x.mp).join(' / ') : totalMp}</b></span><span>IE<b>${personButtons('ie', ieName)}</b></span><span>SMV<b>${isDualGroup ? groupLines.map(x => x.smv).join(' / ') : smvText}</b></span><span>SPV<b>${personButtons('spv', spvName)}</b></span><span>EFF<b class="${eff < 70 ? 'lo' : 'hi'}">${formatEff(eff)}</b></span></div>
                 <div class="lc-tm">${Object.entries(TEAM_ROLES).map(([k, role]) => `<span>${role}<b>${personButtons(k, namesOf(groupLines, k))}</b></span>`).join('')}</div>
                 <div class="lc-row lc-nums">
@@ -7536,7 +7551,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           const pills = $('adminLinePills');
           pills.innerHTML = rec.lines.length
             ? rec.lines.map(l => `
-                <button type="button" data-select-line="${esc(l.name)}" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap shrink-0 transition ${l.name === activeLineName ? 'bg-[#0c2d57] text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-sky-50'}">${esc(l.name)}${l.closed ? ' · Closed' : ''}</button>
+                <button type="button" data-select-line="${esc(l.name)}" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap shrink-0 transition ${l.name === activeLineName ? 'bg-[#0c2d57] text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-sky-50'}">${esc(labelOf(l))}${l.closed ? ' · Closed' : ''}</button>
               `).join('')
             : `<span class="text-xs font-semibold text-slate-400">No lines created yet. Line Leaders will create lines on first login.</span>`;
           pills.querySelectorAll('[data-select-line]').forEach(b => {
@@ -7619,15 +7634,16 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               .sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }));
 
             if (siblings.length > 1) {
-              const labelText = 'Dual-Style:';
+              const labelText = 'Startup:';
               subSwitchBar.classList.remove('hidden');
               subSwitchBar.innerHTML = `
                 <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mr-1">${labelText}</span>
                 ${siblings.map(s => `
                   <button type="button" data-sub-line="${esc(s.name)}" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold transition ${s.name === activeLineName ? 'bg-[#0c2d57] text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-sky-50'}">
-                    ${esc(s.name)}
+                    ${esc(partName(s))}
                   </button>
                 `).join('')}
+                <span class="w-full text-[11px] font-semibold text-slate-500">Output style lama diisi di ${esc(partName(siblings[0]))}, style baru di ${esc(partName(siblings[1]))}.</span>
               `;
               subSwitchBar.querySelectorAll('[data-sub-line]').forEach(btn => {
                 btn.addEventListener('click', () => {
@@ -7648,7 +7664,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const isBehind = m.variance < 0;
         const pct = Math.min(100, pctOf(m.actual, shown.target));
 
-        $('opLineTitle').textContent = line.name;
+        $('opLineTitle').textContent = labelOf(line);
         $('opLineMeta').textContent = `${line.buyer} · ${line.style} · LL: ${line.leader}${line.ie ? ` · IE: ${line.ie}` : ''}${line.spv ? ` · SPV: ${line.spv}` : ''}${line.srIe ? ` · Senior IE: ${line.srIe}` : ''}${line.chiefSpv ? ` · Chief SPV: ${line.chiefSpv}` : ''} · MP:${line.mp} · SMV:${line.smv} · EFF:${formatEff(m.eff)}${machinesOf(line) ? ` · MC:${machinesOf(line)} · Productivity:${prodUnit(productivityOf([{ lines: workLines(rec).filter(l => lineBase(l.name) === lineBase(line.name)), elapsed: getElapsed() }]).value)}` : ''}${breakText(line) ? ` · Break ${breakText(line)}` : ''}`;
         const opStatusBadge = $('opStatusBadge');
         if (opStatusBadge) {
@@ -7731,6 +7747,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         });
 
         const editFields = [
+          ['editPartLabel', partName(line)],
           ['editBuyer', line.buyer],
           ['editStyle', line.style],
           ['editLeader', line.leader],
@@ -7753,7 +7770,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const formKey = isEditingLineInfo ? `${activeDate}|${line.name}` : null;
         const keepTyped = formKey !== null && formKey === editFormKey;
         editFormKey = formKey;
-        if (!isEditingLineInfo) { $('editBreakHint').textContent = ''; $('editMachineHint').textContent = ''; $('editOtBox').classList.toggle('hidden', workHoursOf(teamOf(rec, line)) <= SHIFT_HOURS); }
+        $('editPartBox').classList.toggle('hidden', getLineBaseInfo(line.name).type !== 'dual');
+        if (!isEditingLineInfo) { $('editBreakHint').textContent = ''; $('editMachineHint').textContent = ''; $('editPartHint').textContent = ''; $('editOtBox').classList.toggle('hidden', workHoursOf(teamOf(rec, line)) <= SHIFT_HOURS); }
         if (!keepTyped) { delete $('editTarget').dataset.manual; $('editMpFromBox').classList.add('hidden'); }
         editFields.forEach(([id, val]) => {
           const el = $(id);
@@ -7783,7 +7801,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const roleNames = { admin: 'Admin', ie: 'IE', operator: 'Line Leader' };
         const byText = (by) => by?.username ? `${by.name || by.username} (${by.username}) · ${roleNames[by.role] || by.role}` : 'Akun tidak tercatat';
         logEl.innerHTML = lineLogs.length === 0
-          ? `<div class="text-xs text-slate-400 italic text-center py-6">No updates recorded for ${esc(line.name)} yet.</div>`
+          ? `<div class="text-xs text-slate-400 italic text-center py-6">No updates recorded for ${esc(labelOf(line))} yet.</div>`
           : lineLogs.map(x => `
               <div class="shrink-0 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
                 <div class="flex items-start justify-between gap-2">
@@ -7824,7 +7842,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           const roleBadgeText = a.role === 'ie' ? 'IE / FLOW' : 'ALL LINES';
           const lineOptions = [
             `<option value="" ${!a.assignedLine ? 'selected' : ''}>-- Unassigned --</option>`,
-            ...[...new Set([...lineNames, ...(a.assignedLine ? [a.assignedLine] : [])])].map(ln => `<option value="${esc(ln)}" ${a.assignedLine === ln ? 'selected' : ''}>${esc(ln)}</option>`)
+            ...[...new Set([...lineNames, ...(a.assignedLine ? [a.assignedLine] : [])])].map(ln => `<option value="${esc(ln)}" ${a.assignedLine === ln ? 'selected' : ''}>${esc(lineLabel(ln))}</option>`)
           ].join('');
 
           return `
@@ -8038,7 +8056,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const best = [...done].sort((a, b) => b.value - a.value), pick = (x) => x ? `${esc(x.name)} (${text(x.value)})` : '-';
 
         $('perfModalSub').textContent = `${multi ? periodLabel : formatDateReadable(activeDate)} · ${isEff ? 'Produced Mins ÷ Available Mins · Standard 70%' : `Output ÷ Sewing Machines (1 shift = 8 hours) · ${PD_UNIT}`}`;
-        $('perfModalTitle').textContent = `${!lineName ? 'All Lines' : isEff ? lineName : base} — ${{ line: '', day: 'Daily ', hour: 'Hourly ' }[unit]}${word}`;
+        $('perfModalTitle').textContent = `${!lineName ? 'All Lines' : isEff ? lineLabel(lineName) : base} — ${{ line: '', day: 'Daily ', hour: 'Hourly ' }[unit]}${word}`;
         $('perfChartCaption').textContent = `${word} per ${unit}${unit === 'hour' && items.some(x => x.state === 'now') ? ` · grey = hour in progress, calculated up to ${clockNow()}` : ''}`;
         const kpi = (label, val, cls) => `<div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">${label}</div><div class="text-base sm:text-lg font-black ${cls} tabular-nums">${val}</div></div>`;
         const Unit = unit[0].toUpperCase() + unit.slice(1);
@@ -8219,12 +8237,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               totalMp += Number(dm.mp) || 0;
               const isBehindDm = dmM.variance < 0;
               const pctDm = Math.min(100, pctOf(dmM.actual, dmM.presentTarget));
-              const dmRangeTxt = `J${lineStart(dm)}-${lineEnd(dm)} (${dm.wh}H)`;
+              const dmRangeTxt = `HR ${lineStart(dm)}-${lineEnd(dm)} (${dm.wh}H)`;
               return `
                 <div class="rounded-2xl bg-white border border-slate-200 p-4 flex flex-col gap-2.5 shadow-sm">
                   <div class="flex items-start justify-between gap-2">
                     <div>
-                      <div class="text-base font-black text-[#0c2d57]">${esc(dm.name)}</div>
+                      <div class="text-base font-black text-[#0c2d57]">${esc(partName(dm))}</div>
                       <div class="text-[11px] font-bold text-slate-500">${esc(dm.buyer)} &middot; ${esc(dm.style)}</div>
                     </div>
                     <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase ${isBehindDm ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">${isBehindDm ? 'Attention' : 'Complete'}</span>
@@ -8256,13 +8274,13 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             const totalVar = totalAct - totalPresentTgt;
             const isBehindTotal = totalVar < 0;
 
-            $('perfModalSub').textContent = `Dual-Style Breakdown · MP Total: ${totalMp} · ${formatDateReadable(activeDate)}`;
-            $('perfModalTitle').textContent = `${lineName} — Pecah Line (A & B)`;
-            $('perfChartCaption').textContent = `Keterangan dua sub-line untuk ${lineName} (klik "Lihat Grafik Jam" untuk melihat detail per jam masing-masing)`;
+            $('perfModalSub').textContent = `Startup Breakdown · MP Total: ${totalMp} · ${formatDateReadable(activeDate)}`;
+            $('perfModalTitle').textContent = `${lineName} — Startup (${dualMembers.map(partName).join(' & ')})`;
+            $('perfChartCaption').textContent = `Startup: pergantian style di ${lineName}. Tekan "Lihat Grafik Jam" untuk melihat detail per jam masing-masing style.`;
 
             kpisEl.innerHTML = `
               <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Total Actual / Tgt</div><div class="text-base sm:text-lg font-black text-slate-800 tabular-nums">${fmt(totalAct)} / ${fmt(totalPresentTgt)}</div></div>
-              <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Daily Target (A+B)</div><div class="text-base sm:text-lg font-black text-[#0c2d57] tabular-nums">${fmt(totalDailyTgt)}</div></div>
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Daily Target (Both)</div><div class="text-base sm:text-lg font-black text-[#0c2d57] tabular-nums">${fmt(totalDailyTgt)}</div></div>
               <div class="rounded-xl ${isBehindTotal ? 'bg-rose-50 border-rose-200 text-rose-700' : 'bg-emerald-50 border-emerald-200 text-emerald-700'} border p-2.5 text-center"><div class="text-[10px] font-bold uppercase opacity-75">Total Variance</div><div class="text-base sm:text-lg font-black tabular-nums">${isBehindTotal ? fmt(totalVar) : '+' + fmt(totalVar)}</div></div>
               <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Avg Efficiency</div><div class="text-base sm:text-lg font-black ${avgEff < 70 ? 'text-amber-600' : 'text-emerald-700'} tabular-nums">${formatEff(avgEff)}</div></div>
             `;
@@ -8287,7 +8305,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               const isBehind = m.variance < 0;
               const pct = Math.min(100, pctOf(m.actual, m.presentTarget));
               $('perfModalSub').textContent = `${line.buyer || '-'} · ${line.style || '-'} · LL: ${line.leader || '-'} · MP:${line.mp} · SMV:${line.smv}`;
-              $('perfModalTitle').textContent = `${line.name} — Hourly Performance`;
+              $('perfModalTitle').textContent = `${labelOf(line)} — Hourly Performance`;
               $('perfChartCaption').textContent = `Actual vs Target per Hour (Date: ${formatDateReadable(activeDate)})`;
               kpisEl.innerHTML = `
                 <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Actual / Tgt</div><div class="text-lg font-black text-slate-800 tabular-nums">${fmt(m.actual)} / ${fmt(m.presentTarget)}</div></div>
@@ -8750,7 +8768,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         $('btnBnToday')?.classList.toggle('hidden', isToday);
 
         // Populate selects
-        const lineOpts = (rec.lines || []).map(l => `<option value="${esc(l.name)}">${esc(l.name)}</option>`).join('');
+        const lineOpts = (rec.lines || []).map(l => `<option value="${esc(l.name)}">${esc(labelOf(l))}</option>`).join('');
         if ($('bnStyleLineSelect')) {
           const prev = $('bnStyleLineSelect').value;
           $('bnStyleLineSelect').innerHTML = lineOpts || '<option value="LINE 1">LINE 1</option>';
@@ -10013,6 +10031,10 @@ async delh(d) {
       const teamOf = (rec, line) => rec.lines.filter(l => lineBase(l.name) === lineBase(line.name)); // line beserta bagian A/B-nya
       const typedWork = (line) => ({ ...line, startHr: parseDecimal($('editStartHr').value, 1), wh: parseDecimal($('editWh').value, 8) });
       const typedHours = (line) => Number(workHoursOf(teamOf(getActiveRecord(), line).map(l => l === line ? typedWork(line) : l)).toFixed(2));
+      function showPartHint(line) {
+        const info = getLineBaseInfo(line.name);
+        $('editPartHint').textContent = info.type === 'dual' ? `Tampil sebagai: ${info.base} · ${$('editPartLabel').value.replace(/\s+/g, ' ').trim() || PART_LABELS[info.part]}` : '';
+      }
       function showMachineHint(line) {
         const hours = typedHours(line), over = Number(Math.max(0, hours - SHIFT_HOURS).toFixed(2));
         const mc = Number($('editMachines').value) || 0, ot = $('editOtMachines').value === '' ? mc : Number($('editOtMachines').value) || 0;
@@ -10048,9 +10070,10 @@ async delh(d) {
         const next = moved || allDay ? withMpFrom(line, mp, Number($('editMpFrom').value) || 0) : line;
         showBreakHint(line);
         showMachineHint(line);
+        showPartHint(line);
         if (mp >= 1 && wh > 0) setAuto('editTarget', same ? $('editTarget').dataset.orig : calcAutoDailyTarget(mpHours(next, wh) / wh, wh, $('editSmv').value));
       }
-      ['editMp', 'editSmv', 'editWh', 'editStartHr', 'editEndHr', 'editBreakAt', 'editBreakMin', 'editMachines', 'editOtMachines'].forEach(id => $(id)?.addEventListener('input', () => autoEdit(id)));
+      ['editMp', 'editSmv', 'editWh', 'editStartHr', 'editEndHr', 'editBreakAt', 'editBreakMin', 'editMachines', 'editOtMachines', 'editPartLabel'].forEach(id => $(id)?.addEventListener('input', () => autoEdit(id)));
       $('editMpFrom')?.addEventListener('change', () => autoEdit('editMpFrom'));
       ['setupMp', 'setupSmv', 'setupWh'].forEach(id => $(id)?.addEventListener('input', () => setAuto('setupTarget', calcAutoDailyTarget($('setupMp').value, $('setupWh').value, $('setupSmv').value))));
 
@@ -10086,6 +10109,8 @@ async delh(d) {
         const FIELDS = { breakAt: 'Istirahat', breakMin: 'Lama Istirahat', machines: 'Mesin Jahit', otMachines: 'Mesin Lembur', buyer: 'Buyer', style: 'Style', leader: 'Line Leader', ie: 'IE', spv: 'SPV', srIe: 'Senior IE', chiefSpv: 'Chief SPV', mp: 'MP', smv: 'SMV', target: 'Target', wh: 'Jam Kerja', startHr: 'Mulai Jam', endHr: 'Sampai Jam' };
         const beforeEdit = { ...line };
         const edited = (id) => $(id) && $(id).value !== $(id).dataset.orig;
+        const oldPart = partName(line);
+        if (edited('editPartLabel') && getLineBaseInfo(line.name).type === 'dual') setPartLabel(line, $('editPartLabel').value);
         if (edited('editBuyer')) line.buyer = $('editBuyer').value;
         if (edited('editStyle')) line.style = $('editStyle').value;
         if (edited('editLeader')) line.leader = $('editLeader').value;
@@ -10121,6 +10146,7 @@ async delh(d) {
         isEditingLineInfo = false;
         const changes = Object.keys(FIELDS).filter(k => String(beforeEdit[k] ?? '') !== String(line[k] ?? '')).map(k => `${FIELDS[k]}: ${beforeEdit[k] || '-'} → ${line[k] || '-'}${k === 'mp' && mpFrom ? ` (mulai HR ${Number((lineStart(line) + mpFrom).toFixed(2))})` : ''}`);
         if (mpAllDay && !mpMoved) changes.unshift(`MP ${line.mp} berlaku seharian`);
+        if (partName(line) !== oldPart) changes.unshift(`Nama bagian: ${oldPart} → ${partName(line)}`);
         if (changes.length) logActivity(rec, line.name, changes.join(', '));
         persistState();
         renderAll();
@@ -10280,7 +10306,11 @@ async delh(d) {
         showToast(`Holiday set. ${new Set(shut.map(l => lineBase(l.name))).size} lines closed.`);
       });
 
-      // Dual-Style (Pecah Line)
+      // Startup (dulu: Pecah Line / Dual-Style)
+      function setPartLabel(l, text) {
+        const v = String(text || '').replace(/\s+/g, ' ').trim();
+        if (v && v !== PART_LABELS[getLineBaseInfo(l.name).part]) l.partLabel = v; else delete l.partLabel;
+      }
       const toggleDualModal = (show) => {
         $('dualStyleModal')?.classList.toggle('hidden', !show);
         $('dualStyleModal')?.classList.toggle('flex', show);
@@ -10288,6 +10318,7 @@ async delh(d) {
       // Target B: bagian menit kerja B dari line asal, disesuaikan dengan SMV B
       function autoDual() {
         const line = getEditableLine(getActiveRecord()), smv = parseDecimal($('dualSmv').value, 0);
+        if (line) $('dualOldMp').textContent = `${Math.max(0, line.mp - (Number($('dualMp').value) || 0))} MP`;
         if (!line || !(smv > 0)) return;
         const share = (Number($('dualMp').value) || 0) * (lineWh(line) - Number($('dualFrom').value)) / mpHours(line, lineWh(line));
         setAuto('dualTarget', Math.round(line.target * share * line.smv / smv));
@@ -10296,9 +10327,13 @@ async delh(d) {
       $('btnActivateDualStyle')?.addEventListener('click', () => {
         const line = getEditableLine(getActiveRecord());
         if (!line || getLineBaseInfo(line.name).type !== 'normal') return;
-        if (!/\d$/.test(line.name)) { showToast('Nama line harus diakhiri angka (mis. LINE 1) untuk dipecah.'); return; }
-        if (line.mp < 2 || line.target < 2) { showToast('MP dan target minimal 2 untuk memecah line.'); return; }
-        $('dualTitle').textContent = `Pecah ${line.name} menjadi A / B`;
+        if (!/\d$/.test(line.name)) { showToast('Nama line harus diakhiri angka (mis. LINE 1) untuk startup.'); return; }
+        if (line.mp < 2 || line.target < 2) { showToast('MP dan target minimal 2 untuk memulai startup.'); return; }
+        $('dualTitle').textContent = `Startup ${line.name}`;
+        $('dualLabelA').value = PART_LABELS.A;
+        $('dualLabelB').value = PART_LABELS.B;
+        $('dualBuyerA').value = line.buyer || '';
+        $('dualStyleA').value = line.style || '';
         $('dualBuyer').value = line.buyer || '';
         $('dualStyle').value = '';
         $('dualMp').value = Math.floor(line.mp / 2);
@@ -10319,9 +10354,9 @@ async delh(d) {
         const mp = Math.floor(Number($('dualMp').value) || 0);
         const target = Math.floor(Number($('dualTarget').value) || 0);
         const smv = parseDecimal($('dualSmv').value, 0);
-        if (mp < 1 || mp >= line.mp) { $('dualError').textContent = `MP B harus 1 sampai ${line.mp - 1}.`; return; }
-        if (target < 1) { $('dualError').textContent = 'Target B minimal 1.'; return; }
-        if (smv < 0.1) { $('dualError').textContent = 'SMV B minimal 0,1.'; return; }
+        if (mp < 1 || mp >= line.mp) { $('dualError').textContent = `MP New Style harus 1 sampai ${line.mp - 1}.`; return; }
+        if (target < 1) { $('dualError').textContent = 'Target New Style minimal 1.'; return; }
+        if (smv < 0.1) { $('dualError').textContent = 'SMV New Style minimal 0,1.'; return; }
         const base = line.name;
         const from = Number($('dualFrom').value) || 0, whB = Number((lineWh(line) - from).toFixed(2)), startB = Number((lineStart(line) + from).toFixed(2));
         const partB = { ...clone(line), name: `${base}B`, buyer: $('dualBuyer').value.trim(), style: $('dualStyle').value.trim(), mp, smv, target, wh: whB, startHr: startB, endHr: endHrOf(startB, whB), hourlyActuals: normalizeHourlyArray([], whB) };
@@ -10329,16 +10364,20 @@ async delh(d) {
         // MP bagian A baru berkurang saat B mulai, jadi jam sebelumnya tetap dihitung dengan MP penuh
         const less = (v) => Math.max(1, v - mp), old = mpSteps(line);
         const partA = { ...withMpSteps(line, [...old.filter(x => x[0] < from), [from, less(mpAt(line, from))], ...old.filter(x => x[0] > from).map(x => [x[0], less(x[1])])]), name: `${base}A` };
+        partA.buyer = $('dualBuyerA').value.trim();
+        partA.style = $('dualStyleA').value.trim();
+        setPartLabel(partA, $('dualLabelA').value);
+        setPartLabel(partB, $('dualLabelB').value);
         partA.target = Math.max(1, Math.round(line.target * mpHours(partA, lineWh(line)) / mpHours(line, lineWh(line))));
         rec.lines.splice(rec.lines.indexOf(line), 1, partA, partB);
         (rec.logs || []).forEach(l => { if (l.line === base) l.line = partA.name; });
         accounts.forEach(a => { if (a.assignedLine === base) a.assignedLine = partA.name; });
-        [partA, partB].forEach(p => logActivity(rec, p.name, `${base} dipecah menjadi ${partA.name} dan ${partB.name}`));
+        [partA, partB].forEach(p => logActivity(rec, p.name, `${base} startup: ${partName(partA)} ${partA.style} → ${partName(partB)} ${partB.style}`));
         activeLineName = partA.name;
         toggleDualModal(false);
         persistState();
         renderAll();
-        showToast(`${base} dipecah menjadi ${partA.name} dan ${partB.name}.`);
+        showToast(`Startup ${base} dimulai.`);
       });
 
       // Setup line modal
