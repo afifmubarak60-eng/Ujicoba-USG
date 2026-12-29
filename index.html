@@ -2690,6 +2690,10 @@ video {
     .bf-p { max-width:100%; min-height:40px; padding:5px 11px; border-radius:12px; border:1px solid #bcd3ec; background:#fff; color:var(--nv); font-size:11.5px; font-weight:800; text-align:left; overflow-wrap:anywhere; } .bf-p:hover { background:#eef5fc; } .bf-p small { display:block; font-size:11px; font-weight:600; color:var(--mute); } .bf-p.w { border-color:#f0b429; } .bf-p.b { background:#be123c; border-color:#be123c; color:#fff; } .bf-p.b small { color:#ffe1e7; }
     .bf-join { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:8px 12px; text-align:center; font-size:12px; font-weight:700; color:var(--mute); } .bf-join b { font-size:24px; line-height:1.1; font-weight:800; color:var(--nv); } .bf-join::after { content:"↓"; font-size:18px; color:var(--nv); }
     @media (min-width:1024px) { .bf.has { grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr); align-items:center; } .bf.has .bf-join { align-self:stretch; border:2px solid #9fb6d1; border-left:0; border-radius:0 16px 16px 0; margin:22px 0; } .bf.has .bf-join::after { content:"→"; } }
+    .pc { display:flex; align-items:flex-end; justify-content:space-between; gap:10px; height:232px; padding:0 8px; border-bottom:2px solid #cbd5e1; } .pc-g { flex:1; min-width:var(--pw); height:100%; display:flex; align-items:flex-end; justify-content:center; gap:3px; }
+    .pc-b { flex:1; max-width:calc(var(--pw) / 2 - 2px); height:100%; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; } .pc-b span { margin-bottom:3px; font-size:11.5px; font-weight:800; white-space:nowrap; font-variant-numeric:tabular-nums; } .pc-b span.tg { color:#5b6b80; } .pc-b span.hi { color:#07694a; } .pc-b span.lo { color:#be123c; } .pc-b i { display:block; width:100%; max-width:36px; border-radius:6px 6px 0 0; }
+    .pc-n { display:flex; justify-content:space-between; gap:10px; padding:6px 8px 0; } .pc-n div { flex:1; min-width:var(--pw); text-align:center; font-size:11.5px; font-weight:800; color:#475569; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .pc-k { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:4px 14px; margin-bottom:12px; font-size:11.5px; font-weight:700; color:var(--mute); } .pc-k span { display:inline-flex; align-items:center; gap:5px; } .pc-k i { width:11px; height:11px; border-radius:3px; }
     #askModal { z-index:60; } #toast { z-index:70; }
 
     .kpi { position:relative; overflow:hidden; --k:#0c2d57; --ks:#dcebfa; --g1:#0c2d57; --g2:#1d5a9e; min-height:112px; }
@@ -8063,6 +8067,22 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       }
 
       // ==================== PERFORMANCE MODAL ====================
+      // Grafik Target dan Actual berdampingan, masing-masing dengan angkanya. items: { name, target, actual, low, wait, pick }
+      function pairChart(items) {
+        const max = Math.max(20, ...items.map(d => Math.max(d.target, d.actual)));
+        const wide = Math.max(68, Math.max(...items.map(d => Math.max(fmt(d.target).length, fmt(d.actual).length))) * 15 + 8); // muat dua angka berdampingan
+        const bar = (v, text, tone, fill) => `<div class="pc-b"><span class="${tone}">${text}</span><i style="height:${Math.max(2, Math.round((v / max) * 86))}%;background:${fill}"></i></div>`;
+        return `
+          <div class="pc-k"><span><i style="background:#cbd5e1"></i>Target</span><span><i style="background:#0a8a5c"></i>Actual tercapai</span><span><i style="background:#dc2647"></i>Actual kurang</span></div>
+          <div class="overflow-x-auto pb-2 -mx-1 px-1"><div class="min-w-full w-max" style="--pw:${wide}px">
+            <div class="pc">${items.map(d => `
+              <div class="pc-g ${d.pick ? 'cursor-pointer' : ''}" ${d.pick ? `data-pm-bar="${esc(d.pick)}"` : ''} title="${esc(d.name)}: Target ${fmt(d.target)}, Actual ${fmt(d.actual)} PCS">
+                ${bar(d.target, fmt(d.target), 'tg', '#cbd5e1')}${bar(d.actual, d.wait ? '-' : fmt(d.actual), d.wait ? 'tg' : d.low ? 'lo' : 'hi', d.wait ? '#e2e8f0' : d.low ? 'linear-gradient(to top,#dc2647,#fb7185)' : 'linear-gradient(to top,#0a8a5c,#34d399)')}
+              </div>`).join('')}</div>
+            <div class="pc-n">${items.map(d => `<div class="${d.pick ? 'cursor-pointer' : ''}" ${d.pick ? `data-pm-bar="${esc(d.pick)}"` : ''}>${esc(d.name)}</div>`).join('')}</div>
+          </div></div>`;
+      }
+
       // Jendela detail mengikuti grafik yang disentuh: isi dan periodenya
       function showPerf(lineName, metric = 'output', period = chartPeriod) {
         pmMetric = metric;
@@ -8215,27 +8235,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           if (!data.length) {
             chartEl.innerHTML = `<div class="h-56 flex items-center justify-center text-xs font-bold text-slate-400">No line data available.</div>`;
           } else {
-            const maxVal = Math.max(...data.map(d => Math.max(d.actual, d.target)), 100);
-            chartEl.innerHTML = `
-              <div class="overflow-x-auto pb-2 -mx-1 px-1">
-                <div class="min-w-full w-max">
-                  <div class="h-56 flex items-end justify-between gap-2 sm:gap-3 px-2 border-b-2 border-slate-300">
-                    ${data.map(d => {
-                      const hPct = Math.max(4, Math.round((d.actual / maxVal) * 100));
-                      return `
-                        <div class="flex-1 min-w-[58px] sm:min-w-[68px] flex flex-col items-center justify-end h-full cursor-pointer group" data-pm-bar="${esc(d.name)}">
-                          <span class="text-[10px] font-black tabular-nums mb-1 ${d.isBehind ? 'text-rose-600' : 'text-emerald-700'}">${fmt(d.actual)}</span>
-                          <div class="w-full max-w-[44px] rounded-t-lg shadow-sm transition-all ${d.isBehind ? 'bg-gradient-to-t from-rose-600 to-rose-400' : 'bg-gradient-to-t from-emerald-600 to-emerald-400'} group-hover:brightness-110" style="height:${hPct}%;"></div>
-                        </div>
-                      `;
-                    }).join('')}
-                  </div>
-                  <div class="flex items-center justify-between gap-2 sm:gap-3 px-2 mt-2">
-                    ${data.map(d => `<div class="flex-1 min-w-[58px] sm:min-w-[68px] text-center text-[10px] font-extrabold text-slate-600 truncate cursor-pointer" data-pm-bar="${esc(d.name)}">${esc(d.name)}</div>`).join('')}
-                  </div>
-                </div>
-              </div>
-            `;
+            chartEl.innerHTML = pairChart(data.map(d => ({ name: d.name, pick: d.name, target: d.target, actual: d.actual, low: d.isBehind })));
             chartEl.querySelectorAll('[data-pm-bar]').forEach(el => {
               el.addEventListener('click', () => openPerfModal(el.dataset.pmBar));
             });
@@ -8267,19 +8267,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             + kpi('Total Actual', fmt(totA), 'text-[#0c2d57]')
             + kpi('Achievement', `${pctOf(totA, totT)}%`, 'text-emerald-700')
             + kpi('Avg Efficiency', formatEff(effP), effP < 70 ? 'text-amber-600' : 'text-emerald-700');
-          const maxD = Math.max(20, ...days.map(d => Math.max(d.target, d.actual)));
-          chartEl.innerHTML = days.length ? `
-            <div class="overflow-x-auto pb-2"><div class="min-w-full w-max h-56 flex items-end justify-between gap-2 px-2 border-b-2 border-slate-300">
-              ${days.map(d => {
-                const low = d.actual < d.present;
-                return `
-                  <div class="flex-1 min-w-[56px] sm:min-w-[64px] flex flex-col items-center justify-end h-full" title="Target ${fmt(d.target)} PCS">
-                    <span class="text-[10px] font-black tabular-nums mb-1 ${low ? 'text-rose-600' : 'text-emerald-700'}">${fmt(d.actual)}</span>
-                    <div class="w-full max-w-[36px] rounded-t-md ${low ? 'bg-rose-500' : 'bg-emerald-500'}" style="height:${Math.max(4, Math.round((d.actual / maxD) * 75))}%;"></div>
-                    <span class="text-[10px] font-extrabold text-slate-500 mt-1">${d.dk.slice(8)}/${d.dk.slice(5, 7)}</span>
-                  </div>`;
-              }).join('')}
-            </div></div>` : '<div class="h-56 flex items-center justify-center text-xs font-bold text-slate-400">Belum ada data pada periode ini.</div>';
+          chartEl.innerHTML = days.length
+            ? pairChart(days.map(d => ({ name: `${d.dk.slice(8)}/${d.dk.slice(5, 7)}`, target: d.target, actual: d.actual, low: d.actual < d.present })))
+            : '<div class="h-56 flex items-center justify-center text-xs font-bold text-slate-400">Belum ada data pada periode ini.</div>';
         } else {
           // Cek apakah nama yang diklik adalah grup Dual-Style (mis. "LINE 1" yang memiliki "LINE 1A" & "LINE 1B")
           const dualMembers = rec.lines
@@ -8377,23 +8367,14 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                 <div class="rounded-xl ${isBehind ? 'bg-rose-50 border-rose-200 text-rose-700' : 'bg-emerald-50 border-emerald-200 text-emerald-700'} border p-2.5 text-center"><div class="text-[10px] font-bold uppercase opacity-75">Variance</div><div class="text-lg font-black tabular-nums">${isBehind ? fmt(m.variance) : '+' + fmt(m.variance)}</div></div>
                 <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Efficiency</div><div class="text-lg font-black ${m.eff < 70 ? 'text-amber-600' : 'text-emerald-700'} tabular-nums">${formatEff(m.eff)}</div></div>
               `;
-              const maxSlotVal = Math.max(m.perHour * 1.25, ...m.slots, 20);
+              // Dibulatkan secara kumulatif, supaya jumlah target semua jam tepat sama dengan Daily Target
+              let sum = 0;
+              const hourTargets = m.slotTargets.map(v => { const before = Math.round(sum); sum += v; return Math.round(sum) - before; });
               chartEl.innerHTML = `
-                <div class="h-56 flex items-end justify-between gap-2 px-2 border-b-2 border-slate-300">
-                  ${m.slots.map((val, idx) => {
-                    const hr = Number((Math.max(1, Number(line.startHr) || 1) + idx).toFixed(1));
-                    const hPct = Math.max(4, Math.round((val / maxSlotVal) * 100));
-                    const isLow = val < m.slotDue[idx] - 1e-6;
-                    const isNext = m.hr < m.wh && idx > Math.floor(m.hr);
-                    return `
-                      <div class="flex-1 flex flex-col items-center justify-end h-full">
-                        <span class="text-[10px] font-black tabular-nums mb-1 ${isLow ? 'text-rose-600' : 'text-emerald-700'}">${fmt(val)}</span>
-                        <div class="w-full max-w-[36px] rounded-t-md ${isNext && !val ? 'bg-slate-200' : isLow ? 'bg-rose-500' : 'bg-emerald-500'}" style="height:${hPct}%;"></div>
-                        <span class="text-[10px] font-extrabold text-slate-500 mt-1">HR ${hr}</span>
-                      </div>
-                    `;
-                  }).join('')}
-                </div>
+                ${pairChart(m.slots.map((val, idx) => ({
+                  name: `HR ${Number((lineStart(line) + idx).toFixed(1))}`, target: hourTargets[idx], actual: val,
+                  low: val < m.slotDue[idx] - 1e-6, wait: m.hr < m.wh && idx > Math.floor(m.hr) && !val
+                })))}
                 <div class="text-[10px] font-bold text-slate-400 mt-2">Achievement vs Present Target${m.running ? ` (${clockNow()})` : ''}: ${pct}% · Target/Min: ${perMin(m.perHour)} (${fmt(m.perHour)}/Hr) PCS</div>
               `;
             }
