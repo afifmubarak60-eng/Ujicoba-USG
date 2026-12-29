@@ -4176,6 +4176,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           <span class="text-[10px] font-bold uppercase text-slate-400">Style</span>
           <input id="setupStyle" type="text" placeholder="e.g. PO-1042" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required />
         </label>
+        <label id="setupLeaderBox" class="col-span-2 flex flex-col gap-1">
+          <span class="text-[10px] font-bold uppercase text-slate-400">Nama Line Leader (boleh dikosongkan)</span>
+          <input id="setupLeader" type="text" placeholder="e.g. Sari" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" />
+        </label>
         <label class="flex flex-col gap-1">
           <span class="text-[10px] font-bold uppercase text-slate-400">Nama IE</span>
           <input id="setupIe" type="text" placeholder="e.g. Budi / Siti" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required />
@@ -4304,9 +4308,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
       // ==================== RELEASE CONSTANTS ====================
       const FIRST_HOUR = 7; // HR 1 dimulai jam 07:00
-      const RELEASE_STORAGE_KEY = 'pt_usg_karangjati_release_v1';
-      const SYNC_PREF_KEY = 'pt_usg_karangjati_release_v1_sync';
-      const LEGACY_BASE_KEY = 'pt_usg_karangjati_release_v1_base';
+      // Kunci ..._release_v1 juga dipakai aplikasi dasbor-produksi-usg di alamat web yang sama, jadi tidak dipakai di sini
+      const SHARED_PREF_KEY = 'pt_usg_karangjati_release_v1_sync';
+      const SYNC_PREF_KEY = 'usg_ujicoba_sync';
       const STORE_KEY = 'pt_usg_karangjati_release_v2';
       const SESSION_USER_KEY = 'usg_session_user';
       const SESSION_MODE_KEY = 'usg_session_mode';
@@ -5205,16 +5209,109 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       }
       function saveLocalIfWaiting() { if (lazySaveTimer) saveLocalRelease(); }
 
+      // ==================== BEBERAPA TAB DI BROWSER YANG SAMA ====================
+      // Satu tab menjadi tab utama dan menulis STORE_KEY. Tab lain menyimpan input yang belum terkirim di kuncinya
+      // sendiri, supaya tidak saling menimpa. Simpanan tab yang sudah ditutup dikirim oleh tab yang masih terbuka.
+      const TAB_ID_KEY = 'usg_tab', TAB_MAIN_KEY = 'usg_tab_main', PENDING_KEY = `${STORE_KEY}_tab_`;
+      let mainTab = true, tabId = '', loaded = false;
+      const lockName = (id) => `usg_ujicoba_tab_${id}`;
+      const newTabId = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+      // Kunci dipegang sampai tab ditutup
+      const holdLock = (name, opts, onGot) => navigator.locks.request(name, opts, (lock) => {
+        onGot(Boolean(lock));
+        return lock ? new Promise(() => {}) : undefined;
+      });
+      const tryLock = (name, wait = 0) => new Promise((done) => {
+        holdLock(name, wait ? { signal: AbortSignal.timeout(wait) } : { ifAvailable: true }, done).catch(() => done(false));
+      });
+      async function claimTab() {
+        tabId = newTabId();
+        if (!navigator.locks) return;
+        try {
+          const before = sessionStorage.getItem(TAB_ID_KEY), wasMain = sessionStorage.getItem(TAB_MAIN_KEY) === '1';
+          if (before && await tryLock(lockName(before))) tabId = before;
+          else await tryLock(lockName(tabId));
+          // Sesudah refresh, kunci lama kadang baru lepas sesaat kemudian
+          mainTab = await tryLock(lockName('main')) || (wasMain && await tryLock(lockName('main'), 400));
+          sessionStorage.setItem(TAB_ID_KEY, tabId);
+          sessionStorage.setItem(TAB_MAIN_KEY, mainTab ? '1' : '0');
+          if (!mainTab) holdLock(lockName('main'), {}, becomeMain).catch(() => {});
+        } catch (_) { /* tanpa kunci: bekerja seperti satu tab */ }
+      }
+      // Tab utama ditutup: sisa inputnya dititipkan dulu, lalu tab ini menggantikannya
+      function becomeMain() {
+        if (!loaded) { mainTab = true; return; } // simpanan belum dibaca: langsung dibaca sebagai tab utama
+        try {
+          const s = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+          if (s?.v === 2 && Object.keys(s.local || {}).length) {
+            const keys = Object.keys(s.local);
+            localStorage.setItem(PENDING_KEY + newTabId(), JSON.stringify({ project: s.project, local: s.local, base: { ...Object.fromEntries(Object.entries(s.dayTemplates || {}).map(([d, v]) => [`day:${d}`, v]).filter(([k]) => keys.includes(k))), ...pick(s.base, keys) }, revs: pick(s.revs, keys), sentLog: s.sentLog || {} }));
+          }
+        } catch (_) { return; } // memori penuh: jangan timpa simpanan tab utama
+        mainTab = true;
+        if (!saveLocalRelease()) { mainTab = false; return; }
+        localStorage.removeItem(PENDING_KEY + tabId); // sudah ikut tersimpan di STORE_KEY
+        try { sessionStorage.setItem(TAB_MAIN_KEY, '1'); } catch (_) {}
+        if (cloudReady) syncCloud();
+      }
+      const pick = (obj, keys) => Object.fromEntries(keys.filter(k => obj && k in obj).map(k => [k, obj[k]]));
+      function readPending(id, project) {
+        try {
+          const p = JSON.parse(localStorage.getItem(PENDING_KEY + id));
+          return isObj(p?.local) && p.project === project ? p : null;
+        } catch (_) { return null; }
+      }
+      // Kirim simpanan tab yang sudah ditutup
+      async function sendClosedTabs(gen) {
+        if (!mainTab || !navigator.locks) return;
+        const ids = Object.keys(localStorage).filter(k => k.startsWith(PENDING_KEY)).map(k => k.slice(PENDING_KEY.length));
+        for (const id of ids) {
+          const send = async () => {
+            const p = readPending(id, storeProject);
+            if (!p) return;
+            for (const key of Object.keys(p.local)) {
+              if (gen !== syncGen) return;
+              const note = (list) => { p.sentLog = { ...p.sentLog, [key]: list }; localStorage.setItem(PENDING_KEY + id, JSON.stringify(p)); };
+              await writeUnit(key, p.local[key], p.base?.[key], p.sentLog?.[key], note);
+              delete p.local[key];
+              localStorage.setItem(PENDING_KEY + id, JSON.stringify(p));
+            }
+            localStorage.removeItem(PENDING_KEY + id);
+          };
+          if (id === tabId) await send();
+          else await navigator.locks.request(lockName(id), { ifAvailable: true }, (lock) => lock && send());
+        }
+      }
+
+      // ==================== TANDA KIRIM ====================
+      // Setiap kiriman data harian diberi tanda. Bila balasan server hilang, tanda di dokumen menunjukkan kiriman itu
+      // sebenarnya sudah masuk, jadi output tidak ditambahkan dua kali.
+      let sentLog = {};          // unit -> [{ id, sent }] kiriman yang belum pasti sampai
+      let noMarks = false;       // Firestore Rules menolak kolom tanda
+      const landed = (list, marks) => (list || []).filter(x => (marks || []).includes(x.id)).pop()?.sent;
+      const addMark = (marks, id) => [...(marks || []).filter(m => m.split('~')[0] !== id.split('~')[0]), id].slice(-60);
+
       function saveLocalRelease() {
         clearTimeout(lazySaveTimer);
         lazySaveTimer = null;
         const local = {};
         dirtyKeys().forEach(k => { local[k] = getUnit(k); });
+        if (!mainTab) {
+          const keys = Object.keys(local);
+          try {
+            if (keys.length) localStorage.setItem(PENDING_KEY + tabId, JSON.stringify({ project: storeProject, local, base: Object.fromEntries(keys.map(k => [k, baseOf(k)]).filter(x => x[1] !== undefined)), revs: pick(revs, keys), sentLog: pick(sentLog, keys) }));
+            else localStorage.removeItem(PENDING_KEY + tabId);
+            return true;
+          } catch (_) {
+            showToast('Memori perangkat penuh, data belum tersimpan di perangkat ini.');
+            return false;
+          }
+        }
         const today = getTodayKey();
         // Log hari lain yang sudah tersinkron tidak perlu disimpan di perangkat
         const keepBase = (k) => !k.startsWith('log:') || local[k] || [today, activeDate].includes(k.slice(4));
         const pack = (keep, cur, old) => `${JSON.stringify({
-          v: 2, project: storeProject, replaceLocal, cursor: cur, revs: Object.fromEntries(Object.entries(revs).filter(([k]) => keep(k))), dayTemplates, local, old
+          v: 2, project: storeProject, replaceLocal, cursor: cur, revs: Object.fromEntries(Object.entries(revs).filter(([k]) => keep(k))), dayTemplates, local, old, sentLog
         }).slice(0, -1)},"base":{${Object.entries(base).filter(([k, v]) => keep(k) && v !== undefined).map(([k, v]) => `${JSON.stringify(k)}:${baseText(v)}`).join(',')}}}`;
         // Satu key supaya data dan dasar merge selalu tersimpan bersamaan
         for (const days of DEVICE_DAYS) {
@@ -5253,8 +5350,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       // 3-way merge: b = data dasar, l = lokal, r = cloud
       function merge3(b, l, r, field) {
         const cb = canon(b), cl = canon(l), cr = canon(r);
-        if (cl === cr || cr === cb) return l;
+        if (cr === cb) return l;
         if (cl === cb) return r;
+        // Isi lokal dan cloud sama: tetap diperiksa sampai ke output per jam, karena dua perangkat bisa menambah angka yang sama
+        if (cl === cr && (b === undefined || l === undefined || !cl.includes('hourlyActuals') && field !== 'hourlyActuals')) return l;
         if (l === undefined) return undefined;
         if (r === undefined) return l;
         if (field === 'hourlyActuals' && Array.isArray(l) && Array.isArray(r)) {
@@ -5285,7 +5384,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
       function unitFromDoc(d) {
         if (d?.kind === 'meta') return { key: 'meta', value: d.accounts || [], rev: Number(d.rev) || 0 };
-        if (d?.kind === 'day') return { key: `day:${d.date}`, value: d.record || {}, rev: Number(d.rev) || 0 };
+        if (d?.kind === 'day') return { key: `day:${d.date}`, value: d.record || {}, rev: Number(d.rev) || 0, marks: d.marks };
         if (d?.kind === 'log') return { key: `log:${d.date}`, value: d.logs || [], rev: Number(d.rev) || 0 };
         return null;
       }
@@ -5308,6 +5407,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         if (changed) setUnit(key, clone(value));
         base[key] = clone(remoteValue);
         revs[key] = rev;
+        delete sentLog[key];
         if (key.startsWith('day:')) delete dayTemplates[key.slice(4)];
         touched.add(key);
         return changed;
@@ -5317,7 +5417,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         if (changed) {
           virtualDay = null;
           if (currentUser) {
-            currentUser = accounts.find(a => a.username.toLowerCase() === currentUser.username.toLowerCase()) || null;
+            // PIN sudah diganti di perangkat lain: harus login ulang
+            const pin = String(currentUser.pin);
+            currentUser = accounts.find(a => a.username.toLowerCase() === currentUser.username.toLowerCase() && String(a.pin) === pin) || null;
           }
         }
         if (received) saveLocalSoon();
@@ -5334,28 +5436,45 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           if (busyUnits.has(u.key)) { queuedRemote.set(u.key, u); return; }
           if (u.ts) cursor = Math.max(cursor, u.ts);
           if (u.key in revs && u.rev <= revs[u.key]) return;
-          changed = commitUnit(u.key, mergeUnit(u.key, baseOf(u.key), getUnit(u.key), u.value), u.value, u.rev) || changed;
+          changed = commitUnit(u.key, mergeUnit(u.key, landed(sentLog[u.key], u.marks) || baseOf(u.key), getUnit(u.key), u.value), u.value, u.rev) || changed;
         });
         afterRemoteChange(changed, true);
       }
 
+      // Gabungkan lalu tulis satu unit. list = kiriman sebelumnya yang belum pasti sampai; note menyimpannya sebelum dikirim.
+      async function writeUnit(key, sent, b, list, note) {
+        const ref = unitRef(key), marked = key.startsWith('day:'), id = `${tabId}~${newTabId()}`;
+        const run = () => runTransaction(firestoreDb, async (tx) => {
+          const snap = await tx.get(ref);
+          const old = snap.exists() ? snap.data() : null;
+          const remote = old ? unitFromDoc(old) : null;
+          const known = marked && !noMarks;
+          if (known) {
+            note([...(list || []).filter(x => x.id !== id), { id, sent }].slice(-5));
+          }
+          const from = (remote?.marks || []).includes(id) ? sent : landed(list, remote?.marks) || b;
+          const value = remote ? mergeUnit(key, from, sent, remote.value) : sent;
+          if (remote && canon(value) === canon(remote.value)) return { value, rev: remote.rev };
+          const rev = (remote?.rev || 0) + 1;
+          tx.set(ref, { ...unitToDoc(key, value, rev, old || {}), ...(known ? { marks: addMark(remote?.marks, id) } : {}) });
+          return { value, rev };
+        });
+        try { return await run(); } catch (err) {
+          if (!marked || noMarks || err?.code !== 'permission-denied') throw err;
+          noMarks = true;
+          return run();
+        }
+      }
+
       async function pushUnit(key) {
         const gen = syncGen;
-        const db = firestoreDb;
-        const ref = unitRef(key);
         busyUnits.add(key);
         try {
           const sent = clone(getUnit(key));
-          const b = baseOf(key);
-          const res = await runTransaction(db, async (tx) => {
-            const snap = await tx.get(ref);
-            const old = snap.exists() ? snap.data() : null;
-            const remote = old ? unitFromDoc(old) : null;
-            const value = remote ? mergeUnit(key, b, sent, remote.value) : sent;
-            if (remote && canon(value) === canon(remote.value)) return { value, rev: remote.rev };
-            const rev = (remote?.rev || 0) + 1;
-            tx.set(ref, unitToDoc(key, value, rev, old || {}));
-            return { value, rev };
+          const res = await writeUnit(key, sent, baseOf(key), sentLog[key], (list) => {
+            if (gen !== syncGen) return;
+            sentLog[key] = list;
+            saveLocalRelease();
           });
           if (gen !== syncGen) return;
           // Input yang masuk selama proses simpan tetap dipertahankan
@@ -5408,6 +5527,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             if (!keys.length) break;
             await runPool(keys, pushUnit);
           }
+          if (gen === syncGen) await sendClosedTabs(gen);
           if (gen === syncGen) setSyncStatus('live', legacyInUse ? 'Connected · Ada Versi Lama' : 'Firestore Connected');
         } catch (err) {
           if (gen === syncGen) syncFailed(err);
@@ -5548,9 +5668,18 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         }, 220);
       }
 
+      // Pengaturan dari versi sebelumnya hanya dipakai bila memang milik database aplikasi ini
+      function oldSyncPref() {
+        const raw = localStorage.getItem(SHARED_PREF_KEY);
+        if (!raw) return null;
+        const project = projectOf(JSON.parse(raw).configJson);
+        const mine = JSON.parse(localStorage.getItem(STORE_KEY) || 'null')?.project;
+        return project === DEFAULT_FIREBASE_CONFIG.projectId || (project && project === mine) ? raw : null;
+      }
+
       function loadLocalRelease() {
         try {
-          const syncRaw = localStorage.getItem(SYNC_PREF_KEY);
+          const syncRaw = localStorage.getItem(SYNC_PREF_KEY) || oldSyncPref();
           if (syncRaw) {
             const parsedSync = JSON.parse(syncRaw);
             let cfgJson = String(parsedSync.configJson || '').trim();
@@ -5604,36 +5733,22 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             replaceLocal = Boolean(store.replaceLocal);
             dayTemplates = store.dayTemplates || {};
             oldDays = unpackOldDays(store.old);
-            const units = { ...clone(base), ...(store.local || {}) };
+            // Tab kedua: input tab utama yang belum terkirim tetap diurus tab utama, tab ini memakai simpanannya sendiri
+            const own = mainTab ? { local: store.local, sentLog: store.sentLog } : readPending(tabId, storeProject) || {};
+            if (!mainTab) Object.keys(own.local || {}).forEach(k => {
+              if (k in (own.base || {})) base[k] = own.base[k]; else delete base[k];
+              if (k in (own.revs || {})) revs[k] = own.revs[k]; else delete revs[k];
+            });
+            sentLog = own.sentLog || {};
+            const units = { ...clone(base), ...(own.local || {}) };
             Object.keys(units).sort().forEach(k => setUnit(k, units[k]));
             accounts = ensureAdmin(accounts);
-            touched = new Set([...Object.keys(store.local || {}), 'meta']);
+            touched = new Set([...Object.keys(own.local || {}), 'meta']);
             setSyncStatus('local', 'Local Ready');
             return;
           }
-          const raw = JSON.parse(localStorage.getItem(RELEASE_STORAGE_KEY));
-          if (!raw) {
-            startFresh();
-            setSyncStatus('local', 'Local Clean');
-            return;
-          }
-          // Data lokal dari versi lama (tetap disimpan sebagai cadangan)
-          recordsByDate = isObj(raw.recordsByDate) ? raw.recordsByDate : {};
-          accounts = ensureAdmin(raw.accounts);
-          storeProject = project;
-          let old = null;
-          try { old = JSON.parse(localStorage.getItem(LEGACY_BASE_KEY)); } catch (_) {}
-          // Tanpa data dasar, data lama di perangkat dianggap belum diedit agar tidak menimpa cloud
-          const known = isObj(old?.base) ? old.base : { recordsByDate, accounts };
-          base = { meta: clone(known.accounts || accounts) };
-          Object.entries(known.recordsByDate || {}).forEach(([date, rec]) => {
-            const parts = splitDay(clone(rec));
-            base[`day:${date}`] = parts.day;
-            if (parts.logs.length) base[`log:${date}`] = parts.logs;
-          });
-          Object.entries(isObj(old?.dayTemplates) ? old.dayTemplates : {}).forEach(([date, rec]) => { dayTemplates[date] = splitDay(rec).day; });
-          touched = new Set(['meta', ...Object.keys(recordsByDate).flatMap(d => [`day:${d}`, `log:${d}`])]);
-          setSyncStatus('local', 'Local Ready');
+          startFresh();
+          setSyncStatus('local', 'Local Clean');
         } catch (_) {
           startFresh();
           setSyncStatus('local', 'Local Clean');
@@ -6904,8 +7019,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             `;
           }).join('');
 
+          const closedText = closedSummary(exportPeriod);
+          const firstRow = closedText ? 7 : 6; // baris "Closed Lines" menggeser tabel satu baris
           const tableRows = aggData.map((d, idx) => {
-            const r = idx + 6;
+            const r = idx + firstRow;
             return `
               <tr>
                 <td>${esc(csvSafe(d.name))}</td>
@@ -6928,10 +7045,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             `;
           }).join('');
 
-          const totalRowIdx = 6 + aggData.length;
-          const sumRangeEnd = Math.max(6, totalRowIdx - 1);
-          const sumPlanFormula = aggData.length > 0 ? `=SUM(J6:J${sumRangeEnd})` : '0';
-          const sumActualFormula = aggData.length > 0 ? `=SUM(K6:K${sumRangeEnd})` : '0';
+          const totalRowIdx = firstRow + aggData.length;
+          const sumRangeEnd = Math.max(firstRow, totalRowIdx - 1);
+          const sumPlanFormula = aggData.length > 0 ? `=SUM(J${firstRow}:J${sumRangeEnd})` : '0';
+          const sumActualFormula = aggData.length > 0 ? `=SUM(K${firstRow}:K${sumRangeEnd})` : '0';
           const html = `
             <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
             <head><meta charset="UTF-8"><style>
@@ -6942,9 +7059,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             <body>
               <table>
                 <tr><th colspan="16" style="font-size:16px;">PT UNGARAN SARI GARMENTS KARANGJATI — ${periodLabel.toUpperCase()} REPORT</th></tr>
-                <tr><td colspan="16" style="font-weight:bold; background:#f0f9ff; color:#0c2d57;">Data Period: ${meta.dataPeriodText}</td></tr>
+                <tr><td colspan="16" style="font-weight:bold; background:#f0f9ff; color:#0c2d57;">Data Period: ${esc(meta.dataPeriodText)}</td></tr>
                 <tr><td colspan="16">Exported On: ${meta.exportedOnText} | Forecast: ${totalPlan} PCS | Actual: ${totalAct} PCS | Overall EFF: ${formatEff(avgEff)} | Productivity: ${prodUnit(totalPd.value)}</td></tr>
-                ${closedSummary(exportPeriod) ? `<tr><td colspan="16">Closed Lines (not counted): ${esc(closedSummary(exportPeriod))}</td></tr>` : ''}
+                ${closedText ? `<tr><td colspan="16">Closed Lines (not counted): ${esc(closedText)}</td></tr>` : ''}
                 <tr><td colspan="16"></td></tr>
                 <tr>
                   <th>Line</th><th>Buyer</th><th>Style</th><th>Line Leader</th><th>IE</th><th>SPV</th>
@@ -6963,7 +7080,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                 </tr>
               </table>
               <br/>
-              <div style="font-weight:bold; color:#0c2d57; margin-bottom:6px;">TARGET VS ACTUAL CHART (${periodLabel.toUpperCase()} — ${meta.dataPeriodText})</div>
+              <div style="font-weight:bold; color:#0c2d57; margin-bottom:6px;">TARGET VS ACTUAL CHART (${periodLabel.toUpperCase()} — ${esc(meta.dataPeriodText)})</div>
               <svg width="${svgW}" height="${chartH}" xmlns="http://www.w3.org/2000/svg">
                 <line x1="40" y1="${chartH - 25}" x2="${svgW - 10}" y2="${chartH - 25}" stroke="#64748b" stroke-width="1.5"/>
                 ${svgBars}
@@ -8403,6 +8520,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         if ($('setupLineInput')) $('setupLineInput').value = '';
         if ($('setupBuyer')) $('setupBuyer').value = '';
         if ($('setupStyle')) $('setupStyle').value = '';
+        $('setupLeader').value = '';
+        $('setupLeaderBox').classList.toggle('hidden', !hasFullAccess()); // Line Leader memakai namanya sendiri
         if ($('setupIe')) $('setupIe').value = '';
         if ($('setupSpv')) $('setupSpv').value = '';
         $('setupSrIe').value = '';
@@ -8921,11 +9040,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const rec = getActiveRecord(), proc = editProc && activeDate === editProc.dk && hasFullAccess() && rec.bnProcesses.find(p => p.id === editProc.pid);
         if (!proc) { showModal('bnEditModal', false); showToast('Proses ini sudah tidak ada atau tanggalnya berganti.'); return; }
         const style = rec.bnStyles.find(s => s.id === proc.styleId), notes = [], old = procLabel(proc), sec = $('bnEditSec').value;
+        // Diperiksa sebelum ada yang diubah, supaya batal benar-benar batal
+        if (sec !== editProc.sec && !prepOf(proc) && procsOf(rec, proc.styleId, '').length < 2) { $('bnEditError').textContent = 'Sisakan minimal satu proses di line utama.'; return; }
         if (name !== editProc.name && name !== proc.name) { notes.push(`nama: ${proc.name} → ${name}`); proc.name = name; }
         if ($('bnEditSmv').value !== editProc.smv && smv !== Number(proc.smv)) { notes.push(`SMV: ${proc.smv} → ${smv}`); proc.smv = smv; }
         if (sec !== editProc.sec) {
           const to = sec === 'new' ? freePrep(rec, proc.styleId) : sec;
-          if (!prepOf(proc) && procsOf(rec, proc.styleId, '').length < 2) { $('bnEditError').textContent = 'Sisakan minimal satu proses di line utama.'; return; }
           moveProcs(rec, proc.styleId, [proc], to, Number(seq));
           notes.push(`pindah: ${old} → ${procLabel(proc)} (${prepTitle(style, to)})`);
         } else if (seq !== editProc.seq) {
@@ -9436,6 +9556,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         return [...document.querySelectorAll('[data-line-card]')].map(c => c.dataset.lineCard).find(n => lineBase(n) === base) || name;
       };
 
+      const bnDraft = new Map(); // angka per jam yang sudah diketik tetapi belum disimpan: "proses|tanggal-jam" -> { value, at }
+      const bnDraftHours = () => [...new Set([...bnDraft.keys()].map(k => k.split('|').pop()).filter(s => s.startsWith(`${activeDate}-`)).map(s => Number(s.split('-').pop())))].sort((a, b) => a - b);
+      function bnUnsaved() {
+        const hours = bnDraftHours().filter(h => h !== Number($('bnLogHour').value));
+        if (hours.length) showToast(`Angka HR ${hours.join(', ')} belum disimpan. Kembali ke jam itu lalu tekan Simpan Output.`);
+      }
       function renderBottleneckView() {
         const rec = getActiveRecord();
         ensureBnArrays(rec);
@@ -9509,11 +9635,6 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const hour = Number($('bnLogHour')?.value || 1);
         const styleRows = metrics.rows.filter(r => r.styleId === activeHourlyStyleId);
         if ($('bnHourlyBody')) {
-          // Simpan angka yang sudah diketik tetapi belum disimpan
-          const typed = new Map();
-          $('bnHourlyBody').querySelectorAll('[data-bn-pid]').forEach(inp => {
-            if (inp.value !== inp.defaultValue) typed.set(`${inp.dataset.bnPid}|${inp.dataset.bnSlot}`, inp.value);
-          });
           $('bnHourlyBody').innerHTML = styleRows.length
             ? styleRows.map((r, ri) => {
                 const head = styleRows.some(x => x.prep) && r.prep !== styleRows[ri - 1]?.prep
@@ -9538,8 +9659,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             : `<tr><td colspan="10" class="p-4 text-center text-slate-400 italic">Pilih atau tambahkan style &amp; proses terlebih dahulu.</td></tr>`;
 
           $('bnHourlyBody').querySelectorAll('[data-bn-pid]').forEach(inp => {
-            const v = typed.get(`${inp.dataset.bnPid}|${inp.dataset.bnSlot}`);
-            if (v !== undefined) inp.value = v;
+            const k = `${inp.dataset.bnPid}|${inp.dataset.bnSlot}`;
+            if (bnDraft.has(k)) inp.value = bnDraft.get(k).value;
+            inp.addEventListener('input', () => { if (inp.value === inp.defaultValue) bnDraft.delete(k); else bnDraft.set(k, { value: inp.value, at: Date.now() }); });
           });
           $('bnHourlyBody').querySelectorAll('[data-bn-del-proc]').forEach(btn => {
             btn.addEventListener('click', () => deleteProcess(btn.dataset.bnDelProc));
@@ -9701,12 +9823,15 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           return { c: last.c, cyc: last.cyc != null ? last.cyc : last.c, e };
         }
         const prevE = [...TS.seq].reverse().find(x => x.k === 'e');
+        // Delay menyusul delay lain: posisinya tidak berubah
+        if (last.hold) return { c: last.c, cyc: last.cyc, e: Math.min(n - 1, last.repE) };
         if (last.mode === 'cont') {
           // Continue: elemen yang sama dilanjutkan di kolom berikutnya
           return { c: last.c + 1, cyc: prevE ? (prevE.cyc != null ? prevE.cyc : prevE.c) : 0, e: prevE ? Math.min(n - 1, prevE.e) : 0 };
         }
         const e = last.repE != null ? Math.min(n - 1, Math.max(0, last.repE)) : (prevE ? (prevE.e + 1) % n : 0);
-        const cyc = prevE ? (prevE.cyc != null ? prevE.cyc : prevE.c) : 0;
+        // Elemen yang diulang tetap di siklusnya sendiri, juga bila itu elemen pertama
+        const cyc = last.cyc != null ? last.cyc : prevE ? (prevE.cyc != null ? prevE.cyc : prevE.c) : 0;
         return { c: last.c, cyc, e };
       }
 
@@ -10473,7 +10598,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         layreset() { TS.layout = null; tsLaySel = -1; renderTimeStudyView(); },
         begin() { TS_T0 = Date.now(); TS.start = TS_T0; tsTick(); renderTimeStudyView(); },
         lap() { const t = tsEl(), { c, cyc, e } = tsPos(); TS.seq.push({ k: 'e', c, cyc, e, top: Math.max(0, t - tsBase()) }); cyc >= +TS.f.units - 1 && e >= TS.els.length - 1 ? TS_A.fin() : renderTimeStudyView(); },
-        dly() { const t = tsEl(), l = [...TS.seq].reverse().find(x => x.k === 'e'); TS.seq.push({ k: 'd', c: l ? l.c : 0, cause: 'Other', gap: Math.max(0, t - tsBase()), mode: 'cont' }); TS.dly = TS.seq.length - 1; renderTimeStudyView(); },
+        dly() {
+          const t = tsEl(), l = [...TS.seq].reverse().find(x => x.k === 'e'), last = TS.seq[TS.seq.length - 1], p = tsPos();
+          TS.seq.push({ k: 'd', c: l ? l.c : 0, cause: 'Other', gap: Math.max(0, t - tsBase()), mode: 'cont', ...(last?.k === 'd' ? { c: p.c, cyc: p.cyc, repE: p.e, hold: 1, mode: last.mode } : {}) }); TS.dly = TS.seq.length - 1; renderTimeStudyView(); },
         dmode(d) {
           if (TS.dly == null || !TS.seq[TS.dly]) return;
           const x = TS.seq[TS.dly];
@@ -10484,11 +10611,13 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             x._mergedPrev = prev;
             x.gap += prev.top;
             x.repE = prev.e;
+            x.cyc = prev.cyc != null ? prev.cyc : prev.c;
             TS.dly--;
           } else if (d.v === 'cont' && prevMode === 'repeat' && x._mergedPrev) {
             const prev = x._mergedPrev;
             delete x._mergedPrev;
             delete x.repE;
+            delete x.cyc;
             x.gap = Math.max(0, x.gap - prev.top);
             TS.seq.splice(TS.dly, 0, prev);
             TS.dly++;
@@ -10590,6 +10719,7 @@ async delh(d) {
       });
       $('btnLogout')?.addEventListener('click', () => {
         currentUser = null;
+        bnDraft.clear();
         try { sessionStorage.removeItem(SESSION_USER_KEY); } catch (_) {}
         isEditingLineInfo = false;
         setMode('dashboard');
@@ -10664,6 +10794,11 @@ async delh(d) {
         e.preventDefault();
         const u = ($('loginUsername')?.value || '').trim().toLowerCase();
         const p = ($('loginPin')?.value || '').trim();
+        // Sebelum daftar akun diterima dari database, yang ada hanya akun bawaan: tidak boleh dipakai login
+        if (syncPref.enabled && !revs.meta) {
+          if ($('loginError')) $('loginError').textContent = 'Perangkat ini belum menerima daftar akun. Sambungkan internet, tunggu sebentar, lalu coba lagi.';
+          return;
+        }
         const found = accounts.find(a => a.username.toLowerCase() === u && String(a.pin) === p);
         if (!found) {
           if ($('loginError')) $('loginError').textContent = 'Username atau PIN salah.';
@@ -11293,7 +11428,7 @@ async delh(d) {
         const smv = Math.max(0.1, parseDecimal($('setupSmv')?.value, 12));
         const wh = Math.min(12, Math.max(0.5, parseDecimal($('setupWh')?.value, 8)));
         const target = Math.max(1, Number($('setupTarget')?.value) || calcAutoDailyTarget(mp, wh, smv) || 400);
-        rec.lines.push({ name, buyer: $('setupBuyer')?.value || '', style: $('setupStyle')?.value || '', leader: currentUser?.name || '', ie: $('setupIe')?.value || '', spv: $('setupSpv')?.value || '', srIe: cleanName('srIe', $('setupSrIe').value), chiefSpv: cleanName('chiefSpv', $('setupChiefSpv').value), ...($('setupKind').value ? { kind: $('setupKind').value } : {}), mechanic: cleanName('mechanic', $('setupMechanic').value), qc: cleanName('qc', $('setupQc').value), mp, smv, wh, startHr: 1, endHr: wh, target, hourlyActuals: normalizeHourlyArray([], wh) });
+        rec.lines.push({ name, buyer: $('setupBuyer')?.value || '', style: $('setupStyle')?.value || '', leader: hasFullAccess() ? $('setupLeader').value.trim() : currentUser.name || '', ie: $('setupIe')?.value || '', spv: $('setupSpv')?.value || '', srIe: cleanName('srIe', $('setupSrIe').value), chiefSpv: cleanName('chiefSpv', $('setupChiefSpv').value), ...($('setupKind').value ? { kind: $('setupKind').value } : {}), mechanic: cleanName('mechanic', $('setupMechanic').value), qc: cleanName('qc', $('setupQc').value), mp, smv, wh, startHr: 1, endHr: wh, target, hourlyActuals: normalizeHourlyArray([], wh) });
         logActivity(rec, name, 'Line dibuat');
         activeLineName = name;
         selectedInputHour = null;
@@ -11341,6 +11476,7 @@ async delh(d) {
           replaceLocal = true;
           cursor = 0;
           revs = {};
+          sentLog = {};
           dayTemplates = {};
           base = { meta: clone(accounts) };
           Object.entries(recordsByDate).forEach(([date, rec]) => { base[`day:${date}`] = clone(splitDay(rec).day); });
@@ -11456,7 +11592,7 @@ async delh(d) {
       });
       $('bnProcStyleSelect')?.addEventListener('change', renderBottleneckView);
       $('bnHourlyStyleSelect')?.addEventListener('change', renderBottleneckView);
-      $('bnLogHour')?.addEventListener('change', renderBottleneckView);
+      $('bnLogHour')?.addEventListener('change', () => { renderBottleneckView(); bnUnsaved(); });
       $('btnBnSaveHourly')?.addEventListener('click', () => {
         const rec = getActiveRecord();
         ensureBnArrays(rec);
@@ -11467,6 +11603,7 @@ async delh(d) {
           const pid = inp.dataset.bnPid;
           const qty = Math.max(0, Math.floor(Number(inp.value) || 0));
           inp.value = inp.defaultValue = qty;
+          bnDraft.delete(`${pid}|${inp.dataset.bnSlot}`);
           const olds = bnLogsOf(rec, pid, hour);
           const prevQty = bnQtyOf(rec, pid, hour);
           if (prevQty === qty) return;
@@ -11542,6 +11679,7 @@ async delh(d) {
         if (now - lastUse < IDLE_FOR || isEditingLineInfo || flushing || oldBusy) return false;
         if (currentMode === 'timestudy' || (TS.ph === 'run' && TS.start && !TS.end)) return false;
         if ([...document.querySelectorAll('div[id$="Modal"]')].some(m => !m.classList.contains('hidden'))) return false;
+        if ([...bnDraft.values()].some(d => now - d.at < TYPED_FOR)) return false;
         for (const [el, at] of typed) {
           if (!el.isConnected || !el.value || now - at > TYPED_FOR) typed.delete(el);
           else if (el.offsetParent) return false;
@@ -11600,12 +11738,15 @@ async delh(d) {
       }
 
       // ==================== BOOT ====================
+      (async () => {
+      await claimTab(); // sebelum membaca simpanan
       loadLocalRelease();
+      loaded = true;
       let bootMode = 'dashboard';
       try {
         // Tetap login setelah refresh (hanya untuk tab ini)
         const uname = sessionStorage.getItem(SESSION_USER_KEY);
-        currentUser = (uname && accounts.find(a => a.username === uname)) || null;
+        currentUser = (uname && !(syncPref.enabled && !revs.meta) && accounts.find(a => a.username === uname)) || null;
         if (currentUser) bootMode = sessionStorage.getItem(SESSION_MODE_KEY) || 'dashboard';
       } catch (_) {}
       updateClock();
@@ -11620,6 +11761,7 @@ async delh(d) {
       window.addEventListener('pagehide', saveLocalIfWaiting);
       window.addEventListener('online', () => { retrySync(); tsWatch(); });
       initFirestoreSync();
+      })();
     })();
   </script>
 </body>
