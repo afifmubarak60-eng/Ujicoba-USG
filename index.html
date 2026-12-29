@@ -3705,6 +3705,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             <input id="bnNewStyleOrder" type="number" min="1" placeholder="Order Max Qty" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" />
           </div>
           <button type="button" id="btnBnAddStyle" class="w-full py-2 rounded-xl bg-[#0c2d57] hover:bg-sky-900 text-white text-xs font-extrabold uppercase">+ Tambah Style</button>
+          <button type="button" id="btnBnRepeat" class="w-full py-2 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-[#0c2d57] text-xs font-extrabold uppercase">Repeat Order (Copy Style)</button>
+          <p class="text-[11px] font-semibold text-slate-500">Repeat Order menyalin proses, SMV, dan preparation dari style yang pernah diinput. Yang diisi hanya qty order baru.</p>
         </div>
 
         <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col gap-3">
@@ -4000,6 +4002,29 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         <button type="submit" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold uppercase transition">Simpan</button>
       </div>
       <button id="btnBnEditDelete" type="button" class="py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-extrabold uppercase transition">Hapus Proses</button>
+    </form>
+  </div>
+
+  <div id="bnRepeatModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="bnRepeatTitle">
+    <form id="bnRepeatForm" class="modal-panel bg-white rounded-3xl w-full max-w-md max-h-[90vh] overflow-y-auto p-6 shadow-2xl flex flex-col gap-4">
+      <div>
+        <h3 id="bnRepeatTitle" class="text-lg font-black text-slate-800">Repeat Order</h3>
+        <p class="text-[11px] font-semibold text-slate-500">Proses, SMV, dan preparation disalin. Outputnya mulai dari 0, dan order yang lama tidak berubah.</p>
+      </div>
+      <label class="flex flex-col gap-1 text-[11px] font-extrabold text-slate-500">Style yang diulang<select id="bnRepeatFrom" class="px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-slate-800 bg-white"></select></label>
+      <p id="bnRepeatInfo" class="text-xs font-semibold text-slate-600"></p>
+      <button id="btnBnRepeatOlder" type="button" class="hidden py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-extrabold transition"></button>
+      <label class="flex flex-col gap-1 text-[11px] font-extrabold text-slate-500">Qty order baru<input id="bnRepeatQty" type="number" inputmode="numeric" min="1" class="px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-slate-800 bg-white" /></label>
+      <div class="grid grid-cols-2 gap-2">
+        <label class="flex flex-col gap-1 text-[11px] font-extrabold text-slate-500">Line<select id="bnRepeatLine" class="px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-slate-800 bg-white"></select></label>
+        <label class="flex flex-col gap-1 text-[11px] font-extrabold text-slate-500">Kode style<input id="bnRepeatCode" type="text" maxlength="60" class="px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-slate-800 bg-white" /></label>
+      </div>
+      <p id="bnRepeatName" class="text-xs font-bold text-[#0c2d57]"></p>
+      <p id="bnRepeatError" class="text-xs font-bold text-rose-600"></p>
+      <div class="grid grid-cols-2 gap-2">
+        <button id="btnBnRepeatCancel" type="button" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold uppercase transition">Batal</button>
+        <button type="submit" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold uppercase transition">Buat Repeat Order</button>
+      </div>
     </form>
   </div>
 
@@ -8420,6 +8445,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
       // ---- Edit, pindah urutan, dan hapus proses ----
       const showModal = (id, on) => { $(id).classList.toggle('hidden', !on); $(id).classList.toggle('flex', on); };
+      // Repeat order: style yang sama dikerjakan lagi dengan order baru. st.repeat = 1, 2, ...
+      const styleName = (st) => `${st.code}${Number(st.repeat) > 0 ? ` · Repeat ${st.repeat}` : ''}`;
       // Proses preparation punya p.prep = 'A', 'B', ... (Prep 1, Prep 2, ...); tanpa p.prep berarti line utama.
       // Urutan (seq) dihitung di dalam bagiannya sendiri: A1, A2, B1, B2, P1, P2, ...
       const PREP_KEYS = 'ABCDEFGHIJ';
@@ -8454,7 +8481,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const rec = getActiveRecord(), proc = rec.bnProcesses.find(p => p.id === pid);
         if (!proc) return false;
         const style = rec.bnStyles.find(s => s.id === proc.styleId);
-        if (style) logActivity(rec, style.lineName, `Bottleneck: ${style.code} proses ${procLabel(proc)} ${proc.name} dihapus`);
+        if (style) logActivity(rec, style.lineName, `Bottleneck: ${styleName(style)} proses ${procLabel(proc)} ${proc.name} dihapus`);
         rec.bnProcesses = rec.bnProcesses.filter(p => p.id !== pid);
         rec.bnLogs = rec.bnLogs.filter(l => l.processId !== pid);
         persistState();
@@ -8467,7 +8494,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         if (!proc || !hasFullAccess()) return;
         const style = rec.bnStyles.find(s => s.id === proc.styleId);
         editProc = { pid, dk: activeDate, name: proc.name, smv: String(proc.smv), seq: String(proc.seq), sec: prepOf(proc) };
-        $('bnEditTitle').textContent = `Edit ${procLabel(proc)}${style ? ` · ${style.lineName} · ${style.code}` : ''}`;
+        $('bnEditTitle').textContent = `Edit ${procLabel(proc)}${style ? ` · ${style.lineName} · ${styleName(style)}` : ''}`;
         $('bnEditName').value = editProc.name;
         $('bnEditSmv').value = editProc.smv;
         $('bnEditSec').innerHTML = sectionOptions(rec, proc.styleId);
@@ -8514,7 +8541,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         }
         showModal('bnEditModal', false);
         if (!notes.length) { showToast('Tidak ada yang berubah.'); return; }
-        if (style) logActivity(rec, style.lineName, `Bottleneck: ${style.code} ${old} ${editProc.name}: ${notes.join(', ')}`);
+        if (style) logActivity(rec, style.lineName, `Bottleneck: ${styleName(style)} ${old} ${editProc.name}: ${notes.join(', ')}`);
         persistState();
         renderAll();
         showToast('Proses diperbarui.');
@@ -8534,7 +8561,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const rec = getActiveRecord(), style = prepStyle();
         if (!style) { showModal('bnPrepModal', false); return; }
         const preps = prepsOf(rec, style.id);
-        $('bnPrepTitle').textContent = `Atur Preparation · ${style.lineName} · ${style.code}`;
+        $('bnPrepTitle').textContent = `Atur Preparation · ${style.lineName} · ${styleName(style)}`;
         const groups = ['', ...preps].map(k => `<optgroup label="${esc(prepTitle(style, k))}">${procsOf(rec, style.id, k).map(p => `<option value="${esc(p.id)}">${esc(procLabel(p))} ${esc(p.name)}</option>`).join('')}</optgroup>`).join('');
         ['bnPrepFrom', 'bnPrepTo'].forEach(id => { $(id).innerHTML = `<option value="">-- Pilih proses --</option>${groups}`; });
         $('bnPrepDest').innerHTML = sectionOptions(rec, style.id);
@@ -8566,7 +8593,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const rec = getActiveRecord(), first = procLabel(pick.list[0]), last = procLabel(pick.list[pick.list.length - 1]), name = $('bnPrepName').value.replace(/\s+/g, ' ').trim();
         if ($('bnPrepDest').value === 'new') style.prepNames = { ...(style.prepNames || {}), [pick.to]: name };
         moveProcs(rec, style.id, pick.list, pick.to);
-        logActivity(rec, style.lineName, `Bottleneck: ${style.code} ${first}${pick.list.length > 1 ? `–${last}` : ''} pindah ke ${prepTitle(style, pick.to)}`);
+        logActivity(rec, style.lineName, `Bottleneck: ${styleName(style)} ${first}${pick.list.length > 1 ? `–${last}` : ''} pindah ke ${prepTitle(style, pick.to)}`);
         persistState();
         renderAll();
         fillPrep();
@@ -8577,9 +8604,113 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         if (!style || (style.prepNames?.[key] || '') === name) return;
         const before = prepTitle(style, key);
         style.prepNames = { ...(style.prepNames || {}), [key]: name };
-        logActivity(getActiveRecord(), style.lineName, `Bottleneck: ${style.code} ${before} → ${prepTitle(style, key)}`);
+        logActivity(getActiveRecord(), style.lineName, `Bottleneck: ${styleName(style)} ${before} → ${prepTitle(style, key)}`);
         persistState();
         renderAll();
+      }
+
+      // ---- Repeat order: salin style beserta proses, SMV, dan preparation ----
+      let repeatFor = null; // { dk, list: [{ style, procs, date }] }
+      let olderStyles = new Map(), olderDone = false; // style dari hari yang tidak ada di perangkat, diambil bila diminta
+      function collectStyles(map, date, rec) {
+        (rec?.bnStyles || []).forEach(st => {
+          const procs = procsOf({ bnProcesses: rec.bnProcesses || [] }, st.id), key = `${st.lineName}|${styleName(st)}`.toLowerCase();
+          if (!procs.length || !st.code || (map.has(key) && map.get(key).date >= date)) return;
+          map.set(key, { style: st, procs, date });
+        });
+      }
+      // Versi terakhir setiap style yang pernah diinput, terbaru lebih dulu
+      function knownStyles() {
+        const map = new Map(olderStyles);
+        Object.keys(recordsByDate).forEach(dk => collectStyles(map, dk, recordsByDate[dk]));
+        if (virtualDay) collectStyles(map, virtualDay.date, virtualDay.rec);
+        return [...map.values()].sort((a, b) => b.date.localeCompare(a.date) || a.style.lineName.localeCompare(b.style.lineName, 'en', { numeric: true }));
+      }
+      const nextRepeat = (code) => {
+        const same = knownStyles().filter(x => x.style.code.toLowerCase() === code.toLowerCase());
+        return same.length ? Math.max(...same.map(x => Number(x.style.repeat) || 0)) + 1 : 0;
+      };
+      const pickedStyle = () => repeatFor?.list[Number($('bnRepeatFrom').value)];
+      function fillRepeat(keep) {
+        repeatFor.list = knownStyles();
+        const now = new Set((getActiveRecord().bnStyles || []).map(x => x.id)), old = Object.keys(oldDays).filter(isOld).length;
+        const opts = (test) => repeatFor.list.map((x, i) => test(x) ? `<option value="${i}">${esc(x.style.lineName)} · ${esc(styleName(x.style))} · ${x.procs.length} proses${now.has(x.style.id) ? '' : ` · terakhir ${esc(formatDateReadable(x.date))}`}</option>` : '').join('');
+        const active = opts(x => now.has(x.style.id)), past = opts(x => !now.has(x.style.id));
+        $('bnRepeatFrom').innerHTML = `${active ? `<optgroup label="Sedang ada di daftar">${active}</optgroup>` : ''}${past ? `<optgroup label="Pernah dikerjakan">${past}</optgroup>` : ''}` || '<option value="">-- Belum ada style dengan proses --</option>';
+        const at = keep ? repeatFor.list.findIndex(x => x.style.id === keep) : -1;
+        if (at >= 0) $('bnRepeatFrom').value = String(at);
+        $('btnBnRepeatOlder').classList.toggle('hidden', olderDone || !old);
+        $('btnBnRepeatOlder').textContent = `Style tidak ada? Cari di riwayat lebih lama (${old} hari)`;
+        showRepeat();
+      }
+      function showRepeat() {
+        const x = pickedStyle(), lines = getActiveRecord().lines || [];
+        $('bnRepeatError').textContent = '';
+        $('bnRepeatLine').innerHTML = lines.map(l => `<option value="${esc(l.name)}">${esc(labelOf(l))}</option>`).join('');
+        if (!x) { $('bnRepeatInfo').textContent = 'Belum ada style yang bisa disalin. Tambah style dan prosesnya dulu.'; $('bnRepeatCode').value = ''; showRepeatName(); return; }
+        const preps = new Set(x.procs.map(prepOf).filter(Boolean)).size, line = lines.find(l => l.name === x.style.lineName) || lines.find(l => lineBase(l.name) === lineBase(x.style.lineName));
+        $('bnRepeatInfo').textContent = `${x.procs.length} proses · total SMV ${x.procs.reduce((t, p) => t + (Number(p.smv) || 0), 0).toFixed(2)} menit${preps ? ` · ${preps} preparation` : ''} · order sebelumnya ${fmt(x.style.orderQty)} pcs`;
+        if (line) $('bnRepeatLine').value = line.name;
+        $('bnRepeatCode').value = x.style.code;
+        showRepeatName();
+      }
+      function showRepeatName() {
+        const code = $('bnRepeatCode').value.trim().toUpperCase();
+        $('bnRepeatName').textContent = code && pickedStyle() ? `Tampil sebagai: ${styleName({ code, repeat: nextRepeat(code) })}` : '';
+      }
+      function openRepeat() {
+        if (!hasFullAccess()) return;
+        if (!canEditDate()) { showToast('Data tanggal ini masih dimuat. Coba lagi sebentar.'); return; }
+        repeatFor = { dk: activeDate, list: [] };
+        $('bnRepeatQty').value = '';
+        fillRepeat($('bnProcStyleSelect').value);
+        showModal('bnRepeatModal', true);
+      }
+      // Style biasanya berjalan beberapa hari, jadi cukup dibaca paling banyak 60 hari yang tersebar merata
+      async function findOlderStyles() {
+        const btn = $('btnBnRepeatOlder'), dates = Object.keys(oldDays).filter(isOld).sort().reverse(), step = Math.max(1, Math.ceil(dates.length / 60));
+        if (btn.disabled) return;
+        if (!cloudReady) { $('bnRepeatError').textContent = 'Riwayat lama butuh internet. Coba lagi setelah tersambung.'; return; }
+        btn.disabled = true;
+        btn.textContent = 'Mencari di riwayat...';
+        const gen = syncGen, found = new Map(olderStyles);
+        try {
+          await runPool(dates.filter((_, i) => i % step === 0), async (date) => {
+            const snap = await getDocFromServer(unitRef(`day:${date}`)), u = snap.exists() ? unitFromDoc(snap.data()) : null;
+            if (u) collectStyles(found, date, u.value);
+          });
+          if (gen !== syncGen) return;
+          const before = knownStyles().length;
+          olderStyles = found;
+          olderDone = true;
+          if (repeatFor) { fillRepeat(pickedStyle()?.style.id); $('bnRepeatError').textContent = ''; }
+          showToast(`${knownStyles().length - before} style lama ditemukan.`);
+        } catch (_) {
+          if (repeatFor) { fillRepeat(pickedStyle()?.style.id); $('bnRepeatError').textContent = 'Riwayat lama belum bisa dibaca. Periksa internet lalu coba lagi.'; }
+        } finally { btn.disabled = false; }
+      }
+      function saveRepeat() {
+        const x = pickedStyle(), qty = Math.floor(Number($('bnRepeatQty').value) || 0), code = $('bnRepeatCode').value.trim().toUpperCase(), lineName = $('bnRepeatLine').value;
+        const fail = (t) => { $('bnRepeatError').textContent = t; };
+        if (!x) return fail('Pilih style yang akan diulang.');
+        if (qty < 1) return fail('Isi qty order baru, minimal 1.');
+        if (!code) return fail('Kode style harus diisi.');
+        if (!lineName) return fail('Pilih line.');
+        const rec = getActiveRecord();
+        if (activeDate !== repeatFor.dk || !hasFullAccess() || !canEditDate()) { showModal('bnRepeatModal', false); showToast('Tanggalnya berganti. Buka Repeat Order lagi.'); return; }
+        ensureBnArrays(rec);
+        const repeat = nextRepeat(code), style = { id: bnUid('st'), lineName, code, orderQty: qty, ...(repeat ? { repeat } : {}), ...(x.style.prepNames ? { prepNames: clone(x.style.prepNames) } : {}) };
+        rec.bnStyles.push(style);
+        // Id baru untuk setiap proses, supaya output order lama tidak ikut terhitung
+        x.procs.forEach((p, i) => rec.bnProcesses.push({ id: `${bnUid('pr')}${i}`, styleId: style.id, seq: p.seq, name: p.name, smv: p.smv, ...(prepOf(p) ? { prep: p.prep } : {}) }));
+        logActivity(rec, lineName, `Bottleneck: repeat order ${styleName(style)} (order ${fmt(qty)}), ${x.procs.length} proses disalin dari ${x.style.lineName} ${styleName(x.style)}`);
+        showModal('bnRepeatModal', false);
+        repeatFor = null;
+        persistState();
+        renderAll();
+        ['bnProcStyleSelect', 'bnHourlyStyleSelect'].forEach(id => { $(id).value = style.id; });
+        renderBottleneckView();
+        showToast(`${styleName(style)} dibuat dengan ${x.procs.length} proses.`);
       }
 
       // ---- Import proses dari Excel ----
@@ -8687,12 +8818,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         }
         const last = Math.max(0, ...procsOf(rec, style.id, to).map(p => Number(p.seq) || 0));
         job.list.forEach((x, i) => rec.bnProcesses.push({ id: `${bnUid('pr')}${i}`, styleId: style.id, seq: last + i + 1, name: x.name, smv: smvOf(x.time, unit), ...(to ? { prep: to } : {}) }));
-        logActivity(rec, style.lineName, `Bottleneck: ${style.code} import ${job.list.length} proses dari Excel ke ${prepTitle(style, to)}${replace ? ` (mengganti ${before.length} proses)` : ''}`);
+        logActivity(rec, style.lineName, `Bottleneck: ${styleName(style)} import ${job.list.length} proses dari Excel ke ${prepTitle(style, to)}${replace ? ` (mengganti ${before.length} proses)` : ''}`);
         showModal('bnImportModal', false);
         persistState();
         if ([...$('bnHourlyStyleSelect').options].some(o => o.value === style.id)) $('bnHourlyStyleSelect').value = style.id;
         renderAll();
-        showToast(`${job.list.length} proses dimasukkan ke ${style.lineName} ${style.code}.`);
+        showToast(`${job.list.length} proses dimasukkan ke ${style.lineName} ${styleName(style)}.`);
       }
 
       const BN_LIMIT = 30; // WIP di atas angka ini = bottleneck
@@ -8726,7 +8857,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             if (dk < from30) return;
             // Proses yang pernah dihapus lalu dibuat ulang dicocokkan lewat line, style, urutan, dan namanya
             const p = pr.get(pid), x = p && st.get(p.styleId);
-            const key = ids.has(pid) ? pid : x ? bnKey(x.lineName, x.code, p) : null;
+            const key = ids.has(pid) ? pid : x ? bnKey(x.lineName, styleName(x), p) : null;
             if (!key) return;
             add(m30, key, q);
             if (dk >= from7) add(w7, key, q);
@@ -8757,7 +8888,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             }
             const smv = Math.max(0.01, Number(pr.smv) || 1);
             const targetPerHr = Math.round(60 / smv);
-            const hist = bnKey(st.lineName, st.code, pr);
+            const hist = bnKey(st.lineName, styleName(st), pr);
             const dayQty = day[pr.id] || 0;
             const cumQty = cum[pr.id] || 0;
             const w7Qty = (w7[pr.id] || 0) + (w7[hist] || 0);
@@ -8774,7 +8905,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             rows.push({
               styleId: st.id,
               lineName: st.lineName || '-',
-              styleCode: st.code,
+              styleCode: styleName(st),
               orderQty: Number(st.orderQty) || 0,
               processId: pr.id,
               seq: pr.seq,
@@ -8937,7 +9068,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           if (rec.lines.some(l => l.name === prev)) $('bnDelayLineSelect').value = prev;
         }
 
-        const styleOpts = rec.bnStyles.map(s => `<option value="${esc(s.id)}">${esc(s.lineName || '-')} · ${esc(s.code)} (Max ${fmt(s.orderQty)})</option>`).join('');
+        const styleOpts = rec.bnStyles.map(s => `<option value="${esc(s.id)}">${esc(s.lineName || '-')} · ${esc(styleName(s))} (Max ${fmt(s.orderQty)})</option>`).join('');
         ['bnProcStyleSelect', 'bnHourlyStyleSelect'].forEach(id => {
           const sel = $(id);
           if (!sel) return;
@@ -8950,13 +9081,13 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const delStyle = rec.bnStyles.find(s => s.id === activeProcStyleId);
         if ($('btnBnDeleteStyle')) {
           $('btnBnDeleteStyle').classList.toggle('hidden', !delStyle);
-          $('btnBnDeleteStyle').textContent = delStyle ? `Hapus style ${delStyle.code}` : 'Hapus style';
+          $('btnBnDeleteStyle').textContent = delStyle ? `Hapus style ${styleName(delStyle)}` : 'Hapus style';
         }
         const flowProcs = procsOf(rec, activeProcStyleId), rowOf = new Map(metrics.rows.map(r => [r.processId, r]));
         const secBefore = $('bnNewProcSec').value;
         $('bnNewProcSec').innerHTML = sectionOptions(rec, activeProcStyleId);
         if ([...$('bnNewProcSec').options].some(o => o.value === secBefore)) $('bnNewProcSec').value = secBefore;
-        $('bnFlowName').textContent = delStyle ? `· ${delStyle.lineName} · ${delStyle.code}` : '';
+        $('bnFlowName').textContent = delStyle ? `· ${delStyle.lineName} · ${styleName(delStyle)}` : '';
         $('btnBnPrep').classList.toggle('hidden', !flowProcs.length);
         $('bnFlowHint').classList.toggle('hidden', !flowProcs.length);
         const chip = (p) => {
@@ -10617,6 +10748,8 @@ async delh(d) {
         // Pindah database: data lokal diganti isi database baru (atau dikirim bila database itu kosong)
         if (moving) {
           oldDays = {};
+          olderStyles = new Map();
+          olderDone = false;
           storeProject = nextProject;
           replaceLocal = true;
           cursor = 0;
@@ -10667,7 +10800,7 @@ async delh(d) {
         const id = $('bnProcStyleSelect')?.value, dk = activeDate;
         const asked = getActiveRecord().bnStyles.find(s => s.id === id);
         if (!asked) { showToast('Belum ada style yang bisa dihapus.'); return; }
-        if (!await ask(`Hapus style ${asked.code} (${asked.lineName}) beserta semua proses dan output-nya pada ${formatDateReadable(dk)}?`)) return;
+        if (!await ask(`Hapus style ${styleName(asked)} (${asked.lineName}) beserta semua proses dan output-nya pada ${formatDateReadable(dk)}?`)) return;
         if (activeDate !== dk || !hasFullAccess()) return;
         const rec = getActiveRecord();
         const style = rec.bnStyles.find(s => s.id === id);
@@ -10676,10 +10809,10 @@ async delh(d) {
         rec.bnStyles = rec.bnStyles.filter(s => s.id !== style.id);
         rec.bnProcesses = rec.bnProcesses.filter(p => p.styleId !== style.id);
         rec.bnLogs = rec.bnLogs.filter(l => !pids.has(l.processId));
-        logActivity(rec, style.lineName, `Bottleneck: style ${style.code} dihapus`);
+        logActivity(rec, style.lineName, `Bottleneck: style ${styleName(style)} dihapus`);
         persistState();
         renderAll();
-        showToast(`Style ${style.code} dihapus.`);
+        showToast(`Style ${styleName(style)} dihapus.`);
       });
       $('btnBnAddProcess')?.addEventListener('click', () => {
         const rec = getActiveRecord();
@@ -10693,7 +10826,7 @@ async delh(d) {
         const proc = { id: bnUid('pr'), styleId, seq, name, smv, ...(to ? { prep: to } : {}) };
         rec.bnProcesses.push(proc);
         const procStyle = rec.bnStyles.find(s => s.id === styleId);
-        if (procStyle) logActivity(rec, procStyle.lineName, `Bottleneck: ${procStyle.code} proses ${procLabel(proc)} ${name} ditambah`);
+        if (procStyle) logActivity(rec, procStyle.lineName, `Bottleneck: ${styleName(procStyle)} proses ${procLabel(proc)} ${name} ditambah`);
         if ($('bnNewProcName')) $('bnNewProcName').value = '';
         if ($('bnNewProcSmv')) $('bnNewProcSmv').value = '';
         persistState();
@@ -10702,6 +10835,12 @@ async delh(d) {
         showToast(`Proses ${procLabel(proc)} ditambahkan.`);
       });
       $('bnEditForm')?.addEventListener('submit', (e) => { e.preventDefault(); saveProcessEdit(); });
+      $('btnBnRepeat')?.addEventListener('click', openRepeat);
+      $('bnRepeatFrom')?.addEventListener('change', showRepeat);
+      $('bnRepeatCode')?.addEventListener('input', showRepeatName);
+      $('btnBnRepeatOlder')?.addEventListener('click', findOlderStyles);
+      $('btnBnRepeatCancel')?.addEventListener('click', () => { repeatFor = null; showModal('bnRepeatModal', false); });
+      $('bnRepeatForm')?.addEventListener('submit', (e) => { e.preventDefault(); saveRepeat(); });
       $('bnEditSec')?.addEventListener('change', fillEditSeq);
       $('btnBnPrep')?.addEventListener('click', () => openPrep($('bnProcStyleSelect').value));
       $('bnPrepForm')?.addEventListener('submit', (e) => { e.preventDefault(); savePrep(); });
@@ -10758,7 +10897,7 @@ async delh(d) {
           } else rec.bnLogs.push({ id: `lg_${pid}_${hour}`, processId: pid, hour, qty, date: activeDate });
         });
         if (!changed) { showToast('Tidak ada angka yang berubah.'); return; }
-        Object.values(saved).forEach(g => logActivity(rec, g.style.lineName, `Bottleneck: ${g.style.code} HR ${hour}: ${g.items.join(', ')}`));
+        Object.values(saved).forEach(g => logActivity(rec, g.style.lineName, `Bottleneck: ${styleName(g.style)} HR ${hour}: ${g.items.join(', ')}`));
         persistState();
         renderAll();
         const odd = computeBottleneckMetrics(rec).rows.find(r => r.over && saved[r.styleId]);
