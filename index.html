@@ -2678,6 +2678,12 @@ video {
     #navPill { position:absolute; left:0; top:0; border-radius:999px; background:var(--nv); box-shadow:0 3px 10px #0c2d5740; }
     header .hd2 { border-color:#dfe6ee; }
     @media (min-width:768px) { #kpiRow { grid-template-columns:repeat(3,minmax(0,1fr)); } } @media (min-width:1560px) { #kpiRow { grid-template-columns:repeat(6,minmax(0,1fr)); } }
+    .tp-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr)); gap:12px; align-items:start; }
+    .tp { border:1px solid #dfe6ee; border-radius:14px; overflow:hidden; background:#fff; } .tp-hd { display:block; width:100%; text-align:left; padding:14px 16px; } .tp-hd:hover { background:#f8fafc; }
+    .tp-row { display:flex; justify-content:space-between; align-items:baseline; gap:10px; } .tp-nm { font-size:17px; font-weight:800; color:var(--nv); overflow-wrap:anywhere; } .tp-ln { font-size:12px; font-weight:600; color:var(--mute); }
+    .tp-st { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:12px; } .tp-st div { background:#f4f7fb; border-radius:10px; padding:8px 6px; text-align:center; font-size:11px; font-weight:700; color:var(--mute); } .tp-st b { display:block; font-size:16px; font-weight:800; color:#14243a; }
+    .tp-st b.hi { color:var(--ok); } .tp-st b.lo { color:#b45309; } .tp-st b.pd { color:#0e7490; } .tp-bar { height:8px; border-radius:99px; background:#e5ebf2; overflow:hidden; margin-top:12px; } .tp-bar i { display:block; height:100%; border-radius:99px; }
+    .tp-ls { border-top:1px solid #dfe6ee; } .tp-li { display:grid; grid-template-columns:minmax(0,1fr) auto auto; gap:12px; width:100%; min-height:44px; align-items:center; padding:8px 16px; text-align:left; font-size:12.5px; font-weight:600; color:var(--mute); } .tp-li + .tp-li { border-top:1px solid #eef2f7; } .tp-li:hover { background:#f8fafc; } .tp-li b { color:#14243a; font-weight:800; }
     #askModal { z-index:60; } #toast { z-index:70; }
 
     .kpi { position:relative; overflow:hidden; --k:#0c2d57; --ks:#dcebfa; --g1:#0c2d57; --g2:#1d5a9e; min-height:112px; }
@@ -2693,7 +2699,7 @@ video {
     .lc-row { display:flex; justify-content:space-between; align-items:center; gap:10px; } .lc-ab { font-size:11px; font-weight:800; background:#dcebfa; color:#0c2d57; border-radius:6px; padding:2px 7px; vertical-align:3px; }
     .lc-st { flex:none; padding:4px 11px; border-radius:99px; font-size:11.5px; font-weight:800; text-transform:uppercase; background:var(--soft); color:var(--c); }
     .lc-wh { display:flex; align-items:center; gap:7px; padding:6px 10px; border-radius:10px; background:#edf3fa; color:var(--nv); font-size:12.5px; font-weight:600; } .lc-wh b { font-weight:800; font-size:13.5px; white-space:nowrap; } .lc-wh span { margin-left:auto; color:var(--mute); text-align:right; } .lc-wh svg.i { width:16px; height:16px; flex:none; }
-    .lc-pp { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 12px; font-size:12.5px; color:var(--mute); } .lc-pp span { display:grid; grid-template-columns:32px minmax(0,1fr); } .lc-pp b { color:#14243a; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .lc-pp b.hi { color:var(--ok); } .lc-pp b.lo { color:#b45309; }
+    .lc-pp { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 12px; font-size:12.5px; color:var(--mute); } .lc-pp span { display:grid; grid-template-columns:32px minmax(0,1fr); } .lc-pp b { color:#14243a; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .lc-tm { display:grid; gap:2px; margin-top:-6px; font-size:12.5px; color:var(--mute); } .lc-tm span { display:grid; grid-template-columns:68px minmax(0,1fr); } .lc-tm b { color:#14243a; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .lc-pp b.hi { color:var(--ok); } .lc-pp b.lo { color:#b45309; }
     .lc-num { font-size:32px; font-weight:800; line-height:1; letter-spacing:-.025em; } .lc-num span { font-size:15px; font-weight:700; letter-spacing:0; color:var(--mute); }
     .lc-dt { text-align:right; font-size:11.5px; font-weight:600; color:var(--mute); } .lc-dt b { display:block; font-size:18px; line-height:1.2; font-weight:800; color:var(--nv); }
     .lc-var { font-size:13.5px; font-weight:800; color:var(--c); } .lc-sm { font-size:12px; font-weight:600; color:var(--mute); } .lc-tg { flex-wrap:wrap; row-gap:2px; } .lc-tg span { white-space:nowrap; } .lc-pd b { color:#0e7490; font-size:13.5px; font-weight:800; } .pd-tx { color:#0e7490; } .pd-bar { background:linear-gradient(to top,#0e7490,#38bdd8); } .kpi-u { font-size:13px; line-height:1; font-weight:700; letter-spacing:0; white-space:nowrap; } .lc-wh em { display:block; font-style:normal; font-size:11.5px; } .lc-wh em.on { color:#a85208; font-weight:800; }
@@ -3458,6 +3464,29 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         <div id="pdDashKpis" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
         <div id="pdDashChart" class="pt-4"></div>
       </section>
+
+      <!-- Team Performance: Senior IE / Chief SPV -->
+      <section id="tpDashboard" class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col gap-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-black text-slate-800 uppercase tracking-wider">Team Performance</h3>
+            <p id="tpSubtitle" class="text-[11px] font-semibold text-slate-500"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex items-center p-0.5 rounded-full bg-slate-100 border border-slate-200">
+              <button type="button" data-tp-by="srIe" class="tp-by-btn">Senior IE</button>
+              <button type="button" data-tp-by="chiefSpv" class="tp-by-btn">Chief SPV</button>
+            </div>
+            <div id="tpPeriodToggle" class="inline-flex items-center p-0.5 rounded-full bg-slate-100 border border-slate-200">
+              <button type="button" data-tp-period="daily" class="tp-period-btn">Daily</button>
+              <button type="button" data-tp-period="weekly" class="tp-period-btn">Weekly</button>
+              <button type="button" data-tp-period="monthly" class="tp-period-btn">Monthly</button>
+            </div>
+            <span id="tpRangeBadge" class="hidden px-3 py-1 rounded-full bg-[#0c2d57]/10 text-[#0c2d57] text-[10px] font-extrabold uppercase tracking-wider"></span>
+          </div>
+        </div>
+        <div id="tpList" class="tp-list"></div>
+      </section>
     </main>
 
     <!-- ==================== TAB 2: LINE LEADER / ADMIN INPUT ==================== -->
@@ -3583,6 +3612,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                 <label class="col-span-2 flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Line Leader</span><input id="editLeader" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
                 <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">IE</span><input id="editIe" placeholder="Nama IE" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
                 <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">SPV</span><input id="editSpv" placeholder="Nama SPV" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
+                <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Senior IE</span><input id="editSrIe" list="srIeNames" autocomplete="off" maxlength="40" placeholder="Nama Senior IE" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
+                <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Chief SPV</span><input id="editChiefSpv" list="chiefSpvNames" autocomplete="off" maxlength="40" placeholder="Nama Chief SPV" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
                 <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">MP</span><input id="editMp" type="number" min="1" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
                 <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">SMV</span><input id="editSmv" type="text" inputmode="decimal" placeholder="e.g. 14,5" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
                 <label id="editMpFromBox" class="hidden col-span-2 flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">MP berlaku</span><select id="editMpFrom" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold bg-white"></select></label>
@@ -3902,6 +3933,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     </form>
   </div>
 
+  <datalist id="srIeNames"></datalist>
+  <datalist id="chiefSpvNames"></datalist>
+
   <div id="holidayModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="holidayModalTitle">
     <form id="holidayForm" class="modal-panel bg-white rounded-3xl w-full max-w-sm p-6 shadow-2xl flex flex-col gap-3">
       <div>
@@ -4011,6 +4045,14 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         <label class="flex flex-col gap-1">
           <span class="text-[10px] font-bold uppercase text-slate-400">Nama SPV</span>
           <input id="setupSpv" type="text" placeholder="e.g. Andi / Rina" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required />
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="text-[10px] font-bold uppercase text-slate-400">Nama Senior IE</span>
+          <input id="setupSrIe" type="text" list="srIeNames" autocomplete="off" maxlength="40" placeholder="Opsional" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" />
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="text-[10px] font-bold uppercase text-slate-400">Nama Chief SPV</span>
+          <input id="setupChiefSpv" type="text" list="chiefSpvNames" autocomplete="off" maxlength="40" placeholder="Opsional" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" />
         </label>
         <label class="flex flex-col gap-1">
           <span class="text-[10px] font-bold uppercase text-slate-400">MP (Operators)</span>
@@ -4147,6 +4189,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               leader: l.leader || '',
               ie: l.ie || '',
               spv: l.spv || '',
+              ...(l.srIe ? { srIe: l.srIe } : {}),
+              ...(l.chiefSpv ? { chiefSpv: l.chiefSpv } : {}),
               mp,
               smv: Math.max(0.1, Number(l.smv) || 1),
               target: Math.max(0, Math.round((Number(l.target) || 0) * mp * wh / mpHours(l, lineWh(l)))),
@@ -4374,6 +4418,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       let chartPeriod = 'daily';
       let effPeriod = 'daily';
       let pdPeriod = 'daily';
+      let tpPeriod = 'daily', tpBy = 'srIe'; // Team Performance
+      const tpOpen = new Set();
       let pmPeriod = 'daily'; // periode dan isi jendela detail, terpisah dari grafik di dashboard
       let pmMetric = 'output'; // 'output' | 'efficiency' | 'productivity'
       let exportPeriod = 'daily';
@@ -4708,7 +4754,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       // Dipanggil setiap layar digambar. Tidak melakukan apa pun bila semua data sudah ada.
       async function loadOldDays() {
         if (!['dashboard', 'operator', 'bottleneck'].includes(currentMode)) { showOldNote(0); return; }
-        const need = oldDaysNeeded(currentMode === 'dashboard' ? [chartPeriod, effPeriod, pdPeriod, pmPeriod] : []);
+        const need = oldDaysNeeded(currentMode === 'dashboard' ? [chartPeriod, effPeriod, pdPeriod, pmPeriod, tpPeriod] : []);
         showOldNote(need.length);
         if (!need.length || oldBusy || !cloudReady || Date.now() - oldFailedAt < 10000) return;
         oldBusy = true;
@@ -6810,6 +6856,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                 ${partClosed ? `<div class="rounded-xl bg-slate-600 text-white px-2.5 py-1.5 text-[11px] font-extrabold">CLOSED <span class="font-semibold text-slate-200">· ${esc(partClosed.reason)}</span></div>` : ''}
                 <div class="lc-wh">${icon('clock')}<b>${workHrs} HRS</b><span>${isRange ? `${rangeKeys.length} Days` : isDualGroup ? groupLines.map(gl => `${esc(getLineBaseInfo(gl.name).part || gl.name)}: HR ${hrSpan(gl)}`).join(' · ') : `HR ${hrSpan(groupLines[0])} · ${clockSpan(groupLines[0])}`}${breaks ? `<em class="${resting ? 'on' : ''}">${resting ? 'On break' : 'Break'} ${breaks}</em>` : ''}</span></div>
                 <div class="lc-pp"><span>LL<b title="${esc(leaderName)}">${esc(leaderName || '-')}</b></span><span>MP<b>${isDualGroup ? groupLines.map(x => x.mp).join(' / ') : totalMp}</b></span><span>IE<b title="${esc(ieName)}">${esc(ieName || '-')}</b></span><span>SMV<b>${isDualGroup ? groupLines.map(x => x.smv).join(' / ') : smvText}</b></span><span>SPV<b title="${esc(spvName)}">${esc(spvName || '-')}</b></span><span>EFF<b class="${eff < 70 ? 'lo' : 'hi'}">${formatEff(eff)}</b></span></div>
+                <div class="lc-tm">${Object.entries(TEAM_ROLES).map(([k, role]) => { const n = esc(namesOf(groupLines, k) || '-'); return `<span>${role}<b title="${n}">${n}</b></span>`; }).join('')}</div>
                 <div class="lc-row lc-nums">
                   <div class="lc-num"><b>${fmt(actual)}</b> <span>/ ${fmt(presentTarget)}</span></div>
                   <div class="lc-dt">${isRange ? 'Range Target' : 'Daily Target'}<b>${fmt(dailyTarget)}</b></div>
@@ -7083,7 +7130,96 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           });
         }
         renderProductivityDashboard(isRange, rangeTextShort, effAgg);
+        renderTeamPerformance(isRange, rangeTextShort);
         motionDashboard();
+      }
+
+      // ==================== TEAM PERFORMANCE (SENIOR IE / CHIEF SPV) ====================
+      const TEAM_ROLES = { srIe: 'Senior IE', chiefSpv: 'Chief SPV' };
+      const tidyName = (v) => String(v || '').replace(/\s+/g, ' ').trim();
+      const namesOf = (lines, field) => [...new Set(lines.map(l => tidyName(l[field])).filter(Boolean))].join(' / ');
+      function knownNames(field) {
+        const names = new Map();
+        Object.keys(recordsByDate).sort().forEach(dk => (recordsByDate[dk]?.lines || []).forEach(l => { const n = tidyName(l[field]); if (n) names.set(n.toLowerCase(), n); }));
+        return names;
+      }
+      // Nama yang sama dengan huruf besar/kecil berbeda disamakan, supaya performanya tidak terpecah
+      const cleanName = (field, v) => knownNames(field).get(tidyName(v).toLowerCase()) || tidyName(v);
+      function fillNameLists() {
+        Object.keys(TEAM_ROLES).forEach(f => { $(`${f}Names`).innerHTML = [...knownNames(f).values()].sort((a, b) => a.localeCompare(b)).map(n => `<option value="${esc(n)}"></option>`).join(''); });
+      }
+
+      // Setiap line dihitung untuk orang yang tercatat pada hari itu, jadi pergantian orang tidak mengubah hari sebelumnya
+      function teamPerformance(field, period) {
+        const people = new Map(), blank = () => ({ target: 0, present: 0, actual: 0, prod: 0, avail: 0, out: 0, shift: 0 });
+        getPeriodDateKeys(period).forEach(dk => {
+          const elapsed = getElapsed(dk), teams = new Map();
+          workLines(getDayRecord(dk)).forEach(l => { const b = lineBase(l.name); teams.set(b, [...(teams.get(b) || []), l]); });
+          teams.forEach((parts, base) => {
+            const name = tidyName(parts.find(l => tidyName(l[field]))?.[field]), key = name.toLowerCase();
+            if (!people.has(key)) people.set(key, { ...blank(), key, name, lines: new Map() });
+            const person = people.get(key), p = productivityOf([{ lines: parts, elapsed }]);
+            person.name = name;
+            if (!person.lines.has(base)) person.lines.set(base, { ...blank(), name: base });
+            const day = { ...blank(), out: p.out, shift: p.shift };
+            parts.forEach(l => {
+              const m = calcLineMetrics(l, elapsed);
+              day.target += Number(l.target) || 0;
+              day.present += m.presentTarget;
+              day.actual += m.actual;
+              day.prod += m.producedMins;
+              day.avail += m.availableMins;
+            });
+            [person, person.lines.get(base)].forEach(t => Object.keys(day).forEach(k => { t[k] += day[k]; }));
+          });
+        });
+        const rates = (t) => ({
+          ...t, eff: t.avail > 0 ? Math.min(150, Math.round((t.prod / t.avail) * 10000) / 100) : null,
+          pd: t.shift > 0 ? t.out / t.shift : null, ach: t.present > 0 ? pctOf(t.actual, t.present) : null
+        });
+        return [...people.values()].map(t => ({ ...rates(t), lines: [...t.lines.values()].map(rates).sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true })) }))
+          .sort((a, b) => !a.name - !b.name || (b.eff ?? -1) - (a.eff ?? -1) || a.name.localeCompare(b.name));
+      }
+
+      function renderTeamPerformance(isRange, rangeText) {
+        const seg = (on) => `px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider transition ${on ? 'bg-[#0c2d57] text-white shadow-sm' : 'text-slate-600 hover:bg-white'}`;
+        document.querySelectorAll('.tp-by-btn').forEach(b => { b.className = `tp-by-btn ${seg(b.dataset.tpBy === tpBy)}`; });
+        document.querySelectorAll('.tp-period-btn').forEach(b => { b.className = `tp-period-btn ${seg(b.dataset.tpPeriod === tpPeriod)}`; });
+        $('tpPeriodToggle').classList.toggle('hidden', isRange);
+        $('tpRangeBadge').classList.toggle('hidden', !isRange);
+        $('tpRangeBadge').textContent = isRange ? rangeText : '';
+        const role = TEAM_ROLES[tpBy], rows = teamPerformance(tpBy, tpPeriod), set = rows.filter(r => r.name);
+        const label = isRange ? `Range (${rangeText})` : tpPeriod === 'weekly' ? 'Weekly (7 Days)' : tpPeriod === 'monthly' ? 'Monthly' : 'Daily';
+        $('tpSubtitle').textContent = `${label} · ${set.length} ${role} · Sorted by efficiency · Tap a name to see the lines`;
+        if (!set.length) {
+          $('tpList').innerHTML = `<div class="col-span-full py-8 text-center text-xs font-bold text-slate-400">No ${role} recorded yet. Fill in ${role} in Line Information.</div>`;
+          return;
+        }
+        const pct = (v) => v === null ? '-' : `${v}%`, effText = (v) => v === null ? '-' : formatEff(v), tone = (v) => v === null ? '' : v < 70 ? 'lo' : 'hi';
+        $('tpList').innerHTML = rows.map(r => {
+          const open = tpOpen.has(r.key), good = r.actual >= r.present;
+          return `
+            <article class="tp" data-tp-person="${esc(r.key)}">
+              <button type="button" class="tp-hd" data-tp-toggle="${esc(r.key)}" aria-expanded="${open}">
+                <div class="tp-row"><span class="tp-nm">${esc(r.name || 'Not set')}</span><span class="tp-ln">${r.lines.length} line${r.lines.length > 1 ? 's' : ''} ${open ? '▴' : '▾'}</span></div>
+                <div class="tp-row"><span class="tp-ln">${esc(r.lines.map(l => l.name).join(', '))}</span></div>
+                <div class="tp-st">
+                  <div><b class="${tone(r.eff)}">${effText(r.eff)}</b>Efficiency</div>
+                  <div><b class="pd">${prodText(r.pd)}</b>${PD_UNIT}</div>
+                  <div><b>${pct(r.ach)}</b>Achievement</div>
+                </div>
+                <div class="tp-bar"><i style="width:${Math.min(100, r.ach ?? 0)}%;background:${good ? 'var(--ok)' : 'var(--bad)'}"></i></div>
+                <div class="tp-row" style="margin-top:6px"><span class="tp-ln">${fmt(r.actual)} / ${fmt(r.present)} pcs</span><span class="tp-ln">Target ${fmt(r.target)}</span></div>
+              </button>
+              ${open ? `<div class="tp-ls">${r.lines.map(l => `<button type="button" class="tp-li" data-tp-line="${esc(l.name)}"><span><b>${esc(l.name)}</b><br>${fmt(l.actual)} / ${fmt(l.present)}</span><span>EFF <b>${effText(l.eff)}</b></span><span>${prodText(l.pd)} ${PD_UNIT}</span></button>`).join('')}</div>` : ''}
+            </article>`;
+        }).join('');
+        $('tpList').querySelectorAll('[data-tp-toggle]').forEach(b => b.addEventListener('click', () => {
+          const k = b.dataset.tpToggle;
+          if (!tpOpen.delete(k)) tpOpen.add(k);
+          renderTeamPerformance(isRange, rangeText);
+        }));
+        $('tpList').querySelectorAll('[data-tp-line]').forEach(b => b.addEventListener('click', () => showPerf(b.dataset.tpLine, 'efficiency', tpPeriod)));
       }
 
       // ==================== PRODUCTIVITY DASHBOARD ====================
@@ -7461,7 +7597,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const pct = Math.min(100, pctOf(m.actual, shown.target));
 
         $('opLineTitle').textContent = line.name;
-        $('opLineMeta').textContent = `${line.buyer} · ${line.style} · LL: ${line.leader}${line.ie ? ` · IE: ${line.ie}` : ''}${line.spv ? ` · SPV: ${line.spv}` : ''} · MP:${line.mp} · SMV:${line.smv} · EFF:${formatEff(m.eff)}${machinesOf(line) ? ` · MC:${machinesOf(line)} · Productivity:${prodUnit(productivityOf([{ lines: workLines(rec).filter(l => lineBase(l.name) === lineBase(line.name)), elapsed: getElapsed() }]).value)}` : ''}${breakText(line) ? ` · Break ${breakText(line)}` : ''}`;
+        $('opLineMeta').textContent = `${line.buyer} · ${line.style} · LL: ${line.leader}${line.ie ? ` · IE: ${line.ie}` : ''}${line.spv ? ` · SPV: ${line.spv}` : ''}${line.srIe ? ` · Senior IE: ${line.srIe}` : ''}${line.chiefSpv ? ` · Chief SPV: ${line.chiefSpv}` : ''} · MP:${line.mp} · SMV:${line.smv} · EFF:${formatEff(m.eff)}${machinesOf(line) ? ` · MC:${machinesOf(line)} · Productivity:${prodUnit(productivityOf([{ lines: workLines(rec).filter(l => lineBase(l.name) === lineBase(line.name)), elapsed: getElapsed() }]).value)}` : ''}${breakText(line) ? ` · Break ${breakText(line)}` : ''}`;
         const opStatusBadge = $('opStatusBadge');
         if (opStatusBadge) {
           opStatusBadge.textContent = line.closed ? 'Closed' : !m.started ? 'Not Started' : isBehind ? 'Attention' : 'Complete';
@@ -7548,6 +7684,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           ['editLeader', line.leader],
           ['editIe', line.ie || ''],
           ['editSpv', line.spv || ''],
+          ['editSrIe', line.srIe || ''],
+          ['editChiefSpv', line.chiefSpv || ''],
           ['editMp', line.mp],
           ['editSmv', line.smv],
           ['editTarget', line.target],
@@ -7770,6 +7908,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         if ($('setupStyle')) $('setupStyle').value = '';
         if ($('setupIe')) $('setupIe').value = '';
         if ($('setupSpv')) $('setupSpv').value = '';
+        $('setupSrIe').value = '';
+        $('setupChiefSpv').value = '';
+        fillNameLists();
         if ($('setupMp')) $('setupMp').value = 25;
         if ($('setupSmv')) $('setupSmv').value = 12;
         if ($('setupWh')) $('setupWh').value = 8;
@@ -9713,6 +9854,12 @@ async delh(d) {
       document.querySelectorAll('.dash-period-btn').forEach(btn => {
         btn.addEventListener('click', () => { chartPeriod = btn.dataset.dashPeriod; loadOldDays(); renderDashboard(); });
       });
+      document.querySelectorAll('.tp-period-btn').forEach(btn => {
+        btn.addEventListener('click', () => { tpPeriod = btn.dataset.tpPeriod; loadOldDays(); renderDashboard(); });
+      });
+      document.querySelectorAll('.tp-by-btn').forEach(btn => {
+        btn.addEventListener('click', () => { tpBy = btn.dataset.tpBy; tpOpen.clear(); renderDashboard(); });
+      });
       document.querySelectorAll('.pd-period-btn').forEach(btn => {
         btn.addEventListener('click', () => { pdPeriod = btn.dataset.pdPeriod; loadOldDays(); renderDashboard(); });
       });
@@ -9855,7 +10002,7 @@ async delh(d) {
       ['setupMp', 'setupSmv', 'setupWh'].forEach(id => $(id)?.addEventListener('input', () => setAuto('setupTarget', calcAutoDailyTarget($('setupMp').value, $('setupWh').value, $('setupSmv').value))));
 
       // Line info edit
-      $('btnToggleEditLineInfo')?.addEventListener('click', () => { isEditingLineInfo = !isEditingLineInfo; renderOperatorHub(); if (isEditingLineInfo) autoEdit(); });
+      $('btnToggleEditLineInfo')?.addEventListener('click', () => { isEditingLineInfo = !isEditingLineInfo; if (isEditingLineInfo) fillNameLists(); renderOperatorHub(); if (isEditingLineInfo) autoEdit(); });
       $('lineInfoForm')?.addEventListener('submit', (e) => {
         e.preventDefault();
         const rec = getActiveRecord();
@@ -9883,7 +10030,7 @@ async delh(d) {
           return;
         }
         // Hanya kolom yang diubah yang ditulis, supaya perubahan pengguna lain tidak tertimpa
-        const FIELDS = { breakAt: 'Istirahat', breakMin: 'Lama Istirahat', machines: 'Mesin Jahit', otMachines: 'Mesin Lembur', buyer: 'Buyer', style: 'Style', leader: 'Line Leader', ie: 'IE', spv: 'SPV', mp: 'MP', smv: 'SMV', target: 'Target', wh: 'Jam Kerja', startHr: 'Mulai Jam', endHr: 'Sampai Jam' };
+        const FIELDS = { breakAt: 'Istirahat', breakMin: 'Lama Istirahat', machines: 'Mesin Jahit', otMachines: 'Mesin Lembur', buyer: 'Buyer', style: 'Style', leader: 'Line Leader', ie: 'IE', spv: 'SPV', srIe: 'Senior IE', chiefSpv: 'Chief SPV', mp: 'MP', smv: 'SMV', target: 'Target', wh: 'Jam Kerja', startHr: 'Mulai Jam', endHr: 'Sampai Jam' };
         const beforeEdit = { ...line };
         const edited = (id) => $(id) && $(id).value !== $(id).dataset.orig;
         if (edited('editBuyer')) line.buyer = $('editBuyer').value;
@@ -9911,8 +10058,10 @@ async delh(d) {
           if (!next.mpLog) delete l.mpLog;
           if (l !== line && before !== breakText(l)) logActivity(rec, l.name, `Istirahat: ${before || '-'} → ${breakText(l) || '-'}`);
         });
-        // Mesin dipakai bersama oleh bagian A/B
+        // Mesin, Senior IE, dan Chief SPV dipakai bersama oleh bagian A/B
         teamOf(rec, line).forEach(l => {
+          if (edited('editSrIe')) l.srIe = cleanName('srIe', $('editSrIe').value);
+          if (edited('editChiefSpv')) l.chiefSpv = cleanName('chiefSpv', $('editChiefSpv').value);
           if (edited('editMachines')) l.machines = mc || 0;
           if (useOt && edited('editOtMachines')) { if (otMc === '') delete l.otMachines; else l.otMachines = otMc; }
         });
@@ -10157,7 +10306,7 @@ async delh(d) {
         const smv = Math.max(0.1, parseDecimal($('setupSmv')?.value, 12));
         const wh = Math.min(12, Math.max(0.5, parseDecimal($('setupWh')?.value, 8)));
         const target = Math.max(1, Number($('setupTarget')?.value) || calcAutoDailyTarget(mp, wh, smv) || 400);
-        rec.lines.push({ name, buyer: $('setupBuyer')?.value || '', style: $('setupStyle')?.value || '', leader: currentUser?.name || '', ie: $('setupIe')?.value || '', spv: $('setupSpv')?.value || '', mp, smv, wh, startHr: 1, endHr: wh, target, hourlyActuals: normalizeHourlyArray([], wh) });
+        rec.lines.push({ name, buyer: $('setupBuyer')?.value || '', style: $('setupStyle')?.value || '', leader: currentUser?.name || '', ie: $('setupIe')?.value || '', spv: $('setupSpv')?.value || '', srIe: cleanName('srIe', $('setupSrIe').value), chiefSpv: cleanName('chiefSpv', $('setupChiefSpv').value), mp, smv, wh, startHr: 1, endHr: wh, target, hourlyActuals: normalizeHourlyArray([], wh) });
         logActivity(rec, name, 'Line dibuat');
         activeLineName = name;
         selectedInputHour = null;
@@ -10408,7 +10557,7 @@ async delh(d) {
           if (!safeToReload() || !saveLocalRelease()) return;
           sessionStorage.setItem(UPDATE_KEY, JSON.stringify({
             file: fileTime, at: Date.now(), from: pageTime,
-            view: { date: activeDate === getTodayKey() ? '' : activeDate, end: activeEndDate, filter: dateFilterMode, line: activeLineName, chart: chartPeriod, eff: effPeriod, pd: pdPeriod, y: scrollY }
+            view: { date: activeDate === getTodayKey() ? '' : activeDate, end: activeEndDate, filter: dateFilterMode, line: activeLineName, chart: chartPeriod, eff: effPeriod, pd: pdPeriod, tp: tpPeriod, by: tpBy, y: scrollY }
           }));
           location.reload();
         } catch (_) { /* tidak ada internet: dicoba lagi nanti */ } finally { checking = false; }
@@ -10427,6 +10576,8 @@ async delh(d) {
           chartPeriod = v.chart || chartPeriod;
           effPeriod = v.eff || effPeriod;
           pdPeriod = v.pd || pdPeriod;
+          tpPeriod = v.tp || tpPeriod;
+          tpBy = v.by || tpBy;
           return () => {
             scrollTo(0, v.y || 0);
             if (pageTime > u.from) showToast('Aplikasi sudah diperbarui ke versi terbaru.');
