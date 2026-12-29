@@ -2699,7 +2699,7 @@ video {
     .lc-row { display:flex; justify-content:space-between; align-items:center; gap:10px; } .lc-ab { font-size:11px; font-weight:800; background:#dcebfa; color:#0c2d57; border-radius:6px; padding:2px 7px; vertical-align:3px; }
     .lc-st { flex:none; padding:4px 11px; border-radius:99px; font-size:11.5px; font-weight:800; text-transform:uppercase; background:var(--soft); color:var(--c); }
     .lc-wh { display:flex; align-items:center; gap:7px; padding:6px 10px; border-radius:10px; background:#edf3fa; color:var(--nv); font-size:12.5px; font-weight:600; } .lc-wh b { font-weight:800; font-size:13.5px; white-space:nowrap; } .lc-wh span { margin-left:auto; color:var(--mute); text-align:right; } .lc-wh svg.i { width:16px; height:16px; flex:none; }
-    .lc-pp { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 12px; font-size:12.5px; color:var(--mute); } .lc-pp span { display:grid; grid-template-columns:32px minmax(0,1fr); } .lc-pp b { color:#14243a; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .lc-tm { display:grid; gap:2px; margin-top:-6px; font-size:12.5px; color:var(--mute); } .lc-tm span { display:grid; grid-template-columns:68px minmax(0,1fr); } .lc-tm b { color:#14243a; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .lc-pp b.hi { color:var(--ok); } .lc-pp b.lo { color:#b45309; }
+    .lc-pp { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 12px; font-size:12.5px; color:var(--mute); } .lc-pp span { display:grid; grid-template-columns:32px minmax(0,1fr); } .lc-pp b { color:#14243a; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .pn { font:inherit; color:var(--nv); padding:5px 0; margin:-1px 0; text-decoration:underline; text-decoration-color:#9fb6d1; text-underline-offset:3px; } .pn:hover { text-decoration-color:var(--nv); } .pn-av { flex:none; width:44px; height:44px; border-radius:50%; display:grid; place-items:center; background:var(--nv); color:#fff; font-size:15px; font-weight:800; } .lc-pp span, .lc-tm span { align-items:center; } .lc-tm { display:grid; gap:2px; margin-top:-6px; font-size:12.5px; color:var(--mute); } .lc-tm span { display:grid; grid-template-columns:68px minmax(0,1fr); } .lc-tm b { color:#14243a; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .lc-pp b.hi { color:var(--ok); } .lc-pp b.lo { color:#b45309; }
     .lc-num { font-size:32px; font-weight:800; line-height:1; letter-spacing:-.025em; } .lc-num span { font-size:15px; font-weight:700; letter-spacing:0; color:var(--mute); }
     .lc-dt { text-align:right; font-size:11.5px; font-weight:600; color:var(--mute); } .lc-dt b { display:block; font-size:18px; line-height:1.2; font-weight:800; color:var(--nv); }
     .lc-var { font-size:13.5px; font-weight:800; color:var(--c); } .lc-sm { font-size:12px; font-weight:600; color:var(--mute); } .lc-tg { flex-wrap:wrap; row-gap:2px; } .lc-tg span { white-space:nowrap; } .lc-pd b { color:#0e7490; font-size:13.5px; font-weight:800; } .pd-tx { color:#0e7490; } .pd-bar { background:linear-gradient(to top,#0e7490,#38bdd8); } .kpi-u { font-size:13px; line-height:1; font-weight:700; letter-spacing:0; white-space:nowrap; } .lc-wh em { display:block; font-style:normal; font-size:11.5px; } .lc-wh em.on { color:#a85208; font-weight:800; }
@@ -3300,6 +3300,20 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               </div>
             </div>
           </div>
+        </div>
+      </div>
+
+      <div id="personBanner" class="hidden glass-card rounded-2xl p-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <span id="personInitials" class="pn-av" aria-hidden="true"></span>
+            <div class="min-w-0">
+              <div id="personRole" class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500"></div>
+              <div id="personName" class="text-lg font-black text-[#0c2d57] break-words"></div>
+              <div id="personLines" class="text-xs font-semibold text-slate-500"></div>
+            </div>
+          </div>
+          <button id="btnPersonBack" type="button" class="px-4 py-2 rounded-full text-xs font-extrabold bg-[#0c2d57] hover:bg-sky-900 text-white shadow-sm transition" style="min-height:44px">Back to All Lines</button>
         </div>
       </div>
 
@@ -4365,16 +4379,35 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         if (k >= wh) return l;
         return { ...l, wh: k, endHr: start + k - 1, target: Math.round((Number(l.target) || 0) * mpHours(l, k) / mpHours(l, wh)), hourlyActuals: (l.hourlyActuals || []).slice(0, Math.ceil(k)) };
       }
-      const workLines = (rec) => (rec?.lines || []).map(workLine).filter(Boolean);
+      // Dashboard satu orang: { role, name }. Nama di kartu line bisa disentuh; seluruh dashboard dan laporan lalu hanya
+      // memuat line yang dipegang orang itu pada tanggal masing-masing. Bagian A/B selalu ikut sebagai satu line.
+      let personView = null;
+      const PERSON_ROLES = { leader: 'Line Leader', ie: 'IE', spv: 'SPV', srIe: 'Senior IE', chiefSpv: 'Chief SPV' };
+      const splitNames = (v) => String(v || '').split(/[\/,&]/).map(x => x.replace(/\s+/g, ' ').trim()).filter(Boolean);
+      function visibleLines(rec) {
+        const lines = rec?.lines || [];
+        if (!personView || currentMode !== 'dashboard') return lines;
+        const key = personView.name.toLowerCase();
+        const bases = new Set(lines.filter(l => splitNames(l[personView.role]).some(n => n.toLowerCase() === key)).map(l => lineBase(l.name)));
+        return lines.filter(l => bases.has(lineBase(l.name)));
+      }
+      const personText = () => personView ? `${PERSON_ROLES[personView.role]}: ${personView.name}` : '';
+      function openPerson(role, name) {
+        personView = { role, name };
+        renderDashboard();
+        scrollTo({ top: $('dashboardView').offsetTop, behavior: noMotion() ? 'auto' : 'smooth' });
+      }
+      const personButtons = (role, text) => splitNames(text).map(n => `<button type="button" class="pn" data-person-role="${role}" data-person="${esc(n)}" title="${PERSON_ROLES[role]}: ${esc(n)}">${esc(n)}</button>`).join(' / ') || '-';
+      const workLines = (rec) => visibleLines(rec).map(workLine).filter(Boolean);
       const closedWhy = (c) => `${c.reason}${c.note ? `: ${c.note}` : ''}`;
 
       // Ringkasan line tutup untuk laporan
-      const holidayOf = (rec) => (rec?.lines || []).find(l => l.closed?.holiday)?.closed || null;
+      const holidayOf = (rec) => visibleLines(rec).find(l => l.closed?.holiday)?.closed || null;
       function closedSummary(period) {
         const map = new Map(), keys = getPeriodDateKeys(period), many = getPeriodDateKeys(period, true).length > 1;
         keys.forEach(dk => {
           const seen = new Set();
-          (getDayRecord(dk)?.lines || []).filter(l => l.closed && !l.closed.holiday).forEach(l => {
+          visibleLines(getDayRecord(dk)).filter(l => l.closed && !l.closed.holiday).forEach(l => {
             const base = getLineBaseInfo(l.name).base;
             if (seen.has(base)) return;
             seen.add(base);
@@ -4384,7 +4417,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         });
         // Hari libur ditulis sekali per tanggal, bukan per line
         const holidays = getPeriodDateKeys(period, true).filter(dk => holidayOf(getDayRecord(dk))).map(dk => {
-          const lines = getDayRecord(dk).lines, open = lines.some(l => !l.closed);
+          const lines = visibleLines(getDayRecord(dk)), open = lines.some(l => !l.closed);
           return `${closedWhy(holidayOf(getDayRecord(dk)))}${many ? ` ${formatDateReadable(dk)}` : ''} (${open ? `${new Set(lines.filter(l => l.closed?.holiday).map(l => getLineBaseInfo(l.name).base)).size} lines` : 'all lines'})`;
         });
         return [...holidays, ...[...map.entries()].sort((a, b) => a[0].localeCompare(b[0], 'en', { numeric: true }))
@@ -4579,6 +4612,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           currentMode = 'operator';
         }
 
+        if (currentMode !== 'dashboard') personView = null; // kembali ke dashboard selalu menampilkan semua line
         updateNavTabsVisibility();
 
         dashView?.classList.toggle('hidden', currentMode !== 'dashboard');
@@ -4775,7 +4809,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const need = oldDaysNeeded(periods);
         if (need.length) {
           if (!syncPref.enabled) { showToast('Laporan belum dibuat: data lama hanya ada di database. Nyalakan sinkronisasi dulu.'); return; }
-          const wanted = () => [activeDate, activeEndDate, dateFilterMode, exportPeriod].join('|');
+          const wanted = () => [activeDate, activeEndDate, dateFilterMode, exportPeriod, personText()].join('|');
           const asked = wanted();
           showToast(`Memuat data lama (${need.length} hari)...`);
           try { await fetchOldDays(need); } catch (_) {
@@ -5448,6 +5482,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       }
 
       function getExportMeta(period) {
+        const meta = periodMeta(period);
+        if (!personView) return meta;
+        return { ...meta, dataPeriodText: `${meta.dataPeriodText} · ${personText()}`, fileRangeTag: `${meta.fileRangeTag}_${personView.name.replace(/[^\p{L}\p{N}]+/gu, '-')}` };
+      }
+
+      function periodMeta(period) {
         if (dateFilterMode === 'range' && activeEndDate && activeEndDate > activeDate) {
           const startDate = activeDate;
           const endDate = activeEndDate;
@@ -6615,7 +6655,16 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         }
 
         const holiday = isRange ? null : holidayOf(rec);
-        $('btnHoliday').classList.toggle('hidden', currentUser?.role !== 'admin' || isRange);
+        $('btnHoliday').classList.toggle('hidden', currentUser?.role !== 'admin' || isRange || Boolean(personView));
+        $('personBanner').classList.toggle('hidden', !personView);
+        $('tpDashboard').classList.toggle('hidden', Boolean(personView));
+        if (personView) {
+          const held = [...new Set((isRange ? rangeKeys.flatMap(dk => visibleLines(recordsByDate[dk])) : visibleLines(rec)).map(l => lineBase(l.name)))].sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+          $('personInitials').textContent = personView.name.split(' ').map(x => x[0]).slice(0, 2).join('').toUpperCase();
+          $('personRole').textContent = PERSON_ROLES[personView.role];
+          $('personName').textContent = personView.name;
+          $('personLines').textContent = held.length ? `${held.length} line${held.length > 1 ? 's' : ''}: ${held.join(', ')}` : 'No lines on this date';
+        }
         $('btnHoliday').textContent = holiday ? 'Cancel Holiday' : 'Holiday';
         $('holidayBanner').classList.toggle('hidden', !holiday);
         if (holiday) {
@@ -6649,7 +6698,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const pdt = productivityOf(isRange ? rangeKeys.map(dk => ({ lines: workLines(recordsByDate[dk]), elapsed: getElapsed(dk) })) : [{ lines, elapsed: getElapsed() }]);
         $('kpiProductivity').textContent = prodText(pdt.value);
         $('kpiProductivitySub').textContent = pdt.value === null ? 'Output ÷ machine-shift' : `Output ÷ ${shiftText(pdt.shift)} shift${pdt.unset ? ` · ${pdt.unset} line not set` : ''}`;
-        const fullyClosed = isRange ? [] : (rec.lines || []).filter(l => !workLine(l));
+        const fullyClosed = isRange ? [] : visibleLines(rec).filter(l => !workLine(l));
         $('activeLinesBadge').textContent = `${lines.length} Active Lines${fullyClosed.length ? ` · ${fullyClosed.length} Closed` : ''}`;
         $('hourlyActiveBadge').textContent = isRange ? `Range: ${rangeKeys.length} Days` : `Active: HR ${activeHr}`;
 
@@ -6659,12 +6708,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const behindList = [];
         const lowEffList = [];
 
-        const hasLines = isRange ? rangeKeys.some(dk => recordsByDate[dk]?.lines?.length) : (rec.lines || []).length > 0;
+        const hasLines = isRange ? rangeKeys.some(dk => visibleLines(recordsByDate[dk]).length) : visibleLines(rec).length > 0;
         if (!hasLines) {
           grid.innerHTML = `
             <div class="col-span-full glass-card rounded-2xl p-8 text-center flex flex-col items-center gap-2">
-              <div class="text-sm font-black text-[#0c2d57] uppercase">No Production Lines Configured for ${esc(formatDateReadable(activeDate))}</div>
-              <p class="text-xs font-semibold text-slate-500 max-w-md">Switch to <strong>Line Leader / Admin Input</strong> to sign in as Admin IE and create accounts or set up lines.</p>
+              <div class="text-sm font-black text-[#0c2d57] uppercase">${personView ? `No lines for ${esc(personText())} on ${isRange ? 'these dates' : esc(formatDateReadable(activeDate))}` : `No Production Lines Configured for ${esc(formatDateReadable(activeDate))}`}</div>
+              <p class="text-xs font-semibold text-slate-500 max-w-md ${personView ? 'hidden' : ''}">Switch to <strong>Line Leader / Admin Input</strong> to sign in as Admin IE and create accounts or set up lines.</p>
             </div>
           `;
         } else {
@@ -6855,8 +6904,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                 </div>
                 ${partClosed ? `<div class="rounded-xl bg-slate-600 text-white px-2.5 py-1.5 text-[11px] font-extrabold">CLOSED <span class="font-semibold text-slate-200">· ${esc(partClosed.reason)}</span></div>` : ''}
                 <div class="lc-wh">${icon('clock')}<b>${workHrs} HRS</b><span>${isRange ? `${rangeKeys.length} Days` : isDualGroup ? groupLines.map(gl => `${esc(getLineBaseInfo(gl.name).part || gl.name)}: HR ${hrSpan(gl)}`).join(' · ') : `HR ${hrSpan(groupLines[0])} · ${clockSpan(groupLines[0])}`}${breaks ? `<em class="${resting ? 'on' : ''}">${resting ? 'On break' : 'Break'} ${breaks}</em>` : ''}</span></div>
-                <div class="lc-pp"><span>LL<b title="${esc(leaderName)}">${esc(leaderName || '-')}</b></span><span>MP<b>${isDualGroup ? groupLines.map(x => x.mp).join(' / ') : totalMp}</b></span><span>IE<b title="${esc(ieName)}">${esc(ieName || '-')}</b></span><span>SMV<b>${isDualGroup ? groupLines.map(x => x.smv).join(' / ') : smvText}</b></span><span>SPV<b title="${esc(spvName)}">${esc(spvName || '-')}</b></span><span>EFF<b class="${eff < 70 ? 'lo' : 'hi'}">${formatEff(eff)}</b></span></div>
-                <div class="lc-tm">${Object.entries(TEAM_ROLES).map(([k, role]) => { const n = esc(namesOf(groupLines, k) || '-'); return `<span>${role}<b title="${n}">${n}</b></span>`; }).join('')}</div>
+                <div class="lc-pp"><span>LL<b>${personButtons('leader', leaderName)}</b></span><span>MP<b>${isDualGroup ? groupLines.map(x => x.mp).join(' / ') : totalMp}</b></span><span>IE<b>${personButtons('ie', ieName)}</b></span><span>SMV<b>${isDualGroup ? groupLines.map(x => x.smv).join(' / ') : smvText}</b></span><span>SPV<b>${personButtons('spv', spvName)}</b></span><span>EFF<b class="${eff < 70 ? 'lo' : 'hi'}">${formatEff(eff)}</b></span></div>
+                <div class="lc-tm">${Object.entries(TEAM_ROLES).map(([k, role]) => `<span>${role}<b>${personButtons(k, namesOf(groupLines, k))}</b></span>`).join('')}</div>
                 <div class="lc-row lc-nums">
                   <div class="lc-num"><b>${fmt(actual)}</b> <span>/ ${fmt(presentTarget)}</span></div>
                   <div class="lc-dt">${isRange ? 'Range Target' : 'Daily Target'}<b>${fmt(dailyTarget)}</b></div>
@@ -6873,7 +6922,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           }).join('');
 
           grid.querySelectorAll('[data-line-card]').forEach(card => {
-            card.addEventListener('click', () => showPerf(card.dataset.lineCard));
+            card.addEventListener('click', (e) => {
+              const who = e.target.closest('[data-person]');
+              if (who) openPerson(who.dataset.personRole, who.dataset.person); else showPerf(card.dataset.lineCard);
+            });
             card.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target === card) showPerf(card.dataset.lineCard); });
           });
         }
@@ -7360,7 +7412,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       function motionDashboard() {
         const view = $('dashboardView');
         if (!view || view.classList.contains('hidden')) return;
-        const key = [activeDate, dateFilterMode, activeEndDate].join('|');
+        const key = [activeDate, dateFilterMode, activeEndDate, personText()].join('|');
         const fresh = key !== MO.key;
         if (fresh) { MO.key = key; MO.cards.clear(); MO.bars.clear(); if (!view.classList.contains('enter')) motionEnter(view); }
         let entering = view.classList.contains('enter');
@@ -8274,7 +8326,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
         const pillsEl = $('perfModalPills');
         if (pillsEl) {
-          const allNames = [...new Set((rawRec.lines || []).map(l => getLineBaseInfo(l.name).base))];
+          const allNames = [...new Set(visibleLines(rawRec).map(l => getLineBaseInfo(l.name).base))];
           pillsEl.innerHTML = [
             `<button type="button" data-pm-select="" class="px-3 py-1 rounded-full text-[10px] font-extrabold whitespace-nowrap ${!lineName ? 'bg-[#0c2d57] text-white' : 'bg-slate-100 text-slate-600'}">All Lines</button>`,
             ...allNames.map(nm => `<button type="button" data-pm-select="${esc(nm)}" class="px-3 py-1 rounded-full text-[10px] font-extrabold whitespace-nowrap ${lineName === nm ? 'bg-[#0c2d57] text-white' : 'bg-slate-100 text-slate-600'}">${esc(nm)}</button>`)
@@ -8590,7 +8642,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const m = computeBottleneckMetrics(rec, dateKey);
         // Barang yang menumpuk tetap tercatat di halaman Bottleneck, tetapi line tutup tidak memberi peringatan
         const shut = new Set((getDayRecord(dateKey)?.lines || []).filter(l => l.closed).map(l => lineBase(l.name)));
-        const allBottlenecks = m.allBottlenecks.filter(b => !shut.has(lineBase(b.lineName)));
+        const shown = new Set(visibleLines(getDayRecord(dateKey)).map(l => lineBase(l.name)));
+        const allBottlenecks = m.allBottlenecks.filter(b => !shut.has(lineBase(b.lineName)) && (!personView || shown.has(lineBase(b.lineName))));
         return { ...m, allBottlenecks, topBottlenecks: allBottlenecks.slice(0, 10), bottleneckCount: allBottlenecks.length, dateKey, isRange, live: dateKey === getTodayKey() };
       }
 
@@ -10187,6 +10240,7 @@ async delh(d) {
       // Holiday: semua line tanpa output pada tanggal ini ditutup sekaligus. Khusus Admin.
       let holidayFor = null;
       const showHoliday = (on) => { showModal('holidayModal', on); if (!on) holidayFor = null; };
+      $('btnPersonBack')?.addEventListener('click', () => { personView = null; renderDashboard(); });
       $('btnHoliday')?.addEventListener('click', async () => {
         if (currentUser?.role !== 'admin') return;
         const date = activeDate, rec = getActiveRecord();
@@ -10557,7 +10611,7 @@ async delh(d) {
           if (!safeToReload() || !saveLocalRelease()) return;
           sessionStorage.setItem(UPDATE_KEY, JSON.stringify({
             file: fileTime, at: Date.now(), from: pageTime,
-            view: { date: activeDate === getTodayKey() ? '' : activeDate, end: activeEndDate, filter: dateFilterMode, line: activeLineName, chart: chartPeriod, eff: effPeriod, pd: pdPeriod, tp: tpPeriod, by: tpBy, y: scrollY }
+            view: { date: activeDate === getTodayKey() ? '' : activeDate, end: activeEndDate, filter: dateFilterMode, line: activeLineName, chart: chartPeriod, eff: effPeriod, pd: pdPeriod, tp: tpPeriod, by: tpBy, who: personView, y: scrollY }
           }));
           location.reload();
         } catch (_) { /* tidak ada internet: dicoba lagi nanti */ } finally { checking = false; }
@@ -10578,6 +10632,7 @@ async delh(d) {
           pdPeriod = v.pd || pdPeriod;
           tpPeriod = v.tp || tpPeriod;
           tpBy = v.by || tpBy;
+          personView = v.who || null;
           return () => {
             scrollTo(0, v.y || 0);
             if (pageTime > u.from) showToast('Aplikasi sudah diperbarui ke versi terbaru.');
