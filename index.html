@@ -2739,6 +2739,11 @@ video {
     html:root .lc { --h1:#0a7d55; --h2:#0b8f6a; padding-top:0; overflow:hidden; } html:root .lc.idle { --h1:#475569; --h2:#64748b; --c:#475569; } html:root .lc.bad { --h1:#be123c; --h2:#d92450; } html:root .lc-hd { margin:0 -18px 2px; padding:13px 18px; background:linear-gradient(100deg,var(--h1),var(--h2)); } html:root .lc h3, html:root .lc-by { color:#fff!important; } html:root .lc-st { background:#fff; } html:root .lc-bar i { background:var(--c); }
     html:root .lc.pace-yellow { --h1:#facc15; --h2:#fde047; --c:#8a5a00; --soft:#fef3c7; } html:root .lc.pace-orange { --h1:#f97316; --h2:#fb923c; --c:#b83a08; --soft:#ffedd5; }
     html:root .lc.pace-yellow h3, html:root .lc.pace-yellow .lc-by, html:root .lc.pace-orange h3, html:root .lc.pace-orange .lc-by { color:#14243a!important; } html:root .lc.pace-yellow .lc-bar i, html:root .lc.pace-orange .lc-bar i { background:var(--h1); }
+    .pc.tagged { height:auto; padding-top:4px; } .pc.tagged .pc-g { flex-direction:column; align-items:center; justify-content:flex-end; height:auto; align-self:flex-end; gap:6px; }
+    .mx { display:flex; align-items:flex-end; justify-content:center; gap:2px; } .mx-c { position:relative; width:39px; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; } .mx-c > span { margin-bottom:3px; font-size:10.5px; line-height:13px; font-weight:800; color:#1e293b; white-space:nowrap; font-variant-numeric:tabular-nums; } .mx-c > span.tg { color:#64748b; } .mx-c > span.lo { color:#be123c; } .mx-c > i { display:block; width:28px; border-radius:5px 5px 0 0; }
+    .mx-p { position:relative; width:calc(100% - 5px); border-radius:5px 5px 0 0; background:#d5dde8; } .mx-p i { position:absolute; left:0; right:0; bottom:0; border-radius:5px 5px 0 0; } .mx-p b { position:absolute; left:-4px; right:-4px; text-align:center; font-size:10.5px; line-height:13px; font-weight:800; font-variant-numeric:tabular-nums; }
+    .pc-k.mk { justify-content:flex-start; }
+    #perfModalKpis { grid-template-columns:repeat(auto-fit,minmax(128px,1fr)); }
     .pace-key { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:12px; font-weight:700; color:var(--mute); } .pace-key span { display:inline-flex; align-items:center; gap:5px; white-space:nowrap; } .pace-key i { width:12px; height:12px; border-radius:4px; }
     html:root .lc [data-bn-alert] { background:#fff1d6; color:#8a4508; } html:root [data-bn-alert] .text-rose-100 { color:#8a4508; }
 
@@ -3433,7 +3438,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       </section>
 
       <!-- Hourly & All Lines Performance Charts -->
-      <section class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+      <section class="grid grid-cols-1 gap-4">
         <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col gap-3">
           <div class="flex items-center justify-between gap-2">
             <div>
@@ -3449,13 +3454,6 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <h3 class="text-sm font-black text-slate-800 uppercase tracking-wider">All Lines Performance</h3>
-              <div class="flex flex-wrap items-center gap-3 text-[10px] font-bold text-slate-500 mt-0.5">
-                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> EFF &ge; 70%</span>
-                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span> EFF &lt; 70%</span>
-                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded bg-slate-300"></span> Target</span>
-                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded bg-emerald-600"></span> Complete</span>
-                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded bg-rose-500"></span> Below target</span>
-              </div>
             </div>
             <div class="flex items-center gap-2">
               <div id="allLinesPeriodToggle" class="inline-flex items-center p-0.5 rounded-full bg-slate-100 border border-slate-200">
@@ -7505,41 +7503,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         if (!periodData.length) {
           allLinesEl.innerHTML = `<div class="h-60 flex items-center justify-center text-xs font-bold text-slate-400 border-b-2 border-slate-200">No line data recorded yet.</div>`;
         } else {
-          const maxVal = Math.max(...periodData.map(d => Math.max(d.actual, d.target)), 100);
-          allLinesEl.innerHTML = `
-            <div class="overflow-x-auto pb-2 -mx-1 px-1">
-              <div class="min-w-full w-max">
-                <div class="h-60 sm:h-64 flex items-end justify-between gap-2 px-1 border-b-2 border-slate-300">
-                  ${periodData.map(d => {
-                    const targetPct = Math.max(4, Math.round((d.target / maxVal) * 100));
-                    const actualPct = Math.max(4, Math.round((d.actual / maxVal) * 100));
-                    return `
-                      <div class="flex-1 min-w-[56px] sm:min-w-[62px] flex flex-col items-center justify-end h-full group cursor-pointer" data-dash-perf-line="${esc(d.name)}" title="Click to view ${esc(d.name)} chart">
-                        <span class="mb-1 px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] font-black tabular-nums ${d.eff < 70 ? 'bg-amber-100 text-amber-800' : 'bg-emerald-50 text-emerald-700'}">${formatEff(d.eff)}</span>
-                        <div class="w-full flex items-end justify-center gap-0.5 sm:gap-1 h-[80%]">
-                          <div class="w-1/2 max-w-[26px] flex flex-col items-center justify-end h-full">
-                            <span class="text-[8px] sm:text-[9px] font-bold text-slate-500 tabular-nums leading-none mb-1">${fmt(d.target)}</span>
-                            <div class="w-full rounded-t-md bg-slate-200 border border-slate-300/70 transition-all duration-300" style="height:${targetPct}%"></div>
-                          </div>
-                          <div class="w-1/2 max-w-[26px] flex flex-col items-center justify-end h-full">
-                            <span class="text-[8px] sm:text-[9px] font-extrabold tabular-nums leading-none mb-1 ${d.isBehind ? 'text-rose-600' : 'text-emerald-700'}">${fmt(d.actual)}</span>
-                            <div class="w-full rounded-t-md shadow-sm transition-all duration-300 ${d.isBehind ? 'bg-gradient-to-t from-rose-600 to-rose-400' : 'bg-gradient-to-t from-emerald-600 to-emerald-400'} group-hover:brightness-110" style="height:${actualPct}%"></div>
-                          </div>
-                        </div>
-                      </div>
-                    `;
-                  }).join('')}
-                </div>
-                <div class="flex items-start justify-between gap-2 px-1 mt-2">
-                  ${periodData.map(d => `
-                    <div class="flex-1 min-w-[56px] sm:min-w-[62px] text-center cursor-pointer" data-dash-perf-line="${esc(d.name)}">
-                      <div class="text-[10px] sm:text-xs font-black text-slate-800 truncate">${esc(d.name)}</div>
-                    </div>
-                  `).join('')}
-                </div>
-              </div>
-            </div>
-          `;
+          allLinesEl.innerHTML = pairChart(periodData.map(lineBar), 'data-dash-perf-line');
           allLinesEl.querySelectorAll('[data-dash-perf-line]').forEach(el => {
             el.addEventListener('click', () => showPerf(el.dataset.dashPerfLine));
           });
@@ -8466,19 +8430,45 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
       // ==================== PERFORMANCE MODAL ====================
       // Grafik Target dan Actual berdampingan, masing-masing dengan angkanya. items: { name, target, actual, low, wait, pick }
-      function pairChart(items) {
-        const max = Math.max(20, ...items.map(d => Math.max(d.target, d.actual)));
-        const wide = Math.max(68, Math.max(...items.map(d => Math.max(fmt(d.target).length, fmt(d.actual).length))) * 15 + 8); // muat dua angka berdampingan
+      // tag: { out, plan, eff, pd } menambah batang % Actual/Plan, % Efficiency, dan Productivity; eff dan pd null = belum ada data
+      function pairChart(items, attr = 'data-pm-bar') {
+        const max = Math.max(20, ...items.map(d => Math.max(d.target, d.actual))), tagged = items.some(d => d.tag);
+        const chars = Math.max(...items.map(d => Math.max(fmt(d.target).length, fmt(d.actual).length)));
+        const main = Math.max(39, Math.ceil(chars * 6.8) + 4), wide = tagged ? main + 123 : Math.max(68, chars * 15 + 8); // muat angkanya
         const bar = (v, text, tone, fill) => `<div class="pc-b"><span class="${tone}">${text}</span><i style="height:${Math.max(2, Math.round((v / max) * 86))}%;background:${fill}"></i></div>`;
+        // Empat batang per line: tiap warna punya skala sendiri, persen memakai skala 100%
+        const H = 170, topPd = Math.max(0.1, ...items.map(d => d.tag?.pd || 0)), topPc = Math.max(100, ...items.map(d => d.tag ? Math.max(d.tag.eff || 0, pctOf(d.tag.out, d.tag.plan)) : 0));
+        const col = (v, top, text, fill, tone = '') => `<div class="mx-c"><span class="${tone}">${text}</span><i style="height:${v === null ? 0 : Math.max(3, Math.round((v / top) * H))}px;background:${fill}"></i></div>`;
+        const mix = (d) => {
+          const th = Math.max(3, Math.round((d.target / max) * H)), ah = Math.max(3, Math.round((d.actual / max) * H)), full = Math.max(th, ah), inside = ah >= 20;
+          const act = !d.tag ? '' : `<i style="height:${ah}px;background:${d.low ? 'linear-gradient(to top,#c81e40,#dc2647)' : 'linear-gradient(to top,#07694a,#0a8a5c)'}"></i><b style="bottom:${inside ? ah - 17 : ah + 2}px;color:${inside ? '#fff' : '#1e293b'}">${fmt(d.actual)}</b>`;
+          const plan = d.tag && d.tag.plan > 0 ? pctOf(d.tag.out, d.tag.plan) : null;
+          return `<div class="mx"><div class="mx-c" style="width:${main}px"><span class="tg" style="margin-bottom:${d.tag && !inside ? Math.max(3, ah + 17 - full) : 3}px">${fmt(d.target)}</span><div class="mx-p" style="height:${th}px;margin-top:${full - th}px">${act}</div></div>${d.tag ? col(plan, topPc, plan === null ? '-' : `${plan}%`, '#4f46e5', d.low ? 'lo' : '') + col(d.tag.eff, topPc, d.tag.eff === null ? '-' : formatEff(d.tag.eff), '#d97706', d.tag.eff !== null && d.tag.eff < 70 ? 'lo' : '') + col(d.tag.pd, topPd, prodText(d.tag.pd), '#0891b2') : '<div class="mx-c"></div><div class="mx-c"></div><div class="mx-c"></div>'}</div>`;
+        };
+        const link = (d) => d.pick ? `${attr}="${esc(d.pick)}"` : '';
         return `
-          <div class="pc-k"><span><i style="background:#cbd5e1"></i>Target</span><span><i style="background:#0a8a5c"></i>Actual tercapai</span><span><i style="background:#dc2647"></i>Actual kurang</span></div>
+          ${tagged ? '<div class="pc-k mk"><span><i style="background:#cbd5e1"></i>Target</span><span><i style="background:linear-gradient(90deg,#0a8a5c 50%,#dc2647 50%)"></i>Total Production</span><span><i style="background:#4f46e5"></i>% Actual/Plan</span><span><i style="background:#d97706"></i>% Efficiency</span><span><i style="background:#0891b2"></i>Productivity</span></div>' : '<div class="pc-k"><span><i style="background:#cbd5e1"></i>Target</span><span><i style="background:#0a8a5c"></i>Actual tercapai</span><span><i style="background:#dc2647"></i>Actual kurang</span></div>'}
           <div class="overflow-x-auto pb-2 -mx-1 px-1"><div class="min-w-full w-max" style="--pw:${wide}px">
-            <div class="pc">${items.map(d => `
-              <div class="pc-g ${d.pick ? 'cursor-pointer' : ''}" ${d.pick ? `data-pm-bar="${esc(d.pick)}"` : ''} title="${esc(d.name)}: Target ${fmt(d.target)}, Actual ${fmt(d.actual)} PCS">
-                ${bar(d.target, fmt(d.target), 'tg', '#cbd5e1')}${bar(d.actual, d.wait ? '-' : fmt(d.actual), d.wait ? 'tg' : d.low ? 'lo' : 'hi', d.wait ? '#e2e8f0' : d.low ? 'linear-gradient(to top,#dc2647,#fb7185)' : 'linear-gradient(to top,#0a8a5c,#34d399)')}
-              </div>`).join('')}</div>
-            <div class="pc-n">${items.map(d => `<div class="${d.pick ? 'cursor-pointer' : ''}" ${d.pick ? `data-pm-bar="${esc(d.pick)}"` : ''}>${esc(d.name)}</div>`).join('')}</div>
+            <div class="pc ${tagged ? 'tagged' : ''}">${items.map(d => {
+              const bars = `${bar(d.target, fmt(d.target), 'tg', '#cbd5e1')}${bar(d.actual, d.wait ? '-' : fmt(d.actual), d.wait ? 'tg' : d.low ? 'lo' : 'hi', d.wait ? '#e2e8f0' : d.low ? 'linear-gradient(to top,#dc2647,#fb7185)' : 'linear-gradient(to top,#0a8a5c,#34d399)')}`;
+              return `
+              <div class="pc-g ${d.pick ? 'cursor-pointer' : ''}" ${link(d)} title="${esc(d.name)}: Target ${fmt(d.target)}, Actual ${fmt(d.actual)} PCS">
+                ${tagged ? mix(d) : bars}
+              </div>`;
+            }).join('')}</div>
+            <div class="pc-n">${items.map(d => `<div class="${d.pick ? 'cursor-pointer' : ''}" ${link(d)}>${esc(d.name)}</div>`).join('')}</div>
           </div></div>`;
+      }
+      // Angka satu line dari hasil rekap, untuk pairChart
+      const lineBar = (d) => ({ name: d.name, pick: d.name, target: d.target, actual: d.actual, low: d.isBehind, tag: { out: d.actual, plan: d.target, eff: d.availMins > 0 ? d.eff : null, pd: d.productivity } });
+      // Efficiency dan productivity tiap jam kerja satu line. Bagian A/B memakai mesin yang sama, jadi mesin-shift dihitung sejak line mulai
+      function slotRates(line, m, team) {
+        const smv = Math.max(0.1, Number(line.smv) || 1), src = team.find(machinesOf), at = lineStart(line) - Math.min(...team.map(lineStart));
+        const shiftTo = (h) => src ? machineShift(machinesOf(src), otMachinesOf(src), at + Math.min(m.hr, h)) : 0;
+        return m.slots.map((v, i) => {
+          const end = Math.min(m.wh, i + 1), avail = 60 * (mpHours(line, Math.min(m.hr, end)) - mpHours(line, Math.min(m.hr, i))), shift = shiftTo(end) - shiftTo(i);
+          return { eff: avail > 1e-6 ? Math.min(150, Math.round((v * smv / avail) * 10000) / 100) : null, pd: shift > 1e-9 ? v / shift : null };
+        });
       }
 
       // Jendela detail mengikuti grafik yang disentuh: isi dan periodenya
@@ -8633,7 +8623,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           if (!data.length) {
             chartEl.innerHTML = `<div class="h-56 flex items-center justify-center text-xs font-bold text-slate-400">No line data available.</div>`;
           } else {
-            chartEl.innerHTML = pairChart(data.map(d => ({ name: d.name, pick: d.name, target: d.target, actual: d.actual, low: d.isBehind })));
+            chartEl.innerHTML = pairChart(data.map(lineBar));
             chartEl.querySelectorAll('[data-pm-bar]').forEach(el => {
               el.addEventListener('click', () => openPerfModal(el.dataset.pmBar));
             });
@@ -8643,7 +8633,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           const days = getPeriodDateKeys(pmPeriod).map(dk => {
             const members = workLines(getDayRecord(dk)).filter(l => l.name === lineName || getLineBaseInfo(l.name).base === lineName);
             if (!members.length) return null;
-            const d = { dk, target: 0, present: 0, actual: 0, prod: 0, avail: 0 };
+            const pd = productivityOf([{ lines: workLines(getDayRecord(dk)).filter(l => lineBase(l.name) === lineBase(lineName)), elapsed: getElapsed(dk) }]);
+            const d = { dk, pd: pd.value, target: 0, present: 0, actual: 0, prod: 0, avail: 0 };
             members.forEach(l => {
               const lm = calcLineMetrics(l, getElapsed(dk));
               d.target += Number(l.target) || 0;
@@ -8666,7 +8657,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             + kpi('Achievement', `${pctOf(totA, totT)}%`, 'text-emerald-700')
             + kpi('Avg Efficiency', formatEff(effP), effP < 70 ? 'text-amber-600' : 'text-emerald-700');
           chartEl.innerHTML = days.length
-            ? pairChart(days.map(d => ({ name: `${d.dk.slice(8)}/${d.dk.slice(5, 7)}`, target: d.target, actual: d.actual, low: d.actual < d.present })))
+            ? pairChart(days.map(d => ({ name: `${d.dk.slice(8)}/${d.dk.slice(5, 7)}`, target: d.target, actual: d.actual, low: d.actual < d.present, tag: { out: d.actual, plan: d.target, eff: d.avail > 0 ? Math.min(150, Math.round((d.prod / d.avail) * 10000) / 100) : null, pd: d.pd } })))
             : '<div class="h-56 flex items-center justify-center text-xs font-bold text-slate-400">Belum ada data pada periode ini.</div>';
         } else {
           // Cek apakah nama yang diklik adalah grup Dual-Style (mis. "LINE 1" yang memiliki "LINE 1A" & "LINE 1B")
@@ -8769,10 +8760,13 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               // Dibulatkan secara kumulatif, supaya jumlah target semua jam tepat sama dengan Forecast
               let sum = 0;
               const hourTargets = m.slotTargets.map(v => { const before = Math.round(sum); sum += v; return Math.round(sum) - before; });
+              const rates = slotRates(line, m, rec.lines.filter(l => lineBase(l.name) === lineBase(line.name)));
+              const waits = (val, idx) => m.hr < m.wh && idx > Math.floor(m.hr) && !val;
               chartEl.innerHTML = `
                 ${pairChart(m.slots.map((val, idx) => ({
                   name: `HR ${Number((lineStart(line) + idx).toFixed(1))}`, target: hourTargets[idx], actual: val,
-                  low: val < m.slotDue[idx] - 1e-6, wait: m.hr < m.wh && idx > Math.floor(m.hr) && !val
+                  low: val < m.slotDue[idx] - 1e-6, wait: waits(val, idx),
+                  tag: idx >= m.hr - 1e-6 && !val ? null : { out: val, plan: hourTargets[idx], ...rates[idx] }
                 })))}
                 <div class="text-[10px] font-bold text-slate-400 mt-2">Achievement vs Present Target${m.running ? ` (${clockNow()})` : ''}: ${pct}% · Target/Min: ${perMin(m.perHour)} (${fmt(m.perHour)}/Hr) PCS</div>
               `;
@@ -8782,7 +8776,15 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
         const pdKeys = isRangeModal || pmPeriod !== 'daily' ? getPeriodDateKeys(pmPeriod) : [activeDate];
         const pdLine = productivityOf(pdKeys.map(dk => ({ lines: workLines(getDayRecord(dk)).filter(l => !lineName || lineBase(l.name) === lineBase(lineName)), elapsed: getElapsed(dk) })));
-        if (pmMetric === 'output' && pdLine.value !== null) $('perfModalSub').textContent += ` · Productivity ${prodUnit(pdLine.value)}`;
+        const kpiBox = (label, val, cls, sub) => `<div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">${label}</div><div class="text-lg font-black ${cls} tabular-nums">${val}</div>${sub ? `<div class="text-[10px] font-bold text-slate-500">${sub}</div>` : ''}</div>`;
+        if (pmMetric === 'output' && kpisEl.childElementCount) {
+          const one = lineName && !isRangeModal && pmPeriod === 'daily' ? rec.lines.filter(l => l.name === lineName || lineBase(l.name) === lineName) : [];
+          if (one.length) {
+            const act = one.reduce((t, l) => t + calcLineMetrics(l).actual, 0), plan = one.reduce((t, l) => t + (Number(l.target) || 0), 0);
+            kpisEl.insertAdjacentHTML('beforeend', kpiBox('Actual / Plan', `${pctOf(act, plan)}%`, 'text-[#0c2d57]', 'vs Forecast'));
+          }
+          kpisEl.insertAdjacentHTML('beforeend', kpiBox('Productivity', prodText(pdLine.value), 'pd-tx', pdLine.value === null ? 'Machines not set' : PD_UNIT));
+        }
 
         renderPerfTeam(lineName, isRangeModal);
         renderPerfBottleneck();
