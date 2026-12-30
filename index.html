@@ -2770,6 +2770,9 @@ video {
     .pc-k.mk { justify-content:flex-start; gap:6px; }
     .pick { display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:0 12px; border-radius:999px; border:1px solid #cbd5e1; background:#fff; color:#64748b; font-size:11.5px; font-weight:800; transition:background-color .18s, color .18s, border-color .18s; } .pick i { opacity:.45; transition:opacity .18s; } .pick:hover { border-color:#0c2d57; }
     .pick[aria-pressed=true] { background:#e6eef8; border-color:#0c2d57; color:#0c2d57; } .pick[aria-pressed=true] i, .pick.all[aria-pressed=true] ~ .pick i { opacity:1; } .pick.all[aria-pressed=true] { background:#0c2d57; color:#fff; } .pick:focus-visible { outline:3px solid #38bdf8; outline-offset:2px; }
+    .pm-mc { margin-top:12px; padding-top:12px; border-top:1px solid #dbe3ee; } .pm-mc h4 { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 10px; margin:0 0 8px; font-size:12.5px; font-weight:800; color:#0c2d57; } .pm-mc h4 span { font-size:11.5px; font-weight:700; color:#475569; } .pm-mc p { margin:0; font-size:11.5px; font-weight:600; color:#64748b; }
+    .pm-mi { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:9px 12px; border:1px solid #e2e8f0; border-left:4px solid #047857; border-radius:10px; background:#fff; } .pm-mi + .pm-mi { margin-top:6px; } .pm-mi.stop { border-left-color:#be123c; } .pm-mi.slow { border-left-color:#d97706; } .pm-mi div { min-width:0; overflow-wrap:anywhere; } .pm-mi b { display:block; font-size:12.5px; font-weight:800; color:#1e293b; } .pm-mi small { display:block; font-size:11.5px; line-height:16px; font-weight:600; color:#475569; } .pm-mi > div:last-child { flex:none; max-width:42%; text-align:right; } .pm-mi > div:last-child b { font-variant-numeric:tabular-nums; }
+    .pm-mc h4 + p { margin-bottom:8px; } .pm-mi + p { margin-top:8px; }
     .cap-n { font-size:15px; line-height:20px; font-weight:900; color:#0c2d57; font-variant-numeric:tabular-nums; white-space:nowrap; }
     #perfModalKpis { grid-template-columns:repeat(auto-fit,minmax(128px,1fr)); } @media (min-width:480px) and (max-width:959.9px) { #perfModalKpis:has(> :nth-child(6):last-child) { grid-template-columns:repeat(3,minmax(0,1fr)); } }
     .pace-key { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:12px; font-weight:700; color:var(--mute); } .pace-key span { display:inline-flex; align-items:center; gap:5px; white-space:nowrap; } .pace-key i { width:12px; height:12px; border-radius:4px; }
@@ -6705,7 +6708,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         if (id === 'att') return { head: ['Line', 'Buyer', 'Style', 'Output', 'Forecast Now', 'Minus (pcs)', 'EFF', '% of Forecast Now', 'Status'], rows: byPace(agg.filter(d => variance(d) < 0), d => [d.actual, d.present]).map(d => [d.name, d.buyer, d.style, d.actual, d.present, variance(d), formatEff(d.eff), `${pctOf(d.actual, d.present)}%`, PACE_WORD[paceLevel(d.actual, d.present)]]) };
         if (id === 'low') return { head: ['Line', 'Buyer', 'MP', 'SMV', 'EFF'], rows: agg.filter(d => d.availMins > 0 && d.eff < 70).map(d => [d.name, d.buyer, d.mp, d.smv, formatEff(d.eff)]) };
         if (id === 'lines') {
-          const cols = [['target', 'Forecast', d => d.target], ['actual', 'Total Production', d => d.actual], ['plan', '% Actual/Plan', d => d.target > 0 ? `${pctOf(d.actual, d.target)}%` : '-'], ['eff', '% Efficiency', d => d.availMins > 0 ? formatEff(d.eff) : '-'], ['pd', `Productivity (${PD_UNIT})`, d => one(d.productivity)]].filter(c => barPick.has(c[0]));
+          const cols = [['target', 'Forecast', d => d.target], ['actual', 'Total Production', d => d.actual], ['plan', '% Actual/Plan', d => d.target > 0 ? `${pctOf(d.actual, d.target)}%` : '-'], ['eff', '% Efficiency', d => d.availMins > 0 ? formatEff(d.eff) : '-'], ['pd', `Productivity (${PD_UNIT})`, d => one(d.productivity)]].filter(c => barsOf(false).has(c[0]));
           return { head: ['Line', ...cols.map(c => c[1])], rows: agg.map(d => [d.name, ...cols.map(c => c[2](d))]) };
         }
         if (id === 'eff') {
@@ -6789,7 +6792,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             d.stuck = stuck.length > 0;
           });
           const shutText = closedSummary(period), hourlyItems = hourlyRows();
-          const picked = only ? new Set(barPick) : barAll(), pick = (k) => picked.has(k);
+          const picked = only ? barsOf(false) : barAll(), pick = (k) => picked.has(k);
           // Foto dikecilkan dulu supaya file PDF tetap ringan
           const photoIds = [...new Set((show('cards') ? aggData : []).flatMap(d => (d.dual ? d.lines : d.lines.slice(0, 1)).map(photoIdOf)).filter(Boolean))], thumbs = new Map();
           const missing = photoIds.filter(id => !photoOf(id));
@@ -9353,23 +9356,45 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       // Tanggal, Range, filter SPS / Reguler, dan orang yang dipilih mengikuti dashboard
       const pfRange = () => { const m = periodMeta(pf.period); return [m.startDate, m.endDate]; };
       // Menit antara dua waktu. Di hari yang sama: menurut jam. Lewat hari: malam sesudah jam kerja line dan hari libur tidak dihitung.
-      function mcSpan(a, b, line) {
-        const first = mcDay(a), last = mcDay(b);
-        if (b <= a) return 0;
-        if (first === last) return Math.floor((b - a) / 60000);
-        let ms = 0;
+      const mcSpan = (a, b, line) => Math.floor(mcParts(a, b, line).reduce((t, x) => t + x.to - x.from, 0) / 60000);
+      // Rentang itu dipecah per tanggal: [{ d, from, to }]
+      function mcParts(a, b, line) {
+        const first = mcDay(a), last = mcDay(b), out = [];
+        if (b <= a) return out;
+        if (first === last) return [{ d: first, from: a, to: b }];
         for (let d = first, i = 0; d <= last && i < 1500; d = shiftDateKey(d, 1), i++) {
           if (d !== first && d !== last && dayStatus(d).off) continue;
           const ls = (recordsByDate[d]?.lines || []).filter(l => lineBase(l.name) === line), zero = new Date(`${d}T00:00:00`).getTime();
           const from = zero + 3600000 * (FIRST_HOUR + (ls.length ? Math.min(...ls.map(l => toClock(l, lineStart(l) - 1))) : 0)), to = zero + 3600000 * (FIRST_HOUR + (ls.length ? Math.max(...ls.map(l => toClock(l, lineStart(l) - 1 + lineWh(l), true))) : 9));
-          ms += Math.max(0, (d === last ? b : to) - (d === first ? a : from));
+          const x = { d, from: d === first ? a : from, to: d === last ? b : to };
+          if (x.to > x.from) out.push(x);
         }
-        return Math.floor(ms / 60000);
+        return out;
       }
       const pfDur = (m) => m === null ? '-' : Math.round(m) < 60 ? `${Math.round(m)} min` : `${fmt(Math.floor(Math.round(m) / 60))} h ${Math.round(m) % 60} min`;
       const pfPct = (v) => v === null ? '-' : `${Math.round(v * 100)}%`;
       const pfFixed = (r) => r.st === 'check' || r.st === 'done';
       const pfDown = (r) => r.lv === 'slow' ? 0 : mcSpan(r.at, pfFixed(r) ? r.end : Date.now(), r.line);
+      // Kerusakan mesin satu line pada tanggal-tanggal itu, untuk grafik di jendela detail: laporan yang dibuat atau masih berhenti di tanggal itu
+      function lineBreakdowns(name, keys) {
+        const days = new Set(keys);
+        return mcAll().filter(r => r.line === lineBase(name)).map(r => {
+          const all = r.lv === 'slow' ? [] : mcParts(r.at, pfFixed(r) ? r.end : Date.now(), r.line), parts = all.filter(x => days.has(x.d));
+          return { r, parts, down: parts.reduce((t, x) => t + x.to - x.from, 0) / 60000 };
+        }).filter(x => days.has(mcDay(x.r.at)) || x.parts.length).sort((x, y) => y.r.at - x.r.at);
+      }
+      // Batang Breakdown: menit mesin berhenti (min) dan jumlah laporan (n) di dalam rentang waktu itu; except = istirahat
+      const mcBar = (list, from, to, except = [0, 0]) => {
+        const hit = (x, a, b) => Math.max(0, Math.min(x.to, b) - Math.max(x.from, a));
+        return { min: list.reduce((t, x) => t + x.parts.reduce((u, q) => u + hit(q, from, to) - hit(q, Math.max(from, except[0]), Math.min(to, except[1])), 0), 0) / 60000, n: list.filter(x => x.r.at >= from && x.r.at < to).length };
+      };
+      function lineBreakdownList(list) {
+        const down = Math.floor(list.reduce((t, x) => t + x.down, 0) + 1e-6), top = list.slice(0, 10);
+        if (!list.length) return '<div class="pm-mc"><h4>Machine breakdown</h4><p>No machine breakdown in this period.</p></div>';
+        return `<div class="pm-mc"><h4>Machine breakdown<span>${list.length} report${list.length > 1 ? 's' : ''} · ${pfDur(down)} down</span></h4><p>In the chart: m = minutes a machine was stopped (break not counted), 1x = reported but still running.</p>${top.map(({ r, down }) => `<div class="pm-mi ${pfFixed(r) ? '' : r.lv === 'slow' ? 'slow' : 'stop'}">
+          <div><b>${esc(r.type)} ${esc(r.seri)} · Unit ${esc(r.unit)}</b><small>${esc(r.prob)}${r.note ? ` · ${esc(r.note)}` : ''}</small><small>${mcTime(r.at)}${pfFixed(r) ? ` to ${mcTime(r.end)}` : ''}${r.by ? ` · ${esc(r.by)}` : ''}${r.fix ? ` · ${esc(r.fix)}` : ''}</small></div>
+          <div><b>${r.lv === 'slow' ? 'Still running' : pfDur(Math.floor(down + 1e-6))}</b><small>${pfStatus(r)}</small></div></div>`).join('')}${list.length > top.length ? `<p>${list.length - top.length} more in Mechanic Performance.</p>` : ''}</div>`;
+      }
       // Ringkasan sekumpulan laporan. u = hanya pekerjaan mekanik itu: respons milik yang mengambil, perbaikan milik yang menyelesaikan
       function pfStats(list, u = '') {
         const taken = list.filter(r => r.first && (!u || r.takeU === u)), wait = taken.map(r => mcSpan(r.at, r.first, r.line)), fixes = list.flatMap(r => r.fixes.filter(f => !u || f.u === u).map(f => ({ ...f, line: r.line })));
@@ -9809,35 +9834,43 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
       // ==================== PERFORMANCE MODAL ====================
       // Batang yang ditampilkan di grafik line, dipilih lewat legenda dan diingat di perangkat ini
-      const BAR_PICKS = [['target', 'Forecast', '#cbd5e1'], ['actual', 'Total Production', 'linear-gradient(90deg,#0a8a5c 50%,#dc2647 50%)'], ['plan', '% Actual/Plan', '#4f46e5'], ['eff', '% Efficiency', '#d97706'], ['pd', 'Productivity', '#0891b2']];
+      const BAR_PICKS = [['target', 'Forecast', '#cbd5e1'], ['actual', 'Total Production', 'linear-gradient(90deg,#0a8a5c 50%,#dc2647 50%)'], ['plan', '% Actual/Plan', '#4f46e5'], ['eff', '% Efficiency', '#d97706'], ['pd', 'Productivity', '#0891b2'], ['mc', 'Breakdown', '#a21caf']];
       const BAR_KEY = 'usg_bar_pick', barAll = () => new Set(BAR_PICKS.map(x => x[0]));
       let barPick = barAll();
       try {
         const kept = JSON.parse(localStorage.getItem(BAR_KEY) || '[]').filter(k => barPick.has(k));
-        if (kept.length) barPick = new Set(kept);
+        if (kept.length) barPick = kept.length === BAR_PICKS.length - 1 && !kept.includes('mc') ? barAll() : new Set(kept);
       } catch (_) {}
-      function pickBar(key) {
-        const every = barPick.size === BAR_PICKS.length;
+      // Batang Breakdown hanya ada di grafik satu line yang punya laporan kerusakan; grafik lain memakai lima batang lainnya
+      const barKeys = (mc) => BAR_PICKS.filter(x => mc || x[0] !== 'mc');
+      function barsOf(mc) {
+        const list = barKeys(mc).map(x => x[0]), on = list.filter(k => barPick.has(k));
+        return new Set(on.length ? on : list);
+      }
+      function pickBar(key, mc) {
+        const now = barsOf(mc), full = barKeys(mc).length;
         if (key === 'all') barPick = barAll();
-        else if (every) barPick = new Set([key]); // dari All: tampilkan yang disentuh saja
-        else if (!barPick.delete(key)) barPick.add(key);
-        if (!barPick.size) barPick = barAll();
+        else if (now.size === full) barPick = new Set([key]); // dari All: tampilkan yang disentuh saja
+        else {
+          if (!now.delete(key)) now.add(key);
+          barPick = !now.size || now.size === full ? barAll() : now;
+        }
         try { localStorage.setItem(BAR_KEY, JSON.stringify([...barPick])); } catch (_) {}
       }
-      const pickButtons = () => [['all', 'All'], ...BAR_PICKS].map(([k, name, fill]) => `<button type="button" class="pick ${k}" data-bar-pick="${k}" aria-pressed="${k === 'all' ? barPick.size === BAR_PICKS.length : barPick.size < BAR_PICKS.length && barPick.has(k)}">${fill ? `<i style="background:${fill}"></i>` : ''}${name}</button>`).join('');
+      const pickButtons = (mc, on = barsOf(mc), full = barKeys(mc).length) => [['all', 'All'], ...barKeys(mc)].map(([k, name, fill]) => `<button type="button" class="pick ${k}" data-bar-pick="${k}" aria-pressed="${k === 'all' ? on.size === full : on.size < full && on.has(k)}">${fill ? `<i style="background:${fill}"></i>` : ''}${name}</button>`).join('');
 
       // Grafik Target dan Actual berdampingan, masing-masing dengan angkanya. items: { name, target, actual, low, wait, pick }
-      // tag: { out, plan, eff, pd } menambah batang % Actual/Plan, % Efficiency, dan Productivity; eff dan pd null = belum ada data
+      // tag: { out, plan, eff, pd, mc } menambah batang % Actual/Plan, % Efficiency, Productivity, dan Breakdown; eff dan pd null = belum ada data
       function pairChart(items, attr = 'data-pm-bar') {
-        const tagged = items.some(d => d.tag), on = (k) => !tagged || barPick.has(k);
+        const tagged = items.some(d => d.tag), hasMc = items.some(d => d.tag?.mc), shown = barsOf(hasMc), on = (k) => !tagged || shown.has(k);
         const max = Math.max(20, ...items.map(d => Math.max(on('target') ? d.target : 0, on('actual') ? d.actual : 0)));
         const chars = Math.max(...items.map(d => Math.max(fmt(d.target).length, fmt(d.actual).length)));
-        const main = Math.max(39, Math.ceil(chars * 6.8) + 4), rest = ['plan', 'eff', 'pd'].filter(on), qty = on('target') || on('actual');
+        const main = Math.max(39, Math.ceil(chars * 6.8) + 4), rest = ['plan', 'eff', 'pd', ...(hasMc ? ['mc'] : [])].filter(on), qty = on('target') || on('actual');
         const cw = [0, 56, 48][rest.length + (qty ? 1 : 0)] || 39, first = Math.max(main, cw); // sedikit batang: lebih lebar
         const wide = tagged ? Math.max(62, (qty ? first : 0) + rest.length * (cw + 2)) : Math.max(68, chars * 15 + 8); // muat angkanya
         const bar = (v, text, tone, fill) => `<div class="pc-b"><span class="${tone}">${text}</span><i style="height:${Math.max(2, Math.round((v / max) * 86))}%;background:${fill}"></i></div>`;
         // Empat batang per line: tiap warna punya skala sendiri, persen memakai skala 100%
-        const H = 170, topPd = Math.max(0.1, ...items.map(d => d.tag?.pd || 0)), topPc = Math.max(100, ...items.map(d => d.tag ? Math.max(on('eff') && d.tag.eff || 0, on('plan') ? pctOf(d.tag.out, d.tag.plan) : 0) : 0));
+        const H = 170, topMc = Math.max(60, ...items.map(d => d.tag?.mc?.min || 0)), topPd = Math.max(0.1, ...items.map(d => d.tag?.pd || 0)), topPc = Math.max(100, ...items.map(d => d.tag ? Math.max(on('eff') && d.tag.eff || 0, on('plan') ? pctOf(d.tag.out, d.tag.plan) : 0) : 0));
         const col = (v, top, text, fill, tone = '') => `<div class="mx-c" style="width:${cw}px"><span class="${tone}">${text}</span><i style="height:${v === null ? 0 : Math.max(3, Math.round((v / top) * H))}px;background:${fill}"></i></div>`;
         const mix = (d) => {
           const both = on('target') && on('actual'), th = Math.max(3, Math.round((d.target / max) * H)), ah = Math.max(3, Math.round((d.actual / max) * H)), full = Math.max(th, ah), inside = ah >= 20;
@@ -9850,13 +9883,15 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           const side = {
             plan: () => col(plan, topPc, plan === null ? '-' : `${plan}%`, '#4f46e5', d.low ? 'lo' : ''),
             eff: () => col(d.tag.eff, topPc, d.tag.eff === null ? '-' : formatEff(d.tag.eff), '#d97706', d.tag.eff !== null && d.tag.eff < 70 ? 'lo' : ''),
-            pd: () => col(d.tag.pd, topPd, prodText(d.tag.pd), '#0891b2')
+            pd: () => col(d.tag.pd, topPd, prodText(d.tag.pd), '#0891b2'),
+            // Menit mesin berhenti; laporan yang mesinnya masih jalan ditulis jumlahnya
+            mc: () => { const { min, n } = d.tag.mc, m = min > 0 ? Math.max(1, Math.round(min)) : 0; return col(m || n ? m : null, topMc, m ? `${fmt(m)}m` : n ? `${n}x` : '-', '#a21caf'); }
           };
           return `<div class="mx">${main}${rest.map(k => d.tag ? side[k]() : `<div class="mx-c" style="width:${cw}px"></div>`).join('')}</div>`;
         };
         const link = (d) => d.pick ? `${attr}="${esc(d.pick)}"` : '';
         return `
-          ${tagged ? `<div class="pc-k mk" role="group" aria-label="Choose what the chart shows">${pickButtons()}</div>` : '<div class="pc-k"><span><i style="background:#cbd5e1"></i>Forecast</span><span><i style="background:#0a8a5c"></i>Actual tercapai</span><span><i style="background:#dc2647"></i>Actual kurang</span></div>'}
+          ${tagged ? `<div class="pc-k mk" role="group" aria-label="Choose what the chart shows">${pickButtons(hasMc)}</div>` : '<div class="pc-k"><span><i style="background:#cbd5e1"></i>Forecast</span><span><i style="background:#0a8a5c"></i>Actual tercapai</span><span><i style="background:#dc2647"></i>Actual kurang</span></div>'}
           <div class="overflow-x-auto pb-2 -mx-1 px-1"><div class="min-w-full w-max" style="--pw:${wide}px">
             <div class="pc ${tagged ? 'tagged' : ''}">${items.map(d => {
               const bars = `${bar(d.target, fmt(d.target), 'tg', '#cbd5e1')}${bar(d.actual, d.wait ? '-' : fmt(d.actual), d.wait ? 'tg' : d.low ? 'lo' : 'hi', d.wait ? '#e2e8f0' : d.low ? 'linear-gradient(to top,#dc2647,#fb7185)' : 'linear-gradient(to top,#0a8a5c,#34d399)')}`;
@@ -9975,6 +10010,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             });
             return d;
           }).filter(Boolean);
+          const broken = lineBreakdowns(lineName, getPeriodDateKeys(pmPeriod));
           const sum = (k) => days.reduce((t, d) => t + d[k], 0);
           const totT = sum('target'), totA = sum('actual'), totAv = sum('avail');
           const effP = totAv > 0 ? Math.min(150, Math.round((sum('prod') / totAv) * 10000) / 100) : 0;
@@ -9986,7 +10022,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           const totP = sum('present');
           kpisEl.innerHTML = totalKpis({ actual: totA, present: totP, target: totT, tis: sum('tis'), capacity: sum('capacity'), eff: effP });
           chartEl.innerHTML = days.length
-            ? pairChart(days.map(d => ({ name: `${d.dk.slice(8)}/${d.dk.slice(5, 7)}`, target: d.target, actual: d.actual, low: d.actual < d.present, tag: { out: d.actual, plan: d.target, eff: d.avail > 0 ? Math.min(150, Math.round((d.prod / d.avail) * 10000) / 100) : null, pd: d.pd } }))) + `<div class="text-[10px] font-bold text-slate-400 mt-2">Achievement vs ${totP === totT ? 'Forecast' : 'Forecast now'}: ${Math.min(100, pctOf(totA, totP))}%</div>`
+            ? pairChart(days.map(d => ({ name: `${d.dk.slice(8)}/${d.dk.slice(5, 7)}`, target: d.target, actual: d.actual, low: d.actual < d.present, tag: { out: d.actual, plan: d.target, eff: d.avail > 0 ? Math.min(150, Math.round((d.prod / d.avail) * 10000) / 100) : null, pd: d.pd, mc: broken.length ? mcBar(broken, new Date(`${d.dk}T00:00:00`).getTime(), new Date(`${shiftDateKey(d.dk, 1)}T00:00:00`).getTime()) : null } }))) + `<div class="text-[10px] font-bold text-slate-400 mt-2">Achievement vs ${totP === totT ? 'Forecast' : 'Forecast now'}: ${Math.min(100, pctOf(totA, totP))}%</div>`
             : '<div class="h-56 flex items-center justify-center text-xs font-bold text-slate-400">Belum ada data pada periode ini.</div>';
         } else {
           // Cek apakah nama yang diklik adalah grup Dual-Style (mis. "LINE 1" yang memiliki "LINE 1A" & "LINE 1B")
@@ -10089,12 +10125,17 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               let sum = 0;
               const hourTargets = m.slotTargets.map(v => { const before = Math.round(sum); sum += v; return Math.round(sum) - before; });
               const rates = slotRates(line, m, rec.lines.filter(l => lineBase(l.name) === lineBase(line.name)));
+              const broken = lineBreakdowns(lineName, [activeDate]), dayMs = new Date(`${activeDate}T00:00:00`).getTime(), atMs = (h) => dayMs + Math.round((FIRST_HOUR + h) * 3600000), rest = breakOf(line);
+              const mcOf = (idx) => {
+                const w = lineStart(line) - 1 + idx, end = Math.min(w + 1, lineStart(line) - 1 + m.wh);
+                return mcBar(broken, atMs(toClock(line, w)), atMs(toClock(line, end, true)), rest ? [atMs(rest.at), atMs(rest.at + rest.len)] : undefined);
+              };
               const waits = (val, idx) => m.hr < m.wh && idx > Math.floor(m.hr) && !val;
               chartEl.innerHTML = `
                 ${pairChart(m.slots.map((val, idx) => ({
                   name: `HR ${Number((lineStart(line) + idx).toFixed(1))}`, target: hourTargets[idx], actual: val,
                   low: val < m.slotDue[idx] - 1e-6, wait: waits(val, idx),
-                  tag: idx >= m.hr - 1e-6 && !val ? null : { out: val, plan: hourTargets[idx], ...rates[idx] }
+                  tag: idx >= m.hr - 1e-6 && !val ? null : { out: val, plan: hourTargets[idx], ...rates[idx], mc: broken.length ? mcOf(idx) : null }
                 })))}
                 <div class="text-[10px] font-bold text-slate-400 mt-2">Achievement vs Forecast now${m.running ? ` (${clockNow()})` : ''}: ${pct}% · Forecast/Min: ${perMin(m.perHour)} (${fmt(m.perHour)}/Hr) PCS</div>
               `;
@@ -10112,6 +10153,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           }
           kpisEl.insertAdjacentHTML('beforeend', kpiBox('Productivity', prodText(pdLine.value), 'pd-tx', pdLine.value === null ? 'Machines not set' : PD_UNIT));
         }
+
+        if (lineName) chartEl.insertAdjacentHTML('beforeend', lineBreakdownList(lineBreakdowns(lineName, pdKeys)));
 
         renderPerfTeam(lineName, isRangeModal);
         renderPerfBottleneck();
@@ -12068,7 +12111,7 @@ async delh(d) {
         const b = e.target.closest('[data-bar-pick]');
         if (!b) return;
         const box = b.closest('#perfModalChart, #allLinesDashChart')?.id, key = b.dataset.barPick;
-        pickBar(key);
+        pickBar(key, Boolean(b.parentElement.querySelector('[data-bar-pick=mc]')));
         if (currentMode === 'dashboard') renderDashboard();
         if (!$('perfModal')?.classList.contains('hidden')) openPerfModal(currentPerfModalLine);
         document.querySelector(`#${box} [data-bar-pick="${key}"]`)?.focus({ preventScroll: true });
