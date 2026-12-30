@@ -2742,6 +2742,13 @@ video {
     .pc.tagged { height:auto; padding-top:4px; } .pc.tagged .pc-g { flex-direction:column; align-items:center; justify-content:flex-end; height:auto; align-self:flex-end; gap:6px; }
     .mx { display:flex; align-items:flex-end; justify-content:center; gap:2px; } .mx-c { position:relative; width:39px; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; } .mx-c > span { margin-bottom:3px; font-size:10.5px; line-height:13px; font-weight:800; color:#1e293b; white-space:nowrap; font-variant-numeric:tabular-nums; } .mx-c > span.tg { color:#64748b; } .mx-c > span.lo { color:#be123c; } .mx-c > i { display:block; width:calc(100% - 11px); border-radius:5px 5px 0 0; }
     .mx-p { position:relative; width:calc(100% - 5px); border-radius:5px 5px 0 0; background:#d5dde8; } .mx-p i { position:absolute; left:0; right:0; bottom:0; border-radius:5px 5px 0 0; } .mx-p b { position:absolute; left:-4px; right:-4px; text-align:center; font-size:10.5px; line-height:13px; font-weight:800; font-variant-numeric:tabular-nums; }
+    .pm-head { position:sticky; top:-20px; z-index:5; margin:-20px -20px 0; padding:20px 20px 10px; display:flex; flex-direction:column; gap:10px; background:#fff; border-bottom:1px solid #e2e8f0; }
+    @media (min-width:640px) { .pm-head { top:-24px; margin:-24px -24px 0; padding:24px 24px 12px; } }
+    .pm-date { display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-size:12px; font-weight:800; color:#0c2d57; } .pm-date button { min-height:34px; border-radius:999px; transition:background-color .18s, color .18s; } .pm-date button:focus-visible, .pm-date input:focus-visible { outline:3px solid #38bdf8; outline-offset:1px; }
+    .pm-seg { display:inline-flex; padding:2px; border-radius:999px; background:#f1f5f9; border:1px solid #e2e8f0; } .pm-seg button { padding:0 13px; color:#475569; font-size:11px; } .pm-seg button[aria-pressed=true] { background:#0c2d57; color:#fff; }
+    .pm-pick { display:inline-flex; align-items:center; gap:3px; padding:2px; border-radius:999px; background:#fff; border:1px solid #cbd5e1; } .pm-pick button { width:34px; font-size:18px; line-height:1; } .pm-pick button:hover { background:#e6eef8; } .pm-pick input { min-width:0; height:34px; background:transparent; border-radius:8px; font-weight:800; } .pm-pick .hidden { display:none; } #pmDateSep { color:#64748b; font-size:11px; }
+    #pmToday { padding:0 14px; background:#fef3c7; color:#854d0e; border:1px solid #fcd34d; } #pmToday.hidden { display:none; } #pmOldNote { font-size:11.5px; font-weight:700; color:#92400e; }
+    @media (max-width:560px) { .pm-head { gap:8px; } .pm-pick { order:2; } .pm-pick.range { width:100%; max-width:330px; } .pm-pick.range input { flex:1 1 0; width:0; font-size:11.5px; } .pm-pick.range button { width:30px; flex-shrink:0; } }
     .pc-k.mk { justify-content:flex-start; gap:6px; }
     .pick { display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:0 12px; border-radius:999px; border:1px solid #cbd5e1; background:#fff; color:#64748b; font-size:11.5px; font-weight:800; transition:background-color .18s, color .18s, border-color .18s; } .pick i { opacity:.45; transition:opacity .18s; } .pick:hover { border-color:#0c2d57; }
     .pick[aria-pressed=true] { background:#e6eef8; border-color:#0c2d57; color:#0c2d57; } .pick[aria-pressed=true] i, .pick.all[aria-pressed=true] ~ .pick i { opacity:1; } .pick.all[aria-pressed=true] { background:#0c2d57; color:#fff; } .pick:focus-visible { outline:3px solid #38bdf8; outline-offset:2px; }
@@ -3983,12 +3990,26 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   <!-- ==================== PERFORMANCE MODAL ==================== -->
   <div id="perfModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 items-center justify-center p-3 sm:p-5">
     <div class="modal-panel bg-white rounded-3xl w-full max-w-4xl max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-2xl flex flex-col gap-4">
+      <div class="pm-head">
       <div class="flex items-start justify-between gap-3">
         <div>
           <p id="perfModalSub" class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400"></p>
           <h3 id="perfModalTitle" class="text-xl font-black text-[#0c2d57]">Performance</h3>
         </div>
         <button id="btnClosePerfModal" type="button" class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700">Close</button>
+      </div>
+      <div class="pm-date" role="group" aria-label="Date">
+        <span class="pm-seg"><button type="button" data-pm-mode="single">Single</button><button type="button" data-pm-mode="range">Range</button></span>
+        <span class="pm-pick">
+          <button type="button" id="pmPrevDate" data-pm-step="-1">&lsaquo;</button>
+          <input id="pmDate" type="date" aria-label="Date">
+          <span id="pmDateSep">to</span>
+          <input id="pmEndDate" type="date" aria-label="End date">
+          <button type="button" id="pmNextDate" data-pm-step="1">&rsaquo;</button>
+        </span>
+        <button type="button" id="pmToday">Today</button>
+      </div>
+      <p id="pmOldNote" class="hidden" role="status"></p>
       </div>
       <div id="perfModalProduct" class="hidden"></div>
       <div id="perfModalTeam" class="pm-team hidden"></div>
@@ -5193,6 +5214,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           : oldBusy || (cloudReady && !oldFailedAt)
           ? `Memuat data lama (${count} hari)...`
           : `Data lama (${count} hari) belum bisa dimuat, jadi angka di layar belum lengkap. Pastikan internet tersambung; aplikasi mencoba lagi sendiri.`;
+        const pm = $('pmOldNote');
+        if (pm) { pm.classList.toggle('hidden', !count); pm.textContent = el.textContent; }
       }
 
       // Dipanggil setiap layar digambar. Tidak melakukan apa pun bila semua data sudah ada.
@@ -8976,6 +8999,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           if (isRangeModal) pmRangeBadge.textContent = rangeTextModal;
         }
 
+        syncPerfDate();
         document.querySelectorAll('.pm-period-btn').forEach(btn => {
           const active = btn.dataset.pmPeriod === pmPeriod;
           btn.className = active
@@ -9136,7 +9160,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               kpisEl.innerHTML = '';
               chartEl.innerHTML = `<div class="h-40 flex flex-col items-center justify-center gap-1 text-center text-xs font-bold text-slate-500">${shut
                 ? `<span class="text-lg font-black text-slate-700">LINE CLOSED</span><span>${esc(closedWhy(shut.closed))}</span><span class="text-slate-400">Not counted in target and efficiency.</span>`
-                : 'Line not found.'}</div>`;
+                : 'No data for this line on this date.'}</div>`;
             } else {
               const m = calcLineMetrics(line);
               const isBehind = m.variance < 0;
@@ -9212,6 +9236,33 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           closePerfModal();
           openPerson(b.dataset.personRole, b.dataset.person);
         }));
+      }
+
+      // Tanggal di jendela line = tanggal Dashboard, jadi keduanya selalu sama
+      function syncPerfDate() {
+        const range = dateFilterMode === 'range', today = getTodayKey();
+        document.querySelectorAll('[data-pm-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pmMode === dateFilterMode)));
+        [['pmDate', activeDate], ['pmEndDate', activeEndDate]].forEach(([id, v]) => { if ($(id).value !== v) $(id).value = v; });
+        ['pmDateSep', 'pmEndDate'].forEach(id => $(id).classList.toggle('hidden', !range));
+        $('pmDate').closest('.pm-pick').classList.toggle('range', range);
+        $('pmDate').setAttribute('aria-label', range ? 'Start date' : 'Date');
+        [['pmPrevDate', 'Previous'], ['pmNextDate', 'Next']].forEach(([id, word]) => { $(id).title = `${word} ${range ? 'period' : 'day'}`; $(id).setAttribute('aria-label', $(id).title); });
+        $('pmToday').classList.toggle('hidden', !range && activeDate === today);
+      }
+      function movePerfDate(change) {
+        change();
+        // Bagian A/B bisa tidak ada di tanggal lain: tampilkan line utuhnya
+        const name = currentPerfModalLine, keys = getPeriodDateKeys(pmPeriod);
+        if (name && getLineBaseInfo(name).type === 'dual' && !keys.some(dk => workLines(getDayRecord(dk)).some(l => l.name === name))) currentPerfModalLine = getLineBaseInfo(name).base;
+        renderAll();
+        openPerfModal(currentPerfModalLine);
+      }
+      // Panah: satu hari; pada Range seluruh rentangnya bergeser sepanjang rentang itu
+      function stepPerfDate(dir) {
+        if (dateFilterMode !== 'range') { activeDate = shiftDateKey(activeDate, dir); return; }
+        const days = activeEndDate > activeDate ? Math.round((Date.parse(activeEndDate) - Date.parse(activeDate)) / 86400000) + 1 : 1;
+        activeDate = shiftDateKey(activeDate, dir * days);
+        activeEndDate = shiftDateKey(activeEndDate, dir * days);
       }
 
       function closePerfModal() {
@@ -11057,6 +11108,11 @@ async delh(d) {
       });
       $('btnOpenAllLinesPerf')?.addEventListener('click', () => showPerf(null));
       $('btnClosePerfModal')?.addEventListener('click', closePerfModal);
+      document.querySelectorAll('[data-pm-mode]').forEach(b => b.addEventListener('click', () => movePerfDate(() => { dateFilterMode = b.dataset.pmMode; })));
+      document.querySelectorAll('[data-pm-step]').forEach(b => b.addEventListener('click', () => movePerfDate(() => stepPerfDate(Number(b.dataset.pmStep)))));
+      $('pmDate').addEventListener('change', (e) => { const v = e.target.value; if (v) movePerfDate(() => { activeDate = v; }); });
+      $('pmEndDate').addEventListener('change', (e) => { const v = e.target.value; if (v) movePerfDate(() => { activeEndDate = v; }); });
+      $('pmToday').addEventListener('click', () => movePerfDate(() => { dateFilterMode = 'single'; activeDate = activeEndDate = getTodayKey(); }));
       // Ketuk area kosong di luar jendela = tutup. Tekanan harus dimulai di luar juga, supaya memblok teks tidak menutupnya
       let perfDownOutside = false;
       document.addEventListener('click', (e) => {
