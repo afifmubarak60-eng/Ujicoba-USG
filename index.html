@@ -2785,7 +2785,7 @@ video {
     .lc-tr { position:relative; margin-top:5px; } .lc-tr .lc-bar { height:14px; background:#d3deea; } .lc-tr u { position:absolute; top:-5px; bottom:-5px; width:4px; margin-left:-2px; border-radius:3px; background:#14243a; box-shadow:0 0 0 2px #fff; }
     .lc-tl { display:flex; flex-wrap:wrap; justify-content:space-between; gap:2px 8px; margin-top:8px; font-size:12px; font-weight:600; color:var(--mute); } .lc-tl b { color:#14243a; } .lc-tl i { display:inline-block; width:4px; height:12px; margin-right:5px; border-radius:2px; background:#14243a; vertical-align:-2px; }
     .lc-dr { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 8px; min-height:24px; } .lc-day { font-size:12.5px; font-weight:600; color:var(--mute); }
-    .lc-s { display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,1.1fr) minmax(0,.9fr); gap:8px 6px; padding:10px 12px; border-radius:14px; background:#edf3fa; } .lc-s div { min-width:0; font-size:11.5px; font-weight:600; color:var(--mute); } .lc-s b { display:block; font-size:15px; line-height:1.25; font-weight:800; letter-spacing:-.02em; color:#14243a; } .lc-s .big b { font-size:17px; white-space:nowrap; } .lc-s b.lo { color:#a14807; } .lc-s b.hi { color:#076b47; } .lc-s small { display:block; font-size:11.5px; line-height:1.2; }
+    .lc-s { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:8px 6px; padding:10px 12px; border-radius:14px; background:#edf3fa; } .lc-s div { grid-column:span 3; } .lc-s .big { grid-column:span 4; } .lc-s div { min-width:0; font-size:11.5px; font-weight:600; color:var(--mute); } .lc-s b { display:block; font-size:15px; line-height:1.25; font-weight:800; letter-spacing:-.02em; color:#14243a; } .lc-s .big b { font-size:17px; white-space:nowrap; } .lc-s b.lo { color:#a14807; } .lc-s b.hi { color:#076b47; } .lc-s small { display:block; font-size:11.5px; line-height:1.2; }
     .lc .lc-ok, .lc [data-bn-alert] { min-height:46px; }
     .lc-t { display:grid; grid-template-columns:repeat(auto-fit,minmax(88px,1fr)); gap:8px 10px; padding:10px 12px; border-radius:14px; background:#edf3fa; } .lc-t > div { min-width:0; font-size:11.5px; font-weight:600; color:var(--mute); } .lc-t b { display:block; font-size:13.5px; line-height:1.3; font-weight:700; color:#14243a; overflow-wrap:anywhere; } .lc-t .pn { padding:3px 0; margin:-1px 0; text-align:left; }
     .lc-t > div:last-child { grid-column:1 / -1; display:flex; align-items:baseline; gap:8px; }
@@ -3491,7 +3491,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           <div class="kic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
           <div id="kpiPlanLabel" class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Daily Forecast</div>
           <div id="kpiPlan" class="text-3xl sm:text-4xl font-black text-[#0c2d57] tabular-nums mt-2 leading-none">0</div>
-          <div id="kpiPlanSub" class="text-[10px] font-bold text-slate-500 mt-1.5">Line Capacity: 0 PCS</div>
+          <div id="kpiPlanSub" class="text-[10px] font-bold text-slate-500 mt-1.5">TIS 0 · Capacity 0 PCS</div>
         </div>
         <div class="kpi k-gr glass-card rounded-2xl p-4 relative overflow-hidden">
           <div class="kic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4L3 7l2 4 2-1v10h10V10l2 1 2-4-5-3a4 4 0 0 1-8 0z"/></svg></div>
@@ -3531,7 +3531,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           <h2 class="text-sm sm:text-base font-black text-slate-800 uppercase tracking-wider">Line Performance</h2>
           <div class="xp-side"><span id="activeLinesBadge" class="px-3 py-1 rounded-full bg-white border border-slate-200 text-[11px] font-extrabold text-[#0c2d57]">0 Active Lines</span><button type="button" class="xp" data-sec-export="cards" aria-haspopup="menu" aria-label="Export Line Performance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Export</button></div>
         </div>
-        <div class="pace-key" aria-label="Arti warna kartu, dibanding target sampai sekarang"><span><i style="background:#0a7d55"></i>Complete 100%</span><span><i style="background:#facc15"></i>Alert 80-99%</span><span><i style="background:#f97316"></i>Attention 70-79%</span><span><i style="background:#be123c"></i>Critical &lt; 70%</span></div>
+        <div class="pace-key" aria-label="Arti warna kartu, dibanding forecast sampai sekarang"><span><i style="background:#0a7d55"></i>Complete 100%</span><span><i style="background:#facc15"></i>Alert 80-99%</span><span><i style="background:#f97316"></i>Attention 70-79%</span><span><i style="background:#be123c"></i>Critical &lt; 70%</span></div>
         <div id="linesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
       </section>
 
@@ -3539,7 +3539,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div class="glass-card rounded-2xl p-4 flex flex-col gap-3">
           <div class="flex items-center justify-between">
-            <h3 class="text-xs font-black uppercase tracking-wider text-rose-700">Attention Required (Minus from Target)</h3>
+            <h3 class="text-xs font-black uppercase tracking-wider text-rose-700">Attention Required (Minus from Forecast)</h3>
             <div class="xp-side"><span id="attCountBadge" class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[11px] font-black">0</span><button type="button" class="xp" data-sec-export="att" aria-haspopup="menu" aria-label="Export Attention Required"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Export</button></div>
           </div>
           <div id="attKey" class="at-key" hidden></div>
@@ -3576,7 +3576,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           <div class="flex items-center justify-between gap-2">
             <div>
               <h3 class="text-sm font-black text-slate-800 uppercase tracking-wider">Hourly Production (All Lines)</h3>
-              <p class="text-[11px] font-semibold text-slate-500">output/hr vs target/hr</p>
+              <p class="text-[11px] font-semibold text-slate-500">output/hr vs forecast/hr</p>
             </div>
             <div class="xp-side"><span id="hourlyActiveBadge" class="px-2.5 py-1 rounded-full bg-[#0c2d57]/10 text-[#0c2d57] text-[10px] font-extrabold uppercase">Active: HR 1</span><button type="button" class="xp" data-sec-export="hourly" aria-haspopup="menu" aria-label="Export Hourly Production"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Export</button></div>
           </div>
@@ -3762,11 +3762,11 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
             <div class="grid grid-cols-3 gap-2.5">
               <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center">
-                <div class="text-[10px] font-bold uppercase text-slate-400">Target / Min</div>
+                <div class="text-[10px] font-bold uppercase text-slate-400">Forecast / Min</div>
                 <div class="text-lg font-black text-slate-800 tabular-nums"><span id="opTargetPerMin">0</span> <span class="text-[10px] font-bold text-slate-400 whitespace-nowrap"><span id="opTargetPerHour">0</span>/Hr</span></div>
               </div>
               <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center">
-                <div id="opPresentLabel" class="text-[10px] font-bold uppercase text-slate-400">Target (HR 1)</div>
+                <div id="opPresentLabel" class="text-[10px] font-bold uppercase text-slate-400">Forecast now (HR 1)</div>
                 <div id="opPresentTarget" class="text-lg font-black text-[#0c2d57] tabular-nums">0</div>
               </div>
               <div id="opVarianceBox" class="rounded-xl border p-2.5 text-center bg-emerald-50 border-emerald-200 text-emerald-700">
@@ -4200,7 +4200,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       <label class="flex flex-col gap-1 text-[11px] font-extrabold text-slate-500">Note (optional)
         <input id="closeLineNote" type="text" maxlength="100" class="px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-slate-800" />
       </label>
-      <p class="text-[11px] font-semibold text-slate-500">The line is closed for the whole day and is not counted in target and efficiency. It opens again automatically the next day.</p>
+      <p class="text-[11px] font-semibold text-slate-500">The line is closed for the whole day and is not counted in forecast and efficiency. It opens again automatically the next day.</p>
       <div class="grid grid-cols-2 gap-2 pt-1">
         <button id="btnCancelCloseLine" type="button" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold uppercase transition">Cancel</button>
         <button type="submit" class="py-2.5 rounded-xl bg-slate-700 hover:bg-slate-800 text-white text-xs font-extrabold uppercase transition">Close Line</button>
@@ -4360,7 +4360,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       <div class="flex items-start justify-between gap-2">
         <div>
           <h3 class="text-lg font-black text-[#0c2d57]">Create / Setup Line</h3>
-          <p class="text-[11px] font-semibold text-slate-500">Enter your line name and initial target details.</p>
+          <p class="text-[11px] font-semibold text-slate-500">Enter your line name and initial forecast details.</p>
         </div>
         <button id="btnCloseLineSetupModal" type="button" class="px-3 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-extrabold">Close</button>
       </div>
@@ -4622,16 +4622,18 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         return Number.isFinite(num) ? num : fallback;
       }
 
-      // Line Capacity = MP x jam kerja x 60 / SMV x 70%. Forecast (line.target) diisi manual dan menjadi dasar semua target.
-      function calcAutoDailyTarget(mp, wh, smv) {
+      // Capacity = MP x jam kerja x 60 / SMV (100%). TIS = 70% dari hitungan yang sama.
+      // Forecast (line.target) diisi manual dan menjadi satu-satunya dasar: "Forecast now" = bagian forecast sampai menit ini.
+      function calcCapacity(mp, wh, smv, share = 1) {
         const m = Number(mp);
         const h = parseDecimal(wh, NaN);
         const s = parseDecimal(smv, NaN);
         if (!Number.isFinite(m) || !Number.isFinite(h) || !Number.isFinite(s) || m <= 0 || h <= 0 || s <= 0) {
           return null;
         }
-        return Math.round(((m * h * 60) / s) * 0.70);
+        return Math.round(((m * h * 60) / s) * share);
       }
+      const calcTis = (mp, wh, smv) => calcCapacity(mp, wh, smv, 0.70);
 
       // ==================== JAM KERJA & MP PER JAM ====================
       const lineWh = (l) => Math.max(0.5, Number(l.wh) || 8);
@@ -4700,7 +4702,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         return out;
       }
       // MP yang berubah di tengah hari dihitung menurut lamanya
-      const capacityOf = (l) => calcAutoDailyTarget(mpHours(l, lineWh(l)) / lineWh(l), lineWh(l), Math.max(0.1, Number(l.smv) || 1)) || 0;
+      const capacityOf = (l, share = 1) => calcCapacity(mpHours(l, lineWh(l)) / lineWh(l), lineWh(l), Math.max(0.1, Number(l.smv) || 1), share) || 0;
+      const tisOf = (l) => capacityOf(l, 0.70);
+      const tisText = (list) => `TIS ${fmt(list.reduce((t, l) => t + tisOf(l), 0))} · Capacity ${fmt(list.reduce((t, l) => t + capacityOf(l), 0))}`;
       const withMpFrom = (l, mp, from) => withMpSteps(l, [...mpSteps(l).filter(x => x[0] < from), [from, mp]]);
 
       // ---- Startup selesai atau batal: satu bagian dihapus, bagian yang tersisa menjadi line utuh lagi ----
@@ -6332,6 +6336,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             const m = calcLineMetrics(l, getElapsed(dk));
             agg.target += Number(l.target) || 0;
             agg.capacity = (agg.capacity || 0) + capacityOf(l);
+            agg.tis = (agg.tis || 0) + tisOf(l);
             agg.present += m.presentTarget;
             if (m.started) agg.hr = Math.max(agg.hr, m.hrNo);
             agg.actual += m.actual;
@@ -6357,7 +6362,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             eff: a.availMins > 0 ? Math.min(150, Math.round((a.prodMins / a.availMins) * 10000) / 100) : 0,
             productivity: a.shift > 0 ? a.prodOut / a.shift : null,
             day: [kindOf((getDayRecord(activeDate)?.lines || []).find(l => lineBase(l.name) === lineBase(a.name) && kindOf(l))), dayOfLine(a.name)].filter(Boolean).join(' · '),
-            capacity: a.capacity || 0,
+            capacity: a.capacity || 0, tis: a.tis || 0,
             isBehind: a.actual < a.present
           }))
           .sort((a, b) =>
@@ -6615,7 +6620,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       function sectionTable(id) {
         const period = sectionPeriod(id), two = (v) => Number(v.toFixed(2)), one = (v) => v === null || v === undefined ? '-' : Number(v.toFixed(1));
         if (id === 'mech') return pfExport();
-        if (id === 'hourly') return { head: ['Hour', 'Target/Hr (pcs)', 'Output/Hr (pcs)', '% Output/Target', 'Status'], rows: hourlyRows().map(d => [d.name, d.target, d.isFuture ? '-' : d.actual, d.isFuture || !d.target ? '-' : `${pctOf(d.actual, d.target)}%`, d.isFuture ? 'Not yet' : d.actual < d.present ? 'Below target' : 'On target']) };
+        if (id === 'hourly') return { head: ['Hour', 'Forecast/Hr (pcs)', 'Output/Hr (pcs)', '% Output/Forecast', 'Status'], rows: hourlyRows().map(d => [d.name, d.target, d.isFuture ? '-' : d.actual, d.isFuture || !d.target ? '-' : `${pctOf(d.actual, d.target)}%`, d.isFuture ? 'Not yet' : d.actual < d.present ? 'Below target' : 'On target']) };
         if (id === 'bn') return { head: ['No', 'Line', 'Style', 'Process', 'Process Name', 'WIP (pcs)'], rows: dashBottleneck().topBottlenecks.map((b, i) => [i + 1, b.lineName, b.styleCode, b.label, b.processName, b.wip]) };
         if (id === 'team') {
           const rows = [], strong = [], effOf = (v) => v === null ? '-' : formatEff(v);
@@ -6626,22 +6631,22 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             rows.push([p.name || 'Not set', `${p.lines.length} line${p.lines.length > 1 ? 's' : ''}`, ...cells(p)]);
             p.lines.forEach(l => rows.push([p.name || 'Not set', l.name, ...cells(l)]));
           });
-          return { head: [PERSON_ROLES[tpBy], 'Line', 'Output', 'Target Now', 'Achievement', 'Forecast', 'EFF', `Productivity (${PD_UNIT})`, 'MP (avg/day)'], rows, strong };
+          return { head: [PERSON_ROLES[tpBy], 'Line', 'Output', 'Forecast Now', 'Achievement', 'Forecast', 'EFF', `Productivity (${PD_UNIT})`, 'MP (avg/day)'], rows, strong };
         }
         const agg = aggregateLinesForPeriod(period), variance = (d) => d.actual - d.present;
         if (id === 'kpi') {
           if (!agg.length) return { head: [], rows: [] };
           const plan = agg.reduce((s, d) => s + d.target, 0), out = agg.reduce((s, d) => s + d.actual, 0), pd = totalProductivity(agg);
           return { head: ['Summary', 'Value', 'Unit'], rows: [
-            [dateFilterMode === 'range' && activeEndDate > activeDate ? 'Range Forecast' : 'Daily Forecast', plan, 'pcs'], ['Line Capacity', agg.reduce((s, d) => s + d.capacity, 0), 'pcs'], ['Actual Output', out, 'pcs'],
+            [dateFilterMode === 'range' && activeEndDate > activeDate ? 'Range Forecast' : 'Daily Forecast', plan, 'pcs'], ['TIS', agg.reduce((s, d) => s + d.tis, 0), 'pcs'], ['Capacity', agg.reduce((s, d) => s + d.capacity, 0), 'pcs'], ['Actual Output', out, 'pcs'],
             ['Production Gap', Math.max(0, plan - out), 'pcs'], ['Achievement', `${pctOf(out, plan)}%`, 'vs Forecast'], ['Overall Efficiency', formatEff(efficiencySummary(agg).avg), 'Std 70%'], ['Productivity', one(pd.value), PD_UNIT], ['Machine-Shift', two(pd.shift), 'shift']
           ] };
         }
-        if (id === 'cards') return { head: ['Line', 'Buyer', 'Style', 'Line Leader', 'IE', 'SPV', 'MP', 'SMV', 'Forecast', 'Target Now', 'Output', 'Plus/Minus', 'Status', 'EFF', `Productivity (${PD_UNIT})`, 'Line Capacity'], rows: agg.map(d => [d.name, d.buyer, d.style, d.leader, d.ie || '-', d.spv || '-', d.mp, d.smv, d.target, d.present, d.actual, variance(d), PACE_WORD[d.availMins ? paceLevel(d.actual, d.present) : 'idle'], formatEff(d.eff), one(d.productivity), d.capacity]) };
-        if (id === 'att') return { head: ['Line', 'Buyer', 'Style', 'Output', 'Target Now', 'Minus (pcs)', 'EFF', '% of Target', 'Status'], rows: byPace(agg.filter(d => variance(d) < 0), d => [d.actual, d.present]).map(d => [d.name, d.buyer, d.style, d.actual, d.present, variance(d), formatEff(d.eff), `${pctOf(d.actual, d.present)}%`, PACE_WORD[paceLevel(d.actual, d.present)]]) };
+        if (id === 'cards') return { head: ['Line', 'Buyer', 'Style', 'Line Leader', 'IE', 'SPV', 'MP', 'SMV', 'Forecast', 'Forecast Now', 'Output', 'Plus/Minus', 'Status', 'EFF', `Productivity (${PD_UNIT})`, 'TIS', 'Capacity'], rows: agg.map(d => [d.name, d.buyer, d.style, d.leader, d.ie || '-', d.spv || '-', d.mp, d.smv, d.target, d.present, d.actual, variance(d), PACE_WORD[d.availMins ? paceLevel(d.actual, d.present) : 'idle'], formatEff(d.eff), one(d.productivity), d.tis, d.capacity]) };
+        if (id === 'att') return { head: ['Line', 'Buyer', 'Style', 'Output', 'Forecast Now', 'Minus (pcs)', 'EFF', '% of Forecast Now', 'Status'], rows: byPace(agg.filter(d => variance(d) < 0), d => [d.actual, d.present]).map(d => [d.name, d.buyer, d.style, d.actual, d.present, variance(d), formatEff(d.eff), `${pctOf(d.actual, d.present)}%`, PACE_WORD[paceLevel(d.actual, d.present)]]) };
         if (id === 'low') return { head: ['Line', 'Buyer', 'MP', 'SMV', 'EFF'], rows: agg.filter(d => d.availMins > 0 && d.eff < 70).map(d => [d.name, d.buyer, d.mp, d.smv, formatEff(d.eff)]) };
         if (id === 'lines') {
-          const cols = [['target', 'Target', d => d.target], ['actual', 'Total Production', d => d.actual], ['plan', '% Actual/Plan', d => d.target > 0 ? `${pctOf(d.actual, d.target)}%` : '-'], ['eff', '% Efficiency', d => d.availMins > 0 ? formatEff(d.eff) : '-'], ['pd', `Productivity (${PD_UNIT})`, d => one(d.productivity)]].filter(c => barPick.has(c[0]));
+          const cols = [['target', 'Forecast', d => d.target], ['actual', 'Total Production', d => d.actual], ['plan', '% Actual/Plan', d => d.target > 0 ? `${pctOf(d.actual, d.target)}%` : '-'], ['eff', '% Efficiency', d => d.availMins > 0 ? formatEff(d.eff) : '-'], ['pd', `Productivity (${PD_UNIT})`, d => one(d.productivity)]].filter(c => barPick.has(c[0]));
           return { head: ['Line', ...cols.map(c => c[1])], rows: agg.map(d => [d.name, ...cols.map(c => c[2](d))]) };
         }
         if (id === 'eff') {
@@ -6845,7 +6850,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           const kpiW = (contentW - kpiGap * 5) / 6;
           const kpiH = 22;
           const kpis = [
-            { label: isRange ? 'RANGE FORECAST' : 'DAILY FORECAST', value: fmt(totalPlan), sub: `Line Capacity: ${fmt(aggData.reduce((t, d) => t + d.capacity, 0))} PCS`, color: NAVY, wm: [224, 242, 254] },
+            { label: isRange ? 'RANGE FORECAST' : 'DAILY FORECAST', value: fmt(totalPlan), sub: `TIS ${fmt(aggData.reduce((t, d) => t + d.tis, 0))} · Capacity ${fmt(aggData.reduce((t, d) => t + d.capacity, 0))}`, color: NAVY, wm: [224, 242, 254] },
             { label: 'ACTUAL OUTPUT', value: fmt(totalActual), sub: isRange ? 'Total Produced' : `PCS Produced (up to HR ${activeHr})`, color: EMERALD, wm: [209, 250, 229] },
             { label: 'PRODUCTION GAP', value: fmt(totalGap), sub: 'Remaining to Forecast', color: ROSE, wm: [255, 228, 230] },
             { label: 'ACHIEVEMENT', value: `${ach}%`, sub: 'vs Forecast', color: INDIGO, wm: [224, 231, 255] },
@@ -7009,12 +7014,13 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             // Kotak angka
             doc.setFontSize(6.4);
             const c1 = tw * .33, c2 = tw * .42, c3 = tw - c1 - c2;
-            pair('EFF', formatEff(d.eff), tx, curY + 21.6, c1, d.eff < 70 ? AMBER : EMERALD);
-            pair('PROD', tw > 60 ? prodUnit(d.productivity) : prodText(d.productivity), tx + c1, curY + 21.6, c2, [14, 116, 144]);
-            pair('Tgt/Hr', fmt(d.perHour), tx + c1 + c2, curY + 21.6, c3);
-            pair('SMV', d.smv, tx, curY + 25, c1);
-            pair('MP', `${d.mp}${d.machines ? ` · ${d.machines} MC` : ' · MC not set'}`, tx + c1, curY + 25, c2);
-            pair('Cap', fmt(d.capacity), tx + c1 + c2, curY + 25, c3);
+            pair('EFF', formatEff(d.eff), tx, curY + 20.8, c1, d.eff < 70 ? AMBER : EMERALD);
+            pair('PROD', tw > 60 ? prodUnit(d.productivity) : prodText(d.productivity), tx + c1, curY + 20.8, c2, [14, 116, 144]);
+            pair('Fcst/Hr', fmt(d.perHour), tx + c1 + c2, curY + 20.8, c3);
+            pair('MP', `${d.mp}${d.machines ? ` · ${d.machines} MC` : ' · MC not set'}`, tx + c1, curY + 23.4, c2);
+            pair('SMV', d.smv, tx, curY + 23.4, c1);
+            pair('TIS', fmt(d.tis), tx, curY + 26, c1);
+            pair('Capacity', fmt(d.capacity), tx + c1, curY + 26, c2 + c3);
 
             // Bar: output terhadap Forecast; garis tegak = target saat ini
             const barY = curY + 27.6, share = (v) => d.target > 0 ? Math.min(1, v / d.target) : 0;
@@ -7024,17 +7030,20 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               doc.setFillColor(...accentBar);
               doc.roundedRect(px, barY, pw * share(d.actual), 1.9, 0.9, 0.9, 'F');
             }
-            if (d.target > 0) {
+            const same = goal === d.target; // sesudah jam kerja selesai, forecast now = forecast
+            if (d.target > 0 && !same) {
               doc.setFillColor(20, 36, 58);
               doc.rect(Math.min(px + pw * share(goal), px + pw - .3) - .35, barY - .7, .7, 3.3, 'F');
             }
-            const nowText = `${d.running ? 'Target now' : 'Target'} ${fmt(goal)}`;
+            const nowText = `Forecast now ${fmt(goal)}`;
             doc.setFontSize(6);
             pair(`${pctOf(d.actual, d.target)}% of Forecast`, fmt(d.target), px, curY + 32.2, pw / 2, NAVY);
-            doc.setTextColor(...SLATE);
-            doc.text(nowText, right, curY + 32.2, { align: 'right' });
-            doc.setFillColor(20, 36, 58);
-            doc.rect(right - doc.getTextWidth(nowText) - 1.7, curY + 30.2, .7, 2.3, 'F');
+            if (!same) {
+              doc.setTextColor(...SLATE);
+              doc.text(nowText, right, curY + 32.2, { align: 'right' });
+              doc.setFillColor(20, 36, 58);
+              doc.rect(right - doc.getTextWidth(nowText) - 1.7, curY + 30.2, .7, 2.3, 'F');
+            }
 
             // Tim lengkap, jam kerja, bottleneck
             const q = pw / 4, team = [['LL', namesOf(d.lines.slice(0, 1), 'leader')], ['IE', namesOf(d.lines, 'ie')], ['SPV', namesOf(d.lines, 'spv')], ['QC', namesOf(d.lines, 'qc')], ['Sr IE', namesOf(d.lines, 'srIe')], ['Chief', namesOf(d.lines, 'chiefSpv')], ['Mech', namesOf(d.lines, 'mechanic')]];
@@ -7099,7 +7108,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                 doc.setFontSize(6.5);
                 doc.setTextColor(...EMERALD);
                 doc.text(
-                  mode === 'att' ? 'No lines behind present target.' : 'No lines below 70% efficiency.',
+                  mode === 'att' ? 'No lines behind the forecast now.' : 'No lines below 70% efficiency.',
                   innerX + innerW / 2,
                   innerY + Math.min(12, innerH) / 2 + 1.2,
                   { align: 'center' }
@@ -7164,7 +7173,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             if (show('att')) drawAttentionPanel(
               M,
               afterCardsY,
-              'ATTENTION REQUIRED (MINUS FROM TARGET)',
+              'ATTENTION REQUIRED (MINUS FROM FORECAST)',
               behindLines.length,
               ROSE,
               [255, 241, 242],
@@ -7375,7 +7384,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             chartW,
             hourlyH,
             'HOURLY PRODUCTION (ALL LINES)',
-            isRange ? `Range Output/Hr vs Target/Hr (${periodLabel})` : `Output/Hr vs Target/Hr · Active: HR ${activeHr}`,
+            isRange ? `Range Output/Hr vs Forecast/Hr (${periodLabel})` : `Output/Hr vs Forecast/Hr · Active: HR ${activeHr}`,
             hourlyItems,
             'targetVsActual'
           );
@@ -7403,7 +7412,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             doc.setTextColor(...SLATE);
             doc.text(periodLabel, M + 5, y + 10.5);
             let lx = M + chartW - 5;
-            [['Productivity', [[8, 145, 178]]], ['% Efficiency', [[217, 119, 6]]], ['% Actual/Plan', [[79, 70, 229]]], ['Total Production', [[10, 138, 92], [220, 38, 71]]], ['Target', [[203, 213, 225]]]].filter(x => pick({ Productivity: 'pd', '% Efficiency': 'eff', '% Actual/Plan': 'plan', 'Total Production': 'actual', Target: 'target' }[x[0]])).forEach(([name, colors]) => {
+            [['Productivity', [[8, 145, 178]]], ['% Efficiency', [[217, 119, 6]]], ['% Actual/Plan', [[79, 70, 229]]], ['Total Production', [[10, 138, 92], [220, 38, 71]]], ['Forecast', [[203, 213, 225]]]].filter(x => pick({ Productivity: 'pd', '% Efficiency': 'eff', '% Actual/Plan': 'plan', 'Total Production': 'actual', Forecast: 'target' }[x[0]])).forEach(([name, colors]) => {
               lx -= doc.getTextWidth(name);
               doc.setTextColor(...SLATE);
               doc.text(name, lx, y + 6.5);
@@ -7617,6 +7626,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                 <td>${formatEff(d.eff)}</td>
                 <td>${d.shift ? Number(d.shift.toFixed(2)) : '-'}</td>
                 <td>${d.shift ? Number(d.productivity.toFixed(1)) : '-'}</td>
+                <td>${d.tis}</td>
                 <td>${d.capacity}</td>
               </tr>
             `;
@@ -7635,14 +7645,14 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             </style></head>
             <body>
               <table>
-                <tr><th colspan="16" style="font-size:16px;">PT UNGARAN SARI GARMENTS KARANGJATI — ${periodLabel.toUpperCase()} REPORT</th></tr>
-                <tr><td colspan="16" style="font-weight:bold; background:#f0f9ff; color:#0c2d57;">Data Period: ${esc(meta.dataPeriodText)}</td></tr>
-                <tr><td colspan="16">Exported On: ${meta.exportedOnText} | Forecast: ${totalPlan} PCS | Actual: ${totalAct} PCS | Overall EFF: ${formatEff(avgEff)} | Productivity: ${prodUnit(totalPd.value)}</td></tr>
-                ${closedText ? `<tr><td colspan="16">Closed Lines (not counted): ${esc(closedText)}</td></tr>` : ''}
-                <tr><td colspan="16"></td></tr>
+                <tr><th colspan="17" style="font-size:16px;">PT UNGARAN SARI GARMENTS KARANGJATI — ${periodLabel.toUpperCase()} REPORT</th></tr>
+                <tr><td colspan="17" style="font-weight:bold; background:#f0f9ff; color:#0c2d57;">Data Period: ${esc(meta.dataPeriodText)}</td></tr>
+                <tr><td colspan="17">Exported On: ${meta.exportedOnText} | Forecast: ${totalPlan} PCS | Actual: ${totalAct} PCS | Overall EFF: ${formatEff(avgEff)} | Productivity: ${prodUnit(totalPd.value)}</td></tr>
+                ${closedText ? `<tr><td colspan="17">Closed Lines (not counted): ${esc(closedText)}</td></tr>` : ''}
+                <tr><td colspan="17"></td></tr>
                 <tr>
                   <th>Line</th><th>Buyer</th><th>Style</th><th>Line Leader</th><th>IE</th><th>SPV</th>
-                  <th>MP</th><th>SMV</th><th>Days</th><th>Forecast</th><th>Actual</th><th>Variance (Formula)</th><th>EFF</th><th>Machine-Shift</th><th>Productivity (${PD_UNIT})</th><th>Line Capacity</th>
+                  <th>MP</th><th>SMV</th><th>Days</th><th>Forecast</th><th>Actual</th><th>Variance (Formula)</th><th>EFF</th><th>Machine-Shift</th><th>Productivity (${PD_UNIT})</th><th>TIS</th><th>Capacity</th>
                 </tr>
                 ${tableRows}
                 <tr>
@@ -7653,11 +7663,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                   <th>${formatEff(avgEff)}</th>
                   <th>${totalPd.shift ? Number(totalPd.shift.toFixed(2)) : '-'}</th>
                   <th>${totalPd.shift ? Number(totalPd.value.toFixed(1)) : '-'}</th>
+                  <th>${aggData.reduce((t, d) => t + d.tis, 0)}</th>
                   <th>${aggData.reduce((t, d) => t + d.capacity, 0)}</th>
                 </tr>
               </table>
               <br/>
-              <div style="font-weight:bold; color:#0c2d57; margin-bottom:6px;">TARGET VS ACTUAL CHART (${periodLabel.toUpperCase()} — ${esc(meta.dataPeriodText)})</div>
+              <div style="font-weight:bold; color:#0c2d57; margin-bottom:6px;">FORECAST VS ACTUAL CHART (${periodLabel.toUpperCase()} — ${esc(meta.dataPeriodText)})</div>
               <svg width="${svgW}" height="${chartH}" xmlns="http://www.w3.org/2000/svg">
                 <line x1="40" y1="${chartH - 25}" x2="${svgW - 10}" y2="${chartH - 25}" stroke="#64748b" stroke-width="1.5"/>
                 ${svgBars}
@@ -7699,13 +7710,13 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             [`Exported On: ${meta.exportedOnText}`],
             ...(closedSummary(exportPeriod) ? [[`Closed Lines (not counted): ${closedSummary(exportPeriod)}`]] : []),
             [],
-            ['Line', 'Buyer', 'Style', 'Line Leader', 'IE', 'SPV', 'MP', 'SMV', 'Days', `${periodLabel} Forecast`, 'Actual', 'Variance', 'EFF (%)', 'Machine-Shift', `Productivity (${PD_UNIT})`, 'Line Capacity']
+            ['Line', 'Buyer', 'Style', 'Line Leader', 'IE', 'SPV', 'MP', 'SMV', 'Days', `${periodLabel} Forecast`, 'Actual', 'Variance', 'EFF (%)', 'Machine-Shift', `Productivity (${PD_UNIT})`, 'TIS', 'Capacity']
           ];
 
           aggData.forEach(d => {
             csvRows.push([
               d.name, d.buyer, d.style, d.leader, d.ie || '-', d.spv || '-',
-              d.mp, d.smv, d.days, d.target, d.actual, d.actual - d.target, formatEff(d.eff), d.shift ? Number(d.shift.toFixed(2)) : '-', d.shift ? Number(d.productivity.toFixed(1)) : '-', d.capacity
+              d.mp, d.smv, d.days, d.target, d.actual, d.actual - d.target, formatEff(d.eff), d.shift ? Number(d.shift.toFixed(2)) : '-', d.shift ? Number(d.productivity.toFixed(1)) : '-', d.tis, d.capacity
             ]);
           });
 
@@ -7806,7 +7817,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         $('kpiActual').textContent = fmt(totalActual);
         const rangeTextShort = `${formatDateReadable(activeDate)} - ${formatDateReadable(activeEndDate)}`;
         if ($('kpiPlanLabel')) $('kpiPlanLabel').textContent = isRange ? 'Range Forecast' : 'Daily Forecast';
-        if ($('kpiPlanSub')) $('kpiPlanSub').textContent = `Line Capacity: ${fmt((isRange ? rangeKeys.flatMap(dk => workLines(recordsByDate[dk])) : lines).reduce((t, l) => t + capacityOf(l), 0))} PCS`;
+        if ($('kpiPlanSub')) $('kpiPlanSub').textContent = `${tisText(isRange ? rangeKeys.flatMap(dk => workLines(recordsByDate[dk])) : lines)} PCS`;
         $('kpiActualSub').textContent = isRange
           ? `PCS Produced · ${rangeTextShort}`
           : `PCS Produced (up to HR ${activeHr})`;
@@ -7910,7 +7921,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                     <div class="text-xl font-black text-slate-600 uppercase tracking-wider">Line Closed</div>
                     <div class="text-xs font-bold break-words">${esc(closedWhy(l.closed))}</div>
                   </div>
-                  <div class="text-[10px] font-semibold text-center">Not counted in target and efficiency</div>
+                  <div class="text-[10px] font-semibold text-center">Not counted in forecast and efficiency</div>
                   ${isRange ? '' : noteHtml(groupName)}
                 </article>`;
             }
@@ -7919,7 +7930,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             const isDualGroup = !isRange && (groupLines.length > 1 || getLineBaseInfo(groupLines[0].name).type === 'dual');
             let actual = 0;
             let presentTarget = 0;
-            let dailyTarget = 0, capacity = 0;
+            let dailyTarget = 0, capacity = 0, tis = 0;
             let totalMp = 0;
             let totalProdMins = 0;
             let totalAvailMins = 0;
@@ -7936,6 +7947,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               presentTarget += gm.presentTarget;
               dailyTarget += Number(gl.target) || 0;
               capacity += capacityOf(gl);
+              tis += tisOf(gl);
               if (!isRange || !seenMpNames.has(gl.name)) {
                 seenMpNames.add(gl.name);
                 totalMp += Number(gl.mp) || 0;
@@ -8028,7 +8040,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             const cardDate = isRange ? activeEndDate : activeDate;
             const breaks = isRange ? '' : [...new Set(groupLines.map(breakText).filter(Boolean))].join(' / ');
             // Bar kartu: output terhadap Forecast; garis tegak = target saat ini
-            const nowWord = !isRange && nowRate > 0 ? 'Target now' : 'Target';
+            const same = presentTarget === dailyTarget, nowWord = same ? 'Forecast' : 'Forecast now'; // sesudah jam kerja selesai keduanya sama
             const ofForecast = Math.min(100, pctOf(actual, dailyTarget));
             const workHrs = isDualGroup ? Number((Math.max(...groupLines.map(endOf)) - Math.min(...groupLines.map(startOf)) + 1).toFixed(2)) : maxWh;
 
@@ -8046,19 +8058,20 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                     <div>${nowWord} ${fmt(presentTarget)}</div>
                     <div class="lc-pc">${idle ? 'Not started yet' : `<b>${pctOfPresent}%</b><i> · </i><span>${isRange ? `${rangeKeys.length} Days` : `HR ${maxHr}${resting ? ' · break' : nowRate ? ` · ${clockNow()}` : ''}`}</span>`}</div>
                   </div>
-                  ${idle ? '' : `<div class="lc-vr${Math.abs(variance) > 999 ? ' k' : ''}">${variance < 0 ? 'Minus' : variance > 0 ? 'Plus' : 'On target'}<b>${fmt(Math.abs(variance))}</b>pcs</div>`}
+                  ${idle ? '' : `<div class="lc-vr${Math.abs(variance) > 999 ? ' k' : ''}">${variance < 0 ? 'Minus' : variance > 0 ? 'Plus' : 'On plan'}<b>${fmt(Math.abs(variance))}</b>pcs</div>`}
                 </div></div>
                 <div>
-                  <div class="lc-tr"><div class="lc-bar"><i style="width:${ofForecast}%"></i></div>${dailyTarget > 0 ? `<u style="left:${Math.min(100, presentTarget / dailyTarget * 100)}%"></u>` : ''}</div>
-                  <div class="lc-tl"><span><b>${pctOf(actual, dailyTarget)}%</b> of ${isRange ? 'Range ' : ''}Forecast <b>${fmt(dailyTarget)}</b></span><span><i></i>${nowWord}</span></div>
+                  <div class="lc-tr"><div class="lc-bar"><i style="width:${ofForecast}%"></i></div>${dailyTarget > 0 && !same ? `<u style="left:${Math.min(100, presentTarget / dailyTarget * 100)}%"></u>` : ''}</div>
+                  <div class="lc-tl"><span><b>${pctOf(actual, dailyTarget)}%</b> of ${isRange ? 'Range ' : ''}Forecast <b>${fmt(dailyTarget)}</b></span>${same ? '' : `<span><i></i>${nowWord}</span>`}</div>
                 </div>
-                <div class="lc-dr">${isDualGroup ? `<div class="pr-list">${groupLines.map(x => productHtml(x, cardDate, partName(x))).join('')}</div>` : `<div class="lc-day">${isDateKey(groupLines[0].psd) ? `<em>${psdText(groupLines[0], cardDate)}</em> PSD ${shortDate(groupLines[0].psd)}` : 'PSD not set'}</div>`}${!isRange && dailyTarget > 0 && actual >= dailyTarget ? `<span class="lc-done">${icon('cup')}Target Achieved</span>` : ''}</div>
+                <div class="lc-dr">${isDualGroup ? `<div class="pr-list">${groupLines.map(x => productHtml(x, cardDate, partName(x))).join('')}</div>` : `<div class="lc-day">${isDateKey(groupLines[0].psd) ? `<em>${psdText(groupLines[0], cardDate)}</em> PSD ${shortDate(groupLines[0].psd)}` : 'PSD not set'}</div>`}${!isRange && dailyTarget > 0 && actual >= dailyTarget ? `<span class="lc-done">${icon('cup')}Forecast Achieved</span>` : ''}</div>
                 <div class="lc-s">
                   <div class="big">EFF<b class="${eff < 70 ? 'lo' : 'hi'}">${formatEff(eff)}</b></div>
                   <div class="big">Productivity<b>${prodText(pd.value)}</b><small>${pd.value === null ? '' : PD_UNIT}</small></div>
-                  <div class="big">Target/Hr<b>${fmt(perHour)}</b><small>${perMin(perHour)}/min</small></div>
+                  <div class="big">Forecast/Hr<b>${fmt(perHour)}</b><small>${perMin(perHour)}/min</small></div>
                   <div>MP<b>${isDualGroup ? groupLines.map(x => x.mp).join(' / ') : totalMp}</b><small>${pd.unset && !pd.shift ? 'MC not set' : `${fmt(Math.max(...groupLines.map(machinesOf)))} MC`}</small></div>
                   <div>SMV<b>${isDualGroup ? groupLines.map(x => x.smv).join(' / ') : smvText}</b></div>
+                  <div>TIS<b>${fmt(tis)}</b></div>
                   <div>Capacity<b>${fmt(capacity)}</b></div>
                 </div>
                 <div class="lc-t">${[['LL', 'leader', leaderName], ['IE', 'ie', ieName], ['SPV', 'spv', spvName], ...Object.entries(TEAM_ROLES).map(([k, role]) => [role, k, namesOf(groupLines, k)])].map(([role, k, names]) => `<div>${role}<b>${personButtons(k, names)}</b></div>`).join('')}</div>
@@ -8089,7 +8102,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         $('attKey').hidden = !attList.length;
         const attEl = $('attentionContainer');
         attEl.innerHTML = behindList.length === 0
-          ? `<div class="col-span-full text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-center">No lines behind present target.</div>`
+          ? `<div class="col-span-full text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-center">No lines behind the forecast now.</div>`
           : attList.map((l, i) => `
               <div data-att-line="${esc(l.name)}" class="at at-${attPace[i]}">
                 <div class="at-l">
@@ -8142,9 +8155,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
           hourlyBarChartEl.innerHTML = `
             <div class="flex items-center justify-end gap-3 text-[10px] font-bold text-slate-500 mb-2 px-2">
-              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-300 border border-slate-400/40"></span> Target/Hr (${fmt(displayTargetPerHr)})</span>
-              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span> Output/Hr &ge; Target</span>
-              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500"></span> Output/Hr &lt; Target</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-300 border border-slate-400/40"></span> Forecast/Hr (${fmt(displayTargetPerHr)})</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span> Output/Hr &ge; Forecast</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500"></span> Output/Hr &lt; Forecast</span>
             </div>
             <div class="overflow-x-auto pb-2 -mx-1 px-1">
               <div class="min-w-full w-max">
@@ -8164,7 +8177,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                         <div class="w-full flex items-end justify-center gap-0.5 sm:gap-1 h-[80%]">
                           <div class="w-1/2 max-w-[24px] flex flex-col items-center justify-end h-full">
                             <span class="text-[9px] font-bold text-slate-500 tabular-nums leading-none mb-1">${fmt(displayTargetThisHr)}</span>
-                            <div class="w-full rounded-t-md bg-slate-200 border border-slate-300/70 transition-all duration-300" style="height:${targetBarPct}%" title="Target HR ${hr}: ${fmt(displayTargetThisHr)} PCS"></div>
+                            <div class="w-full rounded-t-md bg-slate-200 border border-slate-300/70 transition-all duration-300" style="height:${targetBarPct}%" title="Forecast HR ${hr}: ${fmt(displayTargetThisHr)} PCS"></div>
                           </div>
                           <div class="w-1/2 max-w-[24px] flex flex-col items-center justify-end h-full">
                             <span class="text-[9px] font-extrabold tabular-nums leading-none mb-1 ${isFuture ? 'text-slate-300' : isBehindHr ? 'text-rose-600' : 'text-emerald-700'}">${isFuture ? '-' : fmt(val)}</span>
@@ -8600,7 +8613,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           card.classList.add('lc-flash');
           floatText(num, `${act > old.act ? '+' : '-'}${fmt(Math.abs(act - old.act))}`);
           if (old.behind && !behind) card.classList.add('lc-win');
-          if (!old.done && done) { card.classList.add('lc-win'); burst(card); showToast(`${name} · Target Achieved!`); }
+          if (!old.done && done) { card.classList.add('lc-win'); burst(card); showToast(`${name} · Forecast Achieved!`); }
         });
 
         ['hourlyBarChart', 'allLinesDashChart', 'effDashChart', 'pdDashChart'].forEach(id => {
@@ -8687,7 +8700,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           if (!btn || !before) return;
           const now = read(), d = now.n - before.n;
           if (d) floatText(btn, `${d > 0 ? '+' : ''}${d}`);
-          if (now.t > 0 && before.n < now.t && now.n >= now.t) { burst($('opActualCount')); showToast(`${$('opLineTitle').textContent} · Target Achieved!`); }
+          if (now.t > 0 && before.n < now.t && now.n >= now.t) { burst($('opActualCount')); showToast(`${$('opLineTitle').textContent} · Forecast Achieved!`); }
         });
       }
 
@@ -8883,7 +8896,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         $('opAchievedPct').textContent = `${pct}%`;
         $('opTargetPerMin').textContent = perMin(m.perHour);
         $('opTargetPerHour').textContent = fmt(m.perHour);
-        $('opPresentLabel').textContent = m.resting ? `Break · Target (HR ${m.hrNo})` : m.running ? `Target ${clockNow()} (HR ${m.hrNo})` : `Target (HR ${m.hrNo})`;
+        $('opPresentLabel').textContent = m.resting ? `Break · Forecast now (HR ${m.hrNo})` : m.running ? `Forecast ${clockNow()} (HR ${m.hrNo})` : `Forecast (HR ${m.hrNo})`;
         $('opPresentTarget').textContent = fmt(m.presentTarget);
         const opVarianceBox = $('opVarianceBox');
         if (opVarianceBox) {
@@ -8976,7 +8989,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const keepTyped = formKey !== null && formKey === editFormKey;
         editFormKey = formKey;
         $('editPartBox').classList.toggle('hidden', getLineBaseInfo(line.name).type !== 'dual');
-        if (!isEditingLineInfo) { showCapacity(capacityOf(line), line.target); $('editBreakHint').textContent = ''; $('editMachineHint').textContent = ''; $('editPartHint').textContent = ''; $('editOtBox').classList.toggle('hidden', workHoursOf(teamOf(rec, line)) <= SHIFT_HOURS); }
+        if (!isEditingLineInfo) { showCapacity(capacityOf(line), tisOf(line), line.target); $('editBreakHint').textContent = ''; $('editMachineHint').textContent = ''; $('editPartHint').textContent = ''; $('editOtBox').classList.toggle('hidden', workHoursOf(teamOf(rec, line)) <= SHIFT_HOURS); }
         if (!keepTyped) photoDraft = undefined;
         showPhotoEdit(line);
         if (!keepTyped) { delete $('editPsd').dataset.manual; delete $('editTarget').dataset.manual; $('editMpFromBox').classList.add('hidden'); }
@@ -9691,7 +9704,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         if ($('setupSmv')) $('setupSmv').value = 12;
         if ($('setupWh')) $('setupWh').value = 8;
         delete $('setupTarget')?.dataset.manual;
-        const autoTarget = calcAutoDailyTarget(25, 8, 12);
+        const autoTarget = calcTis(25, 8, 12);
         if ($('setupTarget')) $('setupTarget').value = autoTarget ?? 400;
         const m = $('firstLoginSetupModal');
         m?.classList.remove('hidden');
@@ -9706,7 +9719,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
       // ==================== PERFORMANCE MODAL ====================
       // Batang yang ditampilkan di grafik line, dipilih lewat legenda dan diingat di perangkat ini
-      const BAR_PICKS = [['target', 'Target', '#cbd5e1'], ['actual', 'Total Production', 'linear-gradient(90deg,#0a8a5c 50%,#dc2647 50%)'], ['plan', '% Actual/Plan', '#4f46e5'], ['eff', '% Efficiency', '#d97706'], ['pd', 'Productivity', '#0891b2']];
+      const BAR_PICKS = [['target', 'Forecast', '#cbd5e1'], ['actual', 'Total Production', 'linear-gradient(90deg,#0a8a5c 50%,#dc2647 50%)'], ['plan', '% Actual/Plan', '#4f46e5'], ['eff', '% Efficiency', '#d97706'], ['pd', 'Productivity', '#0891b2']];
       const BAR_KEY = 'usg_bar_pick', barAll = () => new Set(BAR_PICKS.map(x => x[0]));
       let barPick = barAll();
       try {
@@ -9753,12 +9766,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         };
         const link = (d) => d.pick ? `${attr}="${esc(d.pick)}"` : '';
         return `
-          ${tagged ? `<div class="pc-k mk" role="group" aria-label="Choose what the chart shows">${pickButtons()}</div>` : '<div class="pc-k"><span><i style="background:#cbd5e1"></i>Target</span><span><i style="background:#0a8a5c"></i>Actual tercapai</span><span><i style="background:#dc2647"></i>Actual kurang</span></div>'}
+          ${tagged ? `<div class="pc-k mk" role="group" aria-label="Choose what the chart shows">${pickButtons()}</div>` : '<div class="pc-k"><span><i style="background:#cbd5e1"></i>Forecast</span><span><i style="background:#0a8a5c"></i>Actual tercapai</span><span><i style="background:#dc2647"></i>Actual kurang</span></div>'}
           <div class="overflow-x-auto pb-2 -mx-1 px-1"><div class="min-w-full w-max" style="--pw:${wide}px">
             <div class="pc ${tagged ? 'tagged' : ''}">${items.map(d => {
               const bars = `${bar(d.target, fmt(d.target), 'tg', '#cbd5e1')}${bar(d.actual, d.wait ? '-' : fmt(d.actual), d.wait ? 'tg' : d.low ? 'lo' : 'hi', d.wait ? '#e2e8f0' : d.low ? 'linear-gradient(to top,#dc2647,#fb7185)' : 'linear-gradient(to top,#0a8a5c,#34d399)')}`;
               return `
-              <div class="pc-g ${d.pick ? 'cursor-pointer' : ''}" ${link(d)} title="${esc(d.name)}: Target ${fmt(d.target)}, Actual ${fmt(d.actual)} PCS">
+              <div class="pc-g ${d.pick ? 'cursor-pointer' : ''}" ${link(d)} title="${esc(d.name)}: Forecast ${fmt(d.target)}, Actual ${fmt(d.actual)} PCS">
                 ${tagged ? mix(d) : bars}
               </div>`;
             }).join('')}</div>
@@ -9920,7 +9933,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
           $('perfModalSub').textContent = `Karangjati Overview · ${periodLabel}${dashKind ? ` · ${kindOnly()}` : ''}`;
           $('perfModalTitle').textContent = 'All Lines Performance';
-          $('perfChartCaption').textContent = `Actual vs ${periodLabel} Target (Date: ${formatDateReadable(activeDate)})`;
+          $('perfChartCaption').textContent = `Actual vs ${periodLabel} Forecast (Date: ${formatDateReadable(activeDate)})`;
 
           kpisEl.innerHTML = `
             <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Total Forecast</div><div class="text-lg font-black text-slate-800 tabular-nums">${fmt(totalPlan)}</div></div>
@@ -9959,7 +9972,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           const effP = totAv > 0 ? Math.min(150, Math.round((sum('prod') / totAv) * 10000) / 100) : 0;
           $('perfModalSub').textContent = `${days.length} hari · ${periodLabel}`;
           $('perfModalTitle').textContent = `${lineName} — Daily Performance`;
-          $('perfChartCaption').textContent = `Actual vs Target per hari (${periodLabel})`;
+          $('perfChartCaption').textContent = `Actual vs Forecast per hari (${periodLabel})`;
           const kpi = (label, val, cls) => `<div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">${label}</div><div class="text-lg font-black ${cls} tabular-nums">${val}</div></div>`;
           kpisEl.innerHTML = kpi('Total Forecast', fmt(totT), 'text-slate-800')
             + kpi('Total Actual', fmt(totA), 'text-[#0c2d57]')
@@ -10009,7 +10022,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                     <div class="text-right">
                       <div class="text-[9px] font-bold uppercase text-slate-400">Forecast</div>
                       <div class="text-sm font-black text-[#0c2d57] tabular-nums">${fmt(dm.target)}</div>
-                      <div class="text-[10px] font-bold text-slate-500">Capacity ${fmt(capacityOf(dm))}</div>
+                      <div class="text-[10px] font-bold text-slate-500">${tisText([dm])}</div>
                     </div>
                   </div>
                   <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
@@ -10032,8 +10045,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             $('perfChartCaption').textContent = `Startup: pergantian style di ${lineName}. Tekan "Lihat Grafik Jam" untuk melihat detail per jam masing-masing style.`;
 
             kpisEl.innerHTML = `
-              <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Total Actual / Tgt</div><div class="text-base sm:text-lg font-black text-slate-800 tabular-nums">${fmt(totalAct)} / ${fmt(totalPresentTgt)}</div></div>
-              <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Forecast (Both)</div><div class="text-base sm:text-lg font-black text-[#0c2d57] tabular-nums">${fmt(totalDailyTgt)}</div><div class="text-[10px] font-bold text-slate-500">Line Capacity: ${fmt(dualMembers.reduce((t, x) => t + capacityOf(x), 0))}</div></div>
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Total Actual / Forecast now</div><div class="text-base sm:text-lg font-black text-slate-800 tabular-nums">${fmt(totalAct)} / ${fmt(totalPresentTgt)}</div></div>
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Forecast (Both)</div><div class="text-base sm:text-lg font-black text-[#0c2d57] tabular-nums">${fmt(totalDailyTgt)}</div><div class="text-[10px] font-bold text-slate-500">${tisText(dualMembers)}</div></div>
               <div class="rounded-xl ${isBehindTotal ? 'bg-rose-50 border-rose-200 text-rose-700' : 'bg-emerald-50 border-emerald-200 text-emerald-700'} border p-2.5 text-center"><div class="text-[10px] font-bold uppercase opacity-75">Total Variance</div><div class="text-base sm:text-lg font-black tabular-nums">${isBehindTotal ? fmt(totalVar) : '+' + fmt(totalVar)}</div></div>
               <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Avg Efficiency</div><div class="text-base sm:text-lg font-black ${avgEff < 70 ? 'text-amber-600' : 'text-emerald-700'} tabular-nums">${formatEff(avgEff)}</div></div>
             `;
@@ -10051,7 +10064,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               $('perfChartCaption').textContent = '';
               kpisEl.innerHTML = '';
               chartEl.innerHTML = `<div class="h-40 flex flex-col items-center justify-center gap-1 text-center text-xs font-bold text-slate-500">${shut
-                ? `<span class="text-lg font-black text-slate-700">LINE CLOSED</span><span>${esc(closedWhy(shut.closed))}</span><span class="text-slate-400">Not counted in target and efficiency.</span>`
+                ? `<span class="text-lg font-black text-slate-700">LINE CLOSED</span><span>${esc(closedWhy(shut.closed))}</span><span class="text-slate-400">Not counted in forecast and efficiency.</span>`
                 : 'No data for this line on this date.'}</div>`;
             } else {
               const m = calcLineMetrics(line);
@@ -10059,10 +10072,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               const pct = Math.min(100, pctOf(m.actual, m.presentTarget));
               $('perfModalSub').textContent = `${kindOf(line) ? `${kindOf(line)} · ` : ''}${line.buyer || '-'} · ${line.style || '-'} · LL: ${line.leader || '-'} · MP:${line.mp} · SMV:${line.smv}`;
               $('perfModalTitle').textContent = `${labelOf(line)} — Hourly Performance`;
-              $('perfChartCaption').textContent = `Actual vs Target per Hour (Date: ${formatDateReadable(activeDate)})`;
+              $('perfChartCaption').textContent = `Actual vs Forecast per Hour (Date: ${formatDateReadable(activeDate)})`;
               kpisEl.innerHTML = `
-                <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Actual / Tgt</div><div class="text-lg font-black text-slate-800 tabular-nums">${fmt(m.actual)} / ${fmt(m.presentTarget)}</div></div>
-                <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Forecast</div><div class="text-lg font-black text-[#0c2d57] tabular-nums">${fmt(line.target)}</div><div class="text-[10px] font-bold text-slate-500">Line Capacity: ${fmt(capacityOf(line))}</div></div>
+                <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Actual / ${m.presentTarget === line.target ? 'Forecast' : 'Forecast now'}</div><div class="text-lg font-black text-slate-800 tabular-nums">${fmt(m.actual)} / ${fmt(m.presentTarget)}</div></div>
+                <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Forecast</div><div class="text-lg font-black text-[#0c2d57] tabular-nums">${fmt(line.target)}</div><div class="text-[10px] font-bold text-slate-500">${tisText([line])}</div></div>
                 <div class="rounded-xl ${isBehind ? 'bg-rose-50 border-rose-200 text-rose-700' : 'bg-emerald-50 border-emerald-200 text-emerald-700'} border p-2.5 text-center"><div class="text-[10px] font-bold uppercase opacity-75">Variance</div><div class="text-lg font-black tabular-nums">${isBehind ? fmt(m.variance) : '+' + fmt(m.variance)}</div></div>
                 <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Efficiency</div><div class="text-lg font-black ${m.eff < 70 ? 'text-amber-600' : 'text-emerald-700'} tabular-nums">${formatEff(m.eff)}</div></div>
               `;
@@ -10077,7 +10090,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                   low: val < m.slotDue[idx] - 1e-6, wait: waits(val, idx),
                   tag: idx >= m.hr - 1e-6 && !val ? null : { out: val, plan: hourTargets[idx], ...rates[idx] }
                 })))}
-                <div class="text-[10px] font-bold text-slate-400 mt-2">Achievement vs Present Target${m.running ? ` (${clockNow()})` : ''}: ${pct}% · Target/Min: ${perMin(m.perHour)} (${fmt(m.perHour)}/Hr) PCS</div>
+                <div class="text-[10px] font-bold text-slate-400 mt-2">Achievement vs Forecast now${m.running ? ` (${clockNow()})` : ''}: ${pct}% · Forecast/Min: ${perMin(m.perHour)} (${fmt(m.perHour)}/Hr) PCS</div>
               `;
             }
           }
@@ -12211,15 +12224,15 @@ async delh(d) {
         } catch (_) { showToast('This photo could not be read. Try another one.'); }
       });
       // Kapasitas hanya sebagai pembanding: forecast tidak pernah diubah otomatis
-      function showCapacity(cap, forecast = $('editTarget').value) {
+      function showCapacity(cap, tis, forecast = $('editTarget').value) {
         const f = Math.floor(Number(forecast) || 0);
-        $('editCapacity').textContent = !cap ? 'Line Capacity: isi MP, SMV, dan Work Hours.'
-          : `Line Capacity: ${fmt(cap)} pcs (MP × jam kerja × 60 ÷ SMV × 70%)${f > 0 ? ` · Forecast ${Math.round(f * 100 / cap)}% dari kapasitas` : ''}`;
+        $('editCapacity').textContent = !cap ? 'TIS dan Capacity: isi MP, SMV, dan Work Hours.'
+          : `TIS: ${fmt(tis)} pcs (70%) · Capacity: ${fmt(cap)} pcs (100%) · Rumus: MP × jam kerja × 60 ÷ SMV${f > 0 ? ` · Forecast ${Math.round(f * 100 / cap)}% dari Capacity` : ''}`;
       }
       function showBreakHint(line) {
         const b = typedBreak();
         const l = { ...line, ...(b.error ? {} : b), startHr: parseDecimal($('editStartHr').value, 1), wh: parseDecimal($('editWh').value, 8) };
-        $('editBreakHint').textContent = b.error || `Jam kerja ${workSpan(l)}${breakOf(l) ? `, istirahat ${breakText(l)}. Target berhenti selama istirahat.` : ' tanpa istirahat.'}`;
+        $('editBreakHint').textContent = b.error || `Jam kerja ${workSpan(l)}${breakOf(l) ? `, istirahat ${breakText(l)}. Forecast now berhenti selama istirahat.` : ' tanpa istirahat.'}`;
       }
       function autoEdit(src) {
         const line = getEditableLine(getActiveRecord());
@@ -12244,11 +12257,11 @@ async delh(d) {
         showMachineHint(line);
         showPartHint(line);
         showPsdEdit(line);
-        showCapacity(mp >= 1 && wh > 0 ? calcAutoDailyTarget(mpHours(next, wh) / wh, wh, $('editSmv').value) : null);
+        showCapacity(...[1, 0.70].map(share => mp >= 1 && wh > 0 ? calcCapacity(mpHours(next, wh) / wh, wh, $('editSmv').value, share) : null));
       }
       ['editMp', 'editSmv', 'editTarget', 'editWh', 'editStartHr', 'editEndHr', 'editBreakAt', 'editBreakMin', 'editMachines', 'editOtMachines', 'editPartLabel'].forEach(id => $(id)?.addEventListener('input', () => autoEdit(id)));
       $('editMpFrom')?.addEventListener('change', () => autoEdit('editMpFrom'));
-      ['setupMp', 'setupSmv', 'setupWh'].forEach(id => $(id)?.addEventListener('input', () => setAuto('setupTarget', calcAutoDailyTarget($('setupMp').value, $('setupWh').value, $('setupSmv').value))));
+      ['setupMp', 'setupSmv', 'setupWh'].forEach(id => $(id)?.addEventListener('input', () => setAuto('setupTarget', calcTis($('setupMp').value, $('setupWh').value, $('setupSmv').value))));
 
       // Line info edit
       $('btnToggleEditLineInfo')?.addEventListener('click', () => { if (!hasFullAccess()) return; isEditingLineInfo = !isEditingLineInfo; if (isEditingLineInfo) fillNameLists(); renderOperatorHub(); if (isEditingLineInfo) autoEdit(); });
@@ -12489,7 +12502,7 @@ async delh(d) {
         const base = lineBase(line.name), date = activeDate;
         if (line.closed) {
           if (line.closed.holiday && currentUser?.role !== 'admin') { showToast('This line is closed for a day off. Only Admin can open it.'); return; }
-          if (!await ask(`Reopen ${base} on ${formatDateReadable(date)}? Its full target will be counted again.`, 'Reopen', 'Cancel')) return;
+          if (!await ask(`Reopen ${base} on ${formatDateReadable(date)}? Its full forecast will be counted again.`, 'Reopen', 'Cancel')) return;
           if (activeDate !== date || !hasFullAccess()) return;
           const rec = getActiveRecord();
           sameLine(rec, base).filter(l => l.closed).forEach(l => { l.closed = null; logActivity(rec, l.name, 'Line reopened'); });
@@ -12709,7 +12722,7 @@ async delh(d) {
         const mp = Math.max(1, Number($('setupMp')?.value) || 25);
         const smv = Math.max(0.1, parseDecimal($('setupSmv')?.value, 12));
         const wh = Math.min(12, Math.max(0.5, parseDecimal($('setupWh')?.value, 8)));
-        const target = Math.max(1, Number($('setupTarget')?.value) || calcAutoDailyTarget(mp, wh, smv) || 400);
+        const target = Math.max(1, Number($('setupTarget')?.value) || calcTis(mp, wh, smv) || 400);
         rec.lines.push({ name, buyer: $('setupBuyer')?.value || '', style: $('setupStyle')?.value || '', leader: hasFullAccess() ? $('setupLeader').value.trim() : currentUser.name || '', ie: $('setupIe')?.value || '', spv: $('setupSpv')?.value || '', srIe: cleanName('srIe', $('setupSrIe').value), chiefSpv: cleanName('chiefSpv', $('setupChiefSpv').value), ...($('setupKind').value ? { kind: $('setupKind').value } : {}), mechanic: cleanName('mechanic', $('setupMechanic').value), qc: cleanName('qc', $('setupQc').value), mp, smv, wh, startHr: 1, endHr: wh, target, hourlyActuals: normalizeHourlyArray([], wh) });
         logActivity(rec, name, 'Line dibuat');
         activeLineName = name;
