@@ -6864,10 +6864,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             );
           }
 
-          // ==================== HALAMAN 2: GRAFIK VEKTOR (HOURLY + ALL LINES + EFFICIENCY) ====================
+          // ==================== HALAMAN 2: GRAFIK VEKTOR (HOURLY + ALL LINES) ====================
           doc.addPage();
           drawPageBg();
-          drawHeader('PRODUCTION & EFFICIENCY CHARTS');
+          drawHeader('PRODUCTION CHARTS');
 
           const chartW = contentW;
           const GREEN_BOX = [[236, 253, 245], [167, 243, 208], EMERALD], AMBER_BOX = [[255, 251, 235], [253, 230, 138], AMBER], CYAN = [14, 116, 144];
@@ -6959,6 +6959,11 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                   doc.text(fmt(d.actual), cx + bw / 2 + 0.6, plotY + plotH - aH - 1.3, { align: 'center' });
                 }
 
+                if (!d.isFuture && d.target > 0) {
+                  doc.setFontSize(6.5);
+                  doc.setTextColor(...(isBehind ? ROSE : EMERALD));
+                  doc.text(`${pctOf(d.actual, d.target)}%`, cx, plotY - 2.4, { align: 'center' });
+                }
                 doc.setTextColor(...NAVY);
                 doc.setFontSize(6.2);
                 doc.text(doc.getTextWidth(String(d.name)) > slotW - 0.5 ? String(d.name).replace(/^LINE\s*/i, 'L') : String(d.name), cx, plotY + plotH + 4.3, { align: 'center' });
@@ -7026,9 +7031,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
           // Baris atas halaman 2: Hourly Production (kiri) & All Lines Performance (kanan)
           const row1Y = M + 25;
-          const bothH = H - row1Y - 14 - 5;
-          const rowH = bothH / 2 - 9; // baris bawah lebih tinggi karena berisi kartu KPI
-          const halfW = (chartW - 4) / 2;
+          const hourlyH = 62, effH = 79;
 
           // Susun data grafik Hourly Production (All Lines) untuk PDF
           const pdfRangeKeys = isRange
@@ -7049,32 +7052,100 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           drawBarChartCard(
             M,
             row1Y,
-            halfW,
-            rowH,
+            chartW,
+            hourlyH,
             'HOURLY PRODUCTION (ALL LINES)',
             isRange ? `Range Output/Hr vs Target/Hr (${periodLabel})` : `Output/Hr vs Target/Hr · Active: HR ${activeHr}`,
             hourlyItems,
             'targetVsActual'
           );
 
-          drawBarChartCard(
-            M + halfW + 4,
-            row1Y,
-            halfW,
-            rowH,
-            'ALL LINES PERFORMANCE',
-            `Actual Output vs Forecast (${periodLabel})  |  Red = below target${isDaily ? ' now' : ''}`,
-            aggData,
-            'targetVsActual'
-          );
+          // All Lines Performance: empat batang per line, warna dan skalanya sama dengan grafik di layar
+          const PER_ROW = 10, barRows = [];
+          const lineBars = aggData.map(lineBar);
+          for (let i = 0; i < lineBars.length; i += PER_ROW) barRows.push(lineBars.slice(i, i + PER_ROW));
+          if (!barRows.length) barRows.push([]);
+          const topQty = Math.max(20, ...lineBars.map(d => Math.max(d.target, d.actual)));
+          const topPc = Math.max(100, ...lineBars.map(d => Math.max(d.tag.eff || 0, pctOf(d.tag.out, d.tag.plan))));
+          const topPd = Math.max(.1, ...lineBars.map(d => d.tag.pd || 0));
+          const drawAllLines = (y, h, rows) => {
+            doc.setFillColor(255, 255, 255);
+            doc.setDrawColor(...BORDER);
+            doc.setLineWidth(0.35);
+            doc.roundedRect(M, y, chartW, h, 3, 3, 'FD');
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(8.5);
+            doc.setTextColor(...NAVY);
+            doc.text('ALL LINES PERFORMANCE', M + 5, y + 6.5);
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(6.8);
+            doc.setTextColor(...SLATE);
+            doc.text(periodLabel, M + 5, y + 10.5);
+            let lx = M + chartW - 5;
+            [['Productivity', [[8, 145, 178]]], ['% Efficiency', [[217, 119, 6]]], ['% Actual/Plan', [[79, 70, 229]]], ['Total Production', [[10, 138, 92], [220, 38, 71]]], ['Target', [[203, 213, 225]]]].forEach(([name, colors]) => {
+              lx -= doc.getTextWidth(name);
+              doc.setTextColor(...SLATE);
+              doc.text(name, lx, y + 6.5);
+              colors.forEach((c, k) => { doc.setFillColor(...c); doc.rect(lx - 3.4 + k * 1.2, y + 4.4, 2.4 / colors.length, 2.4, 'F'); });
+              lx -= 7;
+            });
+            const rh = (h - 14) / rows.length;
+            rows.forEach((list, ri) => {
+              const base = y + 14 + rh * (ri + 1) - 7, full = rh - 13, x0 = M + 5, sw = (chartW - 10) / Math.max(rows.length > 1 ? PER_ROW : 1, list.length);
+              doc.setDrawColor(...BORDER);
+              doc.line(x0, base, x0 + chartW - 10, base);
+              if (!list.length) {
+                doc.setFontSize(8);
+                doc.setTextColor(...SLATE);
+                doc.text('No data available for this period.', M + chartW / 2, base - full / 2, { align: 'center' });
+              }
+              list.forEach((d, i) => {
+                const bw = Math.min(8, sw * .2), gap = bw * .16, cx = x0 + i * sw + sw / 2, at = (k) => cx + (k - 1.5) * (bw + gap);
+                const tall = (v, top) => Math.max(.7, v / top * full);
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(sw < 30 ? 5.2 : 6.2);
+                const text = (s, k, h, color) => { doc.setTextColor(...color); doc.text(s, at(k), base - h - 1, { align: 'center' }); };
+                // Target dengan output di dalamnya
+                const th = tall(d.target, topQty), ah = tall(d.actual, topQty), inside = ah >= 4;
+                doc.setFillColor(203, 213, 225);
+                doc.rect(at(0) - bw / 2, base - th, bw, th, 'F');
+                doc.setFillColor(...(d.low ? [220, 38, 71] : [10, 138, 92]));
+                doc.rect(at(0) - bw / 2, base - ah, bw, ah, 'F');
+                doc.setTextColor(...(inside ? [255, 255, 255] : TEXT));
+                doc.text(fmt(d.actual), at(0), inside ? base - ah + 2.6 : base - ah - .8, { align: 'center' });
+                text(fmt(d.target), 0, Math.max(th, ah + (inside ? 0 : 2.4)), SLATE);
+                const plan = d.tag.plan > 0 ? pctOf(d.tag.out, d.tag.plan) : null, RED = [190, 18, 60];
+                [[plan, topPc, plan === null ? '-' : `${plan}%`, [79, 70, 229], d.low], [d.tag.eff, topPc, d.tag.eff === null ? '-' : formatEff(d.tag.eff), [217, 119, 6], d.tag.eff !== null && d.tag.eff < 70], [d.tag.pd, topPd, prodText(d.tag.pd), [8, 145, 178], false]].forEach(([v, top, s, fill, low], k) => {
+                  const h = v === null || v === undefined ? 0 : tall(v, top);
+                  if (h) { doc.setFillColor(...fill); doc.rect(at(k + 1) - bw / 2, base - h, bw, h, 'F'); }
+                  text(s, k + 1, h, low ? RED : TEXT);
+                });
+                doc.setTextColor(...NAVY);
+                doc.setFontSize(6.8);
+                doc.text(fit(d.name, sw - 1), cx, base + 4.3, { align: 'center' });
+              });
+            });
+          };
+          const besideHourly = barRows.length <= 2;
+          if (besideHourly) drawAllLines(row1Y + hourlyH + 4, H - 10 - (row1Y + hourlyH + 4), barRows);
+          else for (let i = 0; i < barRows.length; i += 4) {
+            const part = barRows.slice(i, i + 4);
+            doc.addPage();
+            drawPageBg();
+            drawHeader('ALL LINES PERFORMANCE');
+            drawAllLines(row1Y, 14 + 36 * part.length, part);
+          }
 
-          // Baris bawah halaman 2: Efficiency Dashboard penuh lebar
+          // ==================== HALAMAN BERIKUTNYA: EFFICIENCY + PRODUCTIVITY ====================
+          doc.addPage();
+          drawPageBg();
+          drawHeader('EFFICIENCY & PRODUCTIVITY DASHBOARD');
           const effSum = efficiencySummary(aggData), lineKpi = (d, text) => d ? `${d.name} (${text})` : '-';
           drawBarChartCard(
             M,
-            row1Y + rowH + 5,
+            row1Y,
             chartW,
-            bothH - rowH,
+            effH,
             'EFFICIENCY DASHBOARD',
             `${periodLabel}  |  Weighted Average (Total Produced Mins / Total Available Mins)  |  Standard: 70%`,
             effSum.sorted,
@@ -7087,17 +7158,13 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             ]
           );
 
-          // ==================== HALAMAN 3: PRODUCTIVITY DASHBOARD ====================
           const pdSum = productivitySummary(aggData), pdSub = (d) => d ? `${mcLine(d)} · ${fmt(d.prodOut)} pcs` : '', pdMc = machineKpis(aggData, !isDaily);
           if (pdSum.sorted.length) {
-            doc.addPage();
-            drawPageBg();
-            drawHeader('PRODUCTIVITY DASHBOARD');
             drawBarChartCard(
               M,
-              row1Y,
+              row1Y + effH + 4,
               chartW,
-              115,
+              H - 10 - (row1Y + effH + 4),
               'PRODUCTIVITY DASHBOARD',
               `${periodLabel}  |  Output / Sewing Machines (1 shift = 8 hours)  |  ${PD_UNIT}${pdSum.unset ? `  |  ${pdSum.unset} line not set` : ''}`,
               pdSum.sorted,
