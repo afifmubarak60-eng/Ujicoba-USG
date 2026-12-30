@@ -2846,7 +2846,7 @@ video {
     .op-nl { display:grid; gap:8px; } .op-nl > div { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:4px 6px 4px 13px; border-radius:13px; background:#eef3fa; } .op-nl p { min-width:0; padding:6px 0; font-size:14px; font-weight:700; color:#14243a; overflow-wrap:anywhere; white-space:pre-line; } .op-nl small { display:block; font-size:12px; font-weight:600; color:#4a5a70; } .op-nl button { min-height:44px; padding:0 10px; font-size:13px; font-weight:800; color:#be123c; }
     .lc-note { border-radius:12px; padding:8px 12px; background:#eae7fb; color:#2f2568; font-size:13px; line-height:1.4; font-weight:700; text-align:left; overflow-wrap:anywhere; white-space:pre-line; } .lc-note small { display:block; font-size:12px; font-weight:600; } [data-line-closed] .lc-note { margin-top:0; }
     .mc-seg { display:inline-flex; gap:4px; padding:4px; border-radius:99px; background:#e3eaf3; } .mc-seg button { min-height:44px; padding:0 18px; border-radius:99px; font-size:14px; font-weight:800; color:#33445c; white-space:nowrap; } .mc-seg button[aria-pressed=true] { background:#0c2d57; color:#fff; }
-    .pf-bar { display:flex; flex-wrap:wrap; align-items:end; gap:12px; margin-bottom:14px; } .pf-bar .mc-f input, .pf-bar .mc-f select { min-width:150px; font-size:15px; } #pfWhoBox[hidden] { display:none; }
+    .pf-sel { min-height:36px; max-width:190px; padding:0 10px; border:1px solid #cbd5e1; border-radius:99px; background:#fff; font-size:13px; font-weight:700; color:#0c2d57; } @media (pointer:coarse) { .pf-sel { min-height:44px; font-size:16px; } }
     .pf-k { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px; margin-bottom:14px; } .pf-k > div { border-radius:18px; padding:12px 16px; color:#fff; font-size:13px; font-weight:700; } .pf-k b { display:block; font-size:25px; line-height:1.2; font-weight:900; } .pf-k small { display:block; font-size:12px; line-height:1.35; font-weight:600; }
     .pf-g { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; } .pf-c { min-width:0; padding:16px 18px; border-radius:20px; background:#fff; border:1px solid #d9e2ee; box-shadow:0 10px 28px -22px #12305a99; } .pf-c.w { grid-column:1/-1; }
     .pf-c h3 { font-size:16px; font-weight:900; color:#0c2d57; } .pf-c h3 + p { margin-bottom:12px; font-size:13px; font-weight:600; color:#4a5a70; } .pf-h { display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:4px 10px; margin-bottom:14px; }
@@ -2856,12 +2856,15 @@ video {
     .pf-x { display:flex; margin:6px 0 0 40px; } .pf-x span { flex:1 1 0; min-width:0; display:flex; justify-content:center; height:17px; font-size:12px; font-weight:600; color:#4a5a70; white-space:nowrap; } .pf-p svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; } .pf-d { position:absolute; width:10px; height:10px; margin:-5px 0 0 -5px; border-radius:50%; box-shadow:0 0 0 2px #fff; }
     .pf-b { display:grid; gap:9px; } .pf-b > div { display:grid; grid-template-columns:minmax(76px,30%) minmax(0,1fr); align-items:center; gap:10px; min-height:26px; font-size:13.5px; font-weight:700; color:#14243a; } .pf-b > div > span { overflow-wrap:anywhere; line-height:1.25; } .pf-b p { display:flex; align-items:center; gap:8px; font-weight:800; white-space:nowrap; } .pf-b i { height:18px; min-width:2px; flex:0 1 auto; border-radius:0 4px 4px 0; background:#2563b0; }
     .pf-t { margin-top:12px; overflow-x:auto; } .pf-t table { width:100%; border-collapse:collapse; font-size:13.5px; font-variant-numeric:tabular-nums; color:#14243a; } .pf-t th { padding:8px 10px; text-align:left; font-size:12.5px; font-weight:800; color:#4a5a70; border-bottom:1.5px solid #c3cfde; white-space:nowrap; } .pf-t td { padding:9px 10px; font-weight:600; border-bottom:1px solid #e6ecf4; vertical-align:top; white-space:nowrap; } .pf-t td:nth-child(8) { min-width:170px; white-space:normal; } .pf-t td.n, .pf-t th.n { text-align:right; } .pf-t td:first-child { font-weight:800; }
-    .pf-c details { margin-top:10px; } .pf-c summary { display:inline-flex; align-items:center; min-height:44px; cursor:pointer; font-size:13px; font-weight:800; color:#1d4f91; text-decoration:underline; } .pf-m { margin-bottom:14px; padding:12px 16px; border-radius:14px; background:#fff3d6; color:#6b4200; font-size:14px; font-weight:700; }
-    #pfTip { position:fixed; z-index:70; max-width:240px; padding:8px 12px; border-radius:11px; background:#0c2d57; color:#fff; font-size:13px; line-height:1.45; font-weight:700; white-space:pre-line; pointer-events:none; } #mcPerf[hidden], #mcBoardBox[hidden], #pfTip[hidden] { display:none; }
+    .pf-c details { margin-top:10px; } .pf-c summary { display:inline-flex; align-items:center; min-height:44px; cursor:pointer; font-size:13px; font-weight:800; color:#1d4f91; text-decoration:underline; }
+    #pfTip { position:fixed; z-index:70; max-width:240px; padding:8px 12px; border-radius:11px; background:#0c2d57; color:#fff; font-size:13px; line-height:1.45; font-weight:700; white-space:pre-line; pointer-events:none; } #pfTip[hidden] { display:none; }
     .pf-g3 { grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px 28px; } @media (max-width:1000px) { .pf-g3 { grid-template-columns:minmax(0,1fr); } }
+    .at { --c:#be123c; --t:#a30f33; --b:#fff0f3; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:11px 13px; border-radius:14px; border-left:6px solid var(--c); background:var(--b); cursor:pointer; } .at-orange { --c:#f97316; --t:#9a3412; --b:#fff3e8; } .at-yellow { --c:#facc15; --t:#6b4b00; --b:#fffbe0; } .at:hover { filter:brightness(.98); }
+    .at-l { min-width:0; } .at-n { display:flex; flex-wrap:wrap; align-items:center; gap:3px 8px; font-size:15px; font-weight:900; color:#14243a; } .at-n span { padding:1px 8px; border-radius:99px; font-size:11.5px; font-weight:800; } .at-s { font-size:12px; font-weight:600; color:#4a5a70; overflow-wrap:anywhere; } .at-r { flex:none; text-align:right; } .at-v { font-size:15px; font-weight:900; color:var(--t); font-variant-numeric:tabular-nums; white-space:nowrap; }
+    .at-key { display:flex; flex-wrap:wrap; gap:4px 16px; font-size:12.5px; font-weight:700; color:#33445c; } .at-key[hidden] { display:none; } .at-key span { --c:#be123c; } .at-key .at-orange { --c:#f97316; } .at-key .at-yellow { --c:#facc15; } .at-key i { display:inline-block; width:12px; height:12px; margin-right:6px; border-radius:4px; background:var(--c); vertical-align:-1px; }
     .mc-to { font-size:12.5px; font-weight:700; color:#33445c; }
     @media (max-width:1100px) { .pf-k { grid-template-columns:repeat(3,minmax(0,1fr)); } }
-    @media (max-width:760px) { .pf-g { grid-template-columns:minmax(0,1fr); } .pf-k { grid-template-columns:repeat(2,minmax(0,1fr)); } .pf-bar { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); } .pf-bar .mc-seg, .pf-bar .mc-btn { grid-column:1/-1; } .pf-bar .mc-seg button { flex:1; padding:0 8px; } .pf-bar .mc-f input, .pf-bar .mc-f select { min-width:0; } .pf-c { padding:14px; } .pf-c .mc-seg { display:grid; grid-template-columns:1fr 1fr; width:100%; border-radius:26px; } }
+    @media (max-width:760px) { .pf-g { grid-template-columns:minmax(0,1fr); } .pf-k { grid-template-columns:repeat(2,minmax(0,1fr)); } .pf-sel { flex:1 1 130px; max-width:none; min-width:0; } .pf-c { padding:14px; } .pf-c .mc-seg { display:grid; grid-template-columns:1fr 1fr; width:100%; border-radius:26px; } }
     #mcLine[hidden], #mcLineOne[hidden] { display:none; }
     .mc-err { font-size:14px; font-weight:700; color:#be123c; } .mc-err:empty { display:none; }
     .lc-mc { display:block; width:100%; border-radius:12px; padding:8px 12px; text-align:left; font-size:13px; font-weight:800; background:#ffe9ee; color:#a30f33; } .lc-mc.slow { background:#fff3d6; color:#7a4b00; } .lc-mc.ok { background:#eef9f4; color:#07633f; } .lc-mc small { display:block; font-size:12px; font-weight:600; }
@@ -3538,6 +3541,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             <h3 class="text-xs font-black uppercase tracking-wider text-rose-700">Attention Required (Minus from Target)</h3>
             <div class="xp-side"><span id="attCountBadge" class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[11px] font-black">0</span><button type="button" class="xp" data-sec-export="att" aria-haspopup="menu" aria-label="Export Attention Required"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Export</button></div>
           </div>
+          <div id="attKey" class="at-key" hidden></div>
           <div id="attentionContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
         </div>
         <div class="glass-card rounded-2xl p-4 flex flex-col gap-3">
@@ -3659,6 +3663,27 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           </div>
         </div>
         <div id="tpList" class="tp-list"></div>
+      </section>
+
+      <!-- Mechanic Performance: laporan mesin rusak -->
+      <section id="mcPerf" class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col gap-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-black text-slate-800 uppercase tracking-wider">Mechanic Performance</h3>
+            <p id="pfSubtitle" class="text-[11px] font-semibold text-slate-500"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="pfWho" class="pf-sel" aria-label="Mechanic"></select><select id="pfLine" class="pf-sel" aria-label="Line"></select>
+            <div id="pfPeriodToggle" class="inline-flex items-center p-0.5 rounded-full bg-slate-100 border border-slate-200">
+              <button type="button" data-pf-period="daily" class="pf-period-btn">Daily</button>
+              <button type="button" data-pf-period="weekly" class="pf-period-btn">Weekly</button>
+              <button type="button" data-pf-period="monthly" class="pf-period-btn">Monthly</button>
+            </div>
+            <span id="pfRangeBadge" class="hidden px-3 py-1 rounded-full bg-[#0c2d57]/10 text-[#0c2d57] text-[10px] font-extrabold uppercase tracking-wider"></span><button type="button" class="xp" data-sec-export="mech" aria-haspopup="menu" aria-label="Export Mechanic Performance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Export</button>
+          </div>
+        </div>
+        <div id="pfBody"></div>
+        <div id="pfTip" role="status" hidden></div>
       </section>
     </main>
 
@@ -4015,16 +4040,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
     <!-- ==================== MESIN RUSAK ==================== -->
     <section id="machineView" class="hidden">
-      <div class="mc-top"><div><h2>Machine Breakdown</h2><p id="mcIntro"></p></div><div class="mc-seg" role="group" aria-label="View"><button type="button" data-mc-view="board" aria-pressed="true">Reports</button><button type="button" data-mc-view="perf" aria-pressed="false">Performance</button></div></div>
-      <div id="mcBoardBox"><div id="mcKpi" class="mc-kpi"></div><div id="mcBoard" class="mc-cols"></div></div>
-      <div id="mcPerf" hidden>
-        <div class="pf-bar"><div class="mc-seg" role="group" aria-label="Period"><button type="button" data-pf-days="1">Today</button><button type="button" data-pf-days="7">7 Days</button><button type="button" data-pf-days="30">30 Days</button></div>
-          <label class="mc-f">From<input id="pfFrom" type="date"></label><label class="mc-f">To<input id="pfTo" type="date"></label>
-          <label class="mc-f" id="pfWhoBox">Mechanic<select id="pfWho"></select></label><label class="mc-f">Line<select id="pfLine"></select></label>
-          <button type="button" id="pfExport" class="mc-btn">Export CSV</button></div>
-        <div id="pfBody"></div>
-      </div>
-      <div id="pfTip" role="status" hidden></div>
+      <div class="mc-top"><div><h2>Machine Breakdown</h2><p id="mcIntro"></p></div></div>
+      <div id="mcKpi" class="mc-kpi"></div>
+      <div id="mcBoard" class="mc-cols"></div>
     </section>
 
     <!-- ==================== TAB 5: ADMIN / MANAGE ACCOUNTS ==================== -->
@@ -4578,6 +4596,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const pct = pctOf(actual, target);
         return pct >= 80 ? 'yellow' : pct >= 70 ? 'orange' : 'red';
       };
+      // Attention Required: semua line yang belum 100% dari target sampai sekarang, yang paling parah lebih dulu
+      const PACE_RANK = ['red', 'orange', 'yellow'];
+      const byPace = (list, of) => list.map(x => ({ x, r: PACE_RANK.indexOf(paceLevel(...of(x))) })).sort((a, b) => a.r - b.r).map(o => o.x);
       const PACE_WORD = { idle: 'Not Started', ok: 'Complete', yellow: 'Alert', orange: 'Attention', red: 'Critical' };
       const pctOf = (a, t) => t > 0 ? Math.floor((a * 100) / t) : 0;
       const esc = (s) => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
@@ -5339,7 +5360,6 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       function oldDaysNeeded(periods) {
         const known = Object.keys(oldDays).filter(isOld);
         if (!known.length) return [];
-        if (currentMode === 'machine') return known.filter(d => d >= pfRange()[0] && d <= pfRange()[1]);
         const isRange = currentMode === 'dashboard' && dateFilterMode === 'range' && activeEndDate > activeDate;
         const to = isRange ? activeEndDate : activeDate;
         let from = activeDate;
@@ -5392,8 +5412,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
       // Dipanggil setiap layar digambar. Tidak melakukan apa pun bila semua data sudah ada.
       async function loadOldDays() {
-        if (!['dashboard', 'operator', 'bottleneck'].includes(currentMode) && !(currentMode === 'machine' && pf.view === 'perf')) { showOldNote(0); return; }
-        const need = oldDaysNeeded(currentMode === 'dashboard' ? [chartPeriod, effPeriod, pdPeriod, pmPeriod, tpPeriod] : []);
+        if (!['dashboard', 'operator', 'bottleneck'].includes(currentMode)) { showOldNote(0); return; }
+        const need = oldDaysNeeded(currentMode === 'dashboard' ? [chartPeriod, effPeriod, pdPeriod, pmPeriod, tpPeriod, pf.period] : []);
         showOldNote(need.length);
         if (!need.length || oldBusy || !cloudReady || Date.now() - oldFailedAt < 10000) return;
         oldBusy = true;
@@ -6565,7 +6585,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       const SECTIONS = {
         kpi: { name: 'Summary' }, cards: { name: 'Line Performance' }, att: { name: 'Attention Required' }, low: { name: 'Efficiency Below 70%' },
         bn: { name: 'Top 10 Bottleneck' }, hourly: { name: 'Hourly Production' }, lines: { name: 'All Lines Performance', period: () => chartPeriod },
-        eff: { name: 'Efficiency Dashboard', period: () => effPeriod }, pd: { name: 'Productivity Dashboard', period: () => pdPeriod }, team: { name: 'Team Performance', period: () => tpPeriod }
+        eff: { name: 'Efficiency Dashboard', period: () => effPeriod }, pd: { name: 'Productivity Dashboard', period: () => pdPeriod }, team: { name: 'Team Performance', period: () => tpPeriod }, mech: { name: 'Mechanic Performance', period: () => pf.period }
       };
       const sectionPeriod = (id) => SECTIONS[id].period?.() || 'daily';
       function sectionMeta(id) {
@@ -6591,6 +6611,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       // Tabel satu bagian: { head, rows, strong } — strong = nomor baris yang ditebalkan
       function sectionTable(id) {
         const period = sectionPeriod(id), two = (v) => Number(v.toFixed(2)), one = (v) => v === null || v === undefined ? '-' : Number(v.toFixed(1));
+        if (id === 'mech') return pfExport();
         if (id === 'hourly') return { head: ['Hour', 'Target/Hr (pcs)', 'Output/Hr (pcs)', '% Output/Target', 'Status'], rows: hourlyRows().map(d => [d.name, d.target, d.isFuture ? '-' : d.actual, d.isFuture || !d.target ? '-' : `${pctOf(d.actual, d.target)}%`, d.isFuture ? 'Not yet' : d.actual < d.present ? 'Below target' : 'On target']) };
         if (id === 'bn') return { head: ['No', 'Line', 'Style', 'Process', 'Process Name', 'WIP (pcs)'], rows: dashBottleneck().topBottlenecks.map((b, i) => [i + 1, b.lineName, b.styleCode, b.label, b.processName, b.wip]) };
         if (id === 'team') {
@@ -6614,7 +6635,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           ] };
         }
         if (id === 'cards') return { head: ['Line', 'Buyer', 'Style', 'Line Leader', 'IE', 'SPV', 'MP', 'SMV', 'Forecast', 'Target Now', 'Output', 'Plus/Minus', 'Status', 'EFF', `Productivity (${PD_UNIT})`, 'Line Capacity'], rows: agg.map(d => [d.name, d.buyer, d.style, d.leader, d.ie || '-', d.spv || '-', d.mp, d.smv, d.target, d.present, d.actual, variance(d), PACE_WORD[d.availMins ? paceLevel(d.actual, d.present) : 'idle'], formatEff(d.eff), one(d.productivity), d.capacity]) };
-        if (id === 'att') return { head: ['Line', 'Buyer', 'Style', 'Output', 'Target Now', 'Minus (pcs)', 'EFF'], rows: agg.filter(d => variance(d) < 0).map(d => [d.name, d.buyer, d.style, d.actual, d.present, variance(d), formatEff(d.eff)]) };
+        if (id === 'att') return { head: ['Line', 'Buyer', 'Style', 'Output', 'Target Now', 'Minus (pcs)', 'EFF', '% of Target', 'Status'], rows: byPace(agg.filter(d => variance(d) < 0), d => [d.actual, d.present]).map(d => [d.name, d.buyer, d.style, d.actual, d.present, variance(d), formatEff(d.eff), `${pctOf(d.actual, d.present)}%`, PACE_WORD[paceLevel(d.actual, d.present)]]) };
         if (id === 'low') return { head: ['Line', 'Buyer', 'MP', 'SMV', 'EFF'], rows: agg.filter(d => d.availMins > 0 && d.eff < 70).map(d => [d.name, d.buyer, d.mp, d.smv, formatEff(d.eff)]) };
         if (id === 'lines') {
           const cols = [['target', 'Target', d => d.target], ['actual', 'Total Production', d => d.actual], ['plan', '% Actual/Plan', d => d.target > 0 ? `${pctOf(d.actual, d.target)}%` : '-'], ['eff', '% Efficiency', d => d.availMins > 0 ? formatEff(d.eff) : '-'], ['pd', `Productivity (${PD_UNIT})`, d => one(d.productivity)]].filter(c => barPick.has(c[0]));
@@ -6635,20 +6656,20 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           if (type === 'pdf') return exportPdfReport(id, table);
           const file = `USG_Karangjati_${name.replace(/[^\w]+/g, '-').replace(/-$/, '')}_${meta.fileRangeTag}.${type}`, info = [`Data Period: ${meta.dataPeriodText} (${meta.periodLabel})`, `Exported On: ${meta.exportedOnText}`];
           if (type === 'csv') {
-            const rows = [['PT UNGARAN SARI GARMENTS KARANGJATI'], [name.toUpperCase()], ...info.map(x => [x]), [], table.head, ...table.rows];
+            const rows = [['PT UNGARAN SARI GARMENTS KARANGJATI'], [name.toUpperCase()], ...info.map(x => [x]), [], table.head, ...table.rows, ...(table.more ? [[], table.more.head, ...table.more.rows] : [])];
             saveFile(file, new Blob(['\uFEFF' + rows.map(r => r.map(v => `"${csvSafe(v).replace(/"/g, '""')}"`).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8;' }));
           } else {
             const n = table.head.length, strong = new Set(table.strong || []);
             saveFile(file, new Blob([`\uFEFF<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="UTF-8"><style>body { font-family: Arial, sans-serif; } th { background:#0c2d57; color:#ffffff; border:1px solid #cbd5e1; padding:6px; } td { border:1px solid #cbd5e1; padding:5px; } .s td { font-weight:bold; background:#e6eef8; }</style></head><body><table>
               <tr><th colspan="${n}" style="font-size:16px;">PT UNGARAN SARI GARMENTS KARANGJATI — ${esc(name.toUpperCase())}</th></tr>${info.map(x => `<tr><td colspan="${n}">${esc(x)}</td></tr>`).join('')}<tr><td colspan="${n}"></td></tr>
-              <tr>${table.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr>${table.rows.map((row, i) => `<tr${strong.has(i) ? ' class="s"' : ''}>${row.map(v => `<td>${esc(csvSafe(v))}</td>`).join('')}</tr>`).join('')}</table></body></html>`], { type: 'application/vnd.ms-excel;charset=utf-8;' }));
+              <tr>${table.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr>${table.rows.map((row, i) => `<tr${strong.has(i) ? ' class="s"' : ''}>${row.map(v => `<td>${esc(csvSafe(v))}</td>`).join('')}</tr>`).join('')}</table>${table.more ? `<br><table><tr>${table.more.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr>${table.more.rows.map(row => `<tr>${row.map(v => `<td>${esc(csvSafe(v))}</td>`).join('')}</tr>`).join('')}</table>` : ''}</body></html>`], { type: 'application/vnd.ms-excel;charset=utf-8;' }));
           }
           showToast(`${name} downloaded.`);
         } catch (err) {
           console.error('Export section error:', err);
           showToast(`Could not export ${name}.`);
         }
-      }), [sectionPeriod(id)], () => [id, dashKind, tpBy, sectionPeriod(id)].join());
+      }), [sectionPeriod(id)], () => [id, dashKind, tpBy, pf.who, pf.line, sectionPeriod(id)].join());
 
       // only = satu bagian saja (kunci SECTIONS). Semua data dibaca sebelum menunggu foto, jadi filter yang aktif tidak tertukar di tengah jalan
       async function exportPdfReport(only = '', table = null) {
@@ -7030,7 +7051,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           // Attention Panels di bawah Grid Kartu
           let afterCardsY = only ? kpiY : curY + cardH + 5;
           if (show('att') || show('low')) {
-            const behindLines = aggData.filter(d => d.actual < goalOf(d));
+            const behindLines = byPace(aggData.filter(d => d.actual < goalOf(d)), d => [d.actual, goalOf(d)]);
             const lowEffLines = aggData.filter(d => d.availMins > 0 && d.eff < 70);
             const panelW = only ? contentW : (contentW - 4) / 2, perRow = only ? 4 : 2;
             const panelRows = Math.ceil(Math.max(only === 'low' ? 1 : behindLines.length, only === 'att' ? 1 : lowEffLines.length, 1) / perRow);
@@ -7097,9 +7118,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                 const bx = innerX + col * (bW + bGapX);
                 const by = innerY + row * (bH + bGapY);
 
-                doc.setFillColor(...softBg);
-                doc.setDrawColor(...softBorder);
+                // Warna mengikuti kategori line, sama dengan layar
+                const pace = mode === 'att' ? paceLevel(l.actual, goalOf(l)) : '', [ink, soft, edge, bar] = { yellow: [[107, 75, 0], [255, 251, 224], [253, 230, 138], [250, 204, 21]], orange: [[154, 52, 18], [255, 243, 232], [254, 215, 170], [249, 115, 22]] }[pace] || [accent, softBg, softBorder, accent];
+                doc.setFillColor(...soft);
+                doc.setDrawColor(...edge);
                 doc.roundedRect(bx, by, bW, bH, 1.8, 1.8, 'FD');
+                if (pace) { doc.setFillColor(...bar); doc.roundedRect(bx, by, 1.5, bH, .7, .7, 'F'); }
 
                 // Kiri: Nama Line & Buyer/Style/MP
                 doc.setFont('helvetica', 'bold');
@@ -7113,12 +7137,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                 const leftSub = mode === 'att'
                   ? `${l.buyer || '-'} · ${l.style || '-'}`
                   : `${l.buyer || '-'} · MP:${l.mp}`;
-                doc.text(fit(leftSub, bW * 0.72), bx + 2.5, by + 7.6);
+                doc.text(fit(leftSub, bW * (mode === 'att' ? 0.48 : 0.72)), bx + 2.5, by + 7.6);
 
                 // Kanan: Nilai Minus / EFF
                 doc.setFont('helvetica', 'bold');
                 doc.setFontSize(6.6);
-                doc.setTextColor(...accent);
+                doc.setTextColor(...ink);
                 const rightTop = mode === 'att'
                   ? `${fmt(l.actual - goalOf(l))} PCS`
                   : formatEff(l.eff);
@@ -7128,7 +7152,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                 doc.setFontSize(5.4);
                 doc.setTextColor(...SLATE);
                 const rightSub = mode === 'att'
-                  ? `EFF: ${formatEff(l.eff)}`
+                  ? `${PACE_WORD[pace]} ${pctOf(l.actual, goalOf(l))}% · EFF: ${formatEff(l.eff)}`
                   : `SMV: ${l.smv}`;
                 doc.text(rightSub, bx + bW - 2.5, by + 7.6, { align: 'right' });
               });
@@ -7489,10 +7513,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           }
 
           // Bottleneck dan Team Performance: tabel, disambung ke halaman berikutnya bila panjang
-          if (only === 'bn' || only === 'team') {
-            const strong = new Set(table.strong || []), wide = only === 'team' ? [.18, .12] : [.06, .14, .16, .12, .4], rest = (1 - wide.reduce((s, v) => s + v, 0)) / (table.head.length - wide.length);
+          let tableY = row1Y;
+          if (['bn', 'team', 'mech'].includes(only)) [table, ...(table.more ? [{ head: table.more.head.slice(0, table.more.pdf.length), wide: table.more.pdf, rows: table.more.rows.map(r => r.slice(0, table.more.pdf.length)) }] : [])].forEach(table => {
+            const strong = new Set(table.strong || []), wide = table.wide || only === 'team' ? table.wide || [.18, .12] : [.06, .14, .16, .12, .4], rest = (1 - wide.reduce((s, v) => s + v, 0)) / (table.head.length - wide.length);
             const ws = table.head.map((_, i) => (wide[i] ?? rest) * contentW), text = wide.length, rowH = 7;
-            let y = row1Y;
+            let y = tableY;
+            if (y + rowH * 2 > H - 9) { doc.addPage(); drawPageBg(); drawHeader(''); y = row1Y; }
             const row = (cells, kind) => {
               if (kind === 'head') doc.setFillColor(...NAVY);
               else if (kind === 'strong') doc.setFillColor(224, 234, 246);
@@ -7517,7 +7543,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               if (y + rowH * (strong.has(i) ? 2 : 1) > H - 9) { doc.addPage(); drawPageBg(); drawHeader(''); y = row1Y; row(head, 'head'); }
               row(only === 'team' && !strong.has(i) ? ['', ...cells.slice(1)] : cells, strong.has(i) ? 'strong' : '');
             });
-          }
+            tableY = y + 6;
+          });
 
           const pageCount = doc.getNumberOfPages();
           for (let pg = 1; pg <= pageCount; pg++) {
@@ -7985,7 +8012,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                   </div>
                 </div>`;
 
-            if (isBehind) behindList.push({ name: groupName, buyer: primaryBuyer, style: primaryStyle, mp: totalMp, smv: smvText, m: combinedMeta });
+            if (isBehind) behindList.push({ act: actual, goal: presentTarget, name: groupName, buyer: primaryBuyer, style: primaryStyle, mp: totalMp, smv: smvText, m: combinedMeta });
             if (!idle && eff < 70) lowEffList.push({ name: groupName, buyer: primaryBuyer, style: primaryStyle, mp: totalMp, smv: smvText, m: combinedMeta });
 
             const lineBn = bnOfLine(bn, groupName);
@@ -8053,18 +8080,21 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         renderDashBottleneck(bn);
 
         $('attCountBadge').textContent = behindList.length;
+        const attList = byPace(behindList, l => [l.act, l.goal]), attPace = attList.map(l => paceLevel(l.act, l.goal));
+        $('attKey').innerHTML = PACE_RANK.map(k => `<span class="at-${k}"><i></i>${PACE_WORD[k]} <b>${attPace.filter(x => x === k).length}</b></span>`).join('');
+        $('attKey').hidden = !attList.length;
         const attEl = $('attentionContainer');
         attEl.innerHTML = behindList.length === 0
           ? `<div class="col-span-full text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-center">No lines behind present target.</div>`
-          : behindList.map(l => `
-              <div data-att-line="${esc(l.name)}" class="cursor-pointer rounded-xl bg-rose-50/80 border border-rose-200 p-3 flex items-center justify-between hover:bg-rose-100/70 transition">
-                <div>
-                  <div class="text-sm font-black text-slate-800">${esc(l.name)}</div>
-                  <div class="text-[11px] font-semibold text-slate-500">${esc(l.buyer)} &middot; ${esc(l.style)}</div>
+          : attList.map((l, i) => `
+              <div data-att-line="${esc(l.name)}" class="at at-${attPace[i]}">
+                <div class="at-l">
+                  <div class="at-n">${esc(l.name)}<span class="pace-b pace-b-${attPace[i]}">${PACE_WORD[attPace[i]]}</span></div>
+                  <div class="at-s">${esc(l.buyer)} &middot; ${esc(l.style)}</div>
                 </div>
-                <div class="text-right">
-                  <div class="text-sm font-black text-rose-600 tabular-nums">${fmt(l.m.variance)} PCS</div>
-                  <div class="text-[10px] font-bold text-slate-500">EFF: ${formatEff(l.m.eff)}</div>
+                <div class="at-r">
+                  <div class="at-v">${fmt(l.m.variance)} PCS</div>
+                  <div class="at-s">${pctOf(l.act, l.goal)}% &middot; EFF: ${formatEff(l.m.eff)}</div>
                 </div>
               </div>
             `).join('');
@@ -8269,6 +8299,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         }
         renderProductivityDashboard(isRange, rangeTextShort, effAgg);
         renderTeamPerformance(isRange, rangeTextShort);
+        renderPerf();
         motionDashboard();
       }
 
@@ -9069,11 +9100,6 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       function renderMachines() {
         const board = $('mcBoard');
         if (!board || !currentUser) return;
-        const perf = pf.view === 'perf';
-        document.querySelectorAll('[data-mc-view]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mcView === pf.view)));
-        $('mcPerf').hidden = !perf;
-        $('mcBoardBox').hidden = perf;
-        if (perf) { $('mcIntro').textContent = isMechanic() ? 'Your own repair results.' : 'Repair results of every mechanic, line, and machine.'; renderPerf(); return; }
         // Sedang mengetik tindakan: jangan ganti kotaknya, digambar lagi setelah selesai
         if (document.activeElement?.dataset?.mcFix) return;
         const today = getTodayKey(), all = mcAll().filter(mcSees), rank = (r) => (r.lv === 'slow' ? 2 : 0) + (mcMine(r) ? 0 : 1);
@@ -9221,9 +9247,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       }
 
       // ---- Performa mekanik ----
-      const pf = { view: 'board', days: 7, from: '', to: '', who: '', line: '', dim: 'n', rank: 'fixed', open: new Set() };
+      const pf = { period: 'weekly', who: '', line: '', dim: 'n', rank: 'fixed', open: new Set() };
       let pfHtml = '';
-      const pfRange = () => pf.days ? [shiftDateKey(getTodayKey(), 1 - pf.days), getTodayKey()] : [pf.from, pf.to];
+      // Tanggal, Range, filter SPS / Reguler, dan orang yang dipilih mengikuti dashboard
+      const pfRange = () => { const m = periodMeta(pf.period); return [m.startDate, m.endDate]; };
       // Menit antara dua waktu. Di hari yang sama: menurut jam. Lewat hari: malam sesudah jam kerja line dan hari libur tidak dihitung.
       function mcSpan(a, b, line) {
         const first = mcDay(a), last = mcDay(b);
@@ -9249,8 +9276,16 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           resp: wait.length ? avgOf(wait) : null, fast: wait.length ? wait.filter(m => m <= MC_OPEN_AFTER).length / wait.length : null,
           rep: fixes.length ? avgOf(fixes.map(f => mcSpan(f.from, f.to, f.line))) : null, bad: fixes.filter(f => f.bad).length, good: fixes.length ? fixes.filter(f => !f.bad).length / fixes.length : null, down: list.reduce((t, r) => t + pfDown(r), 0) };
       }
-      const pfWho = () => isMechanic() ? currentUser.username : pf.who;
-      const pfList = () => { const [a, b] = pfRange(), u = pfWho(); return mcAll().filter(r => r.dk >= a && r.dk <= b && (!pf.line || r.line === pf.line) && (!u || r.takeU === u || r.fixes.some(f => f.u === u))).sort((x, y) => y.at - x.at); };
+      function pfAll() {
+        const [a, b] = pfRange(), own = new Map();
+        const mine = (r) => {
+          if (!dashKind && !personView) return true;
+          if (!own.has(r.dk)) own.set(r.dk, new Set(visibleLines(recordsByDate[r.dk]).map(l => lineBase(l.name))));
+          return own.get(r.dk).has(r.line);
+        };
+        return mcAll().filter(r => r.dk >= a && r.dk <= b && mine(r)).sort((x, y) => y.at - x.at);
+      }
+      const pfList = () => pfAll().filter(r => (!pf.line || r.line === pf.line) && (!pf.who || r.takeU === pf.who || r.fixes.some(f => f.u === pf.who)));
       // Semua mekanik yang punya akun atau pernah mengerjakan laporan
       function pfPeople() {
         const m = new Map();
@@ -9258,6 +9293,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         accounts.forEach(a => { if (a.role === 'mechanic') m.set(a.username, a.name); });
         return [...m].sort((a, b) => a[1].localeCompare(b[1]));
       }
+      // Hasil tiap mekanik. Yang belum punya laporan ikut tampil bila tidak ada filter
+      const pfTeam = (list) => pfPeople().filter(([k]) => !pf.who || k === pf.who).map(([k, n]) => ({ n, s: pfStats(list.filter(r => r.takeU === k || r.fixes.some(f => f.u === k)), k), acc: !dashKind && !personView && !pf.line && accounts.some(x => x.username === k && x.role === 'mechanic') })).filter(x => x.acc || x.s.n);
       // Satu hari: per jam. Sampai 31 hari: per hari. Lebih panjang: per minggu, lalu per bulan
       function pfBuckets(list) {
         const [a, b] = pfRange(), out = [], n = Math.round((Date.parse(b) - Date.parse(a)) / 86400000) + 1;
@@ -9309,35 +9346,38 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       const pfSeg = (attr, list, now, label) => `<div class="mc-seg" role="group" aria-label="${label}">${list.map(([k, t]) => `<button type="button" ${attr}="${k}" aria-pressed="${k === now}">${t}</button>`).join('')}</div>`;
       const pfStatus = (r) => ({ wait: 'Waiting', work: 'In repair', check: 'Waiting for confirmation', done: 'Closed' }[r.st]);
       function renderPerf() {
-        const [a, b] = pfRange(), today = getTodayKey(), u = pfWho(), set = (id, v) => { if (document.activeElement !== $(id) && $(id).value !== v) $(id).value = v; };
-        ['pfFrom', 'pfTo'].forEach(id => { $(id).max = today; });
-        set('pfFrom', a);
-        set('pfTo', b);
-        document.querySelectorAll('[data-pf-days]').forEach(x => x.setAttribute('aria-pressed', String(Number(x.dataset.pfDays) === pf.days)));
-        $('pfWhoBox').hidden = isMechanic();
-        const people = pfPeople(), lines = [...new Set([...(getDayRecord(today)?.lines || []).map(l => lineBase(l.name)), ...mcAll().map(r => r.line), ...(pf.line ? [pf.line] : [])])].sort((x, y) => x.localeCompare(y, 'en', { numeric: true }));
-        [['pfWho', [['', 'All mechanics'], ...people], pf.who], ['pfLine', [['', 'All lines'], ...lines.map(x => [x, x])], pf.line]].forEach(([id, list, v]) => {
-          const html = list.map(([k, t]) => `<option value="${esc(k)}">${esc(t)}</option>`).join('');
-          if (document.activeElement !== $(id) && $(id).dataset.html !== html) { $(id).innerHTML = html; $(id).dataset.html = html; }
-          set(id, v);
+        const u = pf.who, isRange = dateFilterMode === 'range' && Boolean(activeEndDate && activeEndDate > activeDate), meta = periodMeta(pf.period);
+        const seg = (on) => `px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider transition ${on ? 'bg-[#0c2d57] text-white shadow-sm' : 'text-slate-600 hover:bg-white'}`;
+        document.querySelectorAll('.pf-period-btn').forEach(x => { x.className = `pf-period-btn ${seg(x.dataset.pfPeriod === pf.period)}`; });
+        $('pfPeriodToggle').classList.toggle('hidden', isRange);
+        $('pfRangeBadge').classList.toggle('hidden', !isRange);
+        $('pfRangeBadge').textContent = isRange ? 'Range' : '';
+        $('pfSubtitle').textContent = `Machine breakdown reports · ${meta.periodLabel} · ${meta.dataPeriodText}${dashKind ? ` · ${kindOnly()}` : ''}`;
+        // Halaman ini terbuka tanpa login: nama pengguna tidak ditulis, pilihan memakai nomor urut
+        const people = pfPeople(), lines = [...new Set([...workLines(getActiveRecord()).map(l => lineBase(l.name)), ...pfAll().map(r => r.line), ...(pf.line ? [pf.line] : [])])].sort((x, y) => x.localeCompare(y, 'en', { numeric: true }));
+        [['pfWho', 'All mechanics', people], ['pfLine', 'All lines', lines.map(x => [x, x])]].forEach(([id, all, list]) => {
+          const el = $(id), at = String(list.findIndex(x => x[0] === (id === 'pfWho' ? pf.who : pf.line)) + 1);
+          el.keys = ['', ...list.map(x => x[0])];
+          const html = [all, ...list.map(x => x[1])].map((t, i) => `<option value="${i}">${esc(t)}</option>`).join('');
+          if (el.dataset.html !== html) { el.innerHTML = html; el.dataset.html = html; }
+          if (el.value !== at) el.value = at;
         });
-        const list = pfList(), missing = oldDaysNeeded([]).length, all = pfStats(list, u), bs = pfBuckets(list);
-        const note = missing ? `<div class="pf-m">${syncPref.enabled ? `Loading older data (${missing} day${missing > 1 ? 's' : ''}). The numbers below are not complete yet.` : `${missing} older day${missing > 1 ? 's are' : ' is'} only in the database. Turn sync on to include them.`}</div>` : '';
-        let html = `${note}<div class="mc-none">No breakdown reports in this period.</div>`;
+        const list = pfList(), all = pfStats(list, u), bs = pfBuckets(list);
+        let html = `<div class="mc-none">No breakdown reports in this period.</div>`;
         if (list.length) {
           const kpi = [['#1d4f91', fmt(all.n), 'Reports', `${all.stop} stopped · ${all.n - all.stop} still running`], ['#07704b', fmt(all.fixed), 'Fixed', `${all.open} still open`], ['#0e6480', pfDur(all.resp), 'Avg response', all.fast === null ? 'No job taken yet' : `${pfPct(all.fast)} within ${MC_OPEN_AFTER} min`],
             ['#5b2fb0', pfDur(all.rep), 'Avg repair', 'From taken to repaired'], ['#be123c', pfDur(all.down), 'Downtime', 'Stopped machines only'], ['#33445c', pfPct(all.good), 'Fix success', `${all.bad} came back`]];
-          const m = PF_RANK[pf.rank], team = people.map(([k, n]) => ({ n, s: pfStats(list.filter(r => r.takeU === k || r.fixes.some(f => f.u === k)), k), acc: accounts.some(x => x.username === k && x.role === 'mechanic') })).filter(x => x.acc || x.s.n).sort((x, y) => { const p = m[1](x.s), q = m[1](y.s); return (p === null) - (q === null) || (p - q) * m[3] || x.n.localeCompare(y.n); });
+          const m = PF_RANK[pf.rank], team = pfTeam(list).sort((x, y) => { const p = m[1](x.s), q = m[1](y.s); return (p === null) - (q === null) || (p - q) * m[3] || x.n.localeCompare(y.n); });
           const units = new Map();
           list.forEach(r => { const k = [r.type, r.seri, r.unit].join('|'); units.set(k, [...(units.get(k) || []), r]); });
           const worst = [...units.values()].map(l => ({ l, down: l.reduce((t, r) => t + pfDown(r), 0) })).sort((x, y) => y.l.length - x.l.length || y.down - x.down).slice(0, 10);
-          html = `${note}<div class="pf-k">${kpi.map(([c, n, t, x]) => `<div style="background:${c}">${t}<b>${n}</b><small>${x}</small></div>`).join('')}</div><div class="pf-g">
-            ${u ? '' : `<section class="pf-c w"><div class="pf-h"><div><h3>Mechanic performance</h3><p>${m[4]}. Response counts for whoever took the job, repair for whoever fixed it.</p></div>${pfSeg('data-pf-rank', Object.entries(PF_RANK).map(([k, v]) => [k, v[0]]), pf.rank, 'Measure')}</div>${team.length ? pfBars(team.map(x => [x.n, m[1](x.s), m[2](x.s), `${x.n}\nFixed: ${x.s.fixed}\nResponse: ${pfDur(x.s.resp)}\nRepair: ${pfDur(x.s.rep)}\nFix success: ${pfPct(x.s.good)}`])) + pfTable(['Mechanic', 'Taken', 'Fixed', 'Avg response', `Within ${MC_OPEN_AFTER} min`, 'Avg repair', 'Came back', 'Fix success'], team.map(x => [x.n, x.s.taken, x.s.fixed, pfDur(x.s.resp), pfPct(x.s.fast), pfDur(x.s.rep), x.s.bad, pfPct(x.s.good)])) : '<div class="mc-none">No mechanic accounts yet.</div>'}</section>`}
+          html = `<div class="pf-k">${kpi.map(([c, n, t, x]) => `<div style="background:${c}">${t}<b>${n}</b><small>${x}</small></div>`).join('')}</div><div class="pf-g">
+            ${u ? '' : `<section class="pf-c w"><div class="pf-h"><div><h3>Compare mechanics</h3><p>${m[4]}. Response counts for whoever took the job, repair for whoever fixed it.</p></div>${pfSeg('data-pf-rank', Object.entries(PF_RANK).map(([k, v]) => [k, v[0]]), pf.rank, 'Measure')}</div>${team.length ? pfBars(team.map(x => [x.n, m[1](x.s), m[2](x.s), `${x.n}\nFixed: ${x.s.fixed}\nResponse: ${pfDur(x.s.resp)}\nRepair: ${pfDur(x.s.rep)}\nFix success: ${pfPct(x.s.good)}`])) + pfTable(['Mechanic', 'Taken', 'Fixed', 'Avg response', `Within ${MC_OPEN_AFTER} min`, 'Avg repair', 'Came back', 'Fix success'], team.map(x => [x.n, x.s.taken, x.s.fixed, pfDur(x.s.resp), pfPct(x.s.fast), pfDur(x.s.rep), x.s.bad, pfPct(x.s.good)])) : '<div class="mc-none">No mechanic accounts yet.</div>'}</section>`}
             <section class="pf-c"><h3>Reports over time</h3><p>Number of breakdown reports</p>${pfDays(bs)}</section>
             <section class="pf-c"><h3>Response and repair time</h3><p>Average minutes. Nights and days off are not counted.</p>${pfTimes(bs, u)}</section>
             <section class="pf-c w"><div class="pf-h"><div><h3>Where breakdowns happen</h3><p>${pf.dim === 'n' ? 'Number of reports' : 'Downtime of stopped machines'}</p></div>${pfSeg('data-pf-dim', [['n', 'Reports'], ['down', 'Downtime']], pf.dim, 'Measure')}</div><div class="pf-g pf-g3">${[['Line', r => r.line], ['Machine type', r => r.type], ['Problem', r => r.prob]].map(([t, k]) => `<div><h3 style="margin-bottom:10px">${t}</h3>${pfGroup(list, k)}</div>`).join('')}</div></section>
             <section class="pf-c w"><h3>Machines that break down most</h3><p>Same type, series, and unit number</p>${pfTable(['Machine', 'Series', 'Unit', 'Last line', 'Last problem', 'Reports', 'Downtime'], worst.map(x => [x.l[0].type, x.l[0].seri, x.l[0].unit, x.l[0].line, x.l[0].prob, x.l.length, pfDur(x.down)]), 5)}</section>
-            <section class="pf-c w"><h3>Repair history</h3><p>${list.length > 30 ? `Latest 30 of ${fmt(list.length)}. Export CSV has all of them.` : 'Newest first'}</p>${pfTable(PF_HEAD.slice(0, 9), list.slice(0, 30).map(r => pfRow(r).slice(0, 9)), 9)}</section></div>`;
+            <section class="pf-c w"><h3>Repair history</h3><p>${list.length > 30 ? `Latest 30 of ${fmt(list.length)}. The export has all of them.` : 'Newest first'}</p>${pfTable(PF_HEAD.slice(0, 9), list.slice(0, 30).map(r => pfRow(r).slice(0, 9)), 9)}</section></div>`;
         }
         if (html === pfHtml && $('pfBody').firstElementChild) return;
         const back = document.activeElement?.closest?.('#pfBody [data-pf-rank], #pfBody [data-pf-dim]'), key = back && (back.dataset.pfRank ? `[data-pf-rank=${back.dataset.pfRank}]` : `[data-pf-dim=${back.dataset.pfDim}]`), at = [...$('pfBody').querySelectorAll('.pf-t')].map(e => e.scrollLeft);
@@ -9351,33 +9391,17 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const resp = r.first ? mcSpan(r.at, r.first, r.line) : null, rep = r.fixes.length ? r.fixes.reduce((t, f) => t + mcSpan(f.from, f.to, r.line), 0) : null;
         return [`${shortDate(mcDay(r.at))} ${new Date(r.at).toTimeString().slice(0, 5)}`, r.line, `${r.type} ${r.seri} #${r.unit}`, r.prob, r.by || '-', pfDur(resp), pfDur(rep), r.fix || '-', pfStatus(r), r.lv === 'slow' ? 'Still running' : 'Stopped', r.note || '', r.n, r.again || 0, pfDown(r), resp ?? '', rep ?? ''];
       }
-      function exportPerf() {
-        const [a, b] = pfRange(), list = pfList(), u = pfWho();
-        if (oldDaysNeeded([]).length) { showToast('Older data is still loading. Try again shortly.'); return; }
-        if (!list.length) { showToast('Nothing to export in this period.'); return; }
-        const rows = [['PT UNGARAN SARI GARMENTS KARANGJATI'], ['MACHINE BREAKDOWN AND MECHANIC PERFORMANCE'], [`Data Period: ${a} to ${b}`], [`Mechanic: ${u ? pfPeople().find(x => x[0] === u)?.[1] || u : 'All'}`, `Line: ${pf.line || 'All'}`], [],
-          ['Mechanic', 'Taken', 'Fixed', 'Avg Response (min)', `Within ${MC_OPEN_AFTER} min`, 'Avg Repair (min)', 'Came Back', 'Fix Success'], ...pfPeople().filter(x => !u || x[0] === u).map(([k, n]) => { const s = pfStats(list, k), one = (v) => v === null ? '-' : v.toFixed(1); return [n, s.taken, s.fixed, one(s.resp), pfPct(s.fast), one(s.rep), s.bad, pfPct(s.good)]; }), [], PF_HEAD, ...list.map(pfRow)];
-        saveFile(`USG_Karangjati_Machine-Breakdown_${a}_${b}.csv`, new Blob(['\uFEFF' + rows.map(r => r.map(v => `"${csvSafe(v).replace(/"/g, '""')}"`).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8;' }));
-        showToast('Machine breakdown data downloaded.');
+      function pfExport() {
+        const list = pfList(), one = (v) => v === null ? '-' : Number(v.toFixed(1)), team = pfTeam(list);
+        if (!list.length) return { head: [], rows: [] };
+        return { head: ['Mechanic', 'Taken', 'Fixed', 'Avg Response (min)', `Within ${MC_OPEN_AFTER} min`, 'Avg Repair (min)', 'Came Back', 'Fix Success'], wide: [.24], rows: team.length ? team.map(({ n, s }) => [n, s.taken, s.fixed, one(s.resp), pfPct(s.fast), one(s.rep), s.bad, pfPct(s.good)]) : [['No job taken yet', 0, 0, '-', '-', '-', 0, '-']],
+          more: { head: PF_HEAD, pdf: [.1, .08, .2, .11, .12, .08, .08, .13, .1], rows: list.map(pfRow) } };
       }
       function initPerf() {
-        const draw = () => { loadOldDays(); renderMachines(); }, tip = $('pfTip');
-        document.querySelectorAll('[data-mc-view]').forEach(b => b.addEventListener('click', () => { pf.view = b.dataset.mcView; draw(); }));
-        document.querySelectorAll('[data-pf-days]').forEach(b => b.addEventListener('click', () => { pf.days = Number(b.dataset.pfDays); draw(); }));
-        ['pfFrom', 'pfTo'].forEach(id => $(id).addEventListener('change', () => {
-          const v = $(id).value, now = pfRange(), today = getTodayKey();
-          if (!isDateKey(v)) { $(id).value = now[id === 'pfFrom' ? 0 : 1]; return; }
-          const d = v > today ? today : v;
-          pf.from = id === 'pfFrom' ? d : d < now[0] ? d : now[0];
-          pf.to = id === 'pfTo' ? d : d > now[1] ? d : now[1];
-          pf.days = 0;
-          $('pfFrom').value = pf.from;
-          $('pfTo').value = pf.to;
-          draw();
-        }));
-        $('pfWho').addEventListener('change', () => { pf.who = $('pfWho').value; draw(); });
-        $('pfLine').addEventListener('change', () => { pf.line = $('pfLine').value; draw(); });
-        $('pfExport').addEventListener('click', exportPerf);
+        const draw = () => { loadOldDays(); renderDashboard(); }, tip = $('pfTip');
+        document.querySelectorAll('.pf-period-btn').forEach(b => b.addEventListener('click', () => { pf.period = b.dataset.pfPeriod; draw(); }));
+        $('pfWho').addEventListener('change', (e) => { pf.who = e.target.keys[e.target.value]; draw(); });
+        $('pfLine').addEventListener('change', (e) => { pf.line = e.target.keys[e.target.value]; draw(); });
         const body = $('pfBody'), hide = () => { tip.hidden = true; }, show = (e) => {
           const t = e.target.closest?.('[data-tip]');
           if (!t) { hide(); return; }
@@ -9389,7 +9413,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         };
         body.addEventListener('click', (e) => {
           const b = e.target.closest('[data-pf-rank], [data-pf-dim]');
-          if (b) { if (b.dataset.pfRank) pf.rank = b.dataset.pfRank; else pf.dim = b.dataset.pfDim; renderMachines(); return; }
+          if (b) { if (b.dataset.pfRank) pf.rank = b.dataset.pfRank; else pf.dim = b.dataset.pfDim; renderDashboard(); return; }
           show(e);
         });
         body.addEventListener('toggle', (e) => { const k = e.target.dataset?.pfMore; if (k) { if (e.target.open) pf.open.add(k); else pf.open.delete(k); } }, true);
@@ -11921,7 +11945,6 @@ async delh(d) {
         bnDraft.clear();
         noteDraft.clear();
         noteKey = '';
-        Object.assign(pf, { view: 'board', days: 7, who: '', line: '' });
         try { sessionStorage.removeItem(SESSION_USER_KEY); } catch (_) {}
         isEditingLineInfo = false;
         setMode('dashboard');
@@ -12955,7 +12978,7 @@ async delh(d) {
           if (!safeToReload() || !saveLocalRelease()) return;
           sessionStorage.setItem(UPDATE_KEY, JSON.stringify({
             file: fileTime, at: Date.now(), from: pageTime,
-            view: { date: activeDate === getTodayKey() ? '' : activeDate, end: activeEndDate, filter: dateFilterMode, line: activeLineName, chart: chartPeriod, eff: effPeriod, pd: pdPeriod, tp: tpPeriod, by: tpBy, dashKind, who: personView, y: scrollY }
+            view: { date: activeDate === getTodayKey() ? '' : activeDate, end: activeEndDate, filter: dateFilterMode, line: activeLineName, chart: chartPeriod, eff: effPeriod, pd: pdPeriod, tp: tpPeriod, by: tpBy, pf: pf.period, dashKind, who: personView, y: scrollY }
           }));
           location.reload();
         } catch (_) { /* tidak ada internet: dicoba lagi nanti */ } finally { checking = false; }
@@ -12976,6 +12999,7 @@ async delh(d) {
           pdPeriod = v.pd || pdPeriod;
           tpPeriod = v.tp || tpPeriod;
           tpBy = v.by || tpBy;
+          pf.period = v.pf || pf.period;
           dashKind = Object.keys(KIND_NAMES).includes(v.dashKind) ? v.dashKind : '';
           personView = v.who || null;
           return () => {
