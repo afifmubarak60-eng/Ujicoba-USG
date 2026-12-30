@@ -9922,10 +9922,11 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
         // Kotak yang sama untuk Daily, Weekly, Monthly, dan Range; Productivity ditambahkan di bawah
         const kpiBox = (label, val, cls, sub, box = 'bg-slate-50 border-slate-200', head = 'text-slate-400') => `<div class="rounded-xl ${box} border p-2.5 text-center"><div class="text-[10px] font-bold uppercase ${head}">${label}</div><div class="text-lg font-black ${cls} tabular-nums">${val}</div>${sub ? `<div class="text-[10px] font-bold text-slate-500">${sub}</div>` : ''}</div>`;
+        const tisBox = (tis, capacity) => kpiBox('TIS', fmt(tis), 'text-[#0c2d57]', `Capacity ${fmt(capacity)}`);
         const totalKpis = ({ actual, present, target, tis, capacity, eff }) => {
           const gap = actual - present, low = gap < 0;
           return kpiBox('Total Actual', fmt(actual), 'text-slate-800', `${present === target ? 'of Forecast' : 'Forecast now'} ${fmt(present)}`)
-            + kpiBox('Total Forecast', fmt(target), 'text-[#0c2d57]', `TIS ${fmt(tis)} · Capacity ${fmt(capacity)}`)
+            + tisBox(tis, capacity)
             + kpiBox('Total Variance', `${low ? '' : '+'}${fmt(gap)}`, '', '', low ? 'bg-rose-50 border-rose-200 text-rose-700' : 'bg-emerald-50 border-emerald-200 text-emerald-700', 'opacity-75')
             + kpiBox('Avg Efficiency', formatEff(eff), eff < 70 ? 'text-amber-600' : 'text-emerald-700')
             + kpiBox('Actual / Plan', `${pctOf(actual, target)}%`, 'text-[#0c2d57]', 'vs Forecast');
@@ -9998,12 +9999,11 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             .sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }));
 
           if (dualMembers.length > 1) {
-            let totalAct = 0, totalPresentTgt = 0, totalDailyTgt = 0, totalProd = 0, totalAvail = 0, totalMp = 0;
+            let totalAct = 0, totalPresentTgt = 0, totalProd = 0, totalAvail = 0, totalMp = 0;
             const memberCards = dualMembers.map(dm => {
               const dmM = calcLineMetrics(dm);
               totalAct += dmM.actual;
               totalPresentTgt += dmM.presentTarget;
-              totalDailyTgt += Number(dm.target) || 0;
               totalProd += dmM.producedMins;
               totalAvail += dmM.availableMins;
               totalMp += Number(dm.mp) || 0;
@@ -10027,9 +10027,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                   <div class="flex items-baseline justify-between pt-1">
                     <div class="text-2xl font-black text-slate-800 tabular-nums">${fmt(dmM.actual)} <span class="text-xs font-bold text-slate-400">/ ${fmt(dmM.presentTarget)}</span></div>
                     <div class="text-right">
-                      <div class="text-[9px] font-bold uppercase text-slate-400">Forecast</div>
-                      <div class="text-sm font-black text-[#0c2d57] tabular-nums">${fmt(dm.target)}</div>
-                      <div class="text-[10px] font-bold text-slate-500">${tisText([dm])}</div>
+                      <div class="text-[9px] font-bold uppercase text-slate-400">TIS</div>
+                      <div class="text-sm font-black text-[#0c2d57] tabular-nums">${fmt(tisOf(dm))}</div>
+                      <div class="text-[10px] font-bold text-slate-500">Capacity ${fmt(capacityOf(dm))}</div>
                     </div>
                   </div>
                   <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
@@ -10053,7 +10053,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
             kpisEl.innerHTML = `
               <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Total Actual / Forecast now</div><div class="text-base sm:text-lg font-black text-slate-800 tabular-nums">${fmt(totalAct)} / ${fmt(totalPresentTgt)}</div></div>
-              <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Forecast (Both)</div><div class="text-base sm:text-lg font-black text-[#0c2d57] tabular-nums">${fmt(totalDailyTgt)}</div><div class="text-[10px] font-bold text-slate-500">${tisText(dualMembers)}</div></div>
+              ${tisBox(dualMembers.reduce((t, x) => t + tisOf(x), 0), dualMembers.reduce((t, x) => t + capacityOf(x), 0))}
               <div class="rounded-xl ${isBehindTotal ? 'bg-rose-50 border-rose-200 text-rose-700' : 'bg-emerald-50 border-emerald-200 text-emerald-700'} border p-2.5 text-center"><div class="text-[10px] font-bold uppercase opacity-75">Total Variance</div><div class="text-base sm:text-lg font-black tabular-nums">${isBehindTotal ? fmt(totalVar) : '+' + fmt(totalVar)}</div></div>
               <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Avg Efficiency</div><div class="text-base sm:text-lg font-black ${avgEff < 70 ? 'text-amber-600' : 'text-emerald-700'} tabular-nums">${formatEff(avgEff)}</div></div>
             `;
@@ -10082,7 +10082,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               $('perfChartCaption').textContent = `Actual vs Forecast per Hour (Date: ${formatDateReadable(activeDate)})`;
               kpisEl.innerHTML = `
                 <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Actual / ${m.presentTarget === line.target ? 'Forecast' : 'Forecast now'}</div><div class="text-lg font-black text-slate-800 tabular-nums">${fmt(m.actual)} / ${fmt(m.presentTarget)}</div></div>
-                <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Forecast</div><div class="text-lg font-black text-[#0c2d57] tabular-nums">${fmt(line.target)}</div><div class="text-[10px] font-bold text-slate-500">${tisText([line])}</div></div>
+                ${tisBox(tisOf(line), capacityOf(line))}
                 <div class="rounded-xl ${isBehind ? 'bg-rose-50 border-rose-200 text-rose-700' : 'bg-emerald-50 border-emerald-200 text-emerald-700'} border p-2.5 text-center"><div class="text-[10px] font-bold uppercase opacity-75">Variance</div><div class="text-lg font-black tabular-nums">${isBehind ? fmt(m.variance) : '+' + fmt(m.variance)}</div></div>
                 <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Efficiency</div><div class="text-lg font-black ${m.eff < 70 ? 'text-amber-600' : 'text-emerald-700'} tabular-nums">${formatEff(m.eff)}</div></div>
               `;
