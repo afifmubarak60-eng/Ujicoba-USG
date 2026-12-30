@@ -2841,6 +2841,10 @@ video {
     .mc-lv { display:grid; grid-template-columns:1fr 1fr; gap:10px; } .mc-lv button { min-height:60px; padding:8px 14px; border:2px solid #c3cfde; border-radius:16px; background:#fff; text-align:left; font-size:15px; font-weight:800; color:#14243a; } .mc-lv small { display:block; font-size:12.5px; font-weight:600; color:#4a5a70; } .mc-lv [data-v=stop][aria-pressed=true] { border-color:#be123c; background:#fff0f3; color:#be123c; } .mc-lv [data-v=slow][aria-pressed=true] { border-color:#b45309; background:#fff8ea; color:#8a3f05; }
     .ie-l { flex-basis:100%; font-size:12px; font-weight:600; color:#4a5a70; } .ie-l b { color:#0c2d57; } .ie-l.no b { color:#be123c; } .ie-l .mc-chips { margin-top:8px; }
     .mc-one { display:flex; align-items:center; min-height:46px; padding:0 14px; border-radius:13px; background:#e8eef6; font-size:16px; font-weight:800; color:#0c2d57; }
+    .op-x { display:grid; gap:14px; padding-top:16px; border-top:1px solid #d9e2ee; } .op-x.hidden, .op-nf.hidden { display:none; } .op-xb { display:grid; gap:10px; } .op-xb > div:empty, .op-nl:empty { display:none; }
+    .op-nf { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px; align-items:end; } .op-nf textarea { width:100%; min-height:64px; padding:10px 13px; border:1px solid #a9b9cd; border-radius:13px; background:#fff; font-size:16px; line-height:1.4; font-weight:600; color:#14243a; resize:vertical; } @media (max-width:520px) { .op-nf { grid-template-columns:minmax(0,1fr); } }
+    .op-nl { display:grid; gap:8px; } .op-nl > div { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:4px 6px 4px 13px; border-radius:13px; background:#eef3fa; } .op-nl p { min-width:0; padding:6px 0; font-size:14px; font-weight:700; color:#14243a; overflow-wrap:anywhere; white-space:pre-line; } .op-nl small { display:block; font-size:12px; font-weight:600; color:#4a5a70; } .op-nl button { min-height:44px; padding:0 10px; font-size:13px; font-weight:800; color:#be123c; }
+    .lc-note { border-radius:12px; padding:8px 12px; background:#eae7fb; color:#2f2568; font-size:13px; line-height:1.4; font-weight:700; text-align:left; overflow-wrap:anywhere; white-space:pre-line; } .lc-note small { display:block; font-size:12px; font-weight:600; } [data-line-closed] .lc-note { margin-top:0; }
     #mcLine[hidden], #mcLineOne[hidden] { display:none; }
     .mc-err { font-size:14px; font-weight:700; color:#be123c; } .mc-err:empty { display:none; }
     .lc-mc { display:block; width:100%; border-radius:12px; padding:8px 12px; text-align:left; font-size:13px; font-weight:800; background:#ffe9ee; color:#a30f33; } .lc-mc.slow { background:#fff3d6; color:#7a4b00; } .lc-mc.ok { background:#eef9f4; color:#07633f; } .lc-mc small { display:block; font-size:12px; font-weight:600; }
@@ -3750,6 +3754,11 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               <button id="btnCloseLine" type="button" class="hidden col-span-3 sm:col-span-2 py-3 rounded-xl bg-slate-600 hover:bg-slate-700 text-white font-extrabold text-xs uppercase shadow-sm">Close Line</button>
               <button id="btnDeleteLine" type="button" class="hidden col-span-3 sm:col-span-2 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs uppercase shadow-sm">Delete Line</button>
             </div>
+            <div id="opExtra" class="op-x hidden">
+              <div class="op-xb"><button type="button" id="btnMcReport" class="mc-btn red">Lapor Mesin Rusak</button><div id="opMc"></div></div>
+              <form id="noteForm" class="op-nf"><label class="mc-f"><span id="noteLabel">Note untuk kartu line</span><textarea id="noteText" rows="2" maxlength="200" placeholder="Tampil di kartu line pada Main Dashboard"></textarea></label><button type="submit" class="mc-btn">Simpan note</button></form>
+              <div id="noteList" class="op-nl"></div>
+            </div>
           </div>
 
           <div class="flex flex-col gap-4">
@@ -3989,7 +3998,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
     <!-- ==================== MESIN RUSAK ==================== -->
     <section id="machineView" class="hidden">
-      <div class="mc-top"><div><h2>Mesin Rusak</h2><p id="mcIntro"></p></div><button type="button" id="btnMcReport" class="mc-btn red">Lapor Mesin Rusak</button></div>
+      <div class="mc-top"><div><h2>Mesin Rusak</h2><p id="mcIntro"></p></div></div>
       <div id="mcKpi" class="mc-kpi"></div>
       <div id="mcBoard" class="mc-cols"></div>
     </section>
@@ -7845,6 +7854,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                     <div class="text-xs font-bold break-words">${esc(closedWhy(l.closed))}</div>
                   </div>
                   <div class="text-[10px] font-semibold text-center">Not counted in target and efficiency</div>
+                  ${isRange ? '' : noteHtml(groupName)}
                 </article>`;
             }
             const partClosed = isRange ? null : (rec.lines || []).find(l => l.closed && lineBase(l.name) === lineBase(groupName))?.closed;
@@ -7999,7 +8009,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                   <div class="lc-hrs">${isRange ? `<b>${rangeKeys.length} Days</b><small>${esc(rangeTextShort)}</small>` : isDualGroup ? groupLines.map(gl => `<small>${esc(partName(gl))}: HR ${hrSpan(gl)}</small>`).join('') : `<b>${clockSpan(groupLines[0])}</b>`}${breaks ? `<em>${resting ? 'On break' : 'Break'} ${breaks}</em>` : ''}</div>
                 </div>
                 ${lineBn.length ? bnCardHtml(lineBn) : flowLines.has(lineBase(groupName)) ? `<div class="lc-ok">${icon('check')}No bottleneck</div>` : '<div class="lc-ok na">No flow data</div>'}
-                ${isRange ? '' : mcCardHtml(groupName)}
+                ${isRange ? '' : mcCardHtml(groupName) + noteHtml(groupName)}
               </article>
             `;
           }).join('');
@@ -8707,6 +8717,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             $('btnInlineCreateLine')?.addEventListener('click', openFirstLoginSetupModal);
           }
           $('opActivityLog').innerHTML = '';
+          renderOpExtra(null);
           $('lineInfoForm')?.querySelectorAll('input').forEach(el => { el.value = ''; el.disabled = true; });
           editFormKey = null;
           $('opActualCount').textContent = '0';
@@ -8720,6 +8731,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           return;
         }
         activeLineName = line.name;
+        renderOpExtra(line);
         const canInput = editable && !line.closed;
         // Angka yang tampil mengikuti jam tutup, sama dengan Main Dashboard
         const shown = workLine(line) || { ...line, target: 0, hourlyActuals: [] };
@@ -9024,7 +9036,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const work = all.filter(r => r.st === 'work').sort((a, b) => rank(a) - rank(b) || a.at - b.at);
         const done = all.filter(r => r.st === 'check' || r.st === 'done' && mcDay(r.okAt) === today).sort((a, b) => (a.st === 'done') - (b.st === 'done') || b.end - a.end);
         const taken = all.filter(r => r.first && mcDay(r.first) === today);
-        $('mcIntro').textContent = mcCanFix() ? 'Yang berhenti total selalu di atas.' : 'Setelah mesin diperbaiki, pelapor menekan Sudah normal atau Masih rusak.';
+        $('mcIntro').textContent = mcCanFix() ? 'Yang berhenti total selalu di atas. Laporan baru diisi di halaman Line Leader / Output.' : 'Laporan baru diisi di halaman Line Leader / Output. Setelah mesin diperbaiki, tekan Sudah normal atau Masih rusak.';
         const html = [['Menunggu', wait], ['Dikerjakan', work], ['Selesai hari ini', done]].map(([name, list]) => `<div class="mc-col"><h3>${name}<span>${list.length}</span></h3>${list.map(mcCard).join('') || '<div class="mc-none">Tidak ada</div>'}</div>`).join('');
         $('mcKpi').innerHTML = [['#be123c', wait.length, 'Menunggu'], ['#1d4f91', work.length, 'Dikerjakan'], ['#07704b', done.length, 'Selesai hari ini'],
           ['#0e6480', taken.length ? mcDur(Math.round(avgOf(taken.map(r => mcMins(r.at, r.first))))) : '-', 'Rata-rata respons']].map(([c, n, t]) => `<div style="background:${c}"><b>${n}</b>${t}</div>`).join('');
@@ -9114,23 +9126,65 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const series = [...new Set(mcAll().filter(r => !mcPick.type || r.type === mcPick.type).map(r => r.seri))].sort();
         $('mcSeriList').innerHTML = series.map(x => `<option value="${esc(x)}"></option>`).join('');
       }
-      // Admin dan mekanik bebas memilih line; IE dan Line Leader hanya line akunnya sendiri
-      const mcFree = () => currentUser?.role === 'admin' || isMechanic();
+      // Laporan hanya diisi dari halaman Line Leader / Output, untuk line yang sedang dibuka. Admin boleh memilih line lain.
+      const mcFree = () => currentUser?.role === 'admin';
       function mcLines(rec) {
-        if (currentUser?.role === 'operator') return currentUser.assignedLine ? [lineBase(currentUser.assignedLine)] : [];
-        if (currentUser?.role === 'ie') return linesOfIe(currentUser, rec);
-        return [...new Set(rec.lines.map(l => lineBase(l.name))), MC_NOLINE];
+        if (!currentUser || isMechanic()) return [];
+        if (mcFree()) return [...new Set(rec.lines.map(l => lineBase(l.name))), MC_NOLINE];
+        return activeLineName && ownsLine(activeLineName, rec) ? [lineBase(activeLineName)] : [];
       }
+
+      // ---- Note di kartu line: rec.lineNotes = [{ id, line, at, u, n, r, text }], hanya untuk tanggal itu ----
+      const noteDraft = new Map();
+      let noteKey = '';
+      const notesOf = (name, rec = getActiveRecord()) => (Array.isArray(rec?.lineNotes) ? rec.lineNotes : []).filter(x => x.line === lineBase(name)).sort((a, b) => b.at - a.at);
+      const noteBy = (x) => `${esc(x.n)} · ${esc({ operator: 'Line Leader', ie: 'IE', admin: 'Admin' }[x.r] || x.r)} · ${mcDay(x.at) === activeDate ? '' : `${shortDate(mcDay(x.at))} `}${new Date(x.at).toTimeString().slice(0, 5)}`;
+      const noteHtml = (name) => notesOf(name).map(x => `<div class="lc-note">${esc(x.text)}<small>Note · ${noteBy(x)}</small></div>`).join('');
+      const canNote = (name) => Boolean(currentUser) && !isMechanic() && canEditDate() && ownsLine(name);
+      function renderOpExtra(line) {
+        $('opExtra').classList.toggle('hidden', !line);
+        const key = line ? `${activeDate}|${lineBase(line.name)}` : '', box = $('noteText');
+        // Ketikan yang belum disimpan tetap milik line dan tanggalnya
+        if (key !== noteKey) { box.value = noteDraft.get(key) || ''; noteKey = key; }
+        if (!line) return;
+        const base = lineBase(line.name);
+        $('opMc').innerHTML = mcCardHtml(base);
+        $('noteLabel').textContent = `Note untuk kartu ${base} · ${formatDateReadable(activeDate)}`;
+        $('noteForm').classList.toggle('hidden', !canNote(base));
+        $('noteList').innerHTML = notesOf(base).map(x => `<div><p>${esc(x.text)}<small>${noteBy(x)}</small></p>${canNote(base) && (x.u === currentUser.username || mcFree()) ? `<button type="button" data-note-del="${esc(x.id)}">Hapus</button>` : ''}</div>`).join('');
+      }
+      function saveNote() {
+        const rec = getActiveRecord(), line = resolveActiveLine(rec), text = $('noteText').value.replace(/[ \t]+/g, ' ').replace(/\n{2,}/g, '\n').trim();
+        if (!line || !canNote(line.name) || noteKey !== `${activeDate}|${lineBase(line.name)}`) { showToast('Belum disimpan: line atau tanggalnya berganti. Coba lagi.'); renderAll(); return; }
+        if (!text) { showToast('Tulis note-nya dulu.'); $('noteText').focus(); return; }
+        rec.lineNotes = [...(rec.lineNotes || []), { id: bnUid('nt'), line: lineBase(line.name), at: Date.now(), u: currentUser.username, n: currentUser.name, r: currentUser.role, text }];
+        logActivity(rec, line.name, `Note: ${text}`);
+        noteDraft.delete(noteKey);
+        $('noteText').value = '';
+        persistState();
+        renderAll();
+        showToast('Note tampil di kartu line.');
+      }
+      function deleteNote(id) {
+        const rec = getActiveRecord(), x = (rec.lineNotes || []).find(n => n.id === id);
+        if (!x || !canNote(x.line) || !(x.u === currentUser.username || mcFree())) return;
+        rec.lineNotes = rec.lineNotes.filter(n => n.id !== id);
+        logActivity(rec, resolveActiveLine(rec)?.name || x.line, `Note dihapus: ${x.text}`);
+        persistState();
+        renderAll();
+        showToast('Note dihapus.');
+      }
+
       function openMcForm() {
         const rec = currentUser && mcToday();
         if (!rec) { showToast('Data hari ini masih dimuat. Coba lagi sebentar.'); return; }
         const lines = mcLines(rec), one = !mcFree() && lines.length === 1 ? lines[0] : '';
-        if (!lines.length) { showToast('Akun Anda belum punya line. Minta Admin mengaturnya.'); return; }
+        if (!lines.length) { showToast('Line ini tidak ada di data hari ini. Minta Admin mengaturnya.'); return; }
         $('mcForm').reset();
         ['type', 'prob', 'lv'].forEach(k => { delete mcPick[k]; });
         $('mcLine').innerHTML = `<option value="">Pilih line</option>${lines.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('')}`;
-        // Akun dengan satu line: langsung terisi dan tidak bisa diganti
-        $('mcLine').value = one;
+        // Selain Admin: line yang sedang dibuka langsung terisi dan tidak bisa diganti
+        $('mcLine').value = one || (lines.includes(lineBase(activeLineName || '')) ? lineBase(activeLineName) : '');
         $('mcLine').hidden = Boolean(one);
         $('mcLineOne').hidden = !one;
         $('mcLineOne').textContent = one;
@@ -9161,6 +9215,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         chips('type', MC_TYPES);
         chips('prob', MC_PROBS);
         $('btnMcReport').addEventListener('click', openMcForm);
+        $('opMc').addEventListener('click', (e) => { if (e.target.closest('[data-mc-open]')) { setMode('machine'); scrollTo(0, 0); } });
+        $('noteForm').addEventListener('submit', (e) => { e.preventDefault(); saveNote(); });
+        $('noteText').addEventListener('input', (e) => { if (e.target.value) noteDraft.set(noteKey, e.target.value); else noteDraft.delete(noteKey); });
+        $('noteList').addEventListener('click', (e) => { const b = e.target.closest('[data-note-del]'); if (b) deleteNote(b.dataset.noteDel); });
         $('btnMcClose').addEventListener('click', closeMcForm);
         $('mcForm').addEventListener('submit', (e) => { e.preventDefault(); sendMcReport(); });
         $('mcForm').addEventListener('input', () => { $('mcErr').textContent = ''; });
@@ -10648,7 +10706,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         if (currentMode === 'operator') renderOperatorHub();
         else { renderSessionCard(); watchLog(); }
         if (currentMode === 'bottleneck') renderBottleneckView();
-        if (currentMode === 'machine') renderMachines(); else closeMcForm();
+        if (currentMode === 'machine') renderMachines();
+        if (currentMode !== 'operator') closeMcForm();
         mcNotify();
         renderAdminView(); // di luar halaman Admin hanya mengosongkan daftar akun
         // Time Study tidak bergantung pada data line; jangan render ulang saat sedang diisi
@@ -11633,6 +11692,8 @@ async delh(d) {
       $('btnLogout')?.addEventListener('click', () => {
         currentUser = null;
         bnDraft.clear();
+        noteDraft.clear();
+        noteKey = '';
         try { sessionStorage.removeItem(SESSION_USER_KEY); } catch (_) {}
         isEditingLineInfo = false;
         setMode('dashboard');
