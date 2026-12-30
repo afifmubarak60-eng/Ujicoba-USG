@@ -6197,6 +6197,11 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           selectedInputHour = null;
           lastClockStamp = stamp;
           renderAll();
+          if (!TS.start) {
+            TS.f.date = tsToday();
+            const el = document.querySelector('#tsFullApp [data-ts-f="date"]');
+            if (el) el.value = TS.f.date;
+          }
         } else if (!lastClockStamp) {
           lastClockStamp = stamp;
         } else if (now.getMinutes() !== lastMinute && !isEditingLineInfo && !document.hidden && ['dashboard', 'operator'].includes(currentMode)) {
@@ -9989,7 +9994,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       const tsT2 = x => Math.floor(x * 100 + 1e-6) / 100;
       const tsP2 = n => String(n).padStart(2, '0');
       const tsCm = s => Math.floor(s / 60) + '.' + tsP2(s % 60);
-      const tsToday = () => { const d = new Date(); return tsP2(d.getDate()) + '/' + tsP2(d.getMonth() + 1) + '/' + d.getFullYear(); };
+      const tsDay = (ms) => { const d = new Date(ms); return tsP2(d.getDate()) + '/' + tsP2(d.getMonth() + 1) + '/' + d.getFullYear(); };
+      const tsToday = () => tsDay(Date.now());
+      // Tanggal studi = hari stopwatch dimulai. Studi lama bisa memuat tanggal form dibuka (sama dengan waktu di ID-nya): pakai tanggal mulainya
+      const tsDate = (S) => S.start && S.f.date === tsDay(parseInt(S.id, 10)) ? tsDay(S.start) : S.f.date;
       const tsHm = ms => { if (!ms) return '-'; const d = new Date(ms); return tsP2(d.getHours()) + '.' + tsP2(d.getMinutes()); };
       const tsTv = ms => { if (!ms) return ''; const d = new Date(ms); return tsP2(d.getHours()) + ':' + tsP2(d.getMinutes()); };
       const tsClk = s => Math.floor(s / 60) + ':' + tsP2(s % 60);
@@ -10018,6 +10026,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       const tsDraft = tsLs.get(TS_DRAFT_KEY, null);
       let TS = isObj(tsDraft) && isObj(tsDraft.f) && Array.isArray(tsDraft.els) && Array.isArray(tsDraft.seq) ? tsDraft : tsFresh();
       let TS_H = tsLs.get(TS_HIST_KEY, []);
+      TS.f.date = tsDate(TS);
       let TS_T0 = TS.start || 0; // stopwatch berlanjut setelah refresh
       let tsTm = null;
       const TS_CA = ['Thread break', 'Fetch material', 'Machine issue', 'Other'];
@@ -10341,7 +10350,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                   <div class="shrink-0 flex flex-wrap items-center justify-between gap-2 bg-white border border-slate-200 rounded-xl p-2.5 text-xs">
                     <div class="min-w-0">
                       <b class="text-slate-800">${esc(h.f.code || '-')}</b> · ${esc(h.f.name || '-')}${h.copy ? ' <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-extrabold">COPY</span>' : ''}
-                      <div class="text-[10px] text-slate-500 font-semibold">${esc(h.f.date)} · Sr. ${esc(h.f.sr || '-')} · 90%: ${k.c90.toFixed(2)} pcs/hr</div>
+                      <div class="text-[10px] text-slate-500 font-semibold">${esc(tsDate(h))} · Sr. ${esc(h.f.sr || '-')} · 90%: ${k.c90.toFixed(2)} pcs/hr</div>
                       ${h.savedBy ? `<div class="text-[10px] text-slate-400 font-semibold">Saved by ${esc(h.savedBy.name || h.savedBy.username)} (${esc(h.savedBy.username)})</div>` : ''}
                       ${syncPref.enabled && tsDirty(h) ? '<div class="text-[10px] text-amber-600 font-bold">Not sent yet</div>' : ''}
                     </div>
@@ -10599,6 +10608,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       function renderTimeStudyView() {
         const app = $('tsFullApp');
         if (!app) return;
+        if (!TS.start) TS.f.date = tsToday(); // form yang dibuka sejak kemarin
         tsSaveDraft();
         const newPhase = app.dataset.ph && app.dataset.ph !== TS.ph;
         app.dataset.ph = TS.ph;
@@ -10833,7 +10843,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         laysize(d) { const o = tsLayEdit()[tsLaySel]; if (!o) return; const k = +d.v, w = o.w * k, h = o.h * k; if (Math.min(w, h) < 9 || w > 120 || h > (o.t === 'Operator' ? 50 : TS_LH - 6)) return; o.x -= (w - o.w) / 2; o.y -= (h - o.h) / 2; o.w = w; o.h = h; tsLayClamp(o); renderTimeStudyView(); },
         laydel() { tsLayEdit().splice(tsLaySel, 1); tsLaySel = -1; renderTimeStudyView(); },
         layreset() { TS.layout = null; tsLaySel = -1; renderTimeStudyView(); },
-        begin() { TS_T0 = Date.now(); TS.start = TS_T0; tsTick(); renderTimeStudyView(); },
+        begin() { TS_T0 = Date.now(); TS.start = TS_T0; TS.id = tsNewId(); TS.f.date = tsDay(TS_T0); tsTick(); renderTimeStudyView(); },
         lap() { const t = tsEl(), { c, cyc, e } = tsPos(); TS.seq.push({ k: 'e', c, cyc, e, top: Math.max(0, t - tsBase()) }); cyc >= +TS.f.units - 1 && e >= TS.els.length - 1 ? TS_A.fin() : renderTimeStudyView(); },
         dly() {
           const t = tsEl(), l = [...TS.seq].reverse().find(x => x.k === 'e'), last = TS.seq[TS.seq.length - 1], p = tsPos();
@@ -10872,7 +10882,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           const h = tsFind(d.id);
           if (!h) return;
           const fresh = tsFresh();
-          TS = { ...fresh, ...clone(h), f: { ...fresh.f, ...clone(h.f) }, ph: 'edit', dly: null, reopened: true, rev: TS_SY.revs[h.id] || 0, savedHash: tsHash(h) };
+          TS = { ...fresh, ...clone(h), f: { ...fresh.f, ...clone(h.f), date: tsDate(h) }, ph: 'edit', dly: null, reopened: true, rev: TS_SY.revs[h.id] || 0, savedHash: tsHash(h) };
           tsLaySel = -1; tsDetailsOpen = false; clearInterval(tsTm); tsMsg(''); renderTimeStudyView();
         },
         hclose() { TS_A.new(); },
@@ -10888,7 +10898,7 @@ async delh(d) {
         back() { TS.ph = 'edit'; renderTimeStudyView(); },
         new() { TS = tsFresh(); tsLaySel = -1; tsMsg(''); clearInterval(tsTm); renderTimeStudyView(); },
         async dlpdf() { await tsSavePdf(TS); },
-        async hpdf(d) { const h = tsFind(d.id); if (h) await tsSavePdf({ ...h, ph: 'res' }); },
+        async hpdf(d) { const h = tsFind(d.id); if (h) await tsSavePdf({ ...h, f: { ...h.f, date: tsDate(h) }, ph: 'res' }); },
         async autosk() {
           const desc = (TS.f.desc || '').trim();
           if (!desc) { tsMsg('Please fill in Description (operation) first.'); return; }
