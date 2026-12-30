@@ -2845,6 +2845,23 @@ video {
     .op-nf { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px; align-items:end; } .op-nf textarea { width:100%; min-height:64px; padding:10px 13px; border:1px solid #a9b9cd; border-radius:13px; background:#fff; font-size:16px; line-height:1.4; font-weight:600; color:#14243a; resize:vertical; } @media (max-width:520px) { .op-nf { grid-template-columns:minmax(0,1fr); } }
     .op-nl { display:grid; gap:8px; } .op-nl > div { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:4px 6px 4px 13px; border-radius:13px; background:#eef3fa; } .op-nl p { min-width:0; padding:6px 0; font-size:14px; font-weight:700; color:#14243a; overflow-wrap:anywhere; white-space:pre-line; } .op-nl small { display:block; font-size:12px; font-weight:600; color:#4a5a70; } .op-nl button { min-height:44px; padding:0 10px; font-size:13px; font-weight:800; color:#be123c; }
     .lc-note { border-radius:12px; padding:8px 12px; background:#eae7fb; color:#2f2568; font-size:13px; line-height:1.4; font-weight:700; text-align:left; overflow-wrap:anywhere; white-space:pre-line; } .lc-note small { display:block; font-size:12px; font-weight:600; } [data-line-closed] .lc-note { margin-top:0; }
+    .mc-seg { display:inline-flex; gap:4px; padding:4px; border-radius:99px; background:#e3eaf3; } .mc-seg button { min-height:44px; padding:0 18px; border-radius:99px; font-size:14px; font-weight:800; color:#33445c; white-space:nowrap; } .mc-seg button[aria-pressed=true] { background:#0c2d57; color:#fff; }
+    .pf-bar { display:flex; flex-wrap:wrap; align-items:end; gap:12px; margin-bottom:14px; } .pf-bar .mc-f input, .pf-bar .mc-f select { min-width:150px; font-size:15px; } #pfWhoBox[hidden] { display:none; }
+    .pf-k { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px; margin-bottom:14px; } .pf-k > div { border-radius:18px; padding:12px 16px; color:#fff; font-size:13px; font-weight:700; } .pf-k b { display:block; font-size:25px; line-height:1.2; font-weight:900; } .pf-k small { display:block; font-size:12px; line-height:1.35; font-weight:600; }
+    .pf-g { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; } .pf-c { min-width:0; padding:16px 18px; border-radius:20px; background:#fff; border:1px solid #d9e2ee; box-shadow:0 10px 28px -22px #12305a99; } .pf-c.w { grid-column:1/-1; }
+    .pf-c h3 { font-size:16px; font-weight:900; color:#0c2d57; } .pf-c h3 + p { margin-bottom:12px; font-size:13px; font-weight:600; color:#4a5a70; } .pf-h { display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:4px 10px; margin-bottom:14px; }
+    .pf-lg { display:flex; flex-wrap:wrap; gap:6px 16px; margin-bottom:10px; font-size:13px; font-weight:700; color:#33445c; } .pf-lg i { display:inline-block; width:11px; height:11px; margin-right:6px; border-radius:3px; }
+    .pf-p { position:relative; height:170px; margin:24px 0 0 40px; border-bottom:1px solid #a9b9cd; } .pf-p > u { position:absolute; left:0; right:0; height:1px; background:#e3e9f1; text-decoration:none; } .pf-p > u span { position:absolute; right:calc(100% + 7px); top:-8px; font-size:12px; line-height:16px; font-weight:600; color:#4a5a70; white-space:nowrap; }
+    .pf-s { position:absolute; inset:0; display:flex; } .pf-s > div { flex:1 1 0; min-width:0; position:relative; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:2px; border-radius:8px 8px 0 0; } .pf-s > div:hover, .pf-s > div:focus-visible { background:#0c2d570d; } .pf-s i { width:min(24px,72%); flex:none; } .pf-s i:first-of-type { border-radius:4px 4px 0 0; } .pf-s b { font-size:12px; line-height:15px; font-weight:800; color:#14243a; }
+    .pf-x { display:flex; margin:6px 0 0 40px; } .pf-x span { flex:1 1 0; min-width:0; display:flex; justify-content:center; height:17px; font-size:12px; font-weight:600; color:#4a5a70; white-space:nowrap; } .pf-p svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; } .pf-d { position:absolute; width:10px; height:10px; margin:-5px 0 0 -5px; border-radius:50%; box-shadow:0 0 0 2px #fff; }
+    .pf-b { display:grid; gap:9px; } .pf-b > div { display:grid; grid-template-columns:minmax(76px,30%) minmax(0,1fr); align-items:center; gap:10px; min-height:26px; font-size:13.5px; font-weight:700; color:#14243a; } .pf-b > div > span { overflow-wrap:anywhere; line-height:1.25; } .pf-b p { display:flex; align-items:center; gap:8px; font-weight:800; white-space:nowrap; } .pf-b i { height:18px; min-width:2px; flex:0 1 auto; border-radius:0 4px 4px 0; background:#2563b0; }
+    .pf-t { margin-top:12px; overflow-x:auto; } .pf-t table { width:100%; border-collapse:collapse; font-size:13.5px; font-variant-numeric:tabular-nums; color:#14243a; } .pf-t th { padding:8px 10px; text-align:left; font-size:12.5px; font-weight:800; color:#4a5a70; border-bottom:1.5px solid #c3cfde; white-space:nowrap; } .pf-t td { padding:9px 10px; font-weight:600; border-bottom:1px solid #e6ecf4; vertical-align:top; white-space:nowrap; } .pf-t td:nth-child(8) { min-width:170px; white-space:normal; } .pf-t td.n, .pf-t th.n { text-align:right; } .pf-t td:first-child { font-weight:800; }
+    .pf-c details { margin-top:10px; } .pf-c summary { display:inline-flex; align-items:center; min-height:44px; cursor:pointer; font-size:13px; font-weight:800; color:#1d4f91; text-decoration:underline; } .pf-m { margin-bottom:14px; padding:12px 16px; border-radius:14px; background:#fff3d6; color:#6b4200; font-size:14px; font-weight:700; }
+    #pfTip { position:fixed; z-index:70; max-width:240px; padding:8px 12px; border-radius:11px; background:#0c2d57; color:#fff; font-size:13px; line-height:1.45; font-weight:700; white-space:pre-line; pointer-events:none; } #mcPerf[hidden], #mcBoardBox[hidden], #pfTip[hidden] { display:none; }
+    .pf-g3 { grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px 28px; } @media (max-width:1000px) { .pf-g3 { grid-template-columns:minmax(0,1fr); } }
+    .mc-to { font-size:12.5px; font-weight:700; color:#33445c; }
+    @media (max-width:1100px) { .pf-k { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+    @media (max-width:760px) { .pf-g { grid-template-columns:minmax(0,1fr); } .pf-k { grid-template-columns:repeat(2,minmax(0,1fr)); } .pf-bar { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); } .pf-bar .mc-seg, .pf-bar .mc-btn { grid-column:1/-1; } .pf-bar .mc-seg button { flex:1; padding:0 8px; } .pf-bar .mc-f input, .pf-bar .mc-f select { min-width:0; } .pf-c { padding:14px; } .pf-c .mc-seg { display:grid; grid-template-columns:1fr 1fr; width:100%; border-radius:26px; } }
     #mcLine[hidden], #mcLineOne[hidden] { display:none; }
     .mc-err { font-size:14px; font-weight:700; color:#be123c; } .mc-err:empty { display:none; }
     .lc-mc { display:block; width:100%; border-radius:12px; padding:8px 12px; text-align:left; font-size:13px; font-weight:800; background:#ffe9ee; color:#a30f33; } .lc-mc.slow { background:#fff3d6; color:#7a4b00; } .lc-mc.ok { background:#eef9f4; color:#07633f; } .lc-mc small { display:block; font-size:12px; font-weight:600; }
@@ -3349,7 +3366,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           <button type="button" data-mode="operator" data-short="Login" id="tabOperatorBtn" class="mode-tab px-4 py-1.5 rounded-full text-xs font-bold transition">Login</button>
           <button type="button" data-mode="bottleneck" data-short="Bottleneck" id="tabBottleneckBtn" class="mode-tab hidden px-4 py-1.5 rounded-full text-xs font-bold transition">IE / Bottleneck &amp; Flow</button>
           <button type="button" data-mode="timestudy" data-short="Time Study" id="tabTimeStudyBtn" class="mode-tab hidden px-4 py-1.5 rounded-full text-xs font-bold transition">IE / Time Study</button>
-          <button type="button" data-mode="machine" data-short="Mesin" id="tabMachineBtn" class="mode-tab hidden px-4 py-1.5 rounded-full text-xs font-bold transition">Mesin Rusak<i id="mcBadge" hidden></i></button>
+          <button type="button" data-mode="machine" data-short="Machine" id="tabMachineBtn" class="mode-tab hidden px-4 py-1.5 rounded-full text-xs font-bold transition">Breakdown<i id="mcBadge" hidden></i></button>
           <button type="button" data-mode="admin" data-short="Admin" id="tabAdminBtn" class="mode-tab hidden px-4 py-1.5 rounded-full text-xs font-bold transition">Admin / Akun</button>
         </div>
 
@@ -3755,7 +3772,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               <button id="btnDeleteLine" type="button" class="hidden col-span-3 sm:col-span-2 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs uppercase shadow-sm">Delete Line</button>
             </div>
             <div id="opExtra" class="op-x hidden">
-              <div class="op-xb"><button type="button" id="btnMcReport" class="mc-btn red">Lapor Mesin Rusak</button><div id="opMc"></div></div>
+              <div class="op-xb"><button type="button" id="btnMcReport" class="mc-btn red">Report Breakdown</button><div id="opMc"></div></div>
               <form id="noteForm" class="op-nf"><label class="mc-f"><span id="noteLabel">Note untuk kartu line</span><textarea id="noteText" rows="2" maxlength="200" placeholder="Tampil di kartu line pada Main Dashboard"></textarea></label><button type="submit" class="mc-btn">Simpan note</button></form>
               <div id="noteList" class="op-nl"></div>
             </div>
@@ -3998,9 +4015,16 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
     <!-- ==================== MESIN RUSAK ==================== -->
     <section id="machineView" class="hidden">
-      <div class="mc-top"><div><h2>Mesin Rusak</h2><p id="mcIntro"></p></div></div>
-      <div id="mcKpi" class="mc-kpi"></div>
-      <div id="mcBoard" class="mc-cols"></div>
+      <div class="mc-top"><div><h2>Machine Breakdown</h2><p id="mcIntro"></p></div><div class="mc-seg" role="group" aria-label="View"><button type="button" data-mc-view="board" aria-pressed="true">Reports</button><button type="button" data-mc-view="perf" aria-pressed="false">Performance</button></div></div>
+      <div id="mcBoardBox"><div id="mcKpi" class="mc-kpi"></div><div id="mcBoard" class="mc-cols"></div></div>
+      <div id="mcPerf" hidden>
+        <div class="pf-bar"><div class="mc-seg" role="group" aria-label="Period"><button type="button" data-pf-days="1">Today</button><button type="button" data-pf-days="7">7 Days</button><button type="button" data-pf-days="30">30 Days</button></div>
+          <label class="mc-f">From<input id="pfFrom" type="date"></label><label class="mc-f">To<input id="pfTo" type="date"></label>
+          <label class="mc-f" id="pfWhoBox">Mechanic<select id="pfWho"></select></label><label class="mc-f">Line<select id="pfLine"></select></label>
+          <button type="button" id="pfExport" class="mc-btn">Export CSV</button></div>
+        <div id="pfBody"></div>
+      </div>
+      <div id="pfTip" role="status" hidden></div>
     </section>
 
     <!-- ==================== TAB 5: ADMIN / MANAGE ACCOUNTS ==================== -->
@@ -4037,7 +4061,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             <div class="flex flex-wrap gap-2">
               <input id="admSearch" type="search" placeholder="Cari nama / username" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" />
               <select id="admRoleFilter" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold text-[#0c2d57] bg-white">
-                <option value="">Semua peran</option><option value="operator">Line Leader</option><option value="ie">IE</option><option value="mechanic">Mekanik</option><option value="admin">Admin</option>
+                <option value="">Semua peran</option><option value="operator">Line Leader</option><option value="ie">IE</option><option value="mechanic">Mechanic</option><option value="admin">Admin</option>
               </select>
             </div>
           </div>
@@ -4049,7 +4073,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           <input id="newAccUser" type="text" placeholder="Username / ID" autocapitalize="none" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" required />
           <input id="newAccPin" type="text" inputmode="numeric" maxlength="6" placeholder="PIN (4-6 angka)" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" required />
           <select id="newAccRole" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-[#0c2d57] bg-white">
-            <option value="operator">Line Leader</option><option value="ie">IE</option><option value="mechanic">Mekanik</option><option value="admin">Admin</option>
+            <option value="operator">Line Leader</option><option value="ie">IE</option><option value="mechanic">Mechanic</option><option value="admin">Admin</option>
           </select>
           <div id="accFormError" class="text-[11px] font-bold text-rose-600 min-h-[14px]"></div>
           <button type="submit" class="py-2.5 rounded-xl bg-[#0c2d57] hover:bg-sky-900 text-white text-xs font-extrabold uppercase transition">+ Tambah Akun</button>
@@ -4116,16 +4140,16 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   <!-- ==================== RESET CONFIRMATION MODAL (2-STEP) ==================== -->
   <div id="mcModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="mcFormTitle">
     <form id="mcForm" class="modal-panel mc-form" novalidate>
-      <div class="mc-fh"><div><h3 id="mcFormTitle">Lapor Mesin Rusak</h3><p id="mcWho"></p></div><button type="button" id="btnMcClose" class="mc-x">Tutup</button></div>
+      <div class="mc-fh"><div><h3 id="mcFormTitle">Report Machine Breakdown</h3><p id="mcWho"></p></div><button type="button" id="btnMcClose" class="mc-x">Close</button></div>
       <label class="mc-f">Line<select id="mcLine"></select><span id="mcLineOne" class="mc-one"></span></label>
-      <div class="mc-f"><span id="mcL1">Mesin apa</span><div class="mc-chips" data-mc-pick="type" role="group" aria-labelledby="mcL1"></div></div>
-      <div class="mc-two"><label class="mc-f">Seri mesin<input id="mcSeri" list="mcSeriList" maxlength="40" autocomplete="off" autocapitalize="characters" placeholder="mis. DDL-8700"></label><label class="mc-f">Unit nomor<input id="mcUnit" maxlength="20" autocomplete="off" placeholder="mis. 12"></label></div>
+      <div class="mc-f"><span id="mcL1">Machine type</span><div class="mc-chips" data-mc-pick="type" role="group" aria-labelledby="mcL1"></div></div>
+      <div class="mc-two"><label class="mc-f">Machine series<input id="mcSeri" list="mcSeriList" maxlength="40" autocomplete="off" autocapitalize="characters" placeholder="e.g. DDL-8700"></label><label class="mc-f">Unit number<input id="mcUnit" maxlength="20" autocomplete="off" placeholder="e.g. 12"></label></div>
       <datalist id="mcSeriList"></datalist>
-      <div class="mc-f"><span id="mcL2">Masalahnya</span><div class="mc-chips" data-mc-pick="prob" role="group" aria-labelledby="mcL2"></div></div>
-      <div class="mc-f"><span id="mcL3">Kondisi mesin</span><div class="mc-lv" data-mc-pick="lv" role="group" aria-labelledby="mcL3"><button type="button" data-v="stop">Berhenti total<small>Didahulukan</small></button><button type="button" data-v="slow">Masih bisa jalan<small>Perlu dicek</small></button></div></div>
-      <label class="mc-f">Keterangan<input id="mcNote" maxlength="160" autocomplete="off" placeholder="Boleh kosong"></label>
+      <div class="mc-f"><span id="mcL2">Problem</span><div class="mc-chips" data-mc-pick="prob" role="group" aria-labelledby="mcL2"></div></div>
+      <div class="mc-f"><span id="mcL3">Machine condition</span><div class="mc-lv" data-mc-pick="lv" role="group" aria-labelledby="mcL3"><button type="button" data-v="stop">Stopped<small>Handled first</small></button><button type="button" data-v="slow">Still running<small>Needs a check</small></button></div></div>
+      <label class="mc-f">Details<input id="mcNote" maxlength="160" autocomplete="off" placeholder="Optional"></label>
       <div id="mcErr" class="mc-err" role="alert"></div>
-      <button type="submit" class="mc-btn red">Kirim laporan</button>
+      <button type="submit" class="mc-btn red">Send report</button>
     </form>
   </div>
   <div id="resetConfirmModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 items-center justify-center p-4">
@@ -5086,11 +5110,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
       // IE hanya mengisi line-nya sendiri: line yang diatur Admin di akunnya (a.lines), atau line yang kolom IE-nya memuat namanya
       const nameKey = (v) => String(v || '').replace(/\s+/g, ' ').trim().toLowerCase();
+      // Line milik akun IE (kolom IE) atau mekanik (kolom Mechanic)
       function linesOfIe(acc, rec = getActiveRecord()) {
         const all = [...new Set((rec?.lines || []).map(l => lineBase(l.name)))];
         if (Array.isArray(acc?.lines)) return all.filter(b => acc.lines.includes(b));
         const key = nameKey(acc?.name);
-        return all.filter(b => rec.lines.some(l => lineBase(l.name) === b && splitNames(l.ie).some(n => n.toLowerCase() === key)));
+        return all.filter(b => rec.lines.some(l => lineBase(l.name) === b && splitNames(acc?.role === 'mechanic' ? l.mechanic : l.ie).some(n => n.toLowerCase() === key)));
       }
       function ownsLine(name, rec) {
         if (!currentUser || !name) return false;
@@ -5314,6 +5339,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       function oldDaysNeeded(periods) {
         const known = Object.keys(oldDays).filter(isOld);
         if (!known.length) return [];
+        if (currentMode === 'machine') return known.filter(d => d >= pfRange()[0] && d <= pfRange()[1]);
         const isRange = currentMode === 'dashboard' && dateFilterMode === 'range' && activeEndDate > activeDate;
         const to = isRange ? activeEndDate : activeDate;
         let from = activeDate;
@@ -5366,7 +5392,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
       // Dipanggil setiap layar digambar. Tidak melakukan apa pun bila semua data sudah ada.
       async function loadOldDays() {
-        if (!['dashboard', 'operator', 'bottleneck'].includes(currentMode)) { showOldNote(0); return; }
+        if (!['dashboard', 'operator', 'bottleneck'].includes(currentMode) && !(currentMode === 'machine' && pf.view === 'perf')) { showOldNote(0); return; }
         const need = oldDaysNeeded(currentMode === 'dashboard' ? [chartPeriod, effPeriod, pdPeriod, pmPeriod, tpPeriod] : []);
         showOldNote(need.length);
         if (!need.length || oldBusy || !cloudReady || Date.now() - oldFailedAt < 10000) return;
@@ -8636,9 +8662,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         $('sessionLineTools')?.classList.toggle('hidden', currentMode !== 'operator');
         $('sessionAvatar').textContent = isAdmin ? 'AD' : (isIe ? 'IE' : isMechanic() ? 'MK' : 'LL');
         $('sessionUserName').textContent = currentUser.name;
-        $('sessionRoleBadge').textContent = isAdmin ? 'ADMIN' : (isIe ? 'IE' : isMechanic() ? 'MEKANIK' : 'LINE LEADER');
-        $('sessionLoginText').textContent = `Login sebagai ${isAdmin ? 'Admin' : (isIe ? 'IE' : isMechanic() ? 'Mekanik' : 'Line Leader')}`;
-        const access = isAdmin ? 'Full Access' : isIe ? `Line: ${linesOfIe(currentUser).join(', ') || 'belum diatur Admin'}` : isMechanic() ? 'Laporan mesin rusak' : `Assigned: ${currentUser.assignedLine || 'Not assigned yet'}`;
+        $('sessionRoleBadge').textContent = isAdmin ? 'ADMIN' : (isIe ? 'IE' : isMechanic() ? 'MECHANIC' : 'LINE LEADER');
+        $('sessionLoginText').textContent = `${isMechanic() ? 'Logged in as' : 'Login sebagai'} ${isAdmin ? 'Admin' : (isIe ? 'IE' : isMechanic() ? 'Mechanic' : 'Line Leader')}`;
+        const access = isAdmin ? 'Full Access' : isIe ? `Line: ${linesOfIe(currentUser).join(', ') || 'belum diatur Admin'}` : isMechanic() ? `Line: ${linesOfIe(currentUser).join(', ') || 'not set, ask Admin'}` : `Assigned: ${currentUser.assignedLine || 'Not assigned yet'}`;
         $('sessionLineText').textContent = currentMode === 'operator' ? `${access} · Date ${formatDateReadable(activeDate)}` : access;
       }
 
@@ -8941,7 +8967,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
         const logEl = $('opActivityLog');
         const lineLogs = (rec.logs || []).filter(x => x.line === line.name).slice(0, 50);
-        const roleNames = { admin: 'Admin', ie: 'IE', operator: 'Line Leader', mechanic: 'Mekanik' };
+        const roleNames = { admin: 'Admin', ie: 'IE', operator: 'Line Leader', mechanic: 'Mechanic' };
         const byText = (by) => by?.username ? `${by.name || by.username} (${by.username}) · ${roleNames[by.role] || by.role}` : 'Akun tidak tercatat';
         logEl.innerHTML = lineLogs.length === 0
           ? `<div class="text-xs text-slate-400 italic text-center py-6">No updates recorded for ${esc(labelOf(line))} yet.</div>`
@@ -8961,31 +8987,43 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       // Laporan disimpan di data hari saat dilaporkan: rec.mcReports = [{ id, at, u, n, line, type, seri, unit, prob, lv, note, ev }].
       // ev = kejadian sesudahnya: take (ditangani), fix (selesai), ok (sudah normal), back (masih rusak). Kejadian hanya ditambah,
       // jadi dua perangkat yang menekan bersamaan tidak saling menimpa; yang lebih dulu yang berlaku.
-      const MC_TYPES = ['Single Needle', 'Double Needle', 'Overlock / Obras', 'Interlock / Kansai', 'Button Hole', 'Button Attach', 'Bartack', 'Lainnya'];
-      const MC_PROBS = ['Jarum patah', 'Benang putus', 'Jahitan loncat', 'Mesin mati', 'Oli bocor', 'Suara kasar', 'Lainnya'];
-      const MC_NOLINE = 'Di luar line';
+      const MC_TYPES = ['Single Needle', 'Double Needle', 'Overlock / Obras', 'Interlock / Kansai', 'Button Hole', 'Button Attach', 'Bartack', 'Other'];
+      const MC_PROBS = ['Broken needle', 'Thread break', 'Skipped stitch', 'Machine dead', 'Oil leak', 'Rough noise', 'Other'];
+      const MC_NOLINE = 'Outside line';
+      // Laporan yang dibuat sebelum pilihannya berbahasa Inggris
+      const MC_OLD = { 'Jarum patah': 'Broken needle', 'Benang putus': 'Thread break', 'Jahitan loncat': 'Skipped stitch', 'Mesin mati': 'Machine dead', 'Oli bocor': 'Oil leak', 'Suara kasar': 'Rough noise', 'Lainnya': 'Other', 'Di luar line': MC_NOLINE };
+      const mcEn = (v) => Object.hasOwn(MC_OLD, v) ? MC_OLD[v] : v;
+      const MC_OPEN_AFTER = 10; // menit: laporan yang belum ditangani terbuka untuk semua mekanik
       const mcDraft = new Map(), mcPick = {};
       let mcArmed = '', mcSeen = null, mcSeenFor = '', mcAudio = null, mcHtml = '';
       const mcNext = { wait: { take: 'work' }, work: { fix: 'check' }, check: { ok: 'done', back: 'work' }, done: {} };
       function mcState(r) {
-        const s = { ...r, st: 'wait', first: 0, end: 0 };
+        const s = { ...r, line: mcEn(r.line), type: mcEn(r.type), prob: mcEn(r.prob), st: 'wait', first: 0, end: 0, fixes: [] };
         [...(Array.isArray(r.ev) ? r.ev : [])].sort((a, b) => a.at - b.at || (a.id < b.id ? -1 : 1)).forEach(e => {
           const next = mcNext[s.st][e.t];
           if (!next) return;
           s.st = next;
-          if (e.t === 'take') { s.by = e.n; s.byU = e.u; s.first = s.takeAt = e.at; }
-          if (e.t === 'fix') { s.fix = e.note; s.end = e.at; s.by = e.n; s.byU = e.u; }
-          if (e.t === 'back') { s.again = (s.again || 0) + 1; s.takeAt = e.at; }
+          if (e.t === 'take') { s.by = s.takeN = e.n; s.byU = s.takeU = e.u; s.first = s.takeAt = e.at; }
+          if (e.t === 'fix') { s.fixes.push({ u: e.u, n: e.n, from: s.takeAt, to: e.at, bad: false }); s.fix = e.note; s.end = e.at; s.by = e.n; s.byU = e.u; }
+          if (e.t === 'back') { s.fixes.at(-1).bad = true; s.again = (s.again || 0) + 1; s.takeAt = e.at; }
           if (e.t === 'ok') { s.okBy = e.n; s.okAt = e.at; }
         });
         return s;
       }
       const mcAll = () => Object.entries(recordsByDate).flatMap(([dk, rec]) => (Array.isArray(rec?.mcReports) ? rec.mcReports : []).map(r => ({ ...mcState(r), dk })));
       const mcMins = (a, b = Date.now()) => Math.max(0, Math.floor((b - a) / 60000));
-      const mcDur = (m) => m < 60 ? `${m} mnt` : m < 1440 ? `${Math.floor(m / 60)} jam ${m % 60} mnt` : `${Math.floor(m / 1440)} hari ${Math.floor(m % 1440 / 60)} jam`;
+      const mcDur = (m) => m < 60 ? `${m} min` : m < 1440 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${Math.floor(m / 1440)} d ${Math.floor(m % 1440 / 60)} h`;
       const mcDay = (ms) => { const d = new Date(ms); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
       const mcTime = (ms) => `${mcDay(ms) === getTodayKey() ? '' : `${shortDate(mcDay(ms))} `}${new Date(ms).toTimeString().slice(0, 5)}`;
-      const mcCanFix = () => Boolean(currentUser && ['mechanic', 'admin'].includes(currentUser.role));
+      // Laporan hanya untuk mekanik line itu. Terbuka untuk semua mekanik bila line itu tidak punya akun mekanik, atau belum ditangani 10 menit.
+      const mcOwners = (r) => accounts.filter(a => a.role === 'mechanic' && linesOfIe(a, mcNowRec(r)).includes(r.line));
+      const mcLate = (r) => r.st === 'wait' && mcMins(r.at) >= MC_OPEN_AFTER;
+      function mcSees(r) {
+        if (!isMechanic()) return Boolean(currentUser);
+        const me = currentUser.username, own = mcOwners(r);
+        return own.some(a => a.username === me) || r.takeU === me || r.byU === me || !own.length || mcLate(r);
+      }
+      const mcCanFix = (r) => currentUser?.role === 'admin' || isMechanic() && mcSees(r);
       // Yang memperbaiki tidak mengesahkan pekerjaannya sendiri, kecuali Admin
       const mcCanConfirm = (r) => Boolean(currentUser) && (currentUser.role === 'admin' || r.byU !== currentUser.username && (r.u === currentUser.username || !isMechanic() && ownsLine(r.line, mcNowRec(r))));
       const mcNowRec = (r) => getDayRecord(getTodayKey()) || recordsByDate[r.dk];
@@ -8993,8 +9031,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       function mcMine(r) {
         if (!currentUser) return false;
         if (['ie', 'operator'].includes(currentUser.role)) return ownsLine(r.line, mcNowRec(r));
-        const name = String(currentUser.name || '').trim().toLowerCase();
-        return isMechanic() && (getDayRecord(getTodayKey())?.lines || recordsByDate[r.dk]?.lines || []).some(l => lineBase(l.name) === r.line && splitNames(l.mechanic).some(n => n.toLowerCase() === name));
+        return isMechanic() && mcOwners(r).some(a => a.username === currentUser.username);
       }
 
       // Data hari ini, walaupun Dashboard sedang membuka tanggal lain. null bila data lama masih dimuat.
@@ -9014,32 +9051,40 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
       function mcCard(r) {
         const open = r.st === 'wait' || r.st === 'work', id = esc(r.id);
-        const time = r.st === 'wait' ? `Menunggu ${mcDur(mcMins(r.at))}` : r.st === 'work' ? `Dikerjakan ${mcDur(mcMins(r.takeAt))}` : `Berhenti ${mcDur(mcMins(r.at, r.end))}`;
-        const act = r.st === 'wait' && mcCanFix() ? `<button type="button" class="mc-btn" data-mc-do="take" data-id="${id}">Saya tangani</button>`
-          : r.st === 'work' && mcCanFix() ? `<label class="mc-f">Tindakan / suku cadang<input data-mc-fix="${id}" maxlength="160" autocomplete="off" placeholder="mis. ganti jarum DB×1"></label><button type="button" class="mc-btn ok" data-mc-do="fix" data-id="${id}">Selesai diperbaiki</button>`
-          : r.st === 'check' && mcCanConfirm(r) ? `<div class="mc-two"><button type="button" class="mc-btn ok" data-mc-do="ok" data-id="${id}">Sudah normal</button><button type="button" class="mc-btn no" data-mc-do="back" data-id="${id}">Masih rusak</button></div>` : '';
+        const time = r.st === 'wait' ? `Waiting ${mcDur(mcMins(r.at))}` : r.st === 'work' ? `In repair ${mcDur(mcMins(r.takeAt))}` : `Down ${mcDur(mcMins(r.at, r.end))}`;
+        const act = r.st === 'wait' && mcCanFix(r) ? `<button type="button" class="mc-btn" data-mc-do="take" data-id="${id}">Take this job</button>`
+          : r.st === 'work' && mcCanFix(r) ? `<label class="mc-f">Action / spare parts<input data-mc-fix="${id}" maxlength="160" autocomplete="off" placeholder="e.g. replaced needle DB×1"></label><button type="button" class="mc-btn ok" data-mc-do="fix" data-id="${id}">Repair done</button>`
+          : r.st === 'check' && mcCanConfirm(r) ? `<div class="mc-two"><button type="button" class="mc-btn ok" data-mc-do="ok" data-id="${id}">Running well</button><button type="button" class="mc-btn no" data-mc-do="back" data-id="${id}">Still broken</button></div>` : '';
+        const own = r.st === 'wait' ? mcOwners(r) : [];
+        const to = r.st !== 'wait' ? '' : !own.length ? 'All mechanics (no mechanic account for this line)' : mcLate(r) ? `All mechanics (${esc(own.map(a => a.name).join(', '))} did not take it in ${MC_OPEN_AFTER} min)` : esc(own.map(a => a.name).join(', '));
         return `<article class="mc-t ${open ? r.lv === 'slow' ? 'slow' : 'stop' : 'done'}" data-mc-id="${id}"><header><b>${esc(r.line)}</b><span>${time}</span></header><div>
-          ${mcMine(r) ? '<span class="mc-mine">Line Anda</span>' : ''}
-          <div class="mc-m">${esc(r.type)}<small>Seri ${esc(r.seri)} · Unit ${esc(r.unit)}</small></div>
-          <div class="mc-p">${esc(r.prob)} · ${r.lv === 'slow' ? 'masih bisa jalan' : 'berhenti total'}${r.note ? `<small>${esc(r.note)}</small>` : ''}</div>
-          <div class="mc-h">Dilaporkan ${esc(r.n)}, ${mcTime(r.at)}${r.first ? `<br>Ditangani ${esc(r.by)}, ${mcTime(r.first)}` : ''}${r.again ? `<br><b>Dikembalikan ${r.again}x karena masih rusak</b>` : ''}${open ? '' : `<br>Tindakan: ${esc(r.fix || '-')} (${mcTime(r.end)})<br><b>${r.st === 'check' ? 'Menunggu konfirmasi pelapor' : `Sudah normal, dikonfirmasi ${esc(r.okBy)}`}</b>`}</div>
-          ${act}${mcCanDelete(r) ? `<button type="button" class="mc-del" data-mc-do="del" data-id="${id}">${mcArmed === r.id ? 'Tekan sekali lagi untuk menghapus' : 'Hapus laporan'}</button>` : ''}</div></article>`;
+          ${mcMine(r) ? '<span class="mc-mine">Your line</span>' : ''}
+          <div class="mc-m">${esc(r.type)}<small>Series ${esc(r.seri)} · Unit ${esc(r.unit)}</small></div>
+          <div class="mc-p">${esc(r.prob)} · ${r.lv === 'slow' ? 'still running' : 'stopped'}${r.note ? `<small>${esc(r.note)}</small>` : ''}</div>
+          ${to ? `<div class="mc-to">Sent to: ${to}</div>` : ''}
+          <div class="mc-h">Reported by ${esc(r.n)}, ${mcTime(r.at)}${r.first ? `<br>Taken by ${esc(r.takeN)}, ${mcTime(r.first)}` : ''}${r.again ? `<br><b>Returned ${r.again}x, still broken</b>` : ''}${open ? '' : `<br>Action by ${esc(r.by)}: ${esc(r.fix || '-')} (${mcTime(r.end)})<br><b>${r.st === 'check' ? 'Waiting for the reporter to confirm' : `Running well, confirmed by ${esc(r.okBy)}`}</b>`}</div>
+          ${act}${mcCanDelete(r) ? `<button type="button" class="mc-del" data-mc-do="del" data-id="${id}">${mcArmed === r.id ? 'Tap again to delete' : 'Delete report'}</button>` : ''}</div></article>`;
       }
 
       function renderMachines() {
         const board = $('mcBoard');
         if (!board || !currentUser) return;
+        const perf = pf.view === 'perf';
+        document.querySelectorAll('[data-mc-view]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mcView === pf.view)));
+        $('mcPerf').hidden = !perf;
+        $('mcBoardBox').hidden = perf;
+        if (perf) { $('mcIntro').textContent = isMechanic() ? 'Your own repair results.' : 'Repair results of every mechanic, line, and machine.'; renderPerf(); return; }
         // Sedang mengetik tindakan: jangan ganti kotaknya, digambar lagi setelah selesai
         if (document.activeElement?.dataset?.mcFix) return;
-        const today = getTodayKey(), all = mcAll(), rank = (r) => (r.lv === 'slow' ? 2 : 0) + (mcMine(r) ? 0 : 1);
+        const today = getTodayKey(), all = mcAll().filter(mcSees), rank = (r) => (r.lv === 'slow' ? 2 : 0) + (mcMine(r) ? 0 : 1);
         const wait = all.filter(r => r.st === 'wait').sort((a, b) => rank(a) - rank(b) || a.at - b.at);
         const work = all.filter(r => r.st === 'work').sort((a, b) => rank(a) - rank(b) || a.at - b.at);
         const done = all.filter(r => r.st === 'check' || r.st === 'done' && mcDay(r.okAt) === today).sort((a, b) => (a.st === 'done') - (b.st === 'done') || b.end - a.end);
         const taken = all.filter(r => r.first && mcDay(r.first) === today);
-        $('mcIntro').textContent = mcCanFix() ? 'Yang berhenti total selalu di atas. Laporan baru diisi di halaman Line Leader / Output.' : 'Laporan baru diisi di halaman Line Leader / Output. Setelah mesin diperbaiki, tekan Sudah normal atau Masih rusak.';
-        const html = [['Menunggu', wait], ['Dikerjakan', work], ['Selesai hari ini', done]].map(([name, list]) => `<div class="mc-col"><h3>${name}<span>${list.length}</span></h3>${list.map(mcCard).join('') || '<div class="mc-none">Tidak ada</div>'}</div>`).join('');
-        $('mcKpi').innerHTML = [['#be123c', wait.length, 'Menunggu'], ['#1d4f91', work.length, 'Dikerjakan'], ['#07704b', done.length, 'Selesai hari ini'],
-          ['#0e6480', taken.length ? mcDur(Math.round(avgOf(taken.map(r => mcMins(r.at, r.first))))) : '-', 'Rata-rata respons']].map(([c, n, t]) => `<div style="background:${c}"><b>${n}</b>${t}</div>`).join('');
+        $('mcIntro').textContent = isMechanic() ? 'Reports for your lines. Stopped machines are always on top.' : 'New reports are made on the Line Leader / Output page. After a repair, tap Running well or Still broken.';
+        const html = [['Waiting', wait], ['In repair', work], ['Done today', done]].map(([name, list]) => `<div class="mc-col"><h3>${name}<span>${list.length}</span></h3>${list.map(mcCard).join('') || '<div class="mc-none">None</div>'}</div>`).join('');
+        $('mcKpi').innerHTML = [['#be123c', wait.length, 'Waiting'], ['#1d4f91', work.length, 'In repair'], ['#07704b', done.length, 'Done today'],
+          ['#0e6480', taken.length ? mcDur(Math.round(avgOf(taken.map(r => mcSpan(r.at, r.first, r.line))))) : '-', 'Avg response today']].map(([c, n, t]) => `<div style="background:${c}"><b>${n}</b>${t}</div>`).join('');
         if (html !== mcHtml || !board.firstElementChild) { board.innerHTML = html; mcHtml = html; }
         board.querySelectorAll('[data-mc-fix]').forEach(i => { i.value = mcDraft.get(i.dataset.mcFix) || ''; });
       }
@@ -9049,15 +9094,15 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         if (activeDate !== getTodayKey()) return '';
         const list = mcAll().filter(r => r.line === lineBase(name) && r.st !== 'done'), open = list.filter(r => r.st !== 'check').sort((a, b) => (a.lv === 'slow') - (b.lv === 'slow') || a.at - b.at);
         if (!list.length) return '';
-        const r = open[0] || list[0], who = r.st === 'wait' ? 'menunggu mekanik' : r.st === 'work' ? `ditangani ${esc(r.by)}` : 'menunggu konfirmasi';
-        return `<button type="button" data-mc-open class="lc-mc ${!open.length ? 'ok' : r.lv === 'slow' ? 'slow' : ''}">${open.length ? `${open.length} mesin rusak · ${mcDur(mcMins(r.at))}` : 'Mesin selesai diperbaiki'}<small>${esc(r.type)} · Unit ${esc(r.unit)} · ${who}</small></button>`;
+        const r = open[0] || list[0], who = r.st === 'wait' ? 'waiting for mechanic' : r.st === 'work' ? `in repair by ${esc(r.by)}` : 'waiting for confirmation';
+        return `<button type="button" data-mc-open class="lc-mc ${!open.length ? 'ok' : r.lv === 'slow' ? 'slow' : ''}">${open.length ? `${open.length} breakdown${open.length > 1 ? 's' : ''} · ${mcDur(mcMins(r.at))}` : 'Machine repaired'}<small>${esc(r.type)} · Unit ${esc(r.unit)} · ${who}</small></button>`;
       }
 
       // Angka di menu, bunyi, dan pesan untuk yang harus bertindak: mekanik (laporan baru) dan pelapor (sudah diperbaiki)
       function mcNotify() {
         const badge = $('mcBadge');
         if (!badge) return;
-        const list = !currentUser ? [] : mcAll().filter(r => r.st === 'wait' ? mcCanFix() : r.st === 'check' && r.byU !== currentUser.username && (r.u === currentUser.username || mcMine(r)));
+        const list = !currentUser ? [] : mcAll().filter(r => r.st === 'wait' ? mcCanFix(r) : r.st === 'check' && r.byU !== currentUser.username && (r.u === currentUser.username || mcMine(r)));
         badge.hidden = !list.length;
         badge.textContent = list.length;
         const keys = new Set(list.map(r => `${r.id}|${r.st}|${r.again || 0}`)), user = currentUser?.username || '';
@@ -9066,7 +9111,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         mcSeenFor = user;
         if (!fresh.length) return;
         const r = fresh[0];
-        showToast(r.st === 'wait' ? `Mesin rusak di ${r.line}: ${r.type}, unit ${r.unit}` : `${r.line}: ${r.type} unit ${r.unit} selesai diperbaiki. Sudah normal?`);
+        showToast(r.st === 'wait' ? `Breakdown at ${r.line}: ${r.type}, unit ${r.unit}` : `${r.line}: ${r.type} unit ${r.unit} is repaired. Running well?`);
         mcBeep();
       }
       function mcBeep() {
@@ -9094,9 +9139,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
       function mcAct(id, t) {
         const r = mcAll().find(x => x.id === id), raw = r && recordsByDate[r.dk].mcReports.find(x => x.id === id);
-        if (!raw) { showToast('Laporan ini sudah dihapus.'); renderMachines(); return; }
+        if (!raw) { showToast('This report was deleted.'); renderMachines(); return; }
         if (t === 'del') {
-          if (!mcCanDelete(r)) { showToast('Laporan ini sudah ditangani, hanya Admin yang bisa menghapus.'); return; }
+          if (!mcCanDelete(r)) { showToast('This report is already taken. Only Admin can delete it.'); return; }
           if (mcArmed !== id) {
             mcArmed = id;
             setTimeout(() => { if (mcArmed === id) { mcArmed = ''; if (currentMode === 'machine') renderWhenFree(); } }, 4000);
@@ -9106,19 +9151,19 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           mcArmed = '';
           recordsByDate[r.dk].mcReports = recordsByDate[r.dk].mcReports.filter(x => x.id !== id);
           mcSave(r.dk);
-          showToast('Laporan dihapus.');
+          showToast('Report deleted.');
           return;
         }
-        if (!mcNext[r.st][t]) { showToast(r.st === 'work' ? `Sudah ditangani ${r.by}.` : 'Laporan ini sudah berubah.'); renderMachines(); return; }
-        if (!(t === 'take' || t === 'fix' ? mcCanFix() : mcCanConfirm(r))) return;
+        if (!mcNext[r.st][t]) { showToast(r.st === 'work' ? `Already taken by ${r.by}.` : 'This report has changed.'); renderMachines(); return; }
+        if (!(t === 'take' || t === 'fix' ? mcCanFix(r) : mcCanConfirm(r))) return;
         const note = t === 'fix' ? (mcDraft.get(id) || '').trim() : '';
-        if (t === 'fix' && !note) { showToast('Isi tindakannya dulu.'); document.querySelector(`[data-mc-fix="${CSS.escape(id)}"]`)?.focus(); return; }
+        if (t === 'fix' && !note) { showToast('Fill in the action first.'); document.querySelector(`[data-mc-fix="${CSS.escape(id)}"]`)?.focus(); return; }
         // Selalu sesudah kejadian terakhir, walaupun jam perangkat berbeda sedikit
         const at = Math.max(Date.now(), r.at + 1, ...(raw.ev || []).map(e => e.at + 1));
         raw.ev = [...(raw.ev || []), { id: bnUid('ev'), t, at, u: currentUser.username, n: currentUser.name, ...(note ? { note } : {}) }];
         mcDraft.delete(id);
         mcSave(r.dk);
-        showToast({ take: 'Anda menangani mesin ini.', fix: 'Selesai. Menunggu konfirmasi pelapor.', ok: 'Laporan ditutup.', back: 'Dikembalikan ke mekanik.' }[t]);
+        showToast({ take: 'You took this job.', fix: 'Done. Waiting for the reporter to confirm.', ok: 'Report closed.', back: 'Returned to the mechanic.' }[t]);
       }
 
       function mcShowPicks() {
@@ -9175,20 +9220,201 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         showToast('Note dihapus.');
       }
 
+      // ---- Performa mekanik ----
+      const pf = { view: 'board', days: 7, from: '', to: '', who: '', line: '', dim: 'n', rank: 'fixed', open: new Set() };
+      let pfHtml = '';
+      const pfRange = () => pf.days ? [shiftDateKey(getTodayKey(), 1 - pf.days), getTodayKey()] : [pf.from, pf.to];
+      // Menit antara dua waktu. Di hari yang sama: menurut jam. Lewat hari: malam sesudah jam kerja line dan hari libur tidak dihitung.
+      function mcSpan(a, b, line) {
+        const first = mcDay(a), last = mcDay(b);
+        if (b <= a) return 0;
+        if (first === last) return Math.floor((b - a) / 60000);
+        let ms = 0;
+        for (let d = first, i = 0; d <= last && i < 1500; d = shiftDateKey(d, 1), i++) {
+          if (d !== first && d !== last && dayStatus(d).off) continue;
+          const ls = (recordsByDate[d]?.lines || []).filter(l => lineBase(l.name) === line), zero = new Date(`${d}T00:00:00`).getTime();
+          const from = zero + 3600000 * (FIRST_HOUR + (ls.length ? Math.min(...ls.map(l => toClock(l, lineStart(l) - 1))) : 0)), to = zero + 3600000 * (FIRST_HOUR + (ls.length ? Math.max(...ls.map(l => toClock(l, lineStart(l) - 1 + lineWh(l), true))) : 9));
+          ms += Math.max(0, (d === last ? b : to) - (d === first ? a : from));
+        }
+        return Math.floor(ms / 60000);
+      }
+      const pfDur = (m) => m === null ? '-' : Math.round(m) < 60 ? `${Math.round(m)} min` : `${fmt(Math.floor(Math.round(m) / 60))} h ${Math.round(m) % 60} min`;
+      const pfPct = (v) => v === null ? '-' : `${Math.round(v * 100)}%`;
+      const pfFixed = (r) => r.st === 'check' || r.st === 'done';
+      const pfDown = (r) => r.lv === 'slow' ? 0 : mcSpan(r.at, pfFixed(r) ? r.end : Date.now(), r.line);
+      // Ringkasan sekumpulan laporan. u = hanya pekerjaan mekanik itu: respons milik yang mengambil, perbaikan milik yang menyelesaikan
+      function pfStats(list, u = '') {
+        const taken = list.filter(r => r.first && (!u || r.takeU === u)), wait = taken.map(r => mcSpan(r.at, r.first, r.line)), fixes = list.flatMap(r => r.fixes.filter(f => !u || f.u === u).map(f => ({ ...f, line: r.line })));
+        return { n: list.length, stop: list.filter(r => r.lv !== 'slow').length, taken: taken.length, fixed: list.filter(r => pfFixed(r) && (!u || r.byU === u)).length, open: list.filter(r => !pfFixed(r)).length,
+          resp: wait.length ? avgOf(wait) : null, fast: wait.length ? wait.filter(m => m <= MC_OPEN_AFTER).length / wait.length : null,
+          rep: fixes.length ? avgOf(fixes.map(f => mcSpan(f.from, f.to, f.line))) : null, bad: fixes.filter(f => f.bad).length, good: fixes.length ? fixes.filter(f => !f.bad).length / fixes.length : null, down: list.reduce((t, r) => t + pfDown(r), 0) };
+      }
+      const pfWho = () => isMechanic() ? currentUser.username : pf.who;
+      const pfList = () => { const [a, b] = pfRange(), u = pfWho(); return mcAll().filter(r => r.dk >= a && r.dk <= b && (!pf.line || r.line === pf.line) && (!u || r.takeU === u || r.fixes.some(f => f.u === u))).sort((x, y) => y.at - x.at); };
+      // Semua mekanik yang punya akun atau pernah mengerjakan laporan
+      function pfPeople() {
+        const m = new Map();
+        mcAll().forEach(r => { if (r.takeU) m.set(r.takeU, r.takeN); r.fixes.forEach(f => m.set(f.u, f.n)); });
+        accounts.forEach(a => { if (a.role === 'mechanic') m.set(a.username, a.name); });
+        return [...m].sort((a, b) => a[1].localeCompare(b[1]));
+      }
+      // Satu hari: per jam. Sampai 31 hari: per hari. Lebih panjang: per minggu, lalu per bulan
+      function pfBuckets(list) {
+        const [a, b] = pfRange(), out = [], n = Math.round((Date.parse(b) - Date.parse(a)) / 86400000) + 1;
+        if (n <= 1) {
+          const hrs = list.map(r => new Date(r.at).getHours());
+          for (let h = Math.min(FIRST_HOUR, ...hrs); h <= Math.max(FIRST_HOUR + 8, ...hrs); h++) out.push({ t: String(h).padStart(2, '0'), name: `${String(h).padStart(2, '0')}:00-${String(h + 1).padStart(2, '0')}:00`, list: list.filter(r => new Date(r.at).getHours() === h) });
+          return out;
+        }
+        const short = (d) => new Date(`${d}T00:00:00`).toLocaleDateString('en-US', { day: 'numeric', month: 'short' });
+        if (n > 200) {
+          for (let k = a.slice(0, 7); k <= b.slice(0, 7); k = shiftDateKey(`${k}-28`, 5).slice(0, 7)) { const t = new Date(`${k}-01T00:00:00`).toLocaleDateString('en-US', { month: 'short', year: '2-digit' }); out.push({ t, name: t, list: list.filter(r => r.dk.startsWith(k)) }); }
+          return out;
+        }
+        const step = n <= 31 ? 1 : 7;
+        for (let d = a; d <= b; d = shiftDateKey(d, step)) {
+          const end = shiftDateKey(d, step - 1), l = list.filter(r => r.dk >= d && r.dk <= end);
+          if (step === 1 && !l.length && dayStatus(d).off) continue;
+          out.push({ t: short(d), name: step === 1 ? short(d) : `${short(d)} - ${short(end < b ? end : b)}`, list: l });
+        }
+        return out;
+      }
+      function pfTicks(max, time = false) {
+        const step = (time ? [1, 2, 5, 10, 15, 20, 30, 60, 120, 240, 480, 960] : [1, 2, 5, 10, 20, 25, 50, 100, 200, 500, 1000]).find(x => x * 4 >= max) || Math.ceil(max / 4), n = Math.max(1, Math.ceil(max / step));
+        return { top: step * n, html: Array.from({ length: n }, (_, i) => `<u style="bottom:${(i + 1) / n * 100}%"><span>${fmt(step * (i + 1))}</span></u>`).join('') };
+      }
+      const pfAxis = (bs) => { const every = Math.ceil(bs.length / (innerWidth < 600 ? 4 : 7)); return `<div class="pf-x">${bs.map((b, i) => `<span>${i % every ? '' : esc(b.t)}</span>`).join('')}</div>`; };
+      const pfTable = (head, rows, left = 1) => `<div class="pf-t" tabindex="0"><table><thead><tr>${head.map((h, i) => `<th class="${i < left ? '' : 'n'}">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((v, i) => `<td class="${i < left ? '' : 'n'}">${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+      const pfMore = (id, html) => `<details data-pf-more="${id}" ${pf.open.has(id) ? 'open' : ''}><summary>Show table</summary>${html}</details>`;
+      function pfDays(bs) {
+        const ax = pfTicks(Math.max(1, ...bs.map(b => b.list.length))), top = Math.max(...bs.map(b => b.list.length));
+        const rows = bs.map(b => { const stop = b.list.filter(r => r.lv !== 'slow').length; return [b.name, stop, b.list.length - stop, b.list.length]; });
+        return `<div class="pf-lg"><span><i style="background:#c2570c"></i>Stopped</span><span><i style="background:#2563b0"></i>Still running</span></div><div class="pf-p">${ax.html}<div class="pf-s">${rows.map(([name, stop, slow, all]) => `<div tabindex="0" data-tip="${esc(`${name}\nStopped: ${stop}\nStill running: ${slow}\nTotal: ${all}`)}">${all && all === top ? `<b>${all}</b>` : ''}${slow ? `<i style="height:calc(${slow / ax.top * 100}% - 1px);background:#2563b0"></i>` : ''}${stop ? `<i style="height:calc(${stop / ax.top * 100}% - 1px);background:#c2570c"></i>` : ''}</div>`).join('')}</div></div>${pfAxis(bs)}${pfMore('days', pfTable(['Time', 'Stopped', 'Still running', 'Total'], rows))}`;
+      }
+      function pfTimes(bs, u) {
+        const st = bs.map(b => pfStats(b.list, u)), ax = pfTicks(Math.max(1, ...st.flatMap(x => [x.resp || 0, x.rep || 0])), true), n = bs.length;
+        const at = (k) => st.map((x, i) => x[k] === null ? null : [(i + .5) / n * 100, 100 - x[k] / ax.top * 100]).filter(Boolean);
+        const sets = [['resp', '#00799a', 'Response'], ['rep', '#7c3aed', 'Repair']];
+        return `<div class="pf-lg">${sets.map(x => `<span><i style="background:${x[1]}"></i>${x[2]}</span>`).join('')}</div><div class="pf-p">${ax.html}<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${sets.map(([k, c]) => `<polyline points="${at(k).map(q => q.join()).join(' ')}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`).join('')}</svg>${sets.map(([k, c]) => at(k).map(q => `<span class="pf-d" style="left:${q[0]}%;top:${q[1]}%;background:${c}"></span>`).join('')).join('')}<div class="pf-s">${bs.map((b, i) => `<div tabindex="0" data-tip="${esc(`${b.name}\nResponse: ${pfDur(st[i].resp)}\nRepair: ${pfDur(st[i].rep)}`)}"></div>`).join('')}</div></div>${pfAxis(bs)}${pfMore('times', pfTable(['Time', 'Avg response', 'Avg repair'], bs.map((b, i) => [b.name, pfDur(st[i].resp), pfDur(st[i].rep)])))}`;
+      }
+      // rows = [nama, nilai (null = tidak ada), teks, keterangan]
+      const pfBars = (rows) => { const max = Math.max(1e-9, ...rows.map(r => r[1] || 0)); return `<div class="pf-b">${rows.map(([name, v, text, tip]) => `<div tabindex="0" data-tip="${esc(tip)}"><span>${esc(name)}</span><p>${v === null ? '' : `<i style="width:${Math.max(0, v) / max * 100}%"></i>`}${text}</p></div>`).join('')}</div>`; };
+      function pfGroup(list, key) {
+        const m = new Map();
+        list.forEach(r => { const k = key(r); m.set(k, [...(m.get(k) || []), r]); });
+        const all = [...m].map(([k, l]) => ({ k, l, n: l.length, down: l.reduce((t, r) => t + pfDown(r), 0) })).sort((a, b) => b[pf.dim] - a[pf.dim] || b.n - a.n || String(a.k).localeCompare(String(b.k), 'en', { numeric: true }));
+        return pfBars(all.slice(0, 10).map(g => [g.k, g[pf.dim], pf.dim === 'n' ? fmt(g.n) : pfDur(g.down), `${g.k}\nReports: ${g.n}\nDowntime: ${pfDur(g.down)}`])) + (all.length > 10 ? `<p class="mc-to" style="margin-top:10px">Top 10 of ${all.length}</p>` : '');
+      }
+      const PF_RANK = { fixed: ['Jobs fixed', x => x.fixed, x => fmt(x.fixed), -1, 'Most first'], resp: ['Response', x => x.resp, x => pfDur(x.resp), 1, 'Fastest first'], rep: ['Repair', x => x.rep, x => pfDur(x.rep), 1, 'Fastest first'], good: ['Fix success', x => x.good, x => pfPct(x.good), -1, 'Highest first'] };
+      const pfSeg = (attr, list, now, label) => `<div class="mc-seg" role="group" aria-label="${label}">${list.map(([k, t]) => `<button type="button" ${attr}="${k}" aria-pressed="${k === now}">${t}</button>`).join('')}</div>`;
+      const pfStatus = (r) => ({ wait: 'Waiting', work: 'In repair', check: 'Waiting for confirmation', done: 'Closed' }[r.st]);
+      function renderPerf() {
+        const [a, b] = pfRange(), today = getTodayKey(), u = pfWho(), set = (id, v) => { if (document.activeElement !== $(id) && $(id).value !== v) $(id).value = v; };
+        ['pfFrom', 'pfTo'].forEach(id => { $(id).max = today; });
+        set('pfFrom', a);
+        set('pfTo', b);
+        document.querySelectorAll('[data-pf-days]').forEach(x => x.setAttribute('aria-pressed', String(Number(x.dataset.pfDays) === pf.days)));
+        $('pfWhoBox').hidden = isMechanic();
+        const people = pfPeople(), lines = [...new Set([...(getDayRecord(today)?.lines || []).map(l => lineBase(l.name)), ...mcAll().map(r => r.line), ...(pf.line ? [pf.line] : [])])].sort((x, y) => x.localeCompare(y, 'en', { numeric: true }));
+        [['pfWho', [['', 'All mechanics'], ...people], pf.who], ['pfLine', [['', 'All lines'], ...lines.map(x => [x, x])], pf.line]].forEach(([id, list, v]) => {
+          const html = list.map(([k, t]) => `<option value="${esc(k)}">${esc(t)}</option>`).join('');
+          if (document.activeElement !== $(id) && $(id).dataset.html !== html) { $(id).innerHTML = html; $(id).dataset.html = html; }
+          set(id, v);
+        });
+        const list = pfList(), missing = oldDaysNeeded([]).length, all = pfStats(list, u), bs = pfBuckets(list);
+        const note = missing ? `<div class="pf-m">${syncPref.enabled ? `Loading older data (${missing} day${missing > 1 ? 's' : ''}). The numbers below are not complete yet.` : `${missing} older day${missing > 1 ? 's are' : ' is'} only in the database. Turn sync on to include them.`}</div>` : '';
+        let html = `${note}<div class="mc-none">No breakdown reports in this period.</div>`;
+        if (list.length) {
+          const kpi = [['#1d4f91', fmt(all.n), 'Reports', `${all.stop} stopped · ${all.n - all.stop} still running`], ['#07704b', fmt(all.fixed), 'Fixed', `${all.open} still open`], ['#0e6480', pfDur(all.resp), 'Avg response', all.fast === null ? 'No job taken yet' : `${pfPct(all.fast)} within ${MC_OPEN_AFTER} min`],
+            ['#5b2fb0', pfDur(all.rep), 'Avg repair', 'From taken to repaired'], ['#be123c', pfDur(all.down), 'Downtime', 'Stopped machines only'], ['#33445c', pfPct(all.good), 'Fix success', `${all.bad} came back`]];
+          const m = PF_RANK[pf.rank], team = people.map(([k, n]) => ({ n, s: pfStats(list.filter(r => r.takeU === k || r.fixes.some(f => f.u === k)), k), acc: accounts.some(x => x.username === k && x.role === 'mechanic') })).filter(x => x.acc || x.s.n).sort((x, y) => { const p = m[1](x.s), q = m[1](y.s); return (p === null) - (q === null) || (p - q) * m[3] || x.n.localeCompare(y.n); });
+          const units = new Map();
+          list.forEach(r => { const k = [r.type, r.seri, r.unit].join('|'); units.set(k, [...(units.get(k) || []), r]); });
+          const worst = [...units.values()].map(l => ({ l, down: l.reduce((t, r) => t + pfDown(r), 0) })).sort((x, y) => y.l.length - x.l.length || y.down - x.down).slice(0, 10);
+          html = `${note}<div class="pf-k">${kpi.map(([c, n, t, x]) => `<div style="background:${c}">${t}<b>${n}</b><small>${x}</small></div>`).join('')}</div><div class="pf-g">
+            ${u ? '' : `<section class="pf-c w"><div class="pf-h"><div><h3>Mechanic performance</h3><p>${m[4]}. Response counts for whoever took the job, repair for whoever fixed it.</p></div>${pfSeg('data-pf-rank', Object.entries(PF_RANK).map(([k, v]) => [k, v[0]]), pf.rank, 'Measure')}</div>${team.length ? pfBars(team.map(x => [x.n, m[1](x.s), m[2](x.s), `${x.n}\nFixed: ${x.s.fixed}\nResponse: ${pfDur(x.s.resp)}\nRepair: ${pfDur(x.s.rep)}\nFix success: ${pfPct(x.s.good)}`])) + pfTable(['Mechanic', 'Taken', 'Fixed', 'Avg response', `Within ${MC_OPEN_AFTER} min`, 'Avg repair', 'Came back', 'Fix success'], team.map(x => [x.n, x.s.taken, x.s.fixed, pfDur(x.s.resp), pfPct(x.s.fast), pfDur(x.s.rep), x.s.bad, pfPct(x.s.good)])) : '<div class="mc-none">No mechanic accounts yet.</div>'}</section>`}
+            <section class="pf-c"><h3>Reports over time</h3><p>Number of breakdown reports</p>${pfDays(bs)}</section>
+            <section class="pf-c"><h3>Response and repair time</h3><p>Average minutes. Nights and days off are not counted.</p>${pfTimes(bs, u)}</section>
+            <section class="pf-c w"><div class="pf-h"><div><h3>Where breakdowns happen</h3><p>${pf.dim === 'n' ? 'Number of reports' : 'Downtime of stopped machines'}</p></div>${pfSeg('data-pf-dim', [['n', 'Reports'], ['down', 'Downtime']], pf.dim, 'Measure')}</div><div class="pf-g pf-g3">${[['Line', r => r.line], ['Machine type', r => r.type], ['Problem', r => r.prob]].map(([t, k]) => `<div><h3 style="margin-bottom:10px">${t}</h3>${pfGroup(list, k)}</div>`).join('')}</div></section>
+            <section class="pf-c w"><h3>Machines that break down most</h3><p>Same type, series, and unit number</p>${pfTable(['Machine', 'Series', 'Unit', 'Last line', 'Last problem', 'Reports', 'Downtime'], worst.map(x => [x.l[0].type, x.l[0].seri, x.l[0].unit, x.l[0].line, x.l[0].prob, x.l.length, pfDur(x.down)]), 5)}</section>
+            <section class="pf-c w"><h3>Repair history</h3><p>${list.length > 30 ? `Latest 30 of ${fmt(list.length)}. Export CSV has all of them.` : 'Newest first'}</p>${pfTable(PF_HEAD.slice(0, 9), list.slice(0, 30).map(r => pfRow(r).slice(0, 9)), 9)}</section></div>`;
+        }
+        if (html === pfHtml && $('pfBody').firstElementChild) return;
+        const back = document.activeElement?.closest?.('#pfBody [data-pf-rank], #pfBody [data-pf-dim]'), key = back && (back.dataset.pfRank ? `[data-pf-rank=${back.dataset.pfRank}]` : `[data-pf-dim=${back.dataset.pfDim}]`), at = [...$('pfBody').querySelectorAll('.pf-t')].map(e => e.scrollLeft);
+        $('pfBody').innerHTML = pfHtml = html;
+        $('pfTip').hidden = true;
+        $('pfBody').querySelectorAll('.pf-t').forEach((e, i) => { if (at[i]) e.scrollLeft = at[i]; });
+        if (key) $('pfBody').querySelector(key)?.focus({ preventScroll: true });
+      }
+      const PF_HEAD = ['Reported', 'Line', 'Machine', 'Problem', 'Mechanic', 'Response', 'Repair', 'Action', 'Status', 'Condition', 'Details', 'Reported By', 'Came Back', 'Downtime (min)', 'Response (min)', 'Repair (min)'];
+      function pfRow(r) {
+        const resp = r.first ? mcSpan(r.at, r.first, r.line) : null, rep = r.fixes.length ? r.fixes.reduce((t, f) => t + mcSpan(f.from, f.to, r.line), 0) : null;
+        return [`${shortDate(mcDay(r.at))} ${new Date(r.at).toTimeString().slice(0, 5)}`, r.line, `${r.type} ${r.seri} #${r.unit}`, r.prob, r.by || '-', pfDur(resp), pfDur(rep), r.fix || '-', pfStatus(r), r.lv === 'slow' ? 'Still running' : 'Stopped', r.note || '', r.n, r.again || 0, pfDown(r), resp ?? '', rep ?? ''];
+      }
+      function exportPerf() {
+        const [a, b] = pfRange(), list = pfList(), u = pfWho();
+        if (oldDaysNeeded([]).length) { showToast('Older data is still loading. Try again shortly.'); return; }
+        if (!list.length) { showToast('Nothing to export in this period.'); return; }
+        const rows = [['PT UNGARAN SARI GARMENTS KARANGJATI'], ['MACHINE BREAKDOWN AND MECHANIC PERFORMANCE'], [`Data Period: ${a} to ${b}`], [`Mechanic: ${u ? pfPeople().find(x => x[0] === u)?.[1] || u : 'All'}`, `Line: ${pf.line || 'All'}`], [],
+          ['Mechanic', 'Taken', 'Fixed', 'Avg Response (min)', `Within ${MC_OPEN_AFTER} min`, 'Avg Repair (min)', 'Came Back', 'Fix Success'], ...pfPeople().filter(x => !u || x[0] === u).map(([k, n]) => { const s = pfStats(list, k), one = (v) => v === null ? '-' : v.toFixed(1); return [n, s.taken, s.fixed, one(s.resp), pfPct(s.fast), one(s.rep), s.bad, pfPct(s.good)]; }), [], PF_HEAD, ...list.map(pfRow)];
+        saveFile(`USG_Karangjati_Machine-Breakdown_${a}_${b}.csv`, new Blob(['\uFEFF' + rows.map(r => r.map(v => `"${csvSafe(v).replace(/"/g, '""')}"`).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8;' }));
+        showToast('Machine breakdown data downloaded.');
+      }
+      function initPerf() {
+        const draw = () => { loadOldDays(); renderMachines(); }, tip = $('pfTip');
+        document.querySelectorAll('[data-mc-view]').forEach(b => b.addEventListener('click', () => { pf.view = b.dataset.mcView; draw(); }));
+        document.querySelectorAll('[data-pf-days]').forEach(b => b.addEventListener('click', () => { pf.days = Number(b.dataset.pfDays); draw(); }));
+        ['pfFrom', 'pfTo'].forEach(id => $(id).addEventListener('change', () => {
+          const v = $(id).value, now = pfRange(), today = getTodayKey();
+          if (!isDateKey(v)) { $(id).value = now[id === 'pfFrom' ? 0 : 1]; return; }
+          const d = v > today ? today : v;
+          pf.from = id === 'pfFrom' ? d : d < now[0] ? d : now[0];
+          pf.to = id === 'pfTo' ? d : d > now[1] ? d : now[1];
+          pf.days = 0;
+          $('pfFrom').value = pf.from;
+          $('pfTo').value = pf.to;
+          draw();
+        }));
+        $('pfWho').addEventListener('change', () => { pf.who = $('pfWho').value; draw(); });
+        $('pfLine').addEventListener('change', () => { pf.line = $('pfLine').value; draw(); });
+        $('pfExport').addEventListener('click', exportPerf);
+        const body = $('pfBody'), hide = () => { tip.hidden = true; }, show = (e) => {
+          const t = e.target.closest?.('[data-tip]');
+          if (!t) { hide(); return; }
+          tip.textContent = t.dataset.tip;
+          tip.hidden = false;
+          const r = t.getBoundingClientRect(), x = e.clientX || r.left + r.width / 2, y = e.clientY || r.top;
+          tip.style.left = `${Math.max(8, Math.min(innerWidth - tip.offsetWidth - 8, x - tip.offsetWidth / 2))}px`;
+          tip.style.top = `${y - tip.offsetHeight - 14 < 8 ? y + 18 : y - tip.offsetHeight - 14}px`;
+        };
+        body.addEventListener('click', (e) => {
+          const b = e.target.closest('[data-pf-rank], [data-pf-dim]');
+          if (b) { if (b.dataset.pfRank) pf.rank = b.dataset.pfRank; else pf.dim = b.dataset.pfDim; renderMachines(); return; }
+          show(e);
+        });
+        body.addEventListener('toggle', (e) => { const k = e.target.dataset?.pfMore; if (k) { if (e.target.open) pf.open.add(k); else pf.open.delete(k); } }, true);
+        body.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') show(e); });
+        body.addEventListener('pointerleave', hide);
+        body.addEventListener('focusin', show);
+        body.addEventListener('focusout', hide);
+        document.addEventListener('scroll', hide, true);
+        document.addEventListener('click', (e) => { if (!body.contains(e.target)) hide(); });
+      }
+
       function openMcForm() {
         const rec = currentUser && mcToday();
-        if (!rec) { showToast('Data hari ini masih dimuat. Coba lagi sebentar.'); return; }
+        if (!rec) { showToast('Today\'s data is still loading. Try again shortly.'); return; }
         const lines = mcLines(rec), one = !mcFree() && lines.length === 1 ? lines[0] : '';
-        if (!lines.length) { showToast('Line ini tidak ada di data hari ini. Minta Admin mengaturnya.'); return; }
+        if (!lines.length) { showToast('This line is not in today\'s data. Ask Admin to add it.'); return; }
         $('mcForm').reset();
         ['type', 'prob', 'lv'].forEach(k => { delete mcPick[k]; });
-        $('mcLine').innerHTML = `<option value="">Pilih line</option>${lines.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('')}`;
+        $('mcLine').innerHTML = `<option value="">Choose line</option>${lines.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('')}`;
         // Selain Admin: line yang sedang dibuka langsung terisi dan tidak bisa diganti
         $('mcLine').value = one || (lines.includes(lineBase(activeLineName || '')) ? lineBase(activeLineName) : '');
         $('mcLine').hidden = Boolean(one);
         $('mcLineOne').hidden = !one;
         $('mcLineOne').textContent = one;
-        $('mcWho').textContent = `Pelapor: ${currentUser.name}`;
+        $('mcWho').textContent = `Reported by: ${currentUser.name}`;
         $('mcErr').textContent = '';
         mcShowPicks();
         showModal('mcModal', true);
@@ -9198,17 +9424,17 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       function sendMcReport() {
         const val = (id) => $(id).value.replace(/\s+/g, ' ').trim(), line = val('mcLine'), seri = val('mcSeri').toUpperCase(), unit = val('mcUnit').toUpperCase(), note = val('mcNote');
         const { type, prob, lv } = mcPick;
-        const miss = [[line, 'line'], [type, 'jenis mesin'], [seri, 'seri mesin'], [unit, 'nomor unit'], [prob, 'masalah'], [lv, 'kondisi mesin'], [note || type !== 'Lainnya' && prob !== 'Lainnya', 'keterangan untuk pilihan Lainnya']].filter(x => !x[0]).map(x => x[1]);
-        if (miss.length) { $('mcErr').textContent = `Belum diisi: ${miss.join(', ')}.`; return; }
+        const miss = [[line, 'line'], [type, 'machine type'], [seri, 'machine series'], [unit, 'unit number'], [prob, 'problem'], [lv, 'machine condition'], [note || type !== 'Other' && prob !== 'Other', 'details for the Other option']].filter(x => !x[0]).map(x => x[1]);
+        if (miss.length) { $('mcErr').textContent = `Not filled in: ${miss.join(', ')}.`; return; }
         const same = mcAll().find(r => r.st !== 'done' && r.type === type && r.seri === seri && r.unit === unit && r.line === line);
-        if (same) { $('mcErr').textContent = `Mesin ini sudah dilaporkan ${same.n} pukul ${mcTime(same.at)} dan belum selesai.`; return; }
+        if (same) { $('mcErr').textContent = `This machine was already reported by ${same.n} at ${mcTime(same.at)} and is not closed yet.`; return; }
         const rec = currentUser && mcToday();
-        if (!rec) { $('mcErr').textContent = 'Belum terkirim: data hari ini masih dimuat. Coba lagi sebentar.'; return; }
-        if (!mcLines(rec).includes(line)) { $('mcErr').textContent = 'Line ini bukan line akun Anda. Tutup lalu buka lagi formulirnya.'; return; }
+        if (!rec) { $('mcErr').textContent = 'Not sent: today\'s data is still loading. Try again shortly.'; return; }
+        if (!mcLines(rec).includes(line)) { $('mcErr').textContent = 'This is not your line. Close the form and open it again.'; return; }
         rec.mcReports = [...(rec.mcReports || []), { id: bnUid('mc'), at: Date.now(), u: currentUser.username, n: currentUser.name, line, type, seri, unit, prob, lv, ...(note ? { note } : {}), ev: [] }];
         closeMcForm();
         mcSave(getTodayKey());
-        showToast(syncPref.enabled && !cloudReady ? 'Laporan tersimpan, terkirim setelah ada internet.' : 'Laporan terkirim ke mekanik.');
+        showToast(syncPref.enabled && !cloudReady ? 'Report saved. It will be sent when the internet is back.' : 'Report sent to the mechanic.');
       }
       function initMachines() {
         const chips = (key, list) => { document.querySelector(`[data-mc-pick=${key}]`).innerHTML = list.map(x => `<button type="button" data-v="${esc(x)}">${esc(x)}</button>`).join(''); };
@@ -9233,14 +9459,15 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         $('mcBoard').addEventListener('input', (e) => { if (e.target.dataset.mcFix) mcDraft.set(e.target.dataset.mcFix, e.target.value); });
         $('mcBoard').addEventListener('focusout', () => setTimeout(() => { if (currentMode === 'machine') renderWhenFree(); }, 0));
         $('mcBoard').addEventListener('click', (e) => { const b = e.target.closest('[data-mc-do]'); if (b) mcAct(b.dataset.id, b.dataset.mcDo); });
-        setInterval(() => { if (currentMode === 'machine' && !pressing()) renderMachines(); }, 15000);
+        setInterval(() => { if (currentMode === 'machine' && !pressing()) renderMachines(); mcNotify(); }, 15000); // laporan yang lewat 10 menit ikut berbunyi
+        initPerf();
       }
 
       // ==================== ADMIN DASHBOARD: MANAGE ACCOUNTS ====================
       let ieOpen = '';
       function ieLinesHtml(a, rec) {
         const mine = linesOfIe(a, rec), auto = !Array.isArray(a.lines);
-        const note = `<b>Line: ${esc(mine.join(', ')) || 'belum ada'}</b> · ${auto ? 'otomatis dari kolom IE di data line' : 'diatur Admin'}`;
+        const note = `<b>Line: ${esc(mine.join(', ')) || 'belum ada'}</b> · ${auto ? `otomatis dari kolom ${a.role === 'mechanic' ? 'Mechanic' : 'IE'} di data line` : 'diatur Admin'}`;
         if (ieOpen !== a.username) return `<div class="ie-l ${mine.length ? '' : 'no'}">${note}</div>`;
         return `<div class="ie-l ${mine.length ? '' : 'no'}">${note}<div class="mc-chips">${[...new Set(rec.lines.map(l => lineBase(l.name)))].map(b => `<button type="button" data-ie-line="${esc(b)}" aria-pressed="${mine.includes(b)}">${esc(b)}</button>`).join('')}${auto ? '' : '<button type="button" data-ie-auto>Kembali otomatis</button>'}</div></div>`;
       }
@@ -9266,9 +9493,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         el.innerHTML = visible.map(a => {
           const isProtected = (a.role === 'admin' && accounts.filter(x => x.role === 'admin').length === 1) || (currentUser && a.username === currentUser.username);
           const isLineLeader = a.role === 'operator';
-          const roleLabel = isLineLeader ? 'Line Leader' : ({ ie: 'IE', mechanic: 'Mekanik' }[a.role] || 'Admin');
+          const roleLabel = isLineLeader ? 'Line Leader' : ({ ie: 'IE', mechanic: 'Mechanic' }[a.role] || 'Admin');
           const roleBadgeCls = a.role === 'ie' || a.role === 'mechanic' ? 'bg-amber-100 text-amber-800' : 'bg-indigo-100 text-indigo-700';
-          const roleBadgeText = a.role === 'ie' ? 'IE / FLOW' : a.role === 'mechanic' ? 'MESIN' : 'ALL LINES';
+          const roleBadgeText = 'ALL LINES';
           const lineOptions = [
             `<option value="" ${!a.assignedLine ? 'selected' : ''}>-- Unassigned --</option>`,
             ...[...new Set([...lineNames, ...(a.assignedLine ? [a.assignedLine] : [])])].map(ln => `<option value="${esc(ln)}" ${a.assignedLine === ln ? 'selected' : ''}>${esc(lineLabel(ln))}</option>`)
@@ -9292,10 +9519,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                   <select data-assign-user="${esc(a.username)}" class="px-2 py-1 rounded-lg border border-slate-300 bg-white text-[11px] font-extrabold text-[#0c2d57] focus:outline-none focus:ring-2 focus:ring-[#0c2d57]" title="Swap or Reassign Line">
                     ${lineOptions}
                   </select>
-                ` : a.role === 'ie' ? `<button type="button" data-ie-lines="${esc(a.username)}" aria-expanded="${ieOpen === a.username}" class="px-2 py-1 rounded-lg ${roleBadgeCls} text-[10px] font-extrabold">Atur line</button>` : `<span class="px-2 py-1 rounded-lg ${roleBadgeCls} text-[10px] font-extrabold">${roleBadgeText}</span>`}
+                ` : ['ie', 'mechanic'].includes(a.role) ? `<button type="button" data-ie-lines="${esc(a.username)}" aria-expanded="${ieOpen === a.username}" class="px-2 py-1 rounded-lg ${roleBadgeCls} text-[10px] font-extrabold">Atur line</button>` : `<span class="px-2 py-1 rounded-lg ${roleBadgeCls} text-[10px] font-extrabold">${roleBadgeText}</span>`}
                 ${!isProtected ? `<button type="button" data-del-acc="${esc(a.username)}" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-extrabold text-[10px] uppercase">Hapus</button>` : ''}
               </div>
-              ${a.role === 'ie' ? ieLinesHtml(a, rec) : ''}
+              ${['ie', 'mechanic'].includes(a.role) ? ieLinesHtml(a, rec) : ''}
             </div>
           `;
         }).join('') || '<div class="text-xs text-slate-400 italic text-center py-6">Tidak ada akun yang cocok.</div>';
@@ -11694,6 +11921,7 @@ async delh(d) {
         bnDraft.clear();
         noteDraft.clear();
         noteKey = '';
+        Object.assign(pf, { view: 'board', days: 7, who: '', line: '' });
         try { sessionStorage.removeItem(SESSION_USER_KEY); } catch (_) {}
         isEditingLineInfo = false;
         setMode('dashboard');
