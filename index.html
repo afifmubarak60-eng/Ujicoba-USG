@@ -6649,7 +6649,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           return { head: ['Line', 'EFF', 'Produced Minutes', 'Available Minutes', 'MP', 'SMV', 'Std 70%'], rows: s.sorted.length ? [...s.sorted.map(d => [d.name, d.availMins > 0 ? formatEff(d.eff) : '-', Math.round(d.prodMins), Math.round(d.availMins), d.mp, d.smv, d.availMins <= 0 ? '-' : d.eff >= 70 ? 'Met' : 'Below']), ['OVERALL', formatEff(s.avg), Math.round(s.prod), Math.round(s.avail), '', '', `${s.onStd} / ${s.active.length} lines met`]] : [], strong: [s.sorted.length] };
         }
         const p = productivitySummary(agg), multi = period !== 'daily' || (dateFilterMode === 'range' && activeEndDate > activeDate);
-        return { head: ['Line', `Productivity (${PD_UNIT})`, 'Output (pcs)', 'Machine-Shift', 'Machines', 'Overtime', 'Total Machines (Normal + OT)'], rows: p.sorted.length ? [...p.sorted.map(d => [d.name, one(d.productivity), d.prodOut, two(d.shift), mcLine(d), otLine(d, multi) || 'No OT', machineKpis([d], multi).all]), ['OVERALL', one(p.value), p.out, two(p.shift), machineKpis(p.rows, multi).mc, machineKpis(p.rows, multi).ot, machineKpis(p.rows, multi).all]] : [], strong: [p.sorted.length] };
+        return { head: ['Line', `Productivity (${PD_UNIT})`, 'Output (pcs)', 'Machine-Shift', 'Machines', 'Overtime', 'Total Mcshift (Normal + OT)'], rows: p.sorted.length ? [...p.sorted.map(d => [d.name, one(d.productivity), d.prodOut, two(d.shift), mcLine(d), otLine(d, multi) || 'No OT', machineKpis([d], multi).all]), ['OVERALL', one(p.value), p.out, two(p.shift), machineKpis(p.rows, multi).mc, machineKpis(p.rows, multi).ot, machineKpis(p.rows, multi).all]] : [], strong: [p.sorted.length] };
       }
       const exportSection = (id, type) => withOldDays(() => withKind(true, () => {
         const { name } = SECTIONS[id];
@@ -7507,7 +7507,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                 { label: 'OVERALL PRODUCTIVITY', value: prodText(pdSum.value), sub: `${PD_UNIT} · ${fmt(pdSum.out)} pcs`, color: CYAN },
                 { label: 'MACHINES USED', value: pdMc.mc, sub: pdMc.mcSub, color: NAVY },
                 { label: 'OVERTIME MACHINES', value: pdMc.ot, sub: pdMc.otSub, color: [109, 40, 217] },
-                { label: 'TOTAL MACHINES (NORMAL + OT)', value: `${pdMc.all} mcshift`, sub: pdMc.allSub, color: NAVY },
+                { label: 'TOTAL MCSHIFT (NORMAL + OT)', value: `${pdMc.all} mcshift`, sub: pdMc.allSub, color: NAVY },
                 { label: 'ABOVE AVERAGE', value: `${pdSum.above} / ${pdSum.sorted.length}`, sub: periodLabel, color: NAVY },
                 { label: 'HIGHEST LINE', value: lineKpi(pdSum.top, prodText(pdSum.top.productivity)), sub: pdSub(pdSum.top), color: EMERALD, box: GREEN_BOX },
                 { label: 'LOWEST LINE', value: lineKpi(pdSum.low, prodText(pdSum.low.productivity)), sub: pdSub(pdSum.low), color: AMBER, box: AMBER_BOX }
@@ -8449,10 +8449,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const lineSub = (d) => d ? `${mcLine(d)} · ${fmt(d.prodOut)} pcs` : '';
         const unit = `<span class="pd-u">${PD_UNIT}</span>`;
         const lineText = (d) => d ? `${esc(d.name)} (${prodText(d.productivity)}) ${unit}` : '-';
-        $('pdDashKpis').innerHTML = kpi('bg-slate-50 border-slate-200', 'text-slate-400', 'text-2xl font-black pd-tx', 'Overall Productivity', `${prodText(p.value)} ${unit}`, p.sorted.length ? `${fmt(p.out)} pcs ÷ ${shiftText(p.shift)} machine-shift${p.shift < mk.allSum - .005 ? ' so far' : ''}` : 'Machines not set')
+        $('pdDashKpis').innerHTML = kpi('bg-slate-50 border-slate-200', 'text-slate-400', 'text-2xl font-black pd-tx', 'Overall Productivity', `${prodText(p.value)} ${unit}`, p.sorted.length ? `${fmt(p.out)} pcs ÷ ${shiftText(p.shift)} mcshift${p.shift < mk.allSum - .005 ? ' so far' : ''}` : 'Machines not set')
           + kpi('bg-slate-50 border-slate-200', 'text-slate-400', 'text-2xl font-black text-[#0c2d57]', 'Machines Used', mk.mc, mk.mcSub)
           + kpi('bg-slate-50 border-slate-200', 'text-slate-400', 'text-2xl font-black pd-ot', 'Overtime Machines', mk.ot, mk.otSub)
-          + kpi('bg-slate-50 border-slate-200', 'text-slate-400', 'text-2xl font-black text-[#0c2d57]', 'Total Machines (Normal + OT)', `${mk.all} <span class="pd-u">mcshift</span>`, mk.allSub)
+          + kpi('bg-slate-50 border-slate-200', 'text-slate-400', 'text-2xl font-black text-[#0c2d57]', 'Total Mcshift (Normal + OT)', `${mk.all} <span class="pd-u">mcshift</span>`, mk.allSub)
           + kpi('bg-slate-50 border-slate-200', 'text-slate-400', 'text-2xl font-black text-[#0c2d57]', 'Above Average', `${p.above} / ${p.sorted.length}`, label)
           + kpi('bg-emerald-50/80 border-emerald-200', 'text-emerald-700', 'text-base font-black text-emerald-800 mt-0.5', 'Highest Line', lineText(p.top), lineSub(p.top))
           + kpi('bg-amber-50/80 border-amber-200', 'text-amber-700', 'text-base font-black text-amber-800 mt-0.5', 'Lowest Line', lineText(p.low), lineSub(p.low));
