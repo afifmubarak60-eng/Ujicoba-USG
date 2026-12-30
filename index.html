@@ -2688,7 +2688,7 @@ video {
     .pc-b { flex:1; max-width:calc(var(--pw) / 2 - 2px); height:100%; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; } .pc-b span { margin-bottom:3px; font-size:11.5px; font-weight:800; white-space:nowrap; font-variant-numeric:tabular-nums; } .pc-b span.tg { color:#5b6b80; } .pc-b span.hi { color:#07694a; } .pc-b span.lo { color:#be123c; } .pc-b i { display:block; width:100%; max-width:36px; border-radius:6px 6px 0 0; }
     .pc-n { display:flex; justify-content:space-between; gap:10px; padding:6px 8px 0; } .pc-n div { flex:1; min-width:var(--pw); text-align:center; font-size:11.5px; font-weight:800; color:#475569; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .pc-k { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:4px 14px; margin-bottom:12px; font-size:11.5px; font-weight:700; color:var(--mute); } .pc-k span { display:inline-flex; align-items:center; gap:5px; } .pc-k i { width:11px; height:11px; border-radius:3px; }
-    .pm-team { display:grid; grid-template-columns:repeat(auto-fit,minmax(108px,1fr)); gap:8px; } .pm-team.hidden { display:none; } .pm-team > div { min-width:0; padding:8px 12px; border-radius:12px; background:#edf3fa; font-size:11.5px; font-weight:600; color:var(--mute); } .pm-team b { display:block; font-size:14px; font-weight:800; color:#14243a; overflow-wrap:anywhere; } .pm-team .pn { text-align:left; }
+    .pm-team { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; } @media (min-width:640px) { .pm-team { grid-template-columns:repeat(4,minmax(0,1fr)); } } .pm-team.hidden { display:none; } .pm-team > div { min-width:0; padding:8px 12px; border-radius:12px; background:#edf3fa; font-size:11.5px; font-weight:600; color:var(--mute); } .pm-team b { display:block; font-size:14px; font-weight:800; color:#14243a; overflow-wrap:anywhere; } .pm-team .pn { text-align:left; }
     .pd-u { font-size:12px; font-weight:700; color:#4a5a70; white-space:nowrap; } .pd-u.b { margin:-3px 0 4px; padding:0 3px; border-radius:4px; background:#fff; font-size:11px; line-height:1.25; }
     .pd-ot { color:#6d28d9; } .pd-mc { font-size:11px; font-weight:700; color:var(--mute); white-space:nowrap; font-variant-numeric:tabular-nums; } .pd-mc.pd-ot { color:#6d28d9; } @media (min-width:640px) { .pd-kpis { grid-template-columns:repeat(12,minmax(0,1fr)); } .pd-kpis > * { grid-column:span 3; } .pd-kpis > :nth-child(n+5) { grid-column:span 4; } } @media (max-width:639.9px) { .pd-kpis > :first-child { grid-column:1/-1; } } @media (min-width:640px) and (max-width:899.9px) { .pd-kpis > * { grid-column:span 6; } .pd-kpis > :nth-child(n+5) { grid-column:span 4; } }
     .pace-b { background:#d1fae5; color:#047857; } .pace-b-idle { background:#e2e8f0; color:#475569; } .pace-b-yellow { background:#fef08a; color:#713f12; } .pace-b-orange { background:#fed7aa; color:#9a3412; } .pace-b-red { background:#ffe4e6; color:#be123c; }
@@ -2789,7 +2789,6 @@ video {
     .lc-s { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:8px 6px; padding:10px 12px; border-radius:14px; background:#edf3fa; } .lc-s div { grid-column:span 3; } .lc-s .big { grid-column:span 4; } .lc-s div { min-width:0; font-size:11.5px; font-weight:600; color:var(--mute); } .lc-s b { display:block; font-size:15px; line-height:1.25; font-weight:800; letter-spacing:-.02em; color:#14243a; } .lc-s .big b { font-size:17px; white-space:nowrap; } .lc-s b.lo { color:#a14807; } .lc-s b.hi { color:#076b47; } .lc-s small { display:block; font-size:11.5px; line-height:1.2; }
     .lc .lc-ok, .lc [data-bn-alert] { min-height:46px; }
     .lc-t { display:grid; grid-template-columns:repeat(auto-fit,minmax(88px,1fr)); gap:8px 10px; padding:10px 12px; border-radius:14px; background:#edf3fa; } .lc-t > div { min-width:0; font-size:11.5px; font-weight:600; color:var(--mute); } .lc-t b { display:block; font-size:13.5px; line-height:1.3; font-weight:700; color:#14243a; overflow-wrap:anywhere; } .lc-t .pn { padding:3px 0; margin:-1px 0; text-align:left; }
-    .lc-t > div:last-child { grid-column:1 / -1; display:flex; align-items:baseline; gap:8px; }
     .lc .lc-wh { margin-top:auto; } .lc-dr .pr-list { width:100%; } .lc-dr .pr-list em { display:table; }
 
     /* ==================== MENU HALAMAN MENGAMBANG ==================== */
@@ -2829,7 +2828,7 @@ video {
     @media (max-width:350px) { #navTabs:has(#tabMachineBtn:not(.hidden)):has(#tabAdminBtn:not(.hidden)) .mode-tab::after { font-size:9px; letter-spacing:-.045em; } }
     #machineView { color:#14243a; } #machineView.hidden { display:none; }
     .mc-top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px; } .mc-top h2 { font-size:22px; line-height:1.2; font-weight:900; color:#0c2d57; } .mc-top p { font-size:13.5px; font-weight:600; color:#4a5a70; }
-    .mc-btn { min-height:46px; padding:0 20px; border-radius:14px; background:#0c2d57; color:#fff; font-size:14.5px; font-weight:800; } .mc-btn.red { background:#be123c; } .mc-btn.ok { background:#07704b; } .mc-btn.no { background:#fff; color:#be123c; border:1.5px solid #be123c; } .mc-btn:active { transform:scale(.98); }
+    .mc-btn { min-height:46px; padding:0 20px; border-radius:14px; background:#0c2d57; color:#fff; font-size:14.5px; font-weight:800; } .mc-btn.red { background:#be123c; } .mc-btn.ok { background:#07704b; } .mc-btn.as { background:#dbe8f9; color:#0c2d57; } .mc-btn.no { background:#fff; color:#be123c; border:1.5px solid #be123c; } .mc-btn:active { transform:scale(.98); }
     .mc-kpi { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:16px; } .mc-kpi div { border-radius:18px; padding:12px 16px; color:#fff; font-size:13px; font-weight:700; } .mc-kpi b { display:block; font-size:28px; line-height:1.15; font-weight:900; font-variant-numeric:tabular-nums; }
     .mc-cols { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; align-items:start; } .mc-col h3 { display:flex; justify-content:space-between; margin:0 4px 9px; font-size:15px; font-weight:900; color:#0c2d57; }
     .mc-t { margin-bottom:12px; overflow:hidden; border-radius:20px; background:#fff; border:1px solid #d9e2ee; box-shadow:0 10px 28px -22px #12305a99; } .mc-t header { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 15px; background:#07704b; color:#fff; } .mc-t.stop header { background:#be123c; } .mc-t.slow header { background:#f6b93b; color:#3b2600; }
@@ -2864,7 +2863,7 @@ video {
     .at { --c:#be123c; --t:#a30f33; --b:#fff0f3; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:11px 13px; border-radius:14px; border-left:6px solid var(--c); background:var(--b); cursor:pointer; } .at-orange { --c:#f97316; --t:#9a3412; --b:#fff3e8; } .at-yellow { --c:#facc15; --t:#6b4b00; --b:#fffbe0; } .at:hover { filter:brightness(.98); }
     .at-l { min-width:0; } .at-n { display:flex; flex-wrap:wrap; align-items:center; gap:3px 8px; font-size:15px; font-weight:900; color:#14243a; } .at-n span { padding:1px 8px; border-radius:99px; font-size:11.5px; font-weight:800; } .at-s { font-size:12px; font-weight:600; color:#4a5a70; overflow-wrap:anywhere; } .at-r { flex:none; text-align:right; } .at-v { font-size:15px; font-weight:900; color:var(--t); font-variant-numeric:tabular-nums; white-space:nowrap; }
     .at-key { display:flex; flex-wrap:wrap; gap:4px 16px; font-size:12.5px; font-weight:700; color:#33445c; } .at-key[hidden] { display:none; } .at-key span { --c:#be123c; } .at-key .at-orange { --c:#f97316; } .at-key .at-yellow { --c:#facc15; } .at-key i { display:inline-block; width:12px; height:12px; margin-right:6px; border-radius:4px; background:var(--c); vertical-align:-1px; }
-    .mc-to { font-size:12.5px; font-weight:700; color:#33445c; }
+    .mc-to { font-size:12.5px; font-weight:700; color:#33445c; } .mc-to.on { border-radius:12px; padding:8px 12px; background:#ede9fe; color:#4c1d95; } .mc-as { display:grid; gap:8px; } .mc-as > b { font-size:13px; } .mc-as button { padding:5px 14px; text-align:left; line-height:1.25; } .mc-as small { display:block; font-size:12px; font-weight:600; opacity:.85; } .mc-two .mc-btn { padding:0 10px; }
     @media (max-width:1100px) { .pf-k { grid-template-columns:repeat(3,minmax(0,1fr)); } }
     @media (max-width:760px) { .pf-g { grid-template-columns:minmax(0,1fr); } .pf-k { grid-template-columns:repeat(2,minmax(0,1fr)); } .pf-sel { flex:1 1 130px; max-width:none; min-width:0; } .pf-c { padding:14px; } .pf-c .mc-seg { display:grid; grid-template-columns:1fr 1fr; width:100%; border-radius:26px; } }
     #mcLine[hidden], #mcLineOne[hidden] { display:none; }
@@ -3654,6 +3653,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               <button type="button" data-tp-by="ie" class="tp-by-btn">IE</button>
               <button type="button" data-tp-by="spv" class="tp-by-btn">SPV</button>
               <button type="button" data-tp-by="mechanic" class="tp-by-btn">Mechanic</button>
+              <button type="button" data-tp-by="mechLead" class="tp-by-btn">Mechanic Leader</button>
               <button type="button" data-tp-by="qc" class="tp-by-btn">QC</button>
             </div>
             <div id="tpPeriodToggle" class="inline-flex items-center p-0.5 rounded-full bg-slate-100 border border-slate-200">
@@ -3832,7 +3832,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                 <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Senior IE</span><input id="editSrIe" list="srIeNames" autocomplete="off" maxlength="40" placeholder="Nama Senior IE" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
                 <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Chief SPV</span><input id="editChiefSpv" list="chiefSpvNames" autocomplete="off" maxlength="40" placeholder="Nama Chief SPV" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
                 <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Mechanic</span><input id="editMechanic" list="mechanicNames" autocomplete="off" maxlength="40" placeholder="Nama Mechanic" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
-                <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">QC</span><input id="editQc" list="qcNames" autocomplete="off" maxlength="40" placeholder="Nama QC" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
+                <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Mechanic Leader</span><input id="editMechLead" list="mechLeadNames" autocomplete="off" maxlength="40" placeholder="Nama Mechanic Leader" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
+                <label class="col-span-2 flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">QC</span><input id="editQc" list="qcNames" autocomplete="off" maxlength="40" placeholder="Nama QC" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
                 <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">MP</span><input id="editMp" type="number" min="1" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
                 <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">SMV</span><input id="editSmv" type="text" inputmode="decimal" placeholder="e.g. 14,5" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
                 <label id="editMpFromBox" class="hidden col-span-2 flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">MP berlaku</span><select id="editMpFrom" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold bg-white"></select></label>
@@ -4081,7 +4082,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             <div class="flex flex-wrap gap-2">
               <input id="admSearch" type="search" placeholder="Cari nama / username" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" />
               <select id="admRoleFilter" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold text-[#0c2d57] bg-white">
-                <option value="">Semua peran</option><option value="operator">Line Leader</option><option value="ie">IE</option><option value="mechanic">Mechanic</option><option value="admin">Admin</option>
+                <option value="">Semua peran</option><option value="operator">Line Leader</option><option value="ie">IE</option><option value="mechanic">Mechanic</option><option value="mechlead">Mechanic Leader</option><option value="admin">Admin</option>
               </select>
             </div>
           </div>
@@ -4093,7 +4094,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           <input id="newAccUser" type="text" placeholder="Username / ID" autocapitalize="none" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" required />
           <input id="newAccPin" type="text" inputmode="numeric" maxlength="6" placeholder="PIN (4-6 angka)" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" required />
           <select id="newAccRole" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-[#0c2d57] bg-white">
-            <option value="operator">Line Leader</option><option value="ie">IE</option><option value="mechanic">Mechanic</option><option value="admin">Admin</option>
+            <option value="operator">Line Leader</option><option value="ie">IE</option><option value="mechanic">Mechanic</option><option value="mechlead">Mechanic Leader</option><option value="admin">Admin</option>
           </select>
           <div id="accFormError" class="text-[11px] font-bold text-rose-600 min-h-[14px]"></div>
           <button type="submit" class="py-2.5 rounded-xl bg-[#0c2d57] hover:bg-sky-900 text-white text-xs font-extrabold uppercase transition">+ Tambah Akun</button>
@@ -4212,6 +4213,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   <datalist id="srIeNames"></datalist>
   <datalist id="chiefSpvNames"></datalist>
   <datalist id="mechanicNames"></datalist>
+  <datalist id="mechLeadNames"></datalist>
   <datalist id="qcNames"></datalist>
 
   <div id="calendarModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="calTitle">
@@ -4407,6 +4409,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           <input id="setupMechanic" type="text" list="mechanicNames" autocomplete="off" maxlength="40" placeholder="Opsional" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" />
         </label>
         <label class="flex flex-col gap-1">
+          <span class="text-[10px] font-bold uppercase text-slate-400">Nama Mechanic Leader</span>
+          <input id="setupMechLead" type="text" list="mechLeadNames" autocomplete="off" maxlength="40" placeholder="Opsional" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" />
+        </label>
+        <label class="col-span-2 flex flex-col gap-1">
           <span class="text-[10px] font-bold uppercase text-slate-400">Nama QC</span>
           <input id="setupQc" type="text" list="qcNames" autocomplete="off" maxlength="40" placeholder="Opsional" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" />
         </label>
@@ -4559,6 +4565,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               ...(l.chiefSpv ? { chiefSpv: l.chiefSpv } : {}),
               ...(kindOf(l) ? { kind: l.kind } : {}),
               ...(l.mechanic ? { mechanic: l.mechanic } : {}),
+              ...(l.mechLead ? { mechLead: l.mechLead } : {}),
               ...(l.qc ? { qc: l.qc } : {}),
               ...(l.psd ? { psd: l.psd } : {}),
               ...(l.photo !== undefined ? { photo: l.photo } : {}),
@@ -4949,7 +4956,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       // Dashboard satu orang: { role, name }. Nama di kartu line bisa disentuh; seluruh dashboard dan laporan lalu hanya
       // memuat line yang dipegang orang itu pada tanggal masing-masing. Bagian A/B selalu ikut sebagai satu line.
       let personView = null;
-      const PERSON_ROLES = { leader: 'Line Leader', ie: 'IE', spv: 'SPV', srIe: 'Senior IE', chiefSpv: 'Chief SPV', mechanic: 'Mechanic', qc: 'QC' };
+      const PERSON_ROLES = { leader: 'Line Leader', ie: 'IE', spv: 'SPV', srIe: 'Senior IE', chiefSpv: 'Chief SPV', mechanic: 'Mechanic', mechLead: 'Mechanic Leader', qc: 'QC' };
       const splitNames = (v) => String(v || '').split(/[\/,&]/).map(x => x.replace(/\s+/g, ' ').trim()).filter(Boolean);
       // Filter jenis line untuk seluruh dashboard: '' = semua, 'SPS', 'Reguler', 'none' = tanpa label.
       // Hanya berlaku selama dashboard digambar (withKind), jadi laporan dan halaman lain selalu memuat semua line
@@ -5137,12 +5144,13 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
       // IE hanya mengisi line-nya sendiri: line yang diatur Admin di akunnya (a.lines), atau line yang kolom IE-nya memuat namanya
       const nameKey = (v) => String(v || '').replace(/\s+/g, ' ').trim().toLowerCase();
-      // Line milik akun IE (kolom IE) atau mekanik (kolom Mechanic)
+      // Line milik akun IE (kolom IE), mekanik (kolom Mechanic), atau leader mekanik (kolom Mechanic Leader)
+      const roleField = (role) => ({ mechanic: 'mechanic', mechlead: 'mechLead' }[role] || 'ie');
       function linesOfIe(acc, rec = getActiveRecord()) {
         const all = [...new Set((rec?.lines || []).map(l => lineBase(l.name)))];
         if (Array.isArray(acc?.lines)) return all.filter(b => acc.lines.includes(b));
         const key = nameKey(acc?.name);
-        return all.filter(b => rec.lines.some(l => lineBase(l.name) === b && splitNames(acc?.role === 'mechanic' ? l.mechanic : l.ie).some(n => n.toLowerCase() === key)));
+        return all.filter(b => rec.lines.some(l => lineBase(l.name) === b && splitNames(l[roleField(acc?.role)]).some(n => n.toLowerCase() === key)));
       }
       function ownsLine(name, rec) {
         if (!currentUser || !name) return false;
@@ -5197,7 +5205,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       }
 
       // ==================== MODE SWITCHER ====================
-      const isMechanic = () => currentUser?.role === 'mechanic';
+      const isMechLead = () => currentUser?.role === 'mechlead';
+      const isMechanic = () => currentUser?.role === 'mechanic' || isMechLead(); // leader mekanik memakai halaman yang sama
       const homeMode = () => isMechanic() ? 'machine' : 'operator';
       function canOpenMode(mode) {
         if (mode === 'admin') return currentUser?.role === 'admin';
@@ -7047,10 +7056,15 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             }
 
             // Tim lengkap, jam kerja, bottleneck
-            const q = pw / 4, team = [['LL', namesOf(d.lines.slice(0, 1), 'leader')], ['IE', namesOf(d.lines, 'ie')], ['SPV', namesOf(d.lines, 'spv')], ['QC', namesOf(d.lines, 'qc')], ['Sr IE', namesOf(d.lines, 'srIe')], ['Chief', namesOf(d.lines, 'chiefSpv')], ['Mech', namesOf(d.lines, 'mechanic')]];
+            const team = [['LL', namesOf(d.lines.slice(0, 1), 'leader')], ['IE', namesOf(d.lines, 'ie')], ['SPV', namesOf(d.lines, 'spv')], ['QC', namesOf(d.lines, 'qc')], ['Sr IE', namesOf(d.lines, 'srIe')], ['Chief', namesOf(d.lines, 'chiefSpv')], ['Mech', namesOf(d.lines, 'mechanic')], ['Mech Ldr', namesOf(d.lines, 'mechLead')]];
             doc.setFontSize(5.8);
-            team.slice(0, 3).forEach(([k, v], i) => pair(k, v || '-', px + i * pw * .37, curY + 35.4, pw * [.37, .37, .26][i] - 1));
-            [team[4], team[5], team[6], team[3]].forEach(([k, v], i) => pair(k, v || '-', px + i * q, curY + 38.1, q - 1));
+            // Lebar tiap kolom mengikuti panjang namanya; dikecilkan hanya bila sebaris tidak muat
+            [[0, 1, 2], [4, 5, 6, 7, 3]].forEach((row, n) => {
+              const need = row.map(i => { doc.setFont('helvetica', 'normal'); const w = doc.getTextWidth(`${team[i][0]} `); doc.setFont('helvetica', 'bold'); return w + doc.getTextWidth(team[i][1] || '-') + 1.2; });
+              const sum = need.reduce((t, w) => t + w, 0), k = Math.min(1, pw / sum), gap = Math.max(0, pw - sum) / row.length;
+              let x = px;
+              row.forEach((i, j) => { pair(team[i][0], team[i][1] || '-', x, curY + [35.4, 38.1][n], need[j] * k - 1); x += need[j] * k + gap; });
+            });
             const bnMax = pw * (d.stuck ? .5 : .24);
             doc.setFont('helvetica', d.stuck ? 'bold' : 'normal');
             doc.setTextColor(...(d.stuck ? ROSE : SLATE));
@@ -8344,7 +8358,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       }
       const kindOnly = () => dashKind === 'none' ? 'Unlabeled lines only' : `${KIND_NAMES[dashKind]} lines only`;
       function setDashKind(k) { dashKind = k; tpOpen.clear(); renderDashboard(); }
-      const TEAM_ROLES = { srIe: 'Senior IE', chiefSpv: 'Chief SPV', mechanic: 'Mechanic', qc: 'QC' };
+      const TEAM_ROLES = { srIe: 'Senior IE', chiefSpv: 'Chief SPV', mechanic: 'Mechanic', mechLead: 'Mech. Leader', qc: 'QC' };
       const tidyName = (v) => String(v || '').replace(/\s+/g, ' ').trim();
       const namesOf = (lines, field) => [...new Set(lines.map(l => tidyName(l[field])).filter(Boolean))].join(' / ');
       function knownNames(field) {
@@ -8712,10 +8726,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const isAdmin = currentUser.role === 'admin';
         const isIe = currentUser.role === 'ie';
         $('sessionLineTools')?.classList.toggle('hidden', currentMode !== 'operator');
-        $('sessionAvatar').textContent = isAdmin ? 'AD' : (isIe ? 'IE' : isMechanic() ? 'MK' : 'LL');
+        $('sessionAvatar').textContent = isAdmin ? 'AD' : (isIe ? 'IE' : isMechLead() ? 'ML' : isMechanic() ? 'MK' : 'LL');
         $('sessionUserName').textContent = currentUser.name;
-        $('sessionRoleBadge').textContent = isAdmin ? 'ADMIN' : (isIe ? 'IE' : isMechanic() ? 'MECHANIC' : 'LINE LEADER');
-        $('sessionLoginText').textContent = `${isMechanic() ? 'Logged in as' : 'Login sebagai'} ${isAdmin ? 'Admin' : (isIe ? 'IE' : isMechanic() ? 'Mechanic' : 'Line Leader')}`;
+        $('sessionRoleBadge').textContent = isAdmin ? 'ADMIN' : (isIe ? 'IE' : isMechLead() ? 'MECHANIC LEADER' : isMechanic() ? 'MECHANIC' : 'LINE LEADER');
+        $('sessionLoginText').textContent = `${isMechanic() ? 'Logged in as' : 'Login sebagai'} ${isAdmin ? 'Admin' : (isIe ? 'IE' : isMechLead() ? 'Mechanic Leader' : isMechanic() ? 'Mechanic' : 'Line Leader')}`;
         const access = isAdmin ? 'Full Access' : isIe ? `Line: ${linesOfIe(currentUser).join(', ') || 'belum diatur Admin'}` : isMechanic() ? `Line: ${linesOfIe(currentUser).join(', ') || 'not set, ask Admin'}` : `Assigned: ${currentUser.assignedLine || 'Not assigned yet'}`;
         $('sessionLineText').textContent = currentMode === 'operator' ? `${access} · Date ${formatDateReadable(activeDate)}` : access;
       }
@@ -8880,7 +8894,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const pct = Math.min(100, pctOf(m.actual, shown.target));
 
         $('opLineTitle').textContent = labelOf(line);
-        $('opLineMeta').textContent = `${kindOf(line) ? `${kindOf(line)} · ` : ''}${line.buyer} · ${line.style} · LL: ${line.leader}${line.ie ? ` · IE: ${line.ie}` : ''}${line.spv ? ` · SPV: ${line.spv}` : ''}${line.srIe ? ` · Senior IE: ${line.srIe}` : ''}${line.chiefSpv ? ` · Chief SPV: ${line.chiefSpv}` : ''}${line.mechanic ? ` · Mechanic: ${line.mechanic}` : ''}${line.qc ? ` · QC: ${line.qc}` : ''} · MP:${line.mp} · SMV:${line.smv} · EFF:${formatEff(m.eff)}${machinesOf(line) ? ` · MC:${machinesOf(line)} · Productivity:${prodUnit(productivityOf([{ lines: workLines(rec).filter(l => lineBase(l.name) === lineBase(line.name)), elapsed: getElapsed() }]).value)}` : ''}${breakText(line) ? ` · Break ${breakText(line)}` : ''}`;
+        $('opLineMeta').textContent = `${kindOf(line) ? `${kindOf(line)} · ` : ''}${line.buyer} · ${line.style} · LL: ${line.leader}${line.ie ? ` · IE: ${line.ie}` : ''}${line.spv ? ` · SPV: ${line.spv}` : ''}${line.srIe ? ` · Senior IE: ${line.srIe}` : ''}${line.chiefSpv ? ` · Chief SPV: ${line.chiefSpv}` : ''}${line.mechanic ? ` · Mechanic: ${line.mechanic}` : ''}${line.mechLead ? ` · Mechanic Leader: ${line.mechLead}` : ''}${line.qc ? ` · QC: ${line.qc}` : ''} · MP:${line.mp} · SMV:${line.smv} · EFF:${formatEff(m.eff)}${machinesOf(line) ? ` · MC:${machinesOf(line)} · Productivity:${prodUnit(productivityOf([{ lines: workLines(rec).filter(l => lineBase(l.name) === lineBase(line.name)), elapsed: getElapsed() }]).value)}` : ''}${breakText(line) ? ` · Break ${breakText(line)}` : ''}`;
         const opStatusBadge = $('opStatusBadge'), opPace = m.started ? paceLevel(m.actual, m.presentTarget) : 'idle';
         if (opStatusBadge) {
           opStatusBadge.textContent = line.closed ? 'Closed' : PACE_WORD[opPace];
@@ -8973,6 +8987,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           ['editSrIe', line.srIe || ''],
           ['editChiefSpv', line.chiefSpv || ''],
           ['editMechanic', line.mechanic || ''],
+          ['editMechLead', line.mechLead || ''],
           ['editQc', line.qc || ''],
           ['editMp', line.mp],
           ['editSmv', line.smv],
@@ -9019,7 +9034,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
         const logEl = $('opActivityLog');
         const lineLogs = (rec.logs || []).filter(x => x.line === line.name).slice(0, 50);
-        const roleNames = { admin: 'Admin', ie: 'IE', operator: 'Line Leader', mechanic: 'Mechanic' };
+        const roleNames = { admin: 'Admin', ie: 'IE', operator: 'Line Leader', mechanic: 'Mechanic', mechlead: 'Mechanic Leader' };
         const byText = (by) => by?.username ? `${by.name || by.username} (${by.username}) · ${roleNames[by.role] || by.role}` : 'Akun tidak tercatat';
         logEl.innerHTML = lineLogs.length === 0
           ? `<div class="text-xs text-slate-400 italic text-center py-6">No updates recorded for ${esc(labelOf(line))} yet.</div>`
@@ -9037,7 +9052,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
       // ==================== MESIN RUSAK ====================
       // Laporan disimpan di data hari saat dilaporkan: rec.mcReports = [{ id, at, u, n, line, type, seri, unit, prob, lv, note, ev }].
-      // ev = kejadian sesudahnya: take (ditangani), fix (selesai), ok (sudah normal), back (masih rusak). Kejadian hanya ditambah,
+      // ev = kejadian sesudahnya: assign (ditugaskan leader), take (ditangani), fix (selesai), ok (sudah normal), back (masih rusak). Kejadian hanya ditambah,
       // jadi dua perangkat yang menekan bersamaan tidak saling menimpa; yang lebih dulu yang berlaku.
       const MC_TYPES = ['Single Needle', 'Double Needle', 'Overlock / Obras', 'Interlock / Kansai', 'Button Hole', 'Button Attach', 'Bartack', 'Other'];
       const MC_PROBS = ['Broken needle', 'Thread break', 'Skipped stitch', 'Machine dead', 'Oil leak', 'Rough noise', 'Other'];
@@ -9047,14 +9062,15 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       const mcEn = (v) => Object.hasOwn(MC_OLD, v) ? MC_OLD[v] : v;
       const MC_OPEN_AFTER = 10; // menit: laporan yang belum ditangani terbuka untuk semua mekanik
       const mcDraft = new Map(), mcPick = {};
-      let mcArmed = '', mcSeen = null, mcSeenFor = '', mcAudio = null, mcHtml = '';
-      const mcNext = { wait: { take: 'work' }, work: { fix: 'check' }, check: { ok: 'done', back: 'work' }, done: {} };
+      let mcArmed = '', mcAssign = '', mcSeen = null, mcSeenFor = '', mcAudio = null, mcHtml = '';
+      const mcNext = { wait: { take: 'work', assign: 'wait' }, work: { fix: 'check' }, check: { ok: 'done', back: 'work' }, done: {} };
       function mcState(r) {
         const s = { ...r, line: mcEn(r.line), type: mcEn(r.type), prob: mcEn(r.prob), st: 'wait', first: 0, end: 0, fixes: [] };
         [...(Array.isArray(r.ev) ? r.ev : [])].sort((a, b) => a.at - b.at || (a.id < b.id ? -1 : 1)).forEach(e => {
           const next = mcNext[s.st][e.t];
           if (!next) return;
           s.st = next;
+          if (e.t === 'assign') { s.toU = e.to; s.toN = e.toN; s.asU = e.u; s.asN = e.n; s.asAt = e.at; }
           if (e.t === 'take') { s.by = s.takeN = e.n; s.byU = s.takeU = e.u; s.first = s.takeAt = e.at; }
           if (e.t === 'fix') { s.fixes.push({ u: e.u, n: e.n, from: s.takeAt, to: e.at, bad: false }); s.fix = e.note; s.end = e.at; s.by = e.n; s.byU = e.u; }
           if (e.t === 'back') { s.fixes.at(-1).bad = true; s.again = (s.again || 0) + 1; s.takeAt = e.at; }
@@ -9067,15 +9083,24 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       const mcDur = (m) => m < 60 ? `${m} min` : m < 1440 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${Math.floor(m / 1440)} d ${Math.floor(m % 1440 / 60)} h`;
       const mcDay = (ms) => { const d = new Date(ms); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
       const mcTime = (ms) => `${mcDay(ms) === getTodayKey() ? '' : `${shortDate(mcDay(ms))} `}${new Date(ms).toTimeString().slice(0, 5)}`;
-      // Laporan hanya untuk mekanik line itu. Terbuka untuk semua mekanik bila line itu tidak punya akun mekanik, atau belum ditangani 10 menit.
-      const mcOwners = (r) => accounts.filter(a => a.role === 'mechanic' && linesOfIe(a, mcNowRec(r)).includes(r.line));
-      const mcLate = (r) => r.st === 'wait' && mcMins(r.at) >= MC_OPEN_AFTER;
+      // Laporan hanya untuk mekanik dan leader mekanik line itu. Terbuka untuk semua bila line itu tidak punya keduanya, atau belum
+      // ditangani 10 menit sejak dilaporkan (atau sejak ditugaskan). Yang sudah ditugaskan hanya bisa diambil orang itu, leader, dan Admin.
+      const mcOwners = (r) => ['mechanic', 'mechlead'].flatMap(role => accounts.filter(a => a.role === role && linesOfIe(a, mcNowRec(r)).includes(r.line)));
+      const mcLate = (r) => r.st === 'wait' && mcMins(r.asAt || r.at) >= MC_OPEN_AFTER;
+      const mcHeld = (r) => r.st === 'wait' && Boolean(r.toU) && !mcLate(r) && accounts.some(a => a.username === r.toU);
+      const mcName = (a) => `${a.name}${a.role === 'mechlead' ? ' (Leader)' : ''}`;
       function mcSees(r) {
         if (!isMechanic()) return Boolean(currentUser);
         const me = currentUser.username, own = mcOwners(r);
-        return own.some(a => a.username === me) || r.takeU === me || r.byU === me || !own.length || mcLate(r);
+        return own.some(a => a.username === me) || r.toU === me || r.takeU === me || r.byU === me || !own.length || mcLate(r);
       }
-      const mcCanFix = (r) => currentUser?.role === 'admin' || isMechanic() && mcSees(r);
+      const mcCanFix = (r) => currentUser?.role === 'admin' || isMechanic() && mcSees(r) && (!mcHeld(r) || isMechLead() || r.toU === currentUser.username);
+      const mcCanAssign = (r) => r.st === 'wait' && (currentUser?.role === 'admin' || isMechLead() && mcSees(r));
+      // Mekanik yang bisa ditugaskan: mekanik line itu lebih dulu, lalu yang lain
+      function mcCrew(r) {
+        const own = new Set(mcOwners(r).map(a => a.username)), busy = mcAll().filter(x => x.st === 'work');
+        return accounts.filter(a => a.role === 'mechanic').map(a => ({ a, own: own.has(a.username), n: busy.filter(x => x.byU === a.username).length })).sort((x, y) => y.own - x.own || x.a.name.localeCompare(y.a.name));
+      }
       // Yang memperbaiki tidak mengesahkan pekerjaannya sendiri, kecuali Admin
       const mcCanConfirm = (r) => Boolean(currentUser) && (currentUser.role === 'admin' || r.byU !== currentUser.username && (r.u === currentUser.username || !isMechanic() && ownsLine(r.line, mcNowRec(r))));
       const mcNowRec = (r) => getDayRecord(getTodayKey()) || recordsByDate[r.dk];
@@ -9104,17 +9129,18 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       function mcCard(r) {
         const open = r.st === 'wait' || r.st === 'work', id = esc(r.id);
         const time = r.st === 'wait' ? `Waiting ${mcDur(mcMins(r.at))}` : r.st === 'work' ? `In repair ${mcDur(mcMins(r.takeAt))}` : `Down ${mcDur(mcMins(r.at, r.end))}`;
-        const act = r.st === 'wait' && mcCanFix(r) ? `<button type="button" class="mc-btn" data-mc-do="take" data-id="${id}">Take this job</button>`
+        const crew = mcCanAssign(r) ? mcCrew(r) : [], take = `<button type="button" class="mc-btn" data-mc-do="take" data-id="${id}">Take this job</button>`;
+        const act = r.st === 'wait' && mcCanFix(r) ? !crew.length ? take : `<div class="mc-two">${take}<button type="button" class="mc-btn as" data-mc-do="pick" data-id="${id}" aria-expanded="${mcAssign === r.id}">${r.toU ? 'Reassign' : 'Assign'}</button></div>${mcAssign === r.id ? `<div class="mc-as"><b>Who should do this job?</b><div class="mc-chips">${crew.map(x => `<button type="button" data-mc-do="assign" data-id="${id}" data-to="${esc(x.a.username)}" aria-pressed="${r.toU === x.a.username}">${esc(x.a.name)}<small>${[x.own ? 'This line' : '', x.n ? `${x.n} job${x.n > 1 ? 's' : ''} now` : ''].filter(Boolean).join(' · ') || 'Free'}</small></button>`).join('')}</div></div>` : ''}`
           : r.st === 'work' && mcCanFix(r) ? `<label class="mc-f">Action / spare parts<input data-mc-fix="${id}" maxlength="160" autocomplete="off" placeholder="e.g. replaced needle DB×1"></label><button type="button" class="mc-btn ok" data-mc-do="fix" data-id="${id}">Repair done</button>`
           : r.st === 'check' && mcCanConfirm(r) ? `<div class="mc-two"><button type="button" class="mc-btn ok" data-mc-do="ok" data-id="${id}">Running well</button><button type="button" class="mc-btn no" data-mc-do="back" data-id="${id}">Still broken</button></div>` : '';
         const own = r.st === 'wait' ? mcOwners(r) : [];
-        const to = r.st !== 'wait' ? '' : !own.length ? 'All mechanics (no mechanic account for this line)' : mcLate(r) ? `All mechanics (${esc(own.map(a => a.name).join(', '))} did not take it in ${MC_OPEN_AFTER} min)` : esc(own.map(a => a.name).join(', '));
+        const names = esc(own.map(mcName).join(', ')), to = r.st !== 'wait' ? '' : mcLate(r) && (own.length || r.toU) ? `All mechanics (${r.toU ? esc(r.toN) : names} did not take it in ${MC_OPEN_AFTER} min)` : !own.length ? 'All mechanics (no mechanic account for this line)' : names;
         return `<article class="mc-t ${open ? r.lv === 'slow' ? 'slow' : 'stop' : 'done'}" data-mc-id="${id}"><header><b>${esc(r.line)}</b><span>${time}</span></header><div>
           ${mcMine(r) ? '<span class="mc-mine">Your line</span>' : ''}
           <div class="mc-m">${esc(r.type)}<small>Series ${esc(r.seri)} · Unit ${esc(r.unit)}</small></div>
           <div class="mc-p">${esc(r.prob)} · ${r.lv === 'slow' ? 'still running' : 'stopped'}${r.note ? `<small>${esc(r.note)}</small>` : ''}</div>
-          ${to ? `<div class="mc-to">Sent to: ${to}</div>` : ''}
-          <div class="mc-h">Reported by ${esc(r.n)}, ${mcTime(r.at)}${r.first ? `<br>Taken by ${esc(r.takeN)}, ${mcTime(r.first)}` : ''}${r.again ? `<br><b>Returned ${r.again}x, still broken</b>` : ''}${open ? '' : `<br>Action by ${esc(r.by)}: ${esc(r.fix || '-')} (${mcTime(r.end)})<br><b>${r.st === 'check' ? 'Waiting for the reporter to confirm' : `Running well, confirmed by ${esc(r.okBy)}`}</b>`}</div>
+          ${mcHeld(r) ? `<div class="mc-to on">${r.toU === currentUser?.username ? 'Assigned to you' : `Assigned to ${esc(r.toN)}`} by ${esc(r.asN)}, ${mcTime(r.asAt)}</div>` : to ? `<div class="mc-to">Sent to: ${to}</div>` : ''}
+          <div class="mc-h">Reported by ${esc(r.n)}, ${mcTime(r.at)}${r.toU && r.st !== 'wait' ? `<br>Assigned to ${esc(r.toN)} by ${esc(r.asN)}, ${mcTime(r.asAt)}` : ''}${r.first ? `<br>Taken by ${esc(r.takeN)}, ${mcTime(r.first)}` : ''}${r.again ? `<br><b>Returned ${r.again}x, still broken</b>` : ''}${open ? '' : `<br>Action by ${esc(r.by)}: ${esc(r.fix || '-')} (${mcTime(r.end)})<br><b>${r.st === 'check' ? 'Waiting for the reporter to confirm' : `Running well, confirmed by ${esc(r.okBy)}`}</b>`}</div>
           ${act}${mcCanDelete(r) ? `<button type="button" class="mc-del" data-mc-do="del" data-id="${id}">${mcArmed === r.id ? 'Tap again to delete' : 'Delete report'}</button>` : ''}</div></article>`;
       }
 
@@ -9123,12 +9149,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         if (!board || !currentUser) return;
         // Sedang mengetik tindakan: jangan ganti kotaknya, digambar lagi setelah selesai
         if (document.activeElement?.dataset?.mcFix) return;
-        const today = getTodayKey(), all = mcAll().filter(mcSees), rank = (r) => (r.lv === 'slow' ? 2 : 0) + (mcMine(r) ? 0 : 1);
+        const today = getTodayKey(), all = mcAll().filter(mcSees), rank = (r) => (r.lv === 'slow' ? 2 : 0) + (mcMine(r) || mcHeld(r) && r.toU === currentUser.username ? 0 : 1);
         const wait = all.filter(r => r.st === 'wait').sort((a, b) => rank(a) - rank(b) || a.at - b.at);
         const work = all.filter(r => r.st === 'work').sort((a, b) => rank(a) - rank(b) || a.at - b.at);
         const done = all.filter(r => r.st === 'check' || r.st === 'done' && mcDay(r.okAt) === today).sort((a, b) => (a.st === 'done') - (b.st === 'done') || b.end - a.end);
         const taken = all.filter(r => r.first && mcDay(r.first) === today);
-        $('mcIntro').textContent = isMechanic() ? 'Reports for your lines. Stopped machines are always on top.' : 'New reports are made on the Line Leader / Output page. After a repair, tap Running well or Still broken.';
+        $('mcIntro').textContent = isMechLead() ? 'Reports for your lines. Take a job yourself or assign it to a mechanic.' : isMechanic() ? 'Reports for your lines. Stopped machines are always on top.' : 'New reports are made on the Line Leader / Output page. After a repair, tap Running well or Still broken.';
         const html = [['Waiting', wait], ['In repair', work], ['Done today', done]].map(([name, list]) => `<div class="mc-col"><h3>${name}<span>${list.length}</span></h3>${list.map(mcCard).join('') || '<div class="mc-none">None</div>'}</div>`).join('');
         $('mcKpi').innerHTML = [['#be123c', wait.length, 'Waiting'], ['#1d4f91', work.length, 'In repair'], ['#07704b', done.length, 'Done today'],
           ['#0e6480', taken.length ? mcDur(Math.round(avgOf(taken.map(r => mcSpan(r.at, r.first, r.line))))) : '-', 'Avg response today']].map(([c, n, t]) => `<div style="background:${c}"><b>${n}</b>${t}</div>`).join('');
@@ -9141,7 +9167,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         if (activeDate !== getTodayKey()) return '';
         const list = mcAll().filter(r => r.line === lineBase(name) && r.st !== 'done'), open = list.filter(r => r.st !== 'check').sort((a, b) => (a.lv === 'slow') - (b.lv === 'slow') || a.at - b.at);
         if (!list.length) return '';
-        const r = open[0] || list[0], who = r.st === 'wait' ? 'waiting for mechanic' : r.st === 'work' ? `in repair by ${esc(r.by)}` : 'waiting for confirmation';
+        const r = open[0] || list[0], who = r.st === 'wait' ? mcHeld(r) ? `assigned to ${esc(r.toN)}` : 'waiting for mechanic' : r.st === 'work' ? `in repair by ${esc(r.by)}` : 'waiting for confirmation';
         return `<button type="button" data-mc-open class="lc-mc ${!open.length ? 'ok' : r.lv === 'slow' ? 'slow' : ''}">${open.length ? `${open.length} breakdown${open.length > 1 ? 's' : ''} · ${mcDur(mcMins(r.at))}` : 'Machine repaired'}<small>${esc(r.type)} · Unit ${esc(r.unit)} · ${who}</small></button>`;
       }
 
@@ -9152,13 +9178,13 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const list = !currentUser ? [] : mcAll().filter(r => r.st === 'wait' ? mcCanFix(r) : r.st === 'check' && r.byU !== currentUser.username && (r.u === currentUser.username || mcMine(r)));
         badge.hidden = !list.length;
         badge.textContent = list.length;
-        const keys = new Set(list.map(r => `${r.id}|${r.st}|${r.again || 0}`)), user = currentUser?.username || '';
-        const fresh = mcSeen && mcSeenFor === user ? list.filter(r => !mcSeen.has(`${r.id}|${r.st}|${r.again || 0}`) && r.u !== (r.st === 'wait' ? user : '')) : [];
+        const sig = (r) => `${r.id}|${r.st}|${r.again || 0}|${r.st === 'wait' && r.asAt || ''}`, keys = new Set(list.map(sig)), user = currentUser?.username || '';
+        const fresh = mcSeen && mcSeenFor === user ? list.filter(r => !mcSeen.has(sig(r)) && r.u !== (r.st === 'wait' ? user : '') && (!mcHeld(r) || r.toU === user)) : [];
         mcSeen = keys;
         mcSeenFor = user;
         if (!fresh.length) return;
         const r = fresh[0];
-        showToast(r.st === 'wait' ? `Breakdown at ${r.line}: ${r.type}, unit ${r.unit}` : `${r.line}: ${r.type} unit ${r.unit} is repaired. Running well?`);
+        showToast(mcHeld(r) ? `Assigned to you: ${r.line}, ${r.type}, unit ${r.unit}` : r.st === 'wait' ? `Breakdown at ${r.line}: ${r.type}, unit ${r.unit}` : `${r.line}: ${r.type} unit ${r.unit} is repaired. Running well?`);
         mcBeep();
       }
       function mcBeep() {
@@ -9184,7 +9210,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         } catch (_) {}
       });
 
-      function mcAct(id, t) {
+      function mcAct(id, t, toU = '') {
         const r = mcAll().find(x => x.id === id), raw = r && recordsByDate[r.dk].mcReports.find(x => x.id === id);
         if (!raw) { showToast('This report was deleted.'); renderMachines(); return; }
         if (t === 'del') {
@@ -9201,16 +9227,21 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           showToast('Report deleted.');
           return;
         }
+        if (t === 'pick') { mcAssign = mcAssign === id ? '' : id; renderMachines(); return; }
         if (!mcNext[r.st][t]) { showToast(r.st === 'work' ? `Already taken by ${r.by}.` : 'This report has changed.'); renderMachines(); return; }
-        if (!(t === 'take' || t === 'fix' ? mcCanFix(r) : mcCanConfirm(r))) return;
+        const to = t === 'assign' ? accounts.find(a => a.username === toU && a.role === 'mechanic') : null;
+        if (t === 'assign' && !to) { showToast('This mechanic account is no longer there.'); renderMachines(); return; }
+        if (!(t === 'assign' ? mcCanAssign(r) : t === 'take' || t === 'fix' ? mcCanFix(r) : mcCanConfirm(r))) { if (t === 'take') showToast(`This job is assigned to ${r.toN}.`); renderMachines(); return; }
+        if (to && mcHeld(r) && r.toU === toU) { mcAssign = ''; renderMachines(); return; }
         const note = t === 'fix' ? (mcDraft.get(id) || '').trim() : '';
         if (t === 'fix' && !note) { showToast('Fill in the action first.'); document.querySelector(`[data-mc-fix="${CSS.escape(id)}"]`)?.focus(); return; }
         // Selalu sesudah kejadian terakhir, walaupun jam perangkat berbeda sedikit
         const at = Math.max(Date.now(), r.at + 1, ...(raw.ev || []).map(e => e.at + 1));
-        raw.ev = [...(raw.ev || []), { id: bnUid('ev'), t, at, u: currentUser.username, n: currentUser.name, ...(note ? { note } : {}) }];
+        raw.ev = [...(raw.ev || []), { id: bnUid('ev'), t, at, u: currentUser.username, n: currentUser.name, ...(note ? { note } : {}), ...(to ? { to: to.username, toN: to.name } : {}) }];
         mcDraft.delete(id);
+        mcAssign = '';
         mcSave(r.dk);
-        showToast({ take: 'You took this job.', fix: 'Done. Waiting for the reporter to confirm.', ok: 'Report closed.', back: 'Returned to the mechanic.' }[t]);
+        showToast({ assign: `Assigned to ${to?.name}.`, take: 'You took this job.', fix: 'Done. Waiting for the reporter to confirm.', ok: 'Report closed.', back: 'Returned to the mechanic.' }[t]);
       }
 
       function mcShowPicks() {
@@ -9312,7 +9343,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const m = new Map();
         mcAll().forEach(r => { if (r.takeU) m.set(r.takeU, r.takeN); r.fixes.forEach(f => m.set(f.u, f.n)); });
         accounts.forEach(a => { if (a.role === 'mechanic') m.set(a.username, a.name); });
-        return [...m].sort((a, b) => a[1].localeCompare(b[1]));
+        return [...m].map(([k, n]) => [k, accounts.some(a => a.username === k && a.role === 'mechlead') ? `${n} (Leader)` : n]).sort((a, b) => a[1].localeCompare(b[1]));
       }
       // Hasil tiap mekanik. Yang belum punya laporan ikut tampil bila tidak ada filter
       const pfTeam = (list) => pfPeople().filter(([k]) => !pf.who || k === pf.who).map(([k, n]) => ({ n, s: pfStats(list.filter(r => r.takeU === k || r.fixes.some(f => f.u === k)), k), acc: !dashKind && !personView && !pf.line && accounts.some(x => x.username === k && x.role === 'mechanic') })).filter(x => x.acc || x.s.n);
@@ -9503,7 +9534,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMcForm(); });
         $('mcBoard').addEventListener('input', (e) => { if (e.target.dataset.mcFix) mcDraft.set(e.target.dataset.mcFix, e.target.value); });
         $('mcBoard').addEventListener('focusout', () => setTimeout(() => { if (currentMode === 'machine') renderWhenFree(); }, 0));
-        $('mcBoard').addEventListener('click', (e) => { const b = e.target.closest('[data-mc-do]'); if (b) mcAct(b.dataset.id, b.dataset.mcDo); });
+        $('mcBoard').addEventListener('click', (e) => { const b = e.target.closest('[data-mc-do]'); if (b) mcAct(b.dataset.id, b.dataset.mcDo, b.dataset.to); });
         setInterval(() => { if (currentMode === 'machine' && !pressing()) renderMachines(); mcNotify(); }, 15000); // laporan yang lewat 10 menit ikut berbunyi
         initPerf();
       }
@@ -9512,7 +9543,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       let ieOpen = '';
       function ieLinesHtml(a, rec) {
         const mine = linesOfIe(a, rec), auto = !Array.isArray(a.lines);
-        const note = `<b>Line: ${esc(mine.join(', ')) || 'belum ada'}</b> · ${auto ? `otomatis dari kolom ${a.role === 'mechanic' ? 'Mechanic' : 'IE'} di data line` : 'diatur Admin'}`;
+        const note = `<b>Line: ${esc(mine.join(', ')) || 'belum ada'}</b> · ${auto ? `otomatis dari kolom ${PERSON_ROLES[roleField(a.role)]} di data line` : 'diatur Admin'}`;
         if (ieOpen !== a.username) return `<div class="ie-l ${mine.length ? '' : 'no'}">${note}</div>`;
         return `<div class="ie-l ${mine.length ? '' : 'no'}">${note}<div class="mc-chips">${[...new Set(rec.lines.map(l => lineBase(l.name)))].map(b => `<button type="button" data-ie-line="${esc(b)}" aria-pressed="${mine.includes(b)}">${esc(b)}</button>`).join('')}${auto ? '' : '<button type="button" data-ie-auto>Kembali otomatis</button>'}</div></div>`;
       }
@@ -9538,8 +9569,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         el.innerHTML = visible.map(a => {
           const isProtected = (a.role === 'admin' && accounts.filter(x => x.role === 'admin').length === 1) || (currentUser && a.username === currentUser.username);
           const isLineLeader = a.role === 'operator';
-          const roleLabel = isLineLeader ? 'Line Leader' : ({ ie: 'IE', mechanic: 'Mechanic' }[a.role] || 'Admin');
-          const roleBadgeCls = a.role === 'ie' || a.role === 'mechanic' ? 'bg-amber-100 text-amber-800' : 'bg-indigo-100 text-indigo-700';
+          const roleLabel = isLineLeader ? 'Line Leader' : ({ ie: 'IE', mechanic: 'Mechanic', mechlead: 'Mechanic Leader' }[a.role] || 'Admin'), isMech = ['mechanic', 'mechlead'].includes(a.role);
+          const roleBadgeCls = a.role === 'ie' || isMech ? 'bg-amber-100 text-amber-800' : 'bg-indigo-100 text-indigo-700';
           const roleBadgeText = 'ALL LINES';
           const lineOptions = [
             `<option value="" ${!a.assignedLine ? 'selected' : ''}>-- Unassigned --</option>`,
@@ -9564,13 +9595,21 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                   <select data-assign-user="${esc(a.username)}" class="px-2 py-1 rounded-lg border border-slate-300 bg-white text-[11px] font-extrabold text-[#0c2d57] focus:outline-none focus:ring-2 focus:ring-[#0c2d57]" title="Swap or Reassign Line">
                     ${lineOptions}
                   </select>
-                ` : ['ie', 'mechanic'].includes(a.role) ? `<button type="button" data-ie-lines="${esc(a.username)}" aria-expanded="${ieOpen === a.username}" class="px-2 py-1 rounded-lg ${roleBadgeCls} text-[10px] font-extrabold">Atur line</button>` : `<span class="px-2 py-1 rounded-lg ${roleBadgeCls} text-[10px] font-extrabold">${roleBadgeText}</span>`}
+                ` : a.role === 'ie' || isMech ? `${isMech ? `<button type="button" data-mech-role="${esc(a.username)}" class="px-2 py-1 rounded-lg bg-slate-200 text-slate-700 text-[10px] font-extrabold">${a.role === 'mechlead' ? 'Jadikan Mechanic' : 'Jadikan Leader'}</button>` : ''}<button type="button" data-ie-lines="${esc(a.username)}" aria-expanded="${ieOpen === a.username}" class="px-2 py-1 rounded-lg ${roleBadgeCls} text-[10px] font-extrabold">Atur line</button>` : `<span class="px-2 py-1 rounded-lg ${roleBadgeCls} text-[10px] font-extrabold">${roleBadgeText}</span>`}
                 ${!isProtected ? `<button type="button" data-del-acc="${esc(a.username)}" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-extrabold text-[10px] uppercase">Hapus</button>` : ''}
               </div>
-              ${['ie', 'mechanic'].includes(a.role) ? ieLinesHtml(a, rec) : ''}
+              ${a.role === 'ie' || isMech ? ieLinesHtml(a, rec) : ''}
             </div>
           `;
         }).join('') || '<div class="text-xs text-slate-400 italic text-center py-6">Tidak ada akun yang cocok.</div>';
+        el.querySelectorAll('[data-mech-role]').forEach(b => b.addEventListener('click', () => {
+          const acc = accounts.find(x => x.username === b.dataset.mechRole);
+          if (!acc || currentUser?.role !== 'admin' || !['mechanic', 'mechlead'].includes(acc.role)) return;
+          acc.role = acc.role === 'mechlead' ? 'mechanic' : 'mechlead';
+          persistState();
+          renderAdminView();
+          showToast(`${acc.name} sekarang ${acc.role === 'mechlead' ? 'Mechanic Leader' : 'Mechanic'}.`);
+        }));
         el.querySelectorAll('[data-ie-lines]').forEach(b => b.addEventListener('click', () => { ieOpen = ieOpen === b.dataset.ieLines ? '' : b.dataset.ieLines; renderAdminView(); }));
         el.querySelectorAll('[data-ie-line], [data-ie-auto]').forEach(b => b.addEventListener('click', () => {
           const acc = accounts.find(x => x.username === ieOpen);
@@ -9699,6 +9738,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         $('setupChiefSpv').value = '';
         $('setupMechanic').value = '';
         $('setupKind').value = '';
+        $('setupMechLead').value = '';
         $('setupQc').value = '';
         fillNameLists();
         if ($('setupMp')) $('setupMp').value = 25;
@@ -12114,7 +12154,7 @@ async delh(d) {
         if ($('loginPin')) $('loginPin').value = '';
         // Setiap peran langsung masuk ke dashboard-nya sendiri
         if (found.role === 'operator' && found.assignedLine) activeLineName = found.assignedLine;
-        setMode({ admin: 'admin', ie: 'bottleneck', mechanic: 'machine' }[found.role] || 'operator');
+        setMode({ admin: 'admin', ie: 'bottleneck', mechanic: 'machine', mechlead: 'machine' }[found.role] || 'operator');
         showToast(`Selamat datang, ${found.name}!`);
       });
 
@@ -12312,7 +12352,7 @@ async delh(d) {
           if (editFormKey !== key || !editingLine() || getActiveRecord() !== rec || !rec.lines.includes(line)) { showToast('Data was just updated. Please press Save Changes again.'); return; }
         }
         // Hanya kolom yang diubah yang ditulis, supaya perubahan pengguna lain tidak tertimpa
-        const FIELDS = { psd: 'PSD', breakAt: 'Istirahat', breakMin: 'Lama Istirahat', machines: 'Mesin Jahit', otMachines: 'Mesin Lembur', buyer: 'Buyer', style: 'Style', leader: 'Line Leader', ie: 'IE', spv: 'SPV', srIe: 'Senior IE', chiefSpv: 'Chief SPV', mechanic: 'Mechanic', qc: 'QC', kind: 'Jenis Line', mp: 'MP', smv: 'SMV', target: 'Forecast', wh: 'Jam Kerja', startHr: 'Mulai Jam', endHr: 'Sampai Jam' };
+        const FIELDS = { psd: 'PSD', breakAt: 'Istirahat', breakMin: 'Lama Istirahat', machines: 'Mesin Jahit', otMachines: 'Mesin Lembur', buyer: 'Buyer', style: 'Style', leader: 'Line Leader', ie: 'IE', spv: 'SPV', srIe: 'Senior IE', chiefSpv: 'Chief SPV', mechanic: 'Mechanic', mechLead: 'Mechanic Leader', qc: 'QC', kind: 'Jenis Line', mp: 'MP', smv: 'SMV', target: 'Forecast', wh: 'Jam Kerja', startHr: 'Mulai Jam', endHr: 'Sampai Jam' };
         const beforeEdit = { ...line };
         const edited = (id) => $(id) && $(id).value !== $(id).dataset.orig;
         const oldPart = partName(line);
@@ -12353,6 +12393,7 @@ async delh(d) {
           if (edited('editChiefSpv')) l.chiefSpv = cleanName('chiefSpv', $('editChiefSpv').value);
           if (edited('editKind')) { if ($('editKind').value) l.kind = $('editKind').value; else delete l.kind; }
           if (edited('editMechanic')) l.mechanic = cleanName('mechanic', $('editMechanic').value);
+          if (edited('editMechLead')) l.mechLead = cleanName('mechLead', $('editMechLead').value);
           if (edited('editQc')) l.qc = cleanName('qc', $('editQc').value);
           if (edited('editMachines')) l.machines = mc || 0;
           if (useOt && edited('editOtMachines')) { if (otMc === '') delete l.otMachines; else l.otMachines = otMc; }
@@ -12730,7 +12771,7 @@ async delh(d) {
         const smv = Math.max(0.1, parseDecimal($('setupSmv')?.value, 12));
         const wh = Math.min(12, Math.max(0.5, parseDecimal($('setupWh')?.value, 8)));
         const target = Math.max(1, Number($('setupTarget')?.value) || calcTis(mp, wh, smv) || 400);
-        rec.lines.push({ name, buyer: $('setupBuyer')?.value || '', style: $('setupStyle')?.value || '', leader: hasFullAccess() ? $('setupLeader').value.trim() : currentUser.name || '', ie: $('setupIe')?.value || '', spv: $('setupSpv')?.value || '', srIe: cleanName('srIe', $('setupSrIe').value), chiefSpv: cleanName('chiefSpv', $('setupChiefSpv').value), ...($('setupKind').value ? { kind: $('setupKind').value } : {}), mechanic: cleanName('mechanic', $('setupMechanic').value), qc: cleanName('qc', $('setupQc').value), mp, smv, wh, startHr: 1, endHr: wh, target, hourlyActuals: normalizeHourlyArray([], wh) });
+        rec.lines.push({ name, buyer: $('setupBuyer')?.value || '', style: $('setupStyle')?.value || '', leader: hasFullAccess() ? $('setupLeader').value.trim() : currentUser.name || '', ie: $('setupIe')?.value || '', spv: $('setupSpv')?.value || '', srIe: cleanName('srIe', $('setupSrIe').value), chiefSpv: cleanName('chiefSpv', $('setupChiefSpv').value), ...($('setupKind').value ? { kind: $('setupKind').value } : {}), mechanic: cleanName('mechanic', $('setupMechanic').value), mechLead: cleanName('mechLead', $('setupMechLead').value), qc: cleanName('qc', $('setupQc').value), mp, smv, wh, startHr: 1, endHr: wh, target, hourlyActuals: normalizeHourlyArray([], wh) });
         logActivity(rec, name, 'Line dibuat');
         activeLineName = name;
         selectedInputHour = null;
