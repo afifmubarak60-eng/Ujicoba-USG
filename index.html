@@ -2770,7 +2770,7 @@ video {
     .pc-k.mk { justify-content:flex-start; gap:6px; }
     .pick { display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:0 12px; border-radius:999px; border:1px solid #cbd5e1; background:#fff; color:#64748b; font-size:11.5px; font-weight:800; transition:background-color .18s, color .18s, border-color .18s; } .pick i { opacity:.45; transition:opacity .18s; } .pick:hover { border-color:#0c2d57; }
     .pick[aria-pressed=true] { background:#e6eef8; border-color:#0c2d57; color:#0c2d57; } .pick[aria-pressed=true] i, .pick.all[aria-pressed=true] ~ .pick i { opacity:1; } .pick.all[aria-pressed=true] { background:#0c2d57; color:#fff; } .pick:focus-visible { outline:3px solid #38bdf8; outline-offset:2px; }
-    #perfModalKpis { grid-template-columns:repeat(auto-fit,minmax(128px,1fr)); }
+    #perfModalKpis { grid-template-columns:repeat(auto-fit,minmax(128px,1fr)); } @media (min-width:480px) and (max-width:959.9px) { #perfModalKpis:has(> :nth-child(6):last-child) { grid-template-columns:repeat(3,minmax(0,1fr)); } }
     .pace-key { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:12px; font-weight:700; color:var(--mute); } .pace-key span { display:inline-flex; align-items:center; gap:5px; white-space:nowrap; } .pace-key i { width:12px; height:12px; border-radius:4px; }
     html:root .lc [data-bn-alert] { background:#fff1d6; color:#8a4508; } html:root [data-bn-alert] .text-rose-100 { color:#8a4508; }
 
@@ -9920,6 +9920,17 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           ? rangeTextModal
           : (pmPeriod === 'weekly' ? 'Weekly (7 Days)' : pmPeriod === 'monthly' ? 'Monthly' : 'Daily');
 
+        // Kotak yang sama untuk Daily, Weekly, Monthly, dan Range; Productivity ditambahkan di bawah
+        const kpiBox = (label, val, cls, sub, box = 'bg-slate-50 border-slate-200', head = 'text-slate-400') => `<div class="rounded-xl ${box} border p-2.5 text-center"><div class="text-[10px] font-bold uppercase ${head}">${label}</div><div class="text-lg font-black ${cls} tabular-nums">${val}</div>${sub ? `<div class="text-[10px] font-bold text-slate-500">${sub}</div>` : ''}</div>`;
+        const totalKpis = ({ actual, present, target, tis, capacity, eff }) => {
+          const gap = actual - present, low = gap < 0;
+          return kpiBox('Total Actual', fmt(actual), 'text-slate-800', `${present === target ? 'of Forecast' : 'Forecast now'} ${fmt(present)}`)
+            + kpiBox('Total Forecast', fmt(target), 'text-[#0c2d57]', `TIS ${fmt(tis)} · Capacity ${fmt(capacity)}`)
+            + kpiBox('Total Variance', `${low ? '' : '+'}${fmt(gap)}`, '', '', low ? 'bg-rose-50 border-rose-200 text-rose-700' : 'bg-emerald-50 border-emerald-200 text-emerald-700', 'opacity-75')
+            + kpiBox('Avg Efficiency', formatEff(eff), eff < 70 ? 'text-amber-600' : 'text-emerald-700')
+            + kpiBox('Actual / Plan', `${pctOf(actual, target)}%`, 'text-[#0c2d57]', 'vs Forecast');
+        };
+
         if (pmMetric !== 'output') {
           renderPerfMetric(lineName, periodLabel, isRangeModal);
         } else if (!lineName) {
@@ -9929,18 +9940,13 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           const totalProd = data.reduce((s, d) => s + d.prodMins, 0);
           const totalAvail = data.reduce((s, d) => s + d.availMins, 0);
           const avgEff = totalAvail > 0 ? Math.min(150, Math.round((totalProd / totalAvail) * 10000) / 100) : 0;
-          const ach = pctOf(totalAct, totalPlan);
+          const addUp = (k) => data.reduce((t, d) => t + d[k], 0);
 
           $('perfModalSub').textContent = `Karangjati Overview · ${periodLabel}${dashKind ? ` · ${kindOnly()}` : ''}`;
           $('perfModalTitle').textContent = 'All Lines Performance';
           $('perfChartCaption').textContent = `Actual vs ${periodLabel} Forecast (Date: ${formatDateReadable(activeDate)})`;
 
-          kpisEl.innerHTML = `
-            <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Total Forecast</div><div class="text-lg font-black text-slate-800 tabular-nums">${fmt(totalPlan)}</div></div>
-            <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Total Actual</div><div class="text-lg font-black text-[#0c2d57] tabular-nums">${fmt(totalAct)}</div></div>
-            <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Achievement</div><div class="text-lg font-black text-emerald-700 tabular-nums">${ach}%</div></div>
-            <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Avg Efficiency</div><div class="text-lg font-black ${avgEff < 70 ? 'text-amber-600' : 'text-emerald-700'} tabular-nums">${formatEff(avgEff)}</div></div>
-          `;
+          kpisEl.innerHTML = totalKpis({ actual: totalAct, present: addUp('present'), target: totalPlan, tis: addUp('tis'), capacity: addUp('capacity'), eff: avgEff });
 
           if (!data.length) {
             chartEl.innerHTML = `<div class="h-56 flex items-center justify-center text-xs font-bold text-slate-400">No line data available.</div>`;
@@ -9956,7 +9962,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             const members = workLines(getDayRecord(dk)).filter(l => l.name === lineName || getLineBaseInfo(l.name).base === lineName);
             if (!members.length) return null;
             const pd = productivityOf([{ lines: workLines(getDayRecord(dk)).filter(l => lineBase(l.name) === lineBase(lineName)), elapsed: getElapsed(dk) }]);
-            const d = { dk, pd: pd.value, target: 0, present: 0, actual: 0, prod: 0, avail: 0 };
+            const d = { dk, members, pd: pd.value, target: 0, present: 0, actual: 0, prod: 0, avail: 0, tis: 0, capacity: 0 };
             members.forEach(l => {
               const lm = calcLineMetrics(l, getElapsed(dk));
               d.target += Number(l.target) || 0;
@@ -9964,22 +9970,23 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               d.actual += lm.actual;
               d.prod += lm.producedMins;
               d.avail += lm.availableMins;
+              d.tis += tisOf(l);
+              d.capacity += capacityOf(l);
             });
             return d;
           }).filter(Boolean);
           const sum = (k) => days.reduce((t, d) => t + d[k], 0);
           const totT = sum('target'), totA = sum('actual'), totAv = sum('avail');
           const effP = totAv > 0 ? Math.min(150, Math.round((sum('prod') / totAv) * 10000) / 100) : 0;
-          $('perfModalSub').textContent = `${days.length} hari · ${periodLabel}`;
+          // Keterangan line seperti di Daily; bila berganti selama periode ini, semuanya ditulis
+          const every = (k) => [...new Set(days.flatMap(d => d.members.map(l => String(l[k] ?? '').trim())).filter(Boolean))].join(' / ') || '-', kinds = [...new Set(days.flatMap(d => d.members.map(kindOf)).filter(Boolean))].join(' / ');
+          $('perfModalSub').textContent = `${days.length ? `${kinds ? `${kinds} · ` : ''}${every('buyer')} · ${every('style')} · LL: ${every('leader')} · MP:${every('mp')} · SMV:${every('smv')} · ` : ''}${days.length} hari · ${periodLabel}`;
           $('perfModalTitle').textContent = `${lineName} — Daily Performance`;
           $('perfChartCaption').textContent = `Actual vs Forecast per hari (${periodLabel})`;
-          const kpi = (label, val, cls) => `<div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">${label}</div><div class="text-lg font-black ${cls} tabular-nums">${val}</div></div>`;
-          kpisEl.innerHTML = kpi('Total Forecast', fmt(totT), 'text-slate-800')
-            + kpi('Total Actual', fmt(totA), 'text-[#0c2d57]')
-            + kpi('Achievement', `${pctOf(totA, totT)}%`, 'text-emerald-700')
-            + kpi('Avg Efficiency', formatEff(effP), effP < 70 ? 'text-amber-600' : 'text-emerald-700');
+          const totP = sum('present');
+          kpisEl.innerHTML = totalKpis({ actual: totA, present: totP, target: totT, tis: sum('tis'), capacity: sum('capacity'), eff: effP });
           chartEl.innerHTML = days.length
-            ? pairChart(days.map(d => ({ name: `${d.dk.slice(8)}/${d.dk.slice(5, 7)}`, target: d.target, actual: d.actual, low: d.actual < d.present, tag: { out: d.actual, plan: d.target, eff: d.avail > 0 ? Math.min(150, Math.round((d.prod / d.avail) * 10000) / 100) : null, pd: d.pd } })))
+            ? pairChart(days.map(d => ({ name: `${d.dk.slice(8)}/${d.dk.slice(5, 7)}`, target: d.target, actual: d.actual, low: d.actual < d.present, tag: { out: d.actual, plan: d.target, eff: d.avail > 0 ? Math.min(150, Math.round((d.prod / d.avail) * 10000) / 100) : null, pd: d.pd } }))) + `<div class="text-[10px] font-bold text-slate-400 mt-2">Achievement vs ${totP === totT ? 'Forecast' : 'Forecast now'}: ${Math.min(100, pctOf(totA, totP))}%</div>`
             : '<div class="h-56 flex items-center justify-center text-xs font-bold text-slate-400">Belum ada data pada periode ini.</div>';
         } else {
           // Cek apakah nama yang diklik adalah grup Dual-Style (mis. "LINE 1" yang memiliki "LINE 1A" & "LINE 1B")
@@ -10098,7 +10105,6 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
         const pdKeys = isRangeModal || pmPeriod !== 'daily' ? getPeriodDateKeys(pmPeriod) : [activeDate];
         const pdLine = productivityOf(pdKeys.map(dk => ({ lines: workLines(getDayRecord(dk)).filter(l => !lineName || lineBase(l.name) === lineBase(lineName)), elapsed: getElapsed(dk) })));
-        const kpiBox = (label, val, cls, sub) => `<div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">${label}</div><div class="text-lg font-black ${cls} tabular-nums">${val}</div>${sub ? `<div class="text-[10px] font-bold text-slate-500">${sub}</div>` : ''}</div>`;
         if (pmMetric === 'output' && kpisEl.childElementCount) {
           const one = lineName && !isRangeModal && pmPeriod === 'daily' ? rec.lines.filter(l => l.name === lineName || lineBase(l.name) === lineName) : [];
           if (one.length) {
