@@ -6374,6 +6374,59 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           // Line dinilai terhadap target sampai menit ini, sama dengan kartu di layar. Hari yang sudah lewat dihitung penuh.
           const isDaily = exportPeriod === 'daily' && !isRange;
           const goalOf = (d) => d.present;
+          const pdfKeys = getPeriodDateKeys(exportPeriod), pdfLines = new Map();
+          pdfKeys.forEach(dk => workLines(getDayRecord(dk)).forEach(line => {
+            const info = getLineBaseInfo(line.name), k = info.type === 'dual' ? info.base : line.name;
+            pdfLines.set(k, [...(pdfLines.get(k) || []), { line, dk }]);
+          }));
+          const pdfBn = dashBottleneck(), pdfFlow = new Set((getDayRecord(pdfBn.dateKey)?.bnStyles || []).map(x => lineBase(x.lineName)));
+          const joinText = (list) => [...new Set(list.filter(Boolean))].join(' / ');
+          aggData.forEach(d => {
+            const es = pdfLines.get(d.name) || [], ls = es.map(e => e.line);
+            d.lines = ls;
+            d.dual = isDaily && ls.length > 0 && (ls.length > 1 || getLineBaseInfo(ls[0].name).type === 'dual');
+            d.buyer = joinText(ls.map(l => l.buyer));
+            d.style = d.dual ? ls.map(l => `${partName(l)}: ${l.style || '-'}`).join('  |  ') : joinText(ls.map(l => l.style));
+            if (d.dual) { d.mp = ls.map(l => l.mp).join(' / '); d.smv = ls.map(l => l.smv).join(' / '); }
+            else d.smv = joinText(ls.map(l => String(l.smv ?? '')));
+            // Target/jam dan jam kerja: hitungan yang sama dengan kartu di layar
+            const span = new Map();
+            let rate = 0, wh = 0;
+            es.forEach(({ line, dk }) => {
+              const m = calcLineMetrics(line, getElapsed(dk)), sp = span.get(dk) || [Infinity, 0];
+              if (isDaily && m.running) rate += m.perHour;
+              wh = Math.max(wh, m.wh);
+              span.set(dk, [Math.min(sp[0], lineStart(line)), Math.max(sp[1], lineEnd(line))]);
+            });
+            const hours = [...span.values()].reduce((s, [a, b]) => s + b - a + 1, 0);
+            d.running = rate > 0;
+            d.perHour = rate || Math.round(d.target / (hours || 1));
+            const rest = isDaily ? joinText(ls.map(breakText)) : '';
+            d.hoursText = `${d.dual ? Number(hours.toFixed(2)) : wh} HRS  |  ${!isDaily ? `${span.size} Day${span.size > 1 ? 's' : ''}` : d.dual ? ls.map(l => `${partName(l)}: HR ${lineStart(l)}-${lineEnd(l)}`).join(', ') : workSpan(ls[0])}${rest ? `  |  Break ${rest}` : ''}`;
+            const stuck = bnOfLine(pdfBn, d.name);
+            d.bnText = stuck.length ? `BOTTLENECK WIP ${fmt(stuck[0].wip)}  |  ${stuck[0].label} ${stuck[0].processName}` : pdfFlow.has(lineBase(d.name)) ? 'No bottleneck' : 'No flow data';
+            d.stuck = stuck.length > 0;
+          });
+          // Foto dikecilkan dulu supaya file PDF tetap ringan
+          const photoIds = [...new Set(aggData.flatMap(d => (d.dual ? d.lines : d.lines.slice(0, 1)).map(photoIdOf)).filter(Boolean))], thumbs = new Map();
+          const missing = photoIds.filter(id => !photoOf(id));
+          if (missing.length) await Promise.race([Promise.all(missing.map(id => loadPhoto(id).catch(() => {}))), new Promise(ok => setTimeout(ok, 4000))]);
+          await Promise.all(photoIds.map(async id => {
+            try {
+              const src = photoOf(id);
+              if (!src) return;
+              const img = new Image();
+              img.src = src;
+              await img.decode();
+              const S = 240, c = document.createElement('canvas'), k = S / Math.max(img.naturalWidth, img.naturalHeight), w = img.naturalWidth * k, h = img.naturalHeight * k;
+              c.width = c.height = S;
+              const g = c.getContext('2d');
+              g.fillStyle = '#fff';
+              g.fillRect(0, 0, S, S);
+              g.drawImage(img, (S - w) / 2, (S - h) / 2, w, h);
+              thumbs.set(id, c.toDataURL('image/jpeg', .8));
+            } catch (_) {}
+          }));
 
           const totalPlan = aggData.reduce((s, d) => s + d.target, 0);
           const totalActual = aggData.reduce((s, d) => s + d.actual, 0);
@@ -6520,11 +6573,44 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             doc.text(parts.length > 1 ? `${parts[0]} ...` : parts[0], M + 36, secY + 3);
           }
 
-          const cols = 4;
+          // Tulisan yang terlalu panjang dipotong dengan titik-titik
+          const fit = (text, w) => {
+            let s = String(text ?? '');
+            if (doc.getTextWidth(s) <= w) return s;
+            while (s && doc.getTextWidth(`${s}...`) > w) s = s.slice(0, -1);
+            return `${s.trimEnd()}...`;
+          };
+          const drawPhoto = (line, x, y, s) => {
+            const id = photoIdOf(line);
+            doc.setDrawColor(...BORDER);
+            doc.setLineWidth(0.2);
+            if (thumbs.has(id)) {
+              doc.addImage(thumbs.get(id), 'JPEG', x, y, s, s, `ph_${id}`);
+              doc.rect(x, y, s, s, 'S');
+              return;
+            }
+            doc.setFillColor(238, 242, 247);
+            doc.rect(x, y, s, s, 'F');
+            doc.setDrawColor(148, 163, 184);
+            const u = s / 24;
+            doc.lines([[2, 2], [2, 0], [2, -2], [5, 3], [-2, 4], [-2, -1], [0, 8], [-8, 0], [0, -8], [-2, 1], [-2, -4]].map(v => v.map(n => n * u)), x + 9 * u, y + 5 * u, [1, 1], 'S', true);
+          };
+          // "LABEL nilai": label abu-abu, nilai tebal
+          const pair = (label, value, x, y, w, color = TEXT) => {
+            doc.setFont('helvetica', 'normal');
+            doc.setTextColor(...SLATE);
+            doc.text(label, x, y);
+            const lw = doc.getTextWidth(`${label} `);
+            doc.setFont('helvetica', 'bold');
+            doc.setTextColor(...color);
+            doc.text(fit(value, w - lw), x + lw, y);
+          };
+
+          const cols = 3;
           const cardGapX = 3.5;
-          const cardGapY = 3.5;
+          const cardGapY = 3;
           const cardW = (contentW - cardGapX * (cols - 1)) / cols;
-          const cardH = 41.2;
+          const cardH = 43;
           let curY = secY + 5.5;
 
           aggData.forEach((d, idx) => {
@@ -6558,81 +6644,92 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             doc.setFillColor(...accentBar);
             doc.roundedRect(cx, curY, cardW, 1.8, 0.9, 0.9, 'F');
 
-            // Line Name + Status Badge
+            const px = cx + 3.5, pw = cardW - 7, right = cx + cardW - 3.5;
+            // Nama line + status
             doc.setFont('helvetica', 'bold');
-            doc.setFontSize(9.5);
+            doc.setFontSize(10);
             doc.setTextColor(...NAVY);
-            doc.text(String(d.name), cx + 3.5, curY + 7);
-            if (d.day) {
-              const nameW = doc.getTextWidth(String(d.name));
-              doc.setFontSize(6.2);
-              doc.setTextColor(...SLATE);
-              doc.text(d.day, cx + 5 + nameW, curY + 7);
-            }
-
+            doc.text(String(d.name), px, curY + 6.8);
+            const nameW = doc.getTextWidth(String(d.name));
+            doc.setFontSize(6.5);
+            doc.setTextColor(...SLATE);
+            doc.text(fit([d.day, d.dual && 'STARTUP'].filter(Boolean).join(' · '), pw - nameW - 21), px + nameW + 1.8, curY + 6.8);
             doc.setFillColor(...accentSoft);
-            doc.roundedRect(cx + cardW - 20.5, curY + 3.5, 17, 4.5, 2, 2, 'F');
-            doc.setFontSize(5.5);
+            doc.roundedRect(right - 17, curY + 3.4, 17, 4.5, 2, 2, 'F');
+            doc.setFontSize(5.8);
             doc.setTextColor(...accent);
-            doc.text(PACE_WORD[pace].toUpperCase(), cx + cardW - 12, curY + 6.7, { align: 'center' });
+            doc.text(PACE_WORD[pace].toUpperCase(), right - 8.5, curY + 6.6, { align: 'center' });
 
-            // Buyer & Style
+            // Buyer & style (Startup: kedua style)
             doc.setFont('helvetica', 'normal');
-            doc.setFontSize(6.2);
+            doc.setFontSize(6.5);
             doc.setTextColor(...SLATE);
-            const buyerStyle = `${d.buyer || '-'} · ${d.style || '-'}`;
-            doc.text(doc.splitTextToSize(buyerStyle, cardW - 7)[0], cx + 3.5, curY + 11.2);
+            doc.text(fit(`${d.buyer || '-'} · ${d.style || '-'}`, pw), px, curY + 10.4);
 
-            // Team (LL/IE/SPV) & MP/SMV/EFF
-            doc.setFontSize(6);
-            doc.setTextColor(...TEXT);
-            doc.text(`LL  : ${d.leader || '-'}`, cx + 3.5, curY + 15.8);
-            doc.text(`IE   : ${d.ie || '-'}`, cx + 3.5, curY + 19);
-            doc.text(`SPV: ${d.spv || '-'}`, cx + 3.5, curY + 22.2);
+            // Foto; Startup dua foto
+            const shots = d.dual ? d.lines : d.lines.slice(0, 1), ps = shots.length > 1 ? 11.5 : 14;
+            shots.slice(0, 2).forEach((l, i) => drawPhoto(l, px + i * (ps + 1), curY + 12, ps));
+            const tx = px + Math.min(2, shots.length) * (ps + 1) + 1.5, tw = right - tx;
 
-            const rx = cx + cardW * 0.54;
-            doc.text(`MP  : ${d.mp}`, rx, curY + 15.8);
-            doc.text(`SMV: ${d.smv}`, rx, curY + 19);
+            // Output, target saat ini, selisih
             doc.setFont('helvetica', 'bold');
-            doc.setTextColor(...(d.eff < 70 ? AMBER : EMERALD));
-            doc.text(`EFF : ${formatEff(d.eff)}`, rx, curY + 22.2);
-            doc.setFont('helvetica', 'normal');
-            doc.setTextColor(...TEXT);
-            doc.text(`MC : ${d.machines || '-'}`, cx + 3.5, curY + 25.4);
-            doc.setFont('helvetica', 'bold');
-            doc.setTextColor(14, 116, 144);
-            doc.text(`PROD: ${prodUnit(d.productivity)}`, rx, curY + 25.4);
-
-            // Actual / Target big numbers
-            doc.setFont('helvetica', 'bold');
-            doc.setFontSize(11);
+            doc.setFontSize(14);
             doc.setTextColor(...NAVY);
-            doc.text(`${fmt(d.actual)}`, cx + 3.5, curY + 32.2);
+            doc.text(fmt(d.actual), tx, curY + 16.4);
             const actW = doc.getTextWidth(`${fmt(d.actual)} `);
-            doc.setFontSize(7.5);
+            doc.setFontSize(7);
             doc.setTextColor(...SLATE);
-            doc.text(`/ ${fmt(goal)}`, cx + 3.5 + actW, curY + 32.2);
-            {
-              doc.setFontSize(6);
-              doc.text(`Forecast: ${fmt(d.target)}  |  Capacity: ${fmt(d.capacity)}`, cx + cardW - 3.5, curY + 32.2, { align: 'right' });
-            }
-
-            // Variance & %
-            doc.setFontSize(6.2);
+            doc.text(`/ ${fmt(goal)}`, tx + actW, curY + 16.4);
+            doc.setFontSize(8);
             doc.setTextColor(...accent);
-            doc.text(`${variance >= 0 ? '+' : ''}${fmt(variance)} PCS`, cx + 3.5, curY + 36);
+            doc.text(`${variance >= 0 ? '+' : ''}${fmt(variance)} PCS`, right, curY + 15.2, { align: 'right' });
+            doc.setFontSize(6.2);
             doc.setTextColor(...SLATE);
-            doc.text(isDaily && !idle ? `${pct}% (HR ${d.hr})` : `${pct}%`, cx + cardW - 3.5, curY + 36, { align: 'right' });
+            doc.text(idle ? 'Not started' : isDaily ? `${pct}% (HR ${d.hr})` : `${pct}%`, right, curY + 18, { align: 'right' });
 
-            // Progress bar
-            const barY = curY + 37.4;
-            const barW = cardW - 7;
-            doc.setFillColor(226, 232, 240);
-            doc.roundedRect(cx + 3.5, barY, barW, 2.2, 1, 1, 'F');
-            if (pct > 0) {
+            // Kotak angka
+            doc.setFontSize(6.4);
+            const c1 = tw * .33, c2 = tw * .42, c3 = tw - c1 - c2;
+            pair('EFF', formatEff(d.eff), tx, curY + 21.6, c1, d.eff < 70 ? AMBER : EMERALD);
+            pair('PROD', tw > 60 ? prodUnit(d.productivity) : prodText(d.productivity), tx + c1, curY + 21.6, c2, [14, 116, 144]);
+            pair('Tgt/Hr', fmt(d.perHour), tx + c1 + c2, curY + 21.6, c3);
+            pair('SMV', d.smv, tx, curY + 25, c1);
+            pair('MP', `${d.mp}${d.machines ? ` · ${d.machines} MC` : ' · MC not set'}`, tx + c1, curY + 25, c2);
+            pair('Cap', fmt(d.capacity), tx + c1 + c2, curY + 25, c3);
+
+            // Bar: output terhadap Forecast; garis tegak = target saat ini
+            const barY = curY + 27.6, share = (v) => d.target > 0 ? Math.min(1, v / d.target) : 0;
+            doc.setFillColor(211, 222, 234);
+            doc.roundedRect(px, barY, pw, 1.9, 0.9, 0.9, 'F');
+            if (share(d.actual) > .02) {
               doc.setFillColor(...accentBar);
-              doc.roundedRect(cx + 3.5, barY, (barW * pct) / 100, 2.2, 1, 1, 'F');
+              doc.roundedRect(px, barY, pw * share(d.actual), 1.9, 0.9, 0.9, 'F');
             }
+            if (d.target > 0) {
+              doc.setFillColor(20, 36, 58);
+              doc.rect(Math.min(px + pw * share(goal), px + pw - .3) - .35, barY - .7, .7, 3.3, 'F');
+            }
+            const nowText = `${d.running ? 'Target now' : 'Target'} ${fmt(goal)}`;
+            doc.setFontSize(6);
+            pair(`${pctOf(d.actual, d.target)}% of Forecast`, fmt(d.target), px, curY + 32.2, pw / 2, NAVY);
+            doc.setTextColor(...SLATE);
+            doc.text(nowText, right, curY + 32.2, { align: 'right' });
+            doc.setFillColor(20, 36, 58);
+            doc.rect(right - doc.getTextWidth(nowText) - 1.7, curY + 30.2, .7, 2.3, 'F');
+
+            // Tim lengkap, jam kerja, bottleneck
+            const q = pw / 4, team = [['LL', namesOf(d.lines.slice(0, 1), 'leader')], ['IE', namesOf(d.lines, 'ie')], ['SPV', namesOf(d.lines, 'spv')], ['QC', namesOf(d.lines, 'qc')], ['Sr IE', namesOf(d.lines, 'srIe')], ['Chief', namesOf(d.lines, 'chiefSpv')], ['Mech', namesOf(d.lines, 'mechanic')]];
+            doc.setFontSize(5.8);
+            team.slice(0, 3).forEach(([k, v], i) => pair(k, v || '-', px + i * pw * .37, curY + 35.4, pw * [.37, .37, .26][i] - 1));
+            [team[4], team[5], team[6], team[3]].forEach(([k, v], i) => pair(k, v || '-', px + i * q, curY + 38.1, q - 1));
+            const bnMax = pw * (d.stuck ? .5 : .24);
+            doc.setFont('helvetica', d.stuck ? 'bold' : 'normal');
+            doc.setTextColor(...(d.stuck ? ROSE : SLATE));
+            const bnText = fit(d.bnText, bnMax), bnW = doc.getTextWidth(bnText);
+            doc.text(bnText, right, curY + 41, { align: 'right' });
+            doc.setFont('helvetica', 'normal');
+            doc.setTextColor(...TEXT);
+            doc.text(fit(d.hoursText, pw - bnW - 2), px, curY + 41);
           });
 
           // Attention Panels di bawah Grid Kartu
@@ -6721,7 +6818,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                 const leftSub = mode === 'att'
                   ? `${l.buyer || '-'} · ${l.style || '-'}`
                   : `${l.buyer || '-'} · MP:${l.mp}`;
-                doc.text(doc.splitTextToSize(leftSub, bW * 0.58)[0], bx + 2.5, by + 7.6);
+                doc.text(fit(leftSub, bW * 0.72), bx + 2.5, by + 7.6);
 
                 // Kanan: Nilai Minus / EFF
                 doc.setFont('helvetica', 'bold');
@@ -6966,7 +7063,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             halfW,
             rowH,
             'ALL LINES PERFORMANCE',
-            `Actual Output vs Target (${periodLabel})`,
+            `Actual Output vs Forecast (${periodLabel})  |  Red = below target${isDaily ? ' now' : ''}`,
             aggData,
             'targetVsActual'
           );
