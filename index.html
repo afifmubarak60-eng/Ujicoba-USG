@@ -2749,9 +2749,11 @@ video {
     .pm-pick { display:inline-flex; align-items:center; gap:3px; padding:2px; border-radius:999px; background:#fff; border:1px solid #cbd5e1; } .pm-pick button { width:34px; font-size:18px; line-height:1; } .pm-pick button:hover { background:#e6eef8; } .pm-pick input { min-width:0; height:34px; background:transparent; border-radius:8px; font-weight:800; } .pm-pick .hidden { display:none; } #pmDateSep { color:#64748b; font-size:11px; }
     #pmToday { padding:0 14px; background:#fef3c7; color:#854d0e; border:1px solid #fcd34d; } #pmToday.hidden { display:none; } #pmOldNote { font-size:11.5px; font-weight:700; color:#92400e; }
     @media (max-width:560px) { .pm-head { gap:8px; } .pm-pick { order:2; } .pm-pick.range { width:100%; max-width:330px; } .pm-pick.range input { flex:1 1 0; width:0; font-size:11.5px; } .pm-pick.range button { width:30px; flex-shrink:0; } }
-    .kf { display:inline-flex; flex-wrap:wrap; padding:2px; border-radius:18px; background:#f1f5f9; border:1px solid #e2e8f0; } .kf:empty { display:none; } h2 + .kf { margin-right:auto; margin-left:6px; } @media (max-width:640px) { h2 + .kf { order:3; margin-left:0; } }
+    .kf { display:inline-flex; flex-wrap:wrap; padding:2px; border-radius:18px; background:#f1f5f9; border:1px solid #e2e8f0; } .kf:empty { display:none; }
     .kf button { min-height:32px; padding:0 12px; border-radius:999px; font-size:11px; font-weight:800; color:#475569; white-space:nowrap; transition:background-color .18s, color .18s; } .kf button b { margin-left:4px; opacity:.75; font-variant-numeric:tabular-nums; } .kf button:hover { background:#fff; }
-    .kf button[aria-pressed=true] { background:#0c2d57; color:#fff; } .kf button:focus-visible { outline:3px solid #38bdf8; outline-offset:1px; } #linesGrid > [hidden], #lineKindEmpty[hidden] { display:none; }
+    .kf button[aria-pressed=true] { background:#0c2d57; color:#fff; } .kf button:focus-visible { outline:3px solid #38bdf8; outline-offset:1px; }
+    .kb { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 14px; padding:10px 14px; border-radius:16px; background:#e6eef8; border:1px solid #0c2d57; color:#1e3a5f; font-size:12px; font-weight:600; } .kb[hidden] { display:none; } .kb b { font-weight:900; color:#0c2d57; font-size:13px; }
+    .kb button { min-height:34px; padding:0 14px; border-radius:999px; background:#0c2d57; color:#fff; font-size:11.5px; font-weight:800; } .kb button:focus-visible { outline:3px solid #38bdf8; outline-offset:2px; }
     .pc-k.mk { justify-content:flex-start; gap:6px; }
     .pick { display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:0 12px; border-radius:999px; border:1px solid #cbd5e1; background:#fff; color:#64748b; font-size:11.5px; font-weight:800; transition:background-color .18s, color .18s, border-color .18s; } .pick i { opacity:.45; transition:opacity .18s; } .pick:hover { border-color:#0c2d57; }
     .pick[aria-pressed=true] { background:#e6eef8; border-color:#0c2d57; color:#0c2d57; } .pick[aria-pressed=true] i, .pick.all[aria-pressed=true] ~ .pick i { opacity:1; } .pick.all[aria-pressed=true] { background:#0c2d57; color:#fff; } .pick:focus-visible { outline:3px solid #38bdf8; outline-offset:2px; }
@@ -3355,6 +3357,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             <button id="btnNextDay" type="button" class="w-6 h-6 rounded-full hover:bg-slate-100 text-[#0c2d57] font-black text-sm flex items-center justify-center transition" title="Next Day">&rsaquo;</button>
           </div>
 
+          <div id="dashKindFilter" class="kf" role="group" aria-label="Line type for the whole dashboard"></div>
           <span id="dashDateStatusBadge" class="hidden px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[10px] font-extrabold uppercase tracking-wider">Archive Date</span>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -3391,6 +3394,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         </div>
       </div>
 
+      <div id="kindBanner" class="kb" role="status" hidden>
+        <span><b id="kindBannerName"></b> <span id="kindBannerInfo"></span></span>
+        <button type="button" id="btnKindAll">Show all lines</button>
+      </div>
       <div id="personBanner" class="hidden glass-card rounded-2xl p-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-3 min-w-0">
@@ -3454,12 +3461,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       <section class="flex flex-col gap-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-sm sm:text-base font-black text-slate-800 uppercase tracking-wider">Line Performance</h2>
-          <div id="lineKindFilter" class="kf" role="group" aria-label="Filter line cards by type"></div>
           <span id="activeLinesBadge" class="px-3 py-1 rounded-full bg-white border border-slate-200 text-[11px] font-extrabold text-[#0c2d57]">0 Active Lines</span>
         </div>
         <div class="pace-key" aria-label="Arti warna kartu, dibanding target sampai sekarang"><span><i style="background:#0a7d55"></i>Complete 100%</span><span><i style="background:#facc15"></i>Alert 80-99%</span><span><i style="background:#f97316"></i>Attention 70-79%</span><span><i style="background:#be123c"></i>Critical &lt; 70%</span></div>
         <div id="linesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
-        <p id="lineKindEmpty" class="glass-card rounded-2xl p-6 text-center text-xs font-bold text-slate-500" hidden></p>
       </section>
 
       <!-- Attention Panels -->
@@ -3571,7 +3576,6 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             <p id="tpSubtitle" class="text-[11px] font-semibold text-slate-500"></p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <div id="tpKindFilter" class="kf" role="group" aria-label="Filter Team Performance by line type"></div>
             <div class="tp-by inline-flex items-center p-0.5 rounded-full bg-slate-100 border border-slate-200">
               <button type="button" data-tp-by="srIe" class="tp-by-btn">Senior IE</button>
               <button type="button" data-tp-by="chiefSpv" class="tp-by-btn">Chief SPV</button>
@@ -4815,12 +4819,33 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       let personView = null;
       const PERSON_ROLES = { leader: 'Line Leader', ie: 'IE', spv: 'SPV', srIe: 'Senior IE', chiefSpv: 'Chief SPV', mechanic: 'Mechanic', qc: 'QC' };
       const splitNames = (v) => String(v || '').split(/[\/,&]/).map(x => x.replace(/\s+/g, ' ').trim()).filter(Boolean);
-      function visibleLines(rec) {
-        const lines = rec?.lines || [];
-        if (!personView || currentMode !== 'dashboard') return lines;
-        const key = personView.name.toLowerCase();
-        const bases = new Set(lines.filter(l => splitNames(l[personView.role]).some(n => n.toLowerCase() === key)).map(l => lineBase(l.name)));
-        return lines.filter(l => bases.has(lineBase(l.name)));
+      // Filter jenis line untuk seluruh dashboard: '' = semua, 'SPS', 'Reguler', 'none' = tanpa label.
+      // Hanya berlaku selama dashboard digambar (withKind), jadi laporan dan halaman lain selalu memuat semua line
+      let dashKind = '', kindOn = false;
+      function withKind(on, draw) {
+        const was = kindOn;
+        kindOn = on;
+        try { return draw(); } finally { kindOn = was; }
+      }
+      function visibleLines(rec, anyKind = false) {
+        let lines = rec?.lines || [];
+        if (currentMode !== 'dashboard') return lines;
+        if (personView) {
+          const key = personView.name.toLowerCase();
+          const bases = new Set(lines.filter(l => splitNames(l[personView.role]).some(n => n.toLowerCase() === key)).map(l => lineBase(l.name)));
+          lines = lines.filter(l => bases.has(lineBase(l.name)));
+        }
+        if (dashKind && kindOn && !anyKind) {
+          const kinds = kindsOf(lines);
+          lines = lines.filter(l => kinds.get(lineBase(l.name)) === dashKind);
+        }
+        return lines;
+      }
+      // Jenis tiap line; bagian A/B dihitung sebagai satu line
+      function kindsOf(lines) {
+        const kinds = new Map();
+        lines.forEach(l => { const b = lineBase(l.name); if (!kinds.has(b) || kinds.get(b) === 'none') kinds.set(b, kindOf(l) || 'none'); });
+        return kinds;
       }
       const personText = () => personView ? `${PERSON_ROLES[personView.role]}: ${personView.name}` : '';
       function openPerson(role, name) {
@@ -4833,7 +4858,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       const closedWhy = (c) => `${c.reason}${c.note ? `: ${c.note}` : ''}`;
 
       // Ringkasan line tutup untuk laporan
-      const holidayOf = (rec) => visibleLines(rec).find(l => l.closed?.holiday)?.closed || null;
+      const holidayOf = (rec) => visibleLines(rec, true).find(l => l.closed?.holiday)?.closed || null;
       function closedSummary(period) {
         const map = new Map(), keys = getPeriodDateKeys(period), many = getPeriodDateKeys(period, true).length > 1;
         keys.forEach(dk => {
@@ -5049,7 +5074,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           currentMode = 'operator';
         }
 
-        if (currentMode !== 'dashboard') personView = null; // kembali ke dashboard selalu menampilkan semua line
+        if (currentMode !== 'dashboard') { personView = null; dashKind = ''; } // kembali ke dashboard selalu menampilkan semua line
         updateNavTabsVisibility();
 
         dashView?.classList.toggle('hidden', currentMode !== 'dashboard');
@@ -7413,9 +7438,11 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         $('btnNextDay')?.classList.toggle('hidden', isRangeMode);
       }
 
-      function renderDashboard() {
+      function renderDashboard() { withKind(true, drawDashboard); }
+      function drawDashboard() {
         syncDateModeUI();
         const rec = getActiveRecord();
+        renderKindFilter(rec);
         const lines = workLines(rec);
         const activeHr = getActiveHour();
         const todayKey = getTodayKey();
@@ -7485,8 +7512,11 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const pdt = productivityOf(isRange ? rangeKeys.map(dk => ({ lines: workLines(recordsByDate[dk]), elapsed: getElapsed(dk) })) : [{ lines, elapsed: getElapsed() }]);
         $('kpiProductivity').textContent = prodText(pdt.value);
         $('kpiProductivitySub').textContent = pdt.value === null ? 'Output ÷ machine-shift' : `Output ÷ ${shiftText(pdt.shift)} shift${pdt.unset ? ` · ${pdt.unset} line not set` : ''}`;
+        const badgeKind = dashKind ? ` · ${KIND_NAMES[dashKind]}` : '';
         const fullyClosed = isRange ? [] : visibleLines(rec).filter(l => !workLine(l));
-        $('activeLinesBadge').textContent = `${lines.length} Active Lines${fullyClosed.length ? ` · ${fullyClosed.length} Closed` : ''}`;
+        // Line Startup (A/B) dihitung satu line, sama dengan jumlah kartu
+        const openBases = new Set(lines.map(l => lineBase(l.name))), shutCount = new Set(fullyClosed.map(l => lineBase(l.name)).filter(b => !openBases.has(b))).size;
+        $('activeLinesBadge').textContent = `${openBases.size} Active Lines${shutCount ? ` · ${shutCount} Closed` : ''}${badgeKind}`;
         $('hourlyActiveBadge').textContent = isRange ? `Range: ${rangeKeys.length} Days` : `Active: HR ${activeHr}`;
 
         const bn = dashBottleneck();
@@ -7495,13 +7525,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const behindList = [];
         const lowEffList = [];
 
-        cardKinds = new Map();
         const hasLines = isRange ? rangeKeys.some(dk => visibleLines(recordsByDate[dk]).length) : visibleLines(rec).length > 0;
         if (!hasLines) {
           grid.innerHTML = `
             <div class="col-span-full glass-card rounded-2xl p-8 text-center flex flex-col items-center gap-2">
-              <div class="text-sm font-black text-[#0c2d57] uppercase">${personView ? `No lines for ${esc(personText())} on ${isRange ? 'these dates' : esc(formatDateReadable(activeDate))}` : `No Production Lines Configured for ${esc(formatDateReadable(activeDate))}`}</div>
-              <p class="text-xs font-semibold text-slate-500 max-w-md ${personView ? 'hidden' : ''}">Switch to <strong>Line Leader / Admin Input</strong> to sign in as Admin IE and create accounts or set up lines.</p>
+              <div class="text-sm font-black text-[#0c2d57] uppercase">${dashKind ? `No ${dashKind === 'none' ? 'unlabeled' : dashKind} lines on ${isRange ? 'these dates' : esc(formatDateReadable(activeDate))}` : personView ? `No lines for ${esc(personText())} on ${isRange ? 'these dates' : esc(formatDateReadable(activeDate))}` : `No Production Lines Configured for ${esc(formatDateReadable(activeDate))}`}</div>
+              <p class="text-xs font-semibold text-slate-500 max-w-md ${personView || dashKind ? 'hidden' : ''}">Switch to <strong>Line Leader / Admin Input</strong> to sign in as Admin IE and create accounts or set up lines.</p>
             </div>
           `;
         } else {
@@ -7541,7 +7570,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               kpiEffEl.textContent = formatEff(rEff);
               kpiEffEl.className = `text-3xl sm:text-4xl font-black tabular-nums mt-2 leading-none ${rEff < 70 ? 'text-amber-600' : 'text-emerald-700'}`;
             }
-            $('activeLinesBadge').textContent = `${groupMap.size} Active Lines`;
+            $('activeLinesBadge').textContent = `${groupMap.size} Active Lines${badgeKind}`;
           }
 
           // Line yang tutup sehari penuh tetap terlihat sebagai kartu abu-abu
@@ -7555,7 +7584,6 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             String(a[0] || '').localeCompare(String(b[0] || ''), 'en', { numeric: true, sensitivity: 'base' })
           );
 
-          cardKinds = new Map(sortedGroups.map(([name, g]) => [name, kindOfTeam(g.shut ? [g.shut] : g.map(e => e.line))]));
           grid.innerHTML = sortedGroups.map(([groupName, groupEntries]) => {
             if (groupEntries.shut) {
               const l = groupEntries.shut;
@@ -7958,7 +7986,6 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           });
         }
         renderProductivityDashboard(isRange, rangeTextShort, effAgg);
-        applyLineKind();
         renderTeamPerformance(isRange, rangeTextShort);
         motionDashboard();
       }
@@ -7968,30 +7995,24 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       const LINE_KINDS = ['SPS', 'Reguler'];
       const kindOf = (l) => LINE_KINDS.includes(l?.kind) ? l.kind : '';
       const kindBadge = (k) => k ? ` <span class="kind ${k === 'SPS' ? '' : 'reg'}">${k === 'SPS' ? 'SPS' : 'REGULER'}</span>` : '';
-      // Filter SPS / Reguler: '' = semua, 'none' = line tanpa label. Kartu line dan Team Performance punya pilihan sendiri
-      const kindOfTeam = (lines) => kindOf(lines.find(kindOf)) || 'none';
       const KIND_NAMES = { SPS: 'SPS', Reguler: 'Reguler', none: 'No label' };
-      let lineKind = '', tpKind = '', cardKinds = new Map();
-      function renderKindFilter(id, kinds, chosen, total = kinds.length) {
-        const count = (k) => kinds.filter(x => x === k).length;
-        const html = !kinds.length && !chosen ? '' : [['', 'All', total], ...Object.entries(KIND_NAMES).map(([k, name]) => [k, name, count(k)])]
-          .filter(([k, , n]) => k !== 'none' || n || chosen === 'none')
-          .map(([k, name, n]) => `<button type="button" data-kind="${k}" aria-pressed="${k === chosen}">${name}<b>${n}</b></button>`).join('');
-        const el = $(id), held = el.contains(document.activeElement) ? document.activeElement.dataset.kind : null;
-        el.innerHTML = html;
+      function renderKindFilter(rec) {
+        const range = dateFilterMode === 'range' && activeEndDate > activeDate, seen = new Set(), names = new Set();
+        (range ? Object.keys(recordsByDate).filter(k => k >= activeDate && k <= activeEndDate && isWorkedDay(k)).map(k => recordsByDate[k]) : [rec])
+          .forEach(r => kindsOf(visibleLines(r, true)).forEach((k, name) => { names.add(name); seen.add(`${k}|${name}`); }));
+        const count = (k) => [...seen].filter(x => x.startsWith(`${k}|`)).length, el = $('dashKindFilter');
+        const held = el.contains(document.activeElement) ? document.activeElement.dataset.kind : null;
+        el.innerHTML = [['', 'All', names.size], ...Object.entries(KIND_NAMES).map(([k, name]) => [k, name, count(k)])]
+          .filter(([k, , n]) => k !== 'none' || n || dashKind === 'none')
+          .map(([k, name, n]) => `<button type="button" data-kind="${k}" aria-pressed="${k === dashKind}">${name}<b>${n}</b></button>`).join('');
         if (held !== null) el.querySelector(`[data-kind="${held}"]`)?.focus({ preventScroll: true });
+        $('kindBanner').hidden = !dashKind;
+        if (!dashKind) return;
+        $('kindBannerName').textContent = kindOnly();
+        $('kindBannerInfo').textContent = `· ${count(dashKind)} of ${names.size} lines. All numbers, cards, and charts below count these lines only. Export still includes all lines.`;
       }
-      // Hanya menyembunyikan kartu: KPI, daftar perhatian, dan grafik tetap menghitung semua line
-      function applyLineKind() {
-        renderKindFilter('lineKindFilter', [...cardKinds.values()], lineKind);
-        let shown = 0;
-        $('linesGrid').querySelectorAll('[data-line-card]').forEach(c => {
-          c.hidden = Boolean(lineKind) && cardKinds.get(c.dataset.lineCard) !== lineKind;
-          if (!c.hidden) shown += 1;
-        });
-        $('lineKindEmpty').hidden = shown > 0 || !cardKinds.size;
-        $('lineKindEmpty').textContent = lineKind ? `No ${lineKind === 'none' ? 'unlabeled' : lineKind} lines on ${dateFilterMode === 'range' ? 'these dates' : 'this date'}. Tap All to see every line.` : '';
-      }
+      const kindOnly = () => dashKind === 'none' ? 'Unlabeled lines only' : `${KIND_NAMES[dashKind]} lines only`;
+      function setDashKind(k) { dashKind = k; tpOpen.clear(); renderDashboard(); }
       const TEAM_ROLES = { srIe: 'Senior IE', chiefSpv: 'Chief SPV', mechanic: 'Mechanic', qc: 'QC' };
       const tidyName = (v) => String(v || '').replace(/\s+/g, ' ').trim();
       const namesOf = (lines, field) => [...new Set(lines.map(l => tidyName(l[field])).filter(Boolean))].join(' / ');
@@ -8008,13 +8029,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
       // Setiap line dihitung untuk orang yang tercatat pada hari itu, jadi pergantian orang tidak mengubah hari sebelumnya
       // Line yang ditulis dengan dua nama ("Budi / Dewi") dihitung penuh untuk masing-masing orang
-      function teamPerformance(field, period, kind = '') {
+      function teamPerformance(field, period) {
         const people = new Map(), blank = () => ({ mp: 0, days: 0, target: 0, present: 0, actual: 0, prod: 0, avail: 0, out: 0, shift: 0 });
         getPeriodDateKeys(period).forEach(dk => {
           const elapsed = getElapsed(dk), teams = new Map();
           workLines(getDayRecord(dk)).forEach(l => { const b = lineBase(l.name); teams.set(b, [...(teams.get(b) || []), l]); });
           teams.forEach((parts, base) => {
-            if (kind && kindOfTeam(parts) !== kind) return;
             const p = productivityOf([{ lines: parts, elapsed }]), names = new Map(parts.flatMap(l => splitNames(l[field])).map(n => [n.toLowerCase(), n]));
             if (!names.size) names.set('', '');
             const day = { ...blank(), out: p.out, shift: p.shift };
@@ -8056,18 +8076,11 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         $('tpPeriodToggle').classList.toggle('hidden', isRange);
         $('tpRangeBadge').classList.toggle('hidden', !isRange);
         $('tpRangeBadge').textContent = isRange ? rangeText : '';
-        const role = PERSON_ROLES[tpBy], rows = teamPerformance(tpBy, tpPeriod, tpKind), set = rows.filter(r => r.name);
+        const role = PERSON_ROLES[tpBy], rows = teamPerformance(tpBy, tpPeriod), set = rows.filter(r => r.name);
         const label = isRange ? `Range (${rangeText})` : tpPeriod === 'weekly' ? 'Weekly (7 Days)' : tpPeriod === 'monthly' ? 'Monthly' : 'Daily';
-        const kinds = new Map();
-        getPeriodDateKeys(tpPeriod).forEach(dk => {
-          const teams = new Map();
-          workLines(getDayRecord(dk)).forEach(l => { const b = lineBase(l.name); teams.set(b, [...(teams.get(b) || []), l]); });
-          teams.forEach((parts, base) => { const k = kindOfTeam(parts); kinds.set(`${base}|${k}`, k); }); // line yang berganti jenis dihitung di keduanya
-        });
-        renderKindFilter('tpKindFilter', [...kinds.values()], tpKind, new Set([...kinds.keys()].map(k => k.split('|')[0])).size);
-        $('tpSubtitle').textContent = `${label} · ${tpKind ? `${KIND_NAMES[tpKind]} lines only · ` : ''}${set.length} ${role} · Sorted by efficiency · Tap a name to see the lines${rows.some(r => r.shared) ? ' · A line with two names counts for both' : ''}`;
+        $('tpSubtitle').textContent = `${label} · ${dashKind ? `${kindOnly()} · ` : ''}${set.length} ${role} · Sorted by efficiency · Tap a name to see the lines${rows.some(r => r.shared) ? ' · A line with two names counts for both' : ''}`;
         if (!set.length) {
-          $('tpList').innerHTML = `<div class="col-span-full py-8 text-center text-xs font-bold text-slate-400">${tpKind ? `No ${role} on ${tpKind === 'none' ? 'unlabeled' : tpKind} lines for this period.` : `No ${role} recorded yet. Fill in ${role} in Line Information.`}</div>`;
+          $('tpList').innerHTML = `<div class="col-span-full py-8 text-center text-xs font-bold text-slate-400">${dashKind ? `No ${role} on ${dashKind === 'none' ? 'unlabeled' : dashKind} lines for this period.` : `No ${role} recorded yet. Fill in ${role} in Line Information.`}</div>`;
           return;
         }
         const pct = (v) => v === null ? '-' : `${v}%`, effText = (v) => v === null ? '-' : formatEff(v), tone = (v) => v === null ? '' : v < 70 ? 'lo' : 'hi';
@@ -8093,7 +8106,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         $('tpList').querySelectorAll('[data-tp-toggle]').forEach(b => b.addEventListener('click', () => {
           const k = b.dataset.tpToggle;
           if (!tpOpen.delete(k)) tpOpen.add(k);
-          renderTeamPerformance(isRange, rangeText);
+          withKind(true, () => renderTeamPerformance(isRange, rangeText));
         }));
         $('tpList').querySelectorAll('[data-tp-line]').forEach(b => b.addEventListener('click', () => showPerf(b.dataset.tpLine, 'efficiency', tpPeriod)));
       }
@@ -8239,7 +8252,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       function motionDashboard() {
         const view = $('dashboardView');
         if (!view || view.classList.contains('hidden')) return;
-        const key = [activeDate, dateFilterMode, activeEndDate, personText()].join('|');
+        const key = [activeDate, dateFilterMode, activeEndDate, personText(), dashKind].join('|');
         const fresh = key !== MO.key;
         if (fresh) { MO.key = key; MO.cards.clear(); MO.bars.clear(); if (!view.classList.contains('enter')) motionEnter(view); }
         let entering = view.classList.contains('enter');
@@ -8984,7 +8997,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const ref = isEff ? 70 : all, done = items.filter(x => x.state === 'done' && x.value !== null), low = (x) => x.value < ref - 1e-9;
         const best = [...done].sort((a, b) => b.value - a.value), pick = (x) => x ? `${esc(x.name)} (${text(x.value)})` : '-';
 
-        $('perfModalSub').textContent = `${multi ? periodLabel : formatDateReadable(activeDate)} · ${isEff ? 'Produced Mins ÷ Available Mins · Standard 70%' : `Output ÷ Sewing Machines (1 shift = 8 hours) · ${PD_UNIT}`}`;
+        $('perfModalSub').textContent = `${multi ? periodLabel : formatDateReadable(activeDate)}${dashKind && !lineName ? ` · ${kindOnly()}` : ''} · ${isEff ? 'Produced Mins ÷ Available Mins · Standard 70%' : `Output ÷ Sewing Machines (1 shift = 8 hours) · ${PD_UNIT}`}`;
         $('perfModalTitle').textContent = `${!lineName ? 'All Lines' : isEff ? lineLabel(lineName) : base} — ${{ line: '', day: 'Daily ', hour: 'Hourly ' }[unit]}${word}`;
         $('perfChartCaption').textContent = `${word} per ${unit}${unit === 'hour' && items.some(x => x.state === 'now') ? ` · grey = hour in progress, calculated up to ${clockNow()}` : ''}`;
         const kpi = (label, val, cls) => `<div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">${label}</div><div class="text-base sm:text-lg font-black ${cls} tabular-nums">${val}</div></div>`;
@@ -9020,7 +9033,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         chart.querySelectorAll('[data-pm-pick]').forEach(el => el.addEventListener('click', () => openPerfModal(el.dataset.pmPick)));
       }
 
-      function openPerfModal(lineName = null) {
+      // Semua line: ikut filter jenis. Satu line: semua harinya, juga saat jenisnya dulu berbeda
+      function openPerfModal(lineName = null) { withKind(!lineName, () => drawPerfModal(lineName)); }
+      function drawPerfModal(lineName) {
         currentPerfModalLine = lineName;
         const modal = $('perfModal');
         if (!modal) return;
@@ -9067,7 +9082,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           const avgEff = totalAvail > 0 ? Math.min(150, Math.round((totalProd / totalAvail) * 10000) / 100) : 0;
           const ach = pctOf(totalAct, totalPlan);
 
-          $('perfModalSub').textContent = `Karangjati Overview · ${periodLabel}`;
+          $('perfModalSub').textContent = `Karangjati Overview · ${periodLabel}${dashKind ? ` · ${kindOnly()}` : ''}`;
           $('perfModalTitle').textContent = 'All Lines Performance';
           $('perfChartCaption').textContent = `Actual vs ${periodLabel} Target (Date: ${formatDateReadable(activeDate)})`;
 
@@ -9249,7 +9264,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
         const pillsEl = $('perfModalPills');
         if (pillsEl) {
-          const allNames = [...new Set(visibleLines(rawRec).map(l => getLineBaseInfo(l.name).base))];
+          const listed = new Set(withKind(true, () => visibleLines(rawRec)).map(l => lineBase(l.name)));
+          if (lineName) listed.add(lineBase(lineName)); // line yang sedang dibuka selalu ada di daftar
+          const allNames = [...new Set(visibleLines(rawRec).map(l => lineBase(l.name)))].filter(b => listed.has(b));
           pillsEl.innerHTML = [
             `<button type="button" data-pm-select="" class="px-3 py-1 rounded-full text-[10px] font-extrabold whitespace-nowrap ${!lineName ? 'bg-[#0c2d57] text-white' : 'bg-slate-100 text-slate-600'}">All Lines</button>`,
             ...allNames.map(nm => `<button type="button" data-pm-select="${esc(nm)}" class="px-3 py-1 rounded-full text-[10px] font-extrabold whitespace-nowrap ${lineName === nm ? 'bg-[#0c2d57] text-white' : 'bg-slate-100 text-slate-600'}">${esc(nm)}</button>`)
@@ -9834,7 +9851,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         // Barang yang menumpuk tetap tercatat di halaman Bottleneck, tetapi line tutup tidak memberi peringatan
         const shut = new Set((getDayRecord(dateKey)?.lines || []).filter(l => l.closed).map(l => lineBase(l.name)));
         const shown = new Set(visibleLines(getDayRecord(dateKey)).map(l => lineBase(l.name)));
-        const allBottlenecks = m.allBottlenecks.filter(b => !shut.has(lineBase(b.lineName)) && (!personView || shown.has(lineBase(b.lineName))));
+        const allBottlenecks = m.allBottlenecks.filter(b => !shut.has(lineBase(b.lineName)) && (!(personView || (kindOn && dashKind)) || shown.has(lineBase(b.lineName))));
         return { ...m, allBottlenecks, topBottlenecks: allBottlenecks.slice(0, 10), bottleneckCount: allBottlenecks.length, dateKey, isRange, live: dateKey === getTodayKey() };
       }
 
@@ -11156,14 +11173,8 @@ async delh(d) {
       $('pmToday').addEventListener('click', () => movePerfDate(() => { dateFilterMode = 'single'; activeDate = activeEndDate = getTodayKey(); }));
       // Ketuk area kosong di luar jendela = tutup. Tekanan harus dimulai di luar juga, supaya memblok teks tidak menutupnya
       let perfDownOutside = false;
-      $('lineKindFilter').addEventListener('click', (e) => {
-        const b = e.target.closest('[data-kind]');
-        if (b) { lineKind = b.dataset.kind; applyLineKind(); }
-      });
-      $('tpKindFilter').addEventListener('click', (e) => {
-        const b = e.target.closest('[data-kind]');
-        if (b) { tpKind = b.dataset.kind; tpOpen.clear(); renderDashboard(); }
-      });
+      $('dashKindFilter').addEventListener('click', (e) => { const b = e.target.closest('[data-kind]'); if (b) setDashKind(b.dataset.kind); });
+      $('btnKindAll').addEventListener('click', () => { setDashKind(''); $('dashKindFilter').querySelector('button')?.focus({ preventScroll: true }); });
       document.addEventListener('click', (e) => {
         const b = e.target.closest('[data-bar-pick]');
         if (!b) return;
@@ -12098,7 +12109,7 @@ async delh(d) {
           if (!safeToReload() || !saveLocalRelease()) return;
           sessionStorage.setItem(UPDATE_KEY, JSON.stringify({
             file: fileTime, at: Date.now(), from: pageTime,
-            view: { date: activeDate === getTodayKey() ? '' : activeDate, end: activeEndDate, filter: dateFilterMode, line: activeLineName, chart: chartPeriod, eff: effPeriod, pd: pdPeriod, tp: tpPeriod, by: tpBy, kind: lineKind, tpKind, who: personView, y: scrollY }
+            view: { date: activeDate === getTodayKey() ? '' : activeDate, end: activeEndDate, filter: dateFilterMode, line: activeLineName, chart: chartPeriod, eff: effPeriod, pd: pdPeriod, tp: tpPeriod, by: tpBy, dashKind, who: personView, y: scrollY }
           }));
           location.reload();
         } catch (_) { /* tidak ada internet: dicoba lagi nanti */ } finally { checking = false; }
@@ -12119,8 +12130,7 @@ async delh(d) {
           pdPeriod = v.pd || pdPeriod;
           tpPeriod = v.tp || tpPeriod;
           tpBy = v.by || tpBy;
-          lineKind = v.kind || '';
-          tpKind = v.tpKind || '';
+          dashKind = Object.keys(KIND_NAMES).includes(v.dashKind) ? v.dashKind : '';
           personView = v.who || null;
           return () => {
             scrollTo(0, v.y || 0);
