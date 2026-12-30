@@ -2689,6 +2689,7 @@ video {
     .pc-n { display:flex; justify-content:space-between; gap:10px; padding:6px 8px 0; } .pc-n div { flex:1; min-width:var(--pw); text-align:center; font-size:11.5px; font-weight:800; color:#475569; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .pc-k { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:4px 14px; margin-bottom:12px; font-size:11.5px; font-weight:700; color:var(--mute); } .pc-k span { display:inline-flex; align-items:center; gap:5px; } .pc-k i { width:11px; height:11px; border-radius:3px; }
     .pm-team { display:grid; grid-template-columns:repeat(auto-fit,minmax(108px,1fr)); gap:8px; } .pm-team.hidden { display:none; } .pm-team > div { min-width:0; padding:8px 12px; border-radius:12px; background:#edf3fa; font-size:11.5px; font-weight:600; color:var(--mute); } .pm-team b { display:block; font-size:14px; font-weight:800; color:#14243a; overflow-wrap:anywhere; } .pm-team .pn { text-align:left; }
+    .pd-u { font-size:12px; font-weight:700; color:#4a5a70; white-space:nowrap; } .pd-u.b { margin:-3px 0 4px; padding:0 3px; border-radius:4px; background:#fff; font-size:11px; line-height:1.25; }
     .pd-ot { color:#6d28d9; } .pd-mc { font-size:11px; font-weight:700; color:var(--mute); white-space:nowrap; font-variant-numeric:tabular-nums; } .pd-mc.pd-ot { color:#6d28d9; } @media (min-width:640px) { .pd-kpis { grid-template-columns:repeat(3,minmax(0,1fr)); } }
     .pace-b { background:#d1fae5; color:#047857; } .pace-b-idle { background:#e2e8f0; color:#475569; } .pace-b-yellow { background:#fef08a; color:#713f12; } .pace-b-orange { background:#fed7aa; color:#9a3412; } .pace-b-red { background:#ffe4e6; color:#be123c; }
     .cal { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:5px; text-align:center; } .cal b { font-size:11.5px; font-weight:800; color:var(--mute); padding:4px 0; } .cal button { min-height:44px; border-radius:10px; font-size:14px; font-weight:800; border:2px solid transparent; font-variant-numeric:tabular-nums; } .cal button.now { border-color:#0c2d57; } .cal button.sel { box-shadow:0 0 0 2px #fff,0 0 0 4px #0ea5e9; }
@@ -8443,8 +8444,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           </div>`;
         const multi = isRange || pdPeriod !== 'daily', mk = machineKpis(p.rows, multi), anyOt = p.sorted.some(d => otLine(d, multi));
         const lineSub = (d) => d ? `${mcLine(d)} · ${fmt(d.prodOut)} pcs` : '';
-        const lineText = (d) => d ? `${esc(d.name)} (${prodText(d.productivity)})` : '-';
-        $('pdDashKpis').innerHTML = kpi('bg-slate-50 border-slate-200', 'text-slate-400', 'text-2xl font-black pd-tx', 'Overall Productivity', prodText(p.value), p.sorted.length ? `${PD_UNIT} · ${fmt(p.out)} pcs` : PD_UNIT)
+        const unit = `<span class="pd-u">${PD_UNIT}</span>`;
+        const lineText = (d) => d ? `${esc(d.name)} (${prodText(d.productivity)}) ${unit}` : '-';
+        $('pdDashKpis').innerHTML = kpi('bg-slate-50 border-slate-200', 'text-slate-400', 'text-2xl font-black pd-tx', 'Overall Productivity', `${prodText(p.value)} ${unit}`, p.sorted.length ? `${fmt(p.out)} pcs ÷ ${shiftText(p.shift)} machine-shift` : 'Machines not set')
           + kpi('bg-slate-50 border-slate-200', 'text-slate-400', 'text-2xl font-black text-[#0c2d57]', 'Above Average', `${p.above} / ${p.sorted.length}`, label)
           + kpi('bg-slate-50 border-slate-200', 'text-slate-400', 'text-2xl font-black text-[#0c2d57]', 'Machines Used', mk.mc, mk.mcSub)
           + kpi('bg-slate-50 border-slate-200', 'text-slate-400', 'text-2xl font-black pd-ot', 'Overtime Machines', mk.ot, mk.otSub)
@@ -8455,19 +8457,20 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           el.innerHTML = `<div class="h-56 flex items-center justify-center text-center text-xs font-bold text-slate-400 border-b-2 border-slate-200">No productivity records yet. Set the number of sewing machines in Line Information.</div>`;
           return;
         }
-        const max = Math.max(1, p.top.productivity * 1.12);
+        const max = Math.max(1, p.top.productivity * 1.2); // ruang untuk angka dan satuannya
         el.innerHTML = `
           <div class="overflow-x-auto pb-2 -mx-1 px-1">
             <div class="min-w-full w-max">
               <div class="relative h-56 flex items-end justify-between gap-2 sm:gap-4 px-2 border-b-2 border-slate-300">
                 <div class="absolute left-0 right-0 border-t-2 border-dashed border-amber-500/80 z-10 pointer-events-none" style="bottom:${Math.round((p.value / max) * 100)}%">
-                  <span class="absolute -top-5 right-1 px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-extrabold">Average: ${prodText(p.value)}</span>
+                  <span class="absolute -top-5 right-1 px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-extrabold">Average: ${prodText(p.value)} ${PD_UNIT}</span>
                 </div>
                 ${p.sorted.map(d => {
                   const low = d.productivity < p.value - 1e-9;
                   return `
                     <div style="min-width:${anyOt ? 104 : 76}px" class="flex-1 flex flex-col items-center justify-end h-full relative z-20 cursor-pointer group" data-pd-bar="${esc(d.name)}">
                       <span class="bg-white px-1 rounded text-[10px] sm:text-[11px] font-black tabular-nums mb-1 ${low ? 'text-amber-700' : 'pd-tx'}">${prodText(d.productivity)}</span>
+                      <span class="pd-u b">${PD_UNIT}</span>
                       <div class="w-full max-w-[48px] rounded-t-lg shadow-sm transition-all duration-300 ${low ? 'bg-gradient-to-t from-amber-500 to-amber-300' : 'pd-bar'} group-hover:brightness-110" style="height:${Math.max(4, Math.round((d.productivity / max) * 100))}%"></div>
                     </div>
                   `;
