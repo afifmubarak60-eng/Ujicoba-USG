@@ -2749,6 +2749,18 @@ video {
     .pm-pick { display:inline-flex; align-items:center; gap:3px; padding:2px; border-radius:999px; background:#fff; border:1px solid #cbd5e1; } .pm-pick button { width:34px; font-size:18px; line-height:1; } .pm-pick button:hover { background:#e6eef8; } .pm-pick input { min-width:0; height:34px; background:transparent; border-radius:8px; font-weight:800; } .pm-pick .hidden { display:none; } #pmDateSep { color:#64748b; font-size:11px; }
     #pmToday { padding:0 14px; background:#fef3c7; color:#854d0e; border:1px solid #fcd34d; } #pmToday.hidden { display:none; } #pmOldNote { font-size:11.5px; font-weight:700; color:#92400e; }
     @media (max-width:560px) { .pm-head { gap:8px; } .pm-pick { order:2; } .pm-pick.range { width:100%; max-width:330px; } .pm-pick.range input { flex:1 1 0; width:0; font-size:11.5px; } .pm-pick.range button { width:30px; flex-shrink:0; } }
+    .xp { display:inline-flex; align-items:center; gap:5px; min-height:34px; padding:0 12px; border-radius:999px; background:#fff; border:1px solid #cbd5e1; color:#0c2d57; font-size:11px; font-weight:800; white-space:nowrap; transition:background-color .18s; } .xp:hover, .xp[aria-expanded=true] { background:#e6eef8; border-color:#0c2d57; } .xp:focus-visible, #secMenu button:focus-visible { outline:3px solid #38bdf8; outline-offset:1px; }
+    .xp svg { width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; } .xp-side { display:flex; flex-wrap:wrap; align-items:center; gap:8px; flex:none; max-width:100%; } .xp-head { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:-8px; }
+    #secMenu { position:fixed; z-index:48; width:232px; padding:10px; border-radius:18px; background:#fff; border:1px solid #e2e8f0; box-shadow:0 18px 40px -12px #12305a80; display:flex; flex-direction:column; gap:2px; } #secMenu[hidden] { display:none; } #secMenu b { padding:0 8px; font-size:13px; font-weight:900; color:#0c2d57; } #secMenu small { padding:1px 8px 7px; font-size:11px; font-weight:600; color:#475569; line-height:1.4; }
+    #secMenu button { display:flex; align-items:center; gap:10px; min-height:42px; padding:0 10px; border-radius:12px; font-size:13px; font-weight:700; color:#334155; text-align:left; } #secMenu button:hover { background:#f1f5f9; } #secMenu i { width:9px; height:9px; border-radius:50%; }
+    #dashBarIn.db-float { position:fixed; z-index:44; top:calc(8px + env(safe-area-inset-top)); left:50%; translate:-50% 0; width:max-content; max-width:calc(100vw - 16px); padding:6px 8px; border-radius:26px; border:1px solid #ffffffd9; background:linear-gradient(180deg,#ffffffb8,#ffffff8c); -webkit-backdrop-filter:blur(12px) saturate(1.7); backdrop-filter:blur(12px) saturate(1.7); box-shadow:inset 0 1.5px 0 #fff,inset 0 0 0 1px #ffffff59,0 14px 32px -12px #12305a80; animation:dbIn .25s ease-out; }
+    @keyframes dbIn { from { opacity:0; transform:translateY(-14px); } }
+    .db-float .db-more, .db-float #dashDateStatusBadge { display:none; } .db-float .db-main { justify-content:center; } .db-float .db-mode button { min-height:30px; } .enter > #dashBar { animation:none; }
+    @media (max-width:640px) {
+      .db-float .db-main { gap:5px; } #dashBarIn.db-float { padding:5px 6px; border-radius:22px; } .db-float .kf button b { display:none; } .db-float .kf button { padding:0 8px; min-height:34px; } .db-float .kf { flex-wrap:nowrap; }
+      .db-float .db-mode button { min-height:34px; padding:0 9px; letter-spacing:0; } .db-float .db-mode button[aria-pressed=true] { display:none; } .db-float .db-mode { box-shadow:none; background:#fff; } .db-float .db-date { padding:1px 2px; gap:0; } .db-float .db-date button { width:30px; height:32px; } .db-float .db-date input { font-size:12px; width:86px; min-width:0; text-align:center; } .db-float input::-webkit-calendar-picker-indicator { display:none; }
+    }
+    @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) { #dashBarIn.db-float { background:#fffffff5; } } @media (prefers-reduced-transparency:reduce) { #dashBarIn.db-float { background:#fff; } } @media (prefers-reduced-motion:reduce) { #dashBarIn.db-float { animation:none; } }
     .kf { display:inline-flex; flex-wrap:wrap; padding:2px; border-radius:18px; background:#f1f5f9; border:1px solid #e2e8f0; } .kf:empty { display:none; }
     .kf button { min-height:32px; padding:0 12px; border-radius:999px; font-size:11px; font-weight:800; color:#475569; white-space:nowrap; transition:background-color .18s, color .18s; } .kf button b { margin-left:4px; opacity:.75; font-variant-numeric:tabular-nums; } .kf button:hover { background:#fff; }
     .kf button[aria-pressed=true] { background:#0c2d57; color:#fff; } .kf button:focus-visible { outline:3px solid #38bdf8; outline-offset:1px; }
@@ -3340,16 +3352,16 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
     <!-- ==================== TAB 1: MAIN DASHBOARD ==================== -->
     <main id="dashboardView" class="flex flex-col gap-5">
-      <div class="flex flex-wrap items-center justify-between gap-2.5">
-        <div class="flex flex-wrap items-center gap-2">
+      <div id="dashBar"><div id="dashBarIn" class="flex flex-wrap items-center justify-between gap-2.5">
+        <div class="db-main flex flex-wrap items-center gap-2">
           <!-- Mode Toggle: Single Day vs Range -->
-          <div class="inline-flex items-center p-0.5 rounded-full bg-slate-100 border border-slate-200 shadow-inner">
+          <div class="db-mode inline-flex items-center p-0.5 rounded-full bg-slate-100 border border-slate-200 shadow-inner">
             <button id="btnDateModeSingle" type="button" class="px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-[#0c2d57] text-white shadow-sm transition">Single</button>
             <button id="btnDateModeRange" type="button" class="px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider text-slate-600 hover:bg-white transition">Range</button>
           </div>
 
           <!-- Date Picker Container -->
-          <div class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm">
+          <div class="db-date inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm">
             <button id="btnPrevDay" type="button" class="w-6 h-6 rounded-full hover:bg-slate-100 text-[#0c2d57] font-black text-sm flex items-center justify-center transition" title="Previous Day">&lsaquo;</button>
             <input id="dashDatePicker" type="date" class="text-xs font-extrabold text-[#0c2d57] bg-transparent focus:outline-none cursor-pointer" />
             <span id="dashRangeSep" class="hidden text-[10px] font-extrabold text-slate-400 px-0.5">to</span>
@@ -3360,7 +3372,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           <div id="dashKindFilter" class="kf" role="group" aria-label="Line type for the whole dashboard"></div>
           <span id="dashDateStatusBadge" class="hidden px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[10px] font-extrabold uppercase tracking-wider">Archive Date</span>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
+        <div class="db-more flex flex-wrap items-center gap-2">
           <button id="btnCalendar" type="button" class="px-4 py-2 rounded-full text-xs font-extrabold bg-white hover:bg-slate-100 border border-slate-300 text-[#0c2d57] shadow-sm transition">Calendar</button>
           <button id="btnHoliday" type="button" class="hidden px-4 py-2 rounded-full text-xs font-extrabold bg-white hover:bg-slate-100 border border-slate-300 text-[#0c2d57] shadow-sm transition">Holiday</button>
           <div class="relative">
@@ -3392,7 +3404,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             </div>
           </div>
         </div>
-      </div>
+      </div></div>
 
       <div id="kindBanner" class="kb" role="status" hidden>
         <span><b id="kindBannerName"></b> <span id="kindBannerInfo"></span></span>
@@ -3418,6 +3430,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       </div>
 
       <!-- KPI Cards -->
+      <div class="xp-head"><h2 class="text-sm sm:text-base font-black text-slate-800 uppercase tracking-wider">Summary</h2><button type="button" class="xp" data-sec-export="kpi" aria-haspopup="menu" aria-label="Export Summary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Export</button></div>
       <section id="kpiRow" class="grid grid-cols-2 gap-3 sm:gap-4">
         <div class="kpi  glass-card rounded-2xl p-4 relative overflow-hidden">
           <div class="kic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
@@ -3461,7 +3474,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       <section class="flex flex-col gap-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-sm sm:text-base font-black text-slate-800 uppercase tracking-wider">Line Performance</h2>
-          <span id="activeLinesBadge" class="px-3 py-1 rounded-full bg-white border border-slate-200 text-[11px] font-extrabold text-[#0c2d57]">0 Active Lines</span>
+          <div class="xp-side"><span id="activeLinesBadge" class="px-3 py-1 rounded-full bg-white border border-slate-200 text-[11px] font-extrabold text-[#0c2d57]">0 Active Lines</span><button type="button" class="xp" data-sec-export="cards" aria-haspopup="menu" aria-label="Export Line Performance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Export</button></div>
         </div>
         <div class="pace-key" aria-label="Arti warna kartu, dibanding target sampai sekarang"><span><i style="background:#0a7d55"></i>Complete 100%</span><span><i style="background:#facc15"></i>Alert 80-99%</span><span><i style="background:#f97316"></i>Attention 70-79%</span><span><i style="background:#be123c"></i>Critical &lt; 70%</span></div>
         <div id="linesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
@@ -3472,14 +3485,14 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         <div class="glass-card rounded-2xl p-4 flex flex-col gap-3">
           <div class="flex items-center justify-between">
             <h3 class="text-xs font-black uppercase tracking-wider text-rose-700">Attention Required (Minus from Target)</h3>
-            <span id="attCountBadge" class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[11px] font-black">0</span>
+            <div class="xp-side"><span id="attCountBadge" class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[11px] font-black">0</span><button type="button" class="xp" data-sec-export="att" aria-haspopup="menu" aria-label="Export Attention Required"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Export</button></div>
           </div>
           <div id="attentionContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
         </div>
         <div class="glass-card rounded-2xl p-4 flex flex-col gap-3">
           <div class="flex items-center justify-between">
             <h3 class="text-xs font-black uppercase tracking-wider text-amber-700">Efficiency Hourly (&lt; 70% Std)</h3>
-            <span id="effCountBadge" class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700 text-[11px] font-black">0</span>
+            <div class="xp-side"><span id="effCountBadge" class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700 text-[11px] font-black">0</span><button type="button" class="xp" data-sec-export="low" aria-haspopup="menu" aria-label="Export Efficiency Hourly"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Export</button></div>
           </div>
           <div id="effAttentionContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
         </div>
@@ -3495,6 +3508,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           <div class="flex items-center gap-2">
             <span id="dashBnCountBadge" class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[11px] font-black">0</span>
             <button type="button" id="btnDashOpenBottleneck" class="px-3 py-1 rounded-full bg-[#0c2d57] hover:bg-sky-900 text-white text-[10px] font-extrabold uppercase">Buka Flow</button>
+            <button type="button" class="xp" data-sec-export="bn" aria-haspopup="menu" aria-label="Export Top 10 Bottleneck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Export</button>
           </div>
         </div>
         <div id="dashTopBottleneckContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5"></div>
@@ -3508,7 +3522,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               <h3 class="text-sm font-black text-slate-800 uppercase tracking-wider">Hourly Production (All Lines)</h3>
               <p class="text-[11px] font-semibold text-slate-500">output/hr vs target/hr</p>
             </div>
-            <span id="hourlyActiveBadge" class="px-2.5 py-1 rounded-full bg-[#0c2d57]/10 text-[#0c2d57] text-[10px] font-extrabold uppercase">Active: HR 1</span>
+            <div class="xp-side"><span id="hourlyActiveBadge" class="px-2.5 py-1 rounded-full bg-[#0c2d57]/10 text-[#0c2d57] text-[10px] font-extrabold uppercase">Active: HR 1</span><button type="button" class="xp" data-sec-export="hourly" aria-haspopup="menu" aria-label="Export Hourly Production"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Export</button></div>
           </div>
           <div id="hourlyBarChart" class="pt-4"></div>
         </div>
@@ -3518,7 +3532,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             <div>
               <h3 class="text-sm font-black text-slate-800 uppercase tracking-wider">All Lines Performance</h3>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="xp-side">
               <div id="allLinesPeriodToggle" class="inline-flex items-center p-0.5 rounded-full bg-slate-100 border border-slate-200">
                 <button type="button" data-dash-period="daily" class="dash-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider">Daily</button>
                 <button type="button" data-dash-period="weekly" class="dash-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider">Weekly</button>
@@ -3526,6 +3540,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               </div>
               <span id="allLinesRangeBadge" class="hidden px-3 py-1 rounded-full bg-[#0c2d57]/10 text-[#0c2d57] text-[10px] font-extrabold uppercase tracking-wider"></span>
               <button id="btnOpenAllLinesPerf" type="button" class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-sky-50 border border-slate-200 text-[10px] font-extrabold text-[#0c2d57] uppercase">Expand</button>
+              <button type="button" class="xp" data-sec-export="lines" aria-haspopup="menu" aria-label="Export All Lines Performance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Export</button>
             </div>
           </div>
           <div id="allLinesDashChart" class="pt-4"></div>
@@ -3539,12 +3554,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             <h3 class="text-sm font-black text-slate-800 uppercase tracking-wider">Efficiency Dashboard</h3>
             <p id="effDashSubtitle" class="text-[11px] font-semibold text-slate-500">Weighted Average (Total Produced Mins &divide; Total Available Mins) &middot; Standard 70%</p>
           </div>
-          <div id="effPeriodToggle" class="inline-flex items-center p-0.5 rounded-full bg-slate-100 border border-slate-200 self-start sm:self-auto">
+          <div class="xp-side"><div id="effPeriodToggle" class="inline-flex items-center p-0.5 rounded-full bg-slate-100 border border-slate-200 self-start sm:self-auto">
             <button type="button" data-eff-period="daily" class="eff-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider">Daily</button>
             <button type="button" data-eff-period="weekly" class="eff-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider">Weekly</button>
             <button type="button" data-eff-period="monthly" class="eff-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider">Monthly</button>
           </div>
-          <span id="effRangeBadge" class="hidden px-3 py-1 rounded-full bg-[#0c2d57]/10 text-[#0c2d57] text-[10px] font-extrabold uppercase tracking-wider self-start sm:self-auto"></span>
+          <span id="effRangeBadge" class="hidden px-3 py-1 rounded-full bg-[#0c2d57]/10 text-[#0c2d57] text-[10px] font-extrabold uppercase tracking-wider self-start sm:self-auto"></span><button type="button" class="xp" data-sec-export="eff" aria-haspopup="menu" aria-label="Export Efficiency Dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Export</button></div>
         </div>
         <div id="effDashKpis" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
         <div id="effDashChart" class="pt-4"></div>
@@ -3557,12 +3572,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             <h3 class="text-sm font-black text-slate-800 uppercase tracking-wider">Productivity Dashboard</h3>
             <p id="pdDashSubtitle" class="text-[11px] font-semibold text-slate-500"></p>
           </div>
-          <div id="pdPeriodToggle" class="inline-flex items-center p-0.5 rounded-full bg-slate-100 border border-slate-200 self-start sm:self-auto">
+          <div class="xp-side"><div id="pdPeriodToggle" class="inline-flex items-center p-0.5 rounded-full bg-slate-100 border border-slate-200 self-start sm:self-auto">
             <button type="button" data-pd-period="daily" class="pd-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider">Daily</button>
             <button type="button" data-pd-period="weekly" class="pd-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider">Weekly</button>
             <button type="button" data-pd-period="monthly" class="pd-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider">Monthly</button>
           </div>
-          <span id="pdRangeBadge" class="hidden px-3 py-1 rounded-full bg-[#0c2d57]/10 text-[#0c2d57] text-[10px] font-extrabold uppercase tracking-wider self-start sm:self-auto"></span>
+          <span id="pdRangeBadge" class="hidden px-3 py-1 rounded-full bg-[#0c2d57]/10 text-[#0c2d57] text-[10px] font-extrabold uppercase tracking-wider self-start sm:self-auto"></span><button type="button" class="xp" data-sec-export="pd" aria-haspopup="menu" aria-label="Export Productivity Dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Export</button></div>
         </div>
         <div id="pdDashKpis" class="grid grid-cols-2 gap-3 pd-kpis"></div>
         <div id="pdDashChart" class="pt-4"></div>
@@ -3589,7 +3604,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               <button type="button" data-tp-period="weekly" class="tp-period-btn">Weekly</button>
               <button type="button" data-tp-period="monthly" class="tp-period-btn">Monthly</button>
             </div>
-            <span id="tpRangeBadge" class="hidden px-3 py-1 rounded-full bg-[#0c2d57]/10 text-[#0c2d57] text-[10px] font-extrabold uppercase tracking-wider"></span>
+            <span id="tpRangeBadge" class="hidden px-3 py-1 rounded-full bg-[#0c2d57]/10 text-[#0c2d57] text-[10px] font-extrabold uppercase tracking-wider"></span><button type="button" class="xp" data-sec-export="team" aria-haspopup="menu" aria-label="Export Team Performance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Export</button>
           </div>
         </div>
         <div id="tpList" class="tp-list"></div>
@@ -3998,6 +4013,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   </div>
 
   <!-- ==================== PERFORMANCE MODAL ==================== -->
+  <div id="secMenu" role="menu" aria-label="Export this section" hidden>
+    <b id="secMenuName"></b><small id="secMenuInfo"></small>
+    <button type="button" role="menuitem" data-sec-type="pdf"><i style="background:#f43f5e"></i>PDF</button>
+    <button type="button" role="menuitem" data-sec-type="xls"><i style="background:#0284c7"></i>Excel (.xls)</button>
+    <button type="button" role="menuitem" data-sec-type="csv"><i style="background:#10b981"></i>CSV</button>
+  </div>
   <div id="perfModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 items-center justify-center p-3 sm:p-5">
     <div class="modal-panel bg-white rounded-3xl w-full max-w-4xl max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-2xl flex flex-col gap-4">
       <div class="pm-head">
@@ -5269,11 +5290,11 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       }
 
       // Laporan hanya dibuat bila semua harinya sudah ada
-      async function withOldDays(run, periods) {
+      async function withOldDays(run, periods, extra = () => '') {
         const need = oldDaysNeeded(periods);
         if (need.length) {
           if (!syncPref.enabled) { showToast('Laporan belum dibuat: data lama hanya ada di database. Nyalakan sinkronisasi dulu.'); return; }
-          const wanted = () => [activeDate, activeEndDate, dateFilterMode, exportPeriod, personText()].join('|');
+          const wanted = () => [activeDate, activeEndDate, dateFilterMode, exportPeriod, personText(), extra()].join('|');
           const asked = wanted();
           showToast(`Memuat data lama (${need.length} hari)...`);
           try { await fetchOldDays(need); } catch (_) {
@@ -6419,23 +6440,114 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         }
       }
 
-      async function exportPdfReport() {
+      // ==================== EXPORT SATU BAGIAN ====================
+      // Isinya sama dengan yang sedang tampil: periode bagian itu, filter SPS / Reguler, orang yang dipilih, dan batang grafik yang dipilih
+      const SECTIONS = {
+        kpi: { name: 'Summary' }, cards: { name: 'Line Performance' }, att: { name: 'Attention Required' }, low: { name: 'Efficiency Below 70%' },
+        bn: { name: 'Top 10 Bottleneck' }, hourly: { name: 'Hourly Production' }, lines: { name: 'All Lines Performance', period: () => chartPeriod },
+        eff: { name: 'Efficiency Dashboard', period: () => effPeriod }, pd: { name: 'Productivity Dashboard', period: () => pdPeriod }, team: { name: 'Team Performance', period: () => tpPeriod }
+      };
+      const sectionPeriod = (id) => SECTIONS[id].period?.() || 'daily';
+      function sectionMeta(id) {
+        const m = getExportMeta(sectionPeriod(id));
+        if (!dashKind) return m;
+        return { ...m, dataPeriodText: `${m.dataPeriodText} · ${kindOnly()}`, fileRangeTag: `${m.fileRangeTag}_${KIND_NAMES[dashKind].replace(' ', '-')}` };
+      }
+      function saveFile(name, blob) {
+        const url = URL.createObjectURL(blob), a = document.createElement('a');
+        a.href = url;
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+      function hourlyRows() {
+        const isRange = dateFilterMode === 'range' && Boolean(activeEndDate && activeEndDate > activeDate), hr = getActiveHour();
+        const keys = isRange ? Object.keys(recordsByDate).filter(k => k >= activeDate && k <= activeEndDate && isWorkedDay(k)).sort() : [activeDate];
+        const h = hourlyProfile(keys.flatMap(dk => workLines(isRange ? recordsByDate[dk] : getActiveRecord()).map(line => ({ line, dk }))), isRange);
+        return h.totals.map((val, i) => ({ name: `HR ${i + 1}`, target: Math.round(h.targets[i]), present: h.due[i] - 1e-6, actual: val, isFuture: !isRange && (activeDate > getTodayKey() || (i + 1) > hr) }));
+      }
+      // Tabel satu bagian: { head, rows, strong } — strong = nomor baris yang ditebalkan
+      function sectionTable(id) {
+        const period = sectionPeriod(id), two = (v) => Number(v.toFixed(2)), one = (v) => v === null || v === undefined ? '-' : Number(v.toFixed(1));
+        if (id === 'hourly') return { head: ['Hour', 'Target/Hr (pcs)', 'Output/Hr (pcs)', '% Output/Target', 'Status'], rows: hourlyRows().map(d => [d.name, d.target, d.isFuture ? '-' : d.actual, d.isFuture || !d.target ? '-' : `${pctOf(d.actual, d.target)}%`, d.isFuture ? 'Not yet' : d.actual < d.present ? 'Below target' : 'On target']) };
+        if (id === 'bn') return { head: ['No', 'Line', 'Style', 'Process', 'Process Name', 'WIP (pcs)'], rows: dashBottleneck().topBottlenecks.map((b, i) => [i + 1, b.lineName, b.styleCode, b.label, b.processName, b.wip]) };
+        if (id === 'team') {
+          const rows = [], strong = [], effOf = (v) => v === null ? '-' : formatEff(v);
+          const cells = (d) => [d.actual, d.present, d.ach === null ? '-' : `${d.ach}%`, d.target, effOf(d.eff), one(d.pd), d.mpDay];
+          const people = teamPerformance(tpBy, period);
+          if (people.some(p => p.name)) people.forEach(p => {
+            strong.push(rows.length);
+            rows.push([p.name || 'Not set', `${p.lines.length} line${p.lines.length > 1 ? 's' : ''}`, ...cells(p)]);
+            p.lines.forEach(l => rows.push([p.name || 'Not set', l.name, ...cells(l)]));
+          });
+          return { head: [PERSON_ROLES[tpBy], 'Line', 'Output', 'Target Now', 'Achievement', 'Forecast', 'EFF', `Productivity (${PD_UNIT})`, 'MP (avg/day)'], rows, strong };
+        }
+        const agg = aggregateLinesForPeriod(period), variance = (d) => d.actual - d.present;
+        if (id === 'kpi') {
+          if (!agg.length) return { head: [], rows: [] };
+          const plan = agg.reduce((s, d) => s + d.target, 0), out = agg.reduce((s, d) => s + d.actual, 0), pd = totalProductivity(agg);
+          return { head: ['Summary', 'Value', 'Unit'], rows: [
+            [dateFilterMode === 'range' && activeEndDate > activeDate ? 'Range Forecast' : 'Daily Forecast', plan, 'pcs'], ['Line Capacity', agg.reduce((s, d) => s + d.capacity, 0), 'pcs'], ['Actual Output', out, 'pcs'],
+            ['Production Gap', Math.max(0, plan - out), 'pcs'], ['Achievement', `${pctOf(out, plan)}%`, 'vs Forecast'], ['Overall Efficiency', formatEff(efficiencySummary(agg).avg), 'Std 70%'], ['Productivity', one(pd.value), PD_UNIT], ['Machine-Shift', two(pd.shift), 'shift']
+          ] };
+        }
+        if (id === 'cards') return { head: ['Line', 'Buyer', 'Style', 'Line Leader', 'IE', 'SPV', 'MP', 'SMV', 'Forecast', 'Target Now', 'Output', 'Plus/Minus', 'Status', 'EFF', `Productivity (${PD_UNIT})`, 'Line Capacity'], rows: agg.map(d => [d.name, d.buyer, d.style, d.leader, d.ie || '-', d.spv || '-', d.mp, d.smv, d.target, d.present, d.actual, variance(d), PACE_WORD[d.availMins ? paceLevel(d.actual, d.present) : 'idle'], formatEff(d.eff), one(d.productivity), d.capacity]) };
+        if (id === 'att') return { head: ['Line', 'Buyer', 'Style', 'Output', 'Target Now', 'Minus (pcs)', 'EFF'], rows: agg.filter(d => variance(d) < 0).map(d => [d.name, d.buyer, d.style, d.actual, d.present, variance(d), formatEff(d.eff)]) };
+        if (id === 'low') return { head: ['Line', 'Buyer', 'MP', 'SMV', 'EFF'], rows: agg.filter(d => d.availMins > 0 && d.eff < 70).map(d => [d.name, d.buyer, d.mp, d.smv, formatEff(d.eff)]) };
+        if (id === 'lines') {
+          const cols = [['target', 'Target', d => d.target], ['actual', 'Total Production', d => d.actual], ['plan', '% Actual/Plan', d => d.target > 0 ? `${pctOf(d.actual, d.target)}%` : '-'], ['eff', '% Efficiency', d => d.availMins > 0 ? formatEff(d.eff) : '-'], ['pd', `Productivity (${PD_UNIT})`, d => one(d.productivity)]].filter(c => barPick.has(c[0]));
+          return { head: ['Line', ...cols.map(c => c[1])], rows: agg.map(d => [d.name, ...cols.map(c => c[2](d))]) };
+        }
+        if (id === 'eff') {
+          const s = efficiencySummary(agg);
+          return { head: ['Line', 'EFF', 'Produced Minutes', 'Available Minutes', 'MP', 'SMV', 'Std 70%'], rows: s.sorted.length ? [...s.sorted.map(d => [d.name, d.availMins > 0 ? formatEff(d.eff) : '-', Math.round(d.prodMins), Math.round(d.availMins), d.mp, d.smv, d.availMins <= 0 ? '-' : d.eff >= 70 ? 'Met' : 'Below']), ['OVERALL', formatEff(s.avg), Math.round(s.prod), Math.round(s.avail), '', '', `${s.onStd} / ${s.active.length} lines met`]] : [], strong: [s.sorted.length] };
+        }
+        const p = productivitySummary(agg), multi = period !== 'daily' || (dateFilterMode === 'range' && activeEndDate > activeDate);
+        return { head: ['Line', `Productivity (${PD_UNIT})`, 'Output (pcs)', 'Machine-Shift', 'Machines', 'Overtime'], rows: p.sorted.length ? [...p.sorted.map(d => [d.name, one(d.productivity), d.prodOut, two(d.shift), mcLine(d), otLine(d, multi) || 'No OT']), ['OVERALL', one(p.value), p.out, two(p.shift), machineKpis(p.rows, multi).mc, machineKpis(p.rows, multi).ot]] : [], strong: [p.sorted.length] };
+      }
+      const exportSection = (id, type) => withOldDays(() => withKind(true, () => {
+        const { name } = SECTIONS[id];
+        try {
+          const table = sectionTable(id), meta = sectionMeta(id);
+          if (!table.rows.length) { showToast(`Nothing to export: ${name} is empty.`); return; }
+          if (type === 'pdf') return exportPdfReport(id, table);
+          const file = `USG_Karangjati_${name.replace(/[^\w]+/g, '-').replace(/-$/, '')}_${meta.fileRangeTag}.${type}`, info = [`Data Period: ${meta.dataPeriodText} (${meta.periodLabel})`, `Exported On: ${meta.exportedOnText}`];
+          if (type === 'csv') {
+            const rows = [['PT UNGARAN SARI GARMENTS KARANGJATI'], [name.toUpperCase()], ...info.map(x => [x]), [], table.head, ...table.rows];
+            saveFile(file, new Blob(['\uFEFF' + rows.map(r => r.map(v => `"${csvSafe(v).replace(/"/g, '""')}"`).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8;' }));
+          } else {
+            const n = table.head.length, strong = new Set(table.strong || []);
+            saveFile(file, new Blob([`\uFEFF<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="UTF-8"><style>body { font-family: Arial, sans-serif; } th { background:#0c2d57; color:#ffffff; border:1px solid #cbd5e1; padding:6px; } td { border:1px solid #cbd5e1; padding:5px; } .s td { font-weight:bold; background:#e6eef8; }</style></head><body><table>
+              <tr><th colspan="${n}" style="font-size:16px;">PT UNGARAN SARI GARMENTS KARANGJATI — ${esc(name.toUpperCase())}</th></tr>${info.map(x => `<tr><td colspan="${n}">${esc(x)}</td></tr>`).join('')}<tr><td colspan="${n}"></td></tr>
+              <tr>${table.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr>${table.rows.map((row, i) => `<tr${strong.has(i) ? ' class="s"' : ''}>${row.map(v => `<td>${esc(csvSafe(v))}</td>`).join('')}</tr>`).join('')}</table></body></html>`], { type: 'application/vnd.ms-excel;charset=utf-8;' }));
+          }
+          showToast(`${name} downloaded.`);
+        } catch (err) {
+          console.error('Export section error:', err);
+          showToast(`Could not export ${name}.`);
+        }
+      }), [sectionPeriod(id)], () => [id, dashKind, tpBy, sectionPeriod(id)].join());
+
+      // only = satu bagian saja (kunci SECTIONS). Semua data dibaca sebelum menunggu foto, jadi filter yang aktif tidak tertukar di tengah jalan
+      async function exportPdfReport(only = '', table = null) {
         try {
           if (!window.jspdf || !window.jspdf.jsPDF) {
             showToast('PDF library is still loading. Please try again.');
             return;
           }
-          showToast('Generating Dashboard PDF (Vector)...');
+          showToast(only ? `Generating ${SECTIONS[only].name} PDF...` : 'Generating Dashboard PDF (Vector)...');
 
-          const meta = getExportMeta(exportPeriod);
+          const period = only ? sectionPeriod(only) : exportPeriod, meta = only ? sectionMeta(only) : getExportMeta(period), show = (id) => !only || only === id;
           const isRange = dateFilterMode === 'range' && Boolean(activeEndDate && activeEndDate > activeDate);
           const activeHr = getActiveHour();
           const periodLabel = isRange ? meta.dataPeriodText : meta.periodLabel;
-          const aggData = aggregateLinesForPeriod(exportPeriod);
+          const aggData = aggregateLinesForPeriod(period);
           // Line dinilai terhadap target sampai menit ini, sama dengan kartu di layar. Hari yang sudah lewat dihitung penuh.
-          const isDaily = exportPeriod === 'daily' && !isRange;
+          const isDaily = period === 'daily' && !isRange;
           const goalOf = (d) => d.present;
-          const pdfKeys = getPeriodDateKeys(exportPeriod), pdfLines = new Map();
+          const pdfKeys = getPeriodDateKeys(period), pdfLines = new Map();
           pdfKeys.forEach(dk => workLines(getDayRecord(dk)).forEach(line => {
             const info = getLineBaseInfo(line.name), k = info.type === 'dual' ? info.base : line.name;
             pdfLines.set(k, [...(pdfLines.get(k) || []), { line, dk }]);
@@ -6468,8 +6580,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             d.bnText = stuck.length ? `BOTTLENECK WIP ${fmt(stuck[0].wip)}  |  ${stuck[0].label} ${stuck[0].processName}` : pdfFlow.has(lineBase(d.name)) ? 'No bottleneck' : 'No flow data';
             d.stuck = stuck.length > 0;
           });
+          const shutText = closedSummary(period), hourlyItems = hourlyRows();
+          const picked = only ? new Set(barPick) : barAll(), pick = (k) => picked.has(k);
           // Foto dikecilkan dulu supaya file PDF tetap ringan
-          const photoIds = [...new Set(aggData.flatMap(d => (d.dual ? d.lines : d.lines.slice(0, 1)).map(photoIdOf)).filter(Boolean))], thumbs = new Map();
+          const photoIds = [...new Set((show('cards') ? aggData : []).flatMap(d => (d.dual ? d.lines : d.lines.slice(0, 1)).map(photoIdOf)).filter(Boolean))], thumbs = new Map();
           const missing = photoIds.filter(id => !photoOf(id));
           if (missing.length) await Promise.race([Promise.all(missing.map(id => loadPhoto(id).catch(() => {}))), new Promise(ok => setTimeout(ok, 4000))]);
           await Promise.all(photoIds.map(async id => {
@@ -6536,6 +6650,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           };
 
           const drawHeader = (pageTitle) => {
+            if (only) pageTitle = SECTIONS[only].name.toUpperCase();
             doc.setFillColor(255, 255, 255);
             doc.setDrawColor(...BORDER);
             doc.roundedRect(M, M, contentW, 20, 3, 3, 'FD');
@@ -6593,7 +6708,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             { label: 'OVERALL EFFICIENCY', value: formatEff(avgEff), sub: 'Weighted Avg (Std 70%)', color: avgEff < 70 ? AMBER : EMERALD, wm: [254, 243, 199] },
             { label: 'PRODUCTIVITY', value: prodText(totalPd.value), sub: totalPd.shift ? `${PD_UNIT} (${shiftText(totalPd.shift)} shift)` : PD_UNIT, color: [14, 116, 144], wm: [207, 243, 250] }
           ];
-          kpis.forEach((k, i) => {
+          if (show('kpi')) kpis.forEach((k, i) => {
             const x = M + i * (kpiW + kpiGap);
             doc.setFillColor(255, 255, 255);
             doc.setDrawColor(...BORDER);
@@ -6619,17 +6734,16 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           });
 
           // Section: Line Performance Card Grid (mirip Main Dashboard, 4 kolom)
-          const secY = kpiY + kpiH + 5;
+          const secY = only ? kpiY : kpiY + kpiH + 5;
           doc.setFont('helvetica', 'bold');
           doc.setFontSize(8.5);
           doc.setTextColor(...NAVY);
-          doc.text('LINE PERFORMANCE', M, secY + 3);
+          if (show('cards')) doc.text('LINE PERFORMANCE', M, secY + 3);
           doc.setFont('helvetica', 'bold');
           doc.setFontSize(7);
           doc.setTextColor(...SLATE);
-          doc.text(`${aggData.length} Active Lines`, W - M, secY + 3, { align: 'right' });
-          const shutText = closedSummary(exportPeriod);
-          if (shutText) {
+          if (show('cards')) doc.text(`${aggData.length} Active Lines`, W - M, secY + 3, { align: 'right' });
+          if (shutText && show('cards')) {
             const parts = doc.splitTextToSize(`Closed: ${shutText}`, contentW - 70);
             doc.text(parts.length > 1 ? `${parts[0]} ...` : parts[0], M + 36, secY + 3);
           }
@@ -6674,7 +6788,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           const cardH = 43;
           let curY = secY + 5.5;
 
-          aggData.forEach((d, idx) => {
+          (show('cards') ? aggData : []).forEach((d, idx) => {
             const col = idx % cols;
             if (col === 0 && idx > 0) {
               curY += cardH + cardGapY;
@@ -6794,12 +6908,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           });
 
           // Attention Panels di bawah Grid Kartu
-          let afterCardsY = curY + cardH + 5;
-          {
+          let afterCardsY = only ? kpiY : curY + cardH + 5;
+          if (show('att') || show('low')) {
             const behindLines = aggData.filter(d => d.actual < goalOf(d));
             const lowEffLines = aggData.filter(d => d.availMins > 0 && d.eff < 70);
-            const panelW = (contentW - 4) / 2;
-            const panelRows = Math.ceil(Math.max(behindLines.length, lowEffLines.length, 1) / 2);
+            const panelW = only ? contentW : (contentW - 4) / 2, perRow = only ? 4 : 2;
+            const panelRows = Math.ceil(Math.max(only === 'low' ? 1 : behindLines.length, only === 'att' ? 1 : lowEffLines.length, 1) / perRow);
             const neededH = 11.2 + panelRows * 12;
             // Panel tidak muat di sisa halaman: pindahkan ke halaman baru
             if (neededH > H - afterCardsY - 10) {
@@ -6849,10 +6963,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                 return;
               }
 
-              const bCols = 2;
+              const bCols = perRow;
               const bGapX = 2.5;
               const bGapY = 2;
-              const bW = (innerW - bGapX) / bCols;
+              const bW = (innerW - bGapX * (bCols - 1)) / bCols;
               const bH = 10;
               const maxRows = Math.max(1, Math.floor((innerH + bGapY) / (bH + bGapY)));
               const maxItems = maxRows * bCols;
@@ -6900,7 +7014,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               });
             };
 
-            drawAttentionPanel(
+            if (show('att')) drawAttentionPanel(
               M,
               afterCardsY,
               'ATTENTION REQUIRED (MINUS FROM TARGET)',
@@ -6912,8 +7026,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               'att'
             );
 
-            drawAttentionPanel(
-              M + panelW + 4,
+            if (show('low')) drawAttentionPanel(
+              only ? M : M + panelW + 4,
               afterCardsY,
               'EFFICIENCY HOURLY (< 70% STD)',
               lowEffLines.length,
@@ -6926,9 +7040,11 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           }
 
           // ==================== HALAMAN 2: GRAFIK VEKTOR (HOURLY + ALL LINES) ====================
-          doc.addPage();
-          drawPageBg();
-          drawHeader('PRODUCTION CHARTS');
+          if (!only) {
+            doc.addPage();
+            drawPageBg();
+            drawHeader('PRODUCTION CHARTS');
+          }
 
           const chartW = contentW;
           const GREEN_BOX = [[236, 253, 245], [167, 243, 208], EMERALD], AMBER_BOX = [[255, 251, 235], [253, 230, 138], AMBER], CYAN = [14, 116, 144];
@@ -6953,9 +7069,22 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               doc.text(k.sub, mid, y + 12.6, { align: 'center' });
             });
           };
-          const drawBarValue = (text, cx, y, color) => {
+          // Line sangat banyak: tulisan dikecilkan dan "LINE 12" menjadi "L12" supaya tidak bertumpuk
+          const squeeze = (text, size, w) => {
+            doc.setFontSize(size);
+            const tw = doc.getTextWidth(text);
+            if (tw > w - .4) doc.setFontSize(Math.max(3.6, size * (w - .4) / tw));
+            return text;
+          };
+          const slotName = (name, w) => {
+            doc.setFontSize(6.8);
+            const s = String(name);
+            return squeeze(doc.getTextWidth(s) > w - .5 ? s.replace(/^LINE\s*/i, 'L') : s, 6.8, w);
+          };
+          const drawBarValue = (text, cx, y, color, w) => {
             doc.setFont('helvetica', 'bold');
             doc.setFontSize(6.5);
+            squeeze(text = doc.getTextWidth(text) > w - .4 ? text.replace('%', '') : text, 6.5, w);
             const tw = doc.getTextWidth(text) + 1;
             doc.setFillColor(255, 255, 255);
             doc.rect(cx - tw / 2, y - 2.1, tw, 2.7, 'F');
@@ -7045,19 +7174,19 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                 const pH = Math.max(1, (d.productivity / maxP) * (plotH - 6));
                 doc.setFillColor(...(low ? [245, 158, 11] : CYAN));
                 doc.roundedRect(cx - bw / 2, plotY + plotH - pH, bw, pH, 1, 1, 'F');
-                drawBarValue(prodText(d.productivity), cx, plotY + plotH - pH - 1.5, low ? AMBER : CYAN);
+                drawBarValue(prodText(d.productivity), cx, plotY + plotH - pH - 1.5, low ? AMBER : CYAN, slotW);
                 doc.setTextColor(...NAVY);
-                doc.setFontSize(6.8);
-                doc.text(String(d.name), cx, plotY + plotH + 4.5, { align: 'center' });
+                doc.text(slotName(d.name, slotW), cx, plotY + plotH + 4.5, { align: 'center' });
                 doc.setFont('helvetica', 'normal');
                 doc.setFontSize(5.4);
                 doc.setTextColor(...SLATE);
-                doc.text(mcLine(d), cx, plotY + plotH + 7.3, { align: 'center' });
+                doc.text(squeeze(mcLine(d), 5.4, slotW), cx, plotY + plotH + 7.3, { align: 'center' });
+                doc.setFontSize(5.4);
                 const ot = otLine(d, !isDaily);
                 if (ot) {
                   doc.setTextColor(109, 40, 217);
                   // Line banyak: kolomnya sempit, jadi keterangan lembur dibagi dua baris
-                  (doc.getTextWidth(ot) > slotW - 1 ? ot.split(' · ') : [ot]).forEach((t, k) => doc.text(t, cx, plotY + plotH + 9.6 + k * 2.2, { align: 'center' }));
+                  (doc.getTextWidth(ot) > slotW - 1 ? ot.split(' · ') : [ot]).forEach((t, k) => doc.text(squeeze(t, 5.4, slotW), cx, plotY + plotH + 9.6 + k * 2.2, { align: 'center' }));
                 }
               });
             } else {
@@ -7081,36 +7210,19 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                 doc.setFillColor(...(isLow ? [245, 158, 11] : EMERALD));
                 doc.roundedRect(cx - bw / 2, plotY + plotH - eH, bw, eH, 1, 1, 'F');
 
-                drawBarValue(formatEff(d.eff), cx, plotY + plotH - eH - 1.5, isLow ? AMBER : EMERALD);
+                drawBarValue(formatEff(d.eff), cx, plotY + plotH - eH - 1.5, isLow ? AMBER : EMERALD, slotW);
 
                 doc.setTextColor(...NAVY);
-                doc.setFontSize(6.8);
-                doc.text(String(d.name), cx, plotY + plotH + 4.5, { align: 'center' });
+                doc.text(slotName(d.name, slotW), cx, plotY + plotH + 4.5, { align: 'center' });
               });
             }
           };
 
           // Baris atas halaman 2: Hourly Production (kiri) & All Lines Performance (kanan)
           const row1Y = M + 25;
-          const hourlyH = 62, effH = 79;
+          const hourlyH = only ? 110 : 62, effH = only ? 130 : 79;
 
-          // Susun data grafik Hourly Production (All Lines) untuk PDF
-          const pdfRangeKeys = isRange
-            ? Object.keys(recordsByDate).filter(k => k >= activeDate && k <= activeEndDate && isWorkedDay(k)).sort()
-            : [activeDate];
-          const pdfHourlySource = isRange
-            ? pdfRangeKeys.flatMap(dk => workLines(recordsByDate[dk]).map(line => ({ line, dk })))
-            : workLines(getActiveRecord()).map(line => ({ line, dk: activeDate }));
-          const pdfHourly = hourlyProfile(pdfHourlySource, isRange);
-          const hourlyItems = pdfHourly.totals.map((val, idx) => ({
-            name: `HR ${idx + 1}`,
-            target: Math.round(pdfHourly.targets[idx]),
-            present: pdfHourly.due[idx] - 1e-6,
-            actual: val,
-            isFuture: !isRange && (activeDate > getTodayKey() || (idx + 1) > activeHr)
-          }));
-
-          drawBarChartCard(
+          if (show('hourly')) drawBarChartCard(
             M,
             row1Y,
             chartW,
@@ -7126,7 +7238,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           const lineBars = aggData.map(lineBar);
           for (let i = 0; i < lineBars.length; i += PER_ROW) barRows.push(lineBars.slice(i, i + PER_ROW));
           if (!barRows.length) barRows.push([]);
-          const topQty = Math.max(20, ...lineBars.map(d => Math.max(d.target, d.actual)));
+          const topQty = Math.max(20, ...lineBars.map(d => Math.max(pick('target') ? d.target : 0, pick('actual') ? d.actual : 0)));
+          const slots = [pick('target') || pick('actual'), pick('plan'), pick('eff'), pick('pd')], slotCount = slots.filter(Boolean).length, slotOf = (k) => slots.slice(0, k).filter(Boolean).length;
           const topPc = Math.max(100, ...lineBars.map(d => Math.max(d.tag.eff || 0, pctOf(d.tag.out, d.tag.plan))));
           const topPd = Math.max(.1, ...lineBars.map(d => d.tag.pd || 0));
           const drawAllLines = (y, h, rows) => {
@@ -7143,7 +7256,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             doc.setTextColor(...SLATE);
             doc.text(periodLabel, M + 5, y + 10.5);
             let lx = M + chartW - 5;
-            [['Productivity', [[8, 145, 178]]], ['% Efficiency', [[217, 119, 6]]], ['% Actual/Plan', [[79, 70, 229]]], ['Total Production', [[10, 138, 92], [220, 38, 71]]], ['Target', [[203, 213, 225]]]].forEach(([name, colors]) => {
+            [['Productivity', [[8, 145, 178]]], ['% Efficiency', [[217, 119, 6]]], ['% Actual/Plan', [[79, 70, 229]]], ['Total Production', [[10, 138, 92], [220, 38, 71]]], ['Target', [[203, 213, 225]]]].filter(x => pick({ Productivity: 'pd', '% Efficiency': 'eff', '% Actual/Plan': 'plan', 'Total Production': 'actual', Target: 'target' }[x[0]])).forEach(([name, colors]) => {
               lx -= doc.getTextWidth(name);
               doc.setTextColor(...SLATE);
               doc.text(name, lx, y + 6.5);
@@ -7161,22 +7274,27 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                 doc.text('No data available for this period.', M + chartW / 2, base - full / 2, { align: 'center' });
               }
               list.forEach((d, i) => {
-                const bw = Math.min(8, sw * .2), gap = bw * .16, cx = x0 + i * sw + sw / 2, at = (k) => cx + (k - 1.5) * (bw + gap);
+                const bw = Math.min(slotCount < 3 ? 12 : 8, sw * Math.min(.5, .8 / slotCount)), gap = bw * .16, cx = x0 + i * sw + sw / 2, at = (k) => cx + (slotOf(k) - (slotCount - 1) / 2) * (bw + gap);
                 const tall = (v, top) => Math.max(.7, v / top * full);
                 doc.setFont('helvetica', 'bold');
                 doc.setFontSize(sw < 30 ? 5.2 : 6.2);
                 const text = (s, k, h, color) => { doc.setTextColor(...color); doc.text(s, at(k), base - h - 1, { align: 'center' }); };
                 // Target dengan output di dalamnya
-                const th = tall(d.target, topQty), ah = tall(d.actual, topQty), inside = ah >= 4;
-                doc.setFillColor(203, 213, 225);
-                doc.rect(at(0) - bw / 2, base - th, bw, th, 'F');
-                doc.setFillColor(...(d.low ? [220, 38, 71] : [10, 138, 92]));
-                doc.rect(at(0) - bw / 2, base - ah, bw, ah, 'F');
-                doc.setTextColor(...(inside ? [255, 255, 255] : TEXT));
-                doc.text(fmt(d.actual), at(0), inside ? base - ah + 2.6 : base - ah - .8, { align: 'center' });
-                text(fmt(d.target), 0, Math.max(th, ah + (inside ? 0 : 2.4)), SLATE);
+                const th = pick('target') ? tall(d.target, topQty) : 0, ah = pick('actual') ? tall(d.actual, topQty) : 0, inside = ah >= 4;
+                if (pick('target')) {
+                  doc.setFillColor(203, 213, 225);
+                  doc.rect(at(0) - bw / 2, base - th, bw, th, 'F');
+                }
+                if (pick('actual')) {
+                  doc.setFillColor(...(d.low ? [220, 38, 71] : [10, 138, 92]));
+                  doc.rect(at(0) - bw / 2, base - ah, bw, ah, 'F');
+                  doc.setTextColor(...(inside ? [255, 255, 255] : TEXT));
+                  doc.text(fmt(d.actual), at(0), inside ? base - ah + 2.6 : base - ah - .8, { align: 'center' });
+                }
+                if (pick('target')) text(fmt(d.target), 0, Math.max(th, ah + (inside ? 0 : 2.4)), SLATE);
                 const plan = d.tag.plan > 0 ? pctOf(d.tag.out, d.tag.plan) : null, RED = [190, 18, 60];
                 [[plan, topPc, plan === null ? '-' : `${plan}%`, [79, 70, 229], d.low], [d.tag.eff, topPc, d.tag.eff === null ? '-' : formatEff(d.tag.eff), [217, 119, 6], d.tag.eff !== null && d.tag.eff < 70], [d.tag.pd, topPd, prodText(d.tag.pd), [8, 145, 178], false]].forEach(([v, top, s, fill, low], k) => {
+                  if (!slots[k + 1]) return;
                   const h = v === null || v === undefined ? 0 : tall(v, top);
                   if (h) { doc.setFillColor(...fill); doc.rect(at(k + 1) - bw / 2, base - h, bw, h, 'F'); }
                   text(s, k + 1, h, low ? RED : TEXT);
@@ -7188,7 +7306,13 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             });
           };
           const besideHourly = barRows.length <= 2;
-          if (besideHourly) drawAllLines(row1Y + hourlyH + 4, H - 10 - (row1Y + hourlyH + 4), barRows);
+          if (only) {
+            if (only === 'lines') for (let i = 0; i < barRows.length; i += 4) {
+              const part = barRows.slice(i, i + 4);
+              if (i) { doc.addPage(); drawPageBg(); drawHeader(''); }
+              drawAllLines(row1Y, 14 + (part.length === 1 ? 90 : part.length === 2 ? 60 : 36) * part.length, part);
+            }
+          } else if (besideHourly) drawAllLines(row1Y + hourlyH + 4, H - 10 - (row1Y + hourlyH + 4), barRows);
           else for (let i = 0; i < barRows.length; i += 4) {
             const part = barRows.slice(i, i + 4);
             doc.addPage();
@@ -7198,11 +7322,13 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           }
 
           // ==================== HALAMAN BERIKUTNYA: EFFICIENCY + PRODUCTIVITY ====================
-          doc.addPage();
-          drawPageBg();
-          drawHeader('EFFICIENCY & PRODUCTIVITY DASHBOARD');
+          if (!only) {
+            doc.addPage();
+            drawPageBg();
+            drawHeader('EFFICIENCY & PRODUCTIVITY DASHBOARD');
+          }
           const effSum = efficiencySummary(aggData), lineKpi = (d, text) => d ? `${d.name} (${text})` : '-';
-          drawBarChartCard(
+          if (show('eff')) drawBarChartCard(
             M,
             row1Y,
             chartW,
@@ -7220,12 +7346,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           );
 
           const pdSum = productivitySummary(aggData), pdSub = (d) => d ? `${mcLine(d)} · ${fmt(d.prodOut)} pcs` : '', pdMc = machineKpis(aggData, !isDaily);
-          if (pdSum.sorted.length) {
+          if (pdSum.sorted.length && show('pd')) {
             drawBarChartCard(
               M,
-              row1Y + effH + 4,
+              only ? row1Y : row1Y + effH + 4,
               chartW,
-              H - 10 - (row1Y + effH + 4),
+              only ? effH + 8 : H - 10 - (row1Y + effH + 4),
               'PRODUCTIVITY DASHBOARD',
               `${periodLabel}  |  Output / Sewing Machines (1 shift = 8 hours)  |  ${PD_UNIT}${pdSum.unset ? `  |  ${pdSum.unset} line not set` : ''}`,
               pdSum.sorted,
@@ -7242,14 +7368,45 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             );
           }
 
+          // Bottleneck dan Team Performance: tabel, disambung ke halaman berikutnya bila panjang
+          if (only === 'bn' || only === 'team') {
+            const strong = new Set(table.strong || []), wide = only === 'team' ? [.18, .12] : [.06, .14, .16, .12, .4], rest = (1 - wide.reduce((s, v) => s + v, 0)) / (table.head.length - wide.length);
+            const ws = table.head.map((_, i) => (wide[i] ?? rest) * contentW), text = wide.length, rowH = 7;
+            let y = row1Y;
+            const row = (cells, kind) => {
+              if (kind === 'head') doc.setFillColor(...NAVY);
+              else if (kind === 'strong') doc.setFillColor(224, 234, 246);
+              else doc.setFillColor(255, 255, 255);
+              doc.setDrawColor(...BORDER);
+              doc.setLineWidth(0.2);
+              doc.rect(M, y, contentW, rowH, 'FD');
+              doc.setFont('helvetica', kind ? 'bold' : 'normal');
+              doc.setFontSize(kind === 'head' ? 7 : 7.8);
+              doc.setTextColor(...(kind === 'head' ? [255, 255, 255] : kind === 'strong' ? NAVY : TEXT));
+              let x = M;
+              cells.forEach((v, i) => {
+                const s = fit(typeof v === 'number' && only === 'team' && table.head[i].startsWith('Productivity') ? prodText(v) : typeof v === 'number' ? fmt(v) : v, ws[i] - 4);
+                if (i < text) doc.text(s, x + 2, y + 4.7); else doc.text(s, x + ws[i] - 2, y + 4.7, { align: 'right' });
+                x += ws[i];
+              });
+              y += rowH;
+            };
+            const head = table.head.map(h => h.startsWith('Productivity') ? PD_UNIT : h);
+            row(head, 'head');
+            table.rows.forEach((cells, i) => {
+              if (y + rowH * (strong.has(i) ? 2 : 1) > H - 9) { doc.addPage(); drawPageBg(); drawHeader(''); y = row1Y; row(head, 'head'); }
+              row(only === 'team' && !strong.has(i) ? ['', ...cells.slice(1)] : cells, strong.has(i) ? 'strong' : '');
+            });
+          }
+
           const pageCount = doc.getNumberOfPages();
           for (let pg = 1; pg <= pageCount; pg++) {
             doc.setPage(pg);
             drawFooter(pg, pageCount);
           }
 
-          doc.save(`USG_Karangjati_Dashboard_${meta.fileRangeTag}.pdf`);
-          showToast(`Dashboard PDF (${periodLabel}) downloaded.`);
+          doc.save(`USG_Karangjati_${only ? SECTIONS[only].name.replace(/[^\w]+/g, '-').replace(/-$/, '') : 'Dashboard'}_${meta.fileRangeTag}.pdf`);
+          showToast(`${only ? SECTIONS[only].name : 'Dashboard'} PDF (${periodLabel}) downloaded.`);
         } catch (err) {
           console.error('Export PDF error:', err);
           showToast('Could not generate PDF report.');
@@ -7432,6 +7589,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             ? 'px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-[#0c2d57] text-white shadow-sm transition'
             : 'px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider text-slate-600 hover:bg-white transition';
         }
+        btnSingle?.setAttribute('aria-pressed', !isRangeMode);
+        btnRange?.setAttribute('aria-pressed', isRangeMode);
         $('dashRangeSep')?.classList.toggle('hidden', !isRangeMode);
         $('dashEndDatePicker')?.classList.toggle('hidden', !isRangeMode);
         $('btnPrevDay')?.classList.toggle('hidden', isRangeMode);
@@ -8009,7 +8168,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         $('kindBanner').hidden = !dashKind;
         if (!dashKind) return;
         $('kindBannerName').textContent = kindOnly();
-        $('kindBannerInfo').textContent = `· ${count(dashKind)} of ${names.size} lines. All numbers, cards, and charts below count these lines only. Export still includes all lines.`;
+        $('kindBannerInfo').textContent = `· ${count(dashKind)} of ${names.size} lines. All numbers, cards, and charts below count these lines only, and so does Export in each section. The main Export button still includes all lines.`;
       }
       const kindOnly = () => dashKind === 'none' ? 'Unlabeled lines only' : `${KIND_NAMES[dashKind]} lines only`;
       function setDashKind(k) { dashKind = k; tpOpen.clear(); renderDashboard(); }
@@ -8324,7 +8483,25 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         addEventListener('resize', sync);
       }
 
+      // Baris tanggal dan filter ikut di atas layar setelah terlewati. Tempat asalnya tetap disisakan supaya isi halaman tidak bergeser
+      function initDashBar() {
+        const home = $('dashBar'), bar = $('dashBarIn');
+        const place = () => {
+          const up = home.offsetParent !== null && home.getBoundingClientRect().bottom < 44;
+          if (up === bar.classList.contains('db-float')) return;
+          home.style.height = up ? `${home.offsetHeight}px` : '';
+          bar.classList.toggle('db-float', up);
+          document.documentElement.style.scrollPaddingTop = up ? '72px' : '';
+          if (up) $('exportMenu')?.classList.add('hidden');
+        };
+        addEventListener('scroll', place, { passive: true });
+        addEventListener('resize', () => { home.style.height = ''; bar.classList.remove('db-float'); place(); });
+        new MutationObserver(place).observe($('dashboardView'), { attributes: true, attributeFilter: ['class'] });
+        place();
+      }
+
       function initMotion() {
+        initDashBar();
         movePill(true);
         if (window.ResizeObserver && $('navTabs')) new ResizeObserver(() => movePill(true)).observe($('navTabs'));
         document.fonts?.ready.then(() => movePill(true));
@@ -11141,6 +11318,36 @@ async delh(d) {
       $('btnExportPdf')?.addEventListener('click', () => { $('exportMenu')?.classList.add('hidden'); withOldDays(exportPdfReport, [exportPeriod]); });
       $('btnExportXlsChart')?.addEventListener('click', () => { $('exportMenu')?.classList.add('hidden'); withOldDays(exportExcelWithChart, [exportPeriod]); });
       $('btnExportCsv')?.addEventListener('click', () => { $('exportMenu')?.classList.add('hidden'); withOldDays(exportCsvReport, [exportPeriod]); });
+
+      // Export satu bagian: menu kecil di dekat tombolnya
+      let secOpen = null;
+      const closeSecMenu = (back) => {
+        if (!secOpen) return;
+        secOpen.setAttribute('aria-expanded', 'false');
+        if (back) secOpen.focus({ preventScroll: true });
+        secOpen = null;
+        $('secMenu').hidden = true;
+      };
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-sec-export]'), type = e.target.closest('[data-sec-type]')?.dataset.secType;
+        if (type && secOpen) { const id = secOpen.dataset.secExport; closeSecMenu(true); exportSection(id, type); return; }
+        const same = btn === secOpen;
+        if (!e.target.closest('#secMenu')) closeSecMenu();
+        if (!btn || same) return;
+        const menu = $('secMenu'), id = btn.dataset.secExport, meta = sectionMeta(id), at = btn.getBoundingClientRect();
+        secOpen = btn;
+        btn.setAttribute('aria-expanded', 'true');
+        $('secMenuName').textContent = SECTIONS[id].name;
+        $('secMenuInfo').textContent = `${meta.periodLabel} · ${meta.dataPeriodText}`;
+        menu.hidden = false;
+        const below = at.bottom + 6 + menu.offsetHeight < innerHeight - 90;
+        menu.style.left = `${Math.max(8, Math.min(at.right - menu.offsetWidth, innerWidth - menu.offsetWidth - 8))}px`;
+        menu.style.top = `${Math.max(8, below ? at.bottom + 6 : at.top - 6 - menu.offsetHeight)}px`;
+        if (!e.detail) menu.querySelector('button').focus({ preventScroll: true }); // dibuka dari keyboard
+      });
+      addEventListener('scroll', () => closeSecMenu(), { passive: true });
+      addEventListener('resize', () => closeSecMenu());
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSecMenu(true); });
 
       // Chart period toggles
       document.querySelectorAll('.dash-period-btn').forEach(btn => {
