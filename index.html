@@ -2749,6 +2749,9 @@ video {
     .pm-pick { display:inline-flex; align-items:center; gap:3px; padding:2px; border-radius:999px; background:#fff; border:1px solid #cbd5e1; } .pm-pick button { width:34px; font-size:18px; line-height:1; } .pm-pick button:hover { background:#e6eef8; } .pm-pick input { min-width:0; height:34px; background:transparent; border-radius:8px; font-weight:800; } .pm-pick .hidden { display:none; } #pmDateSep { color:#64748b; font-size:11px; }
     #pmToday { padding:0 14px; background:#fef3c7; color:#854d0e; border:1px solid #fcd34d; } #pmToday.hidden { display:none; } #pmOldNote { font-size:11.5px; font-weight:700; color:#92400e; }
     @media (max-width:560px) { .pm-head { gap:8px; } .pm-pick { order:2; } .pm-pick.range { width:100%; max-width:330px; } .pm-pick.range input { flex:1 1 0; width:0; font-size:11.5px; } .pm-pick.range button { width:30px; flex-shrink:0; } }
+    .kf { display:inline-flex; flex-wrap:wrap; padding:2px; border-radius:18px; background:#f1f5f9; border:1px solid #e2e8f0; } .kf:empty { display:none; } h2 + .kf { margin-right:auto; margin-left:6px; } @media (max-width:640px) { h2 + .kf { order:3; margin-left:0; } }
+    .kf button { min-height:32px; padding:0 12px; border-radius:999px; font-size:11px; font-weight:800; color:#475569; white-space:nowrap; transition:background-color .18s, color .18s; } .kf button b { margin-left:4px; opacity:.75; font-variant-numeric:tabular-nums; } .kf button:hover { background:#fff; }
+    .kf button[aria-pressed=true] { background:#0c2d57; color:#fff; } .kf button:focus-visible { outline:3px solid #38bdf8; outline-offset:1px; } #linesGrid > [hidden], #lineKindEmpty[hidden] { display:none; }
     .pc-k.mk { justify-content:flex-start; gap:6px; }
     .pick { display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:0 12px; border-radius:999px; border:1px solid #cbd5e1; background:#fff; color:#64748b; font-size:11.5px; font-weight:800; transition:background-color .18s, color .18s, border-color .18s; } .pick i { opacity:.45; transition:opacity .18s; } .pick:hover { border-color:#0c2d57; }
     .pick[aria-pressed=true] { background:#e6eef8; border-color:#0c2d57; color:#0c2d57; } .pick[aria-pressed=true] i, .pick.all[aria-pressed=true] ~ .pick i { opacity:1; } .pick.all[aria-pressed=true] { background:#0c2d57; color:#fff; } .pick:focus-visible { outline:3px solid #38bdf8; outline-offset:2px; }
@@ -3449,12 +3452,14 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
       <!-- Active Lines Grid -->
       <section class="flex flex-col gap-3">
-        <div class="flex items-center justify-between">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-sm sm:text-base font-black text-slate-800 uppercase tracking-wider">Line Performance</h2>
+          <div id="lineKindFilter" class="kf" role="group" aria-label="Filter line cards by type"></div>
           <span id="activeLinesBadge" class="px-3 py-1 rounded-full bg-white border border-slate-200 text-[11px] font-extrabold text-[#0c2d57]">0 Active Lines</span>
         </div>
         <div class="pace-key" aria-label="Arti warna kartu, dibanding target sampai sekarang"><span><i style="background:#0a7d55"></i>Complete 100%</span><span><i style="background:#facc15"></i>Alert 80-99%</span><span><i style="background:#f97316"></i>Attention 70-79%</span><span><i style="background:#be123c"></i>Critical &lt; 70%</span></div>
         <div id="linesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+        <p id="lineKindEmpty" class="glass-card rounded-2xl p-6 text-center text-xs font-bold text-slate-500" hidden></p>
       </section>
 
       <!-- Attention Panels -->
@@ -3566,6 +3571,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             <p id="tpSubtitle" class="text-[11px] font-semibold text-slate-500"></p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
+            <div id="tpKindFilter" class="kf" role="group" aria-label="Filter Team Performance by line type"></div>
             <div class="tp-by inline-flex items-center p-0.5 rounded-full bg-slate-100 border border-slate-200">
               <button type="button" data-tp-by="srIe" class="tp-by-btn">Senior IE</button>
               <button type="button" data-tp-by="chiefSpv" class="tp-by-btn">Chief SPV</button>
@@ -7489,6 +7495,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const behindList = [];
         const lowEffList = [];
 
+        cardKinds = new Map();
         const hasLines = isRange ? rangeKeys.some(dk => visibleLines(recordsByDate[dk]).length) : visibleLines(rec).length > 0;
         if (!hasLines) {
           grid.innerHTML = `
@@ -7548,6 +7555,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             String(a[0] || '').localeCompare(String(b[0] || ''), 'en', { numeric: true, sensitivity: 'base' })
           );
 
+          cardKinds = new Map(sortedGroups.map(([name, g]) => [name, kindOfTeam(g.shut ? [g.shut] : g.map(e => e.line))]));
           grid.innerHTML = sortedGroups.map(([groupName, groupEntries]) => {
             if (groupEntries.shut) {
               const l = groupEntries.shut;
@@ -7950,6 +7958,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           });
         }
         renderProductivityDashboard(isRange, rangeTextShort, effAgg);
+        applyLineKind();
         renderTeamPerformance(isRange, rangeTextShort);
         motionDashboard();
       }
@@ -7959,6 +7968,30 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       const LINE_KINDS = ['SPS', 'Reguler'];
       const kindOf = (l) => LINE_KINDS.includes(l?.kind) ? l.kind : '';
       const kindBadge = (k) => k ? ` <span class="kind ${k === 'SPS' ? '' : 'reg'}">${k === 'SPS' ? 'SPS' : 'REGULER'}</span>` : '';
+      // Filter SPS / Reguler: '' = semua, 'none' = line tanpa label. Kartu line dan Team Performance punya pilihan sendiri
+      const kindOfTeam = (lines) => kindOf(lines.find(kindOf)) || 'none';
+      const KIND_NAMES = { SPS: 'SPS', Reguler: 'Reguler', none: 'No label' };
+      let lineKind = '', tpKind = '', cardKinds = new Map();
+      function renderKindFilter(id, kinds, chosen, total = kinds.length) {
+        const count = (k) => kinds.filter(x => x === k).length;
+        const html = !kinds.length && !chosen ? '' : [['', 'All', total], ...Object.entries(KIND_NAMES).map(([k, name]) => [k, name, count(k)])]
+          .filter(([k, , n]) => k !== 'none' || n || chosen === 'none')
+          .map(([k, name, n]) => `<button type="button" data-kind="${k}" aria-pressed="${k === chosen}">${name}<b>${n}</b></button>`).join('');
+        const el = $(id), held = el.contains(document.activeElement) ? document.activeElement.dataset.kind : null;
+        el.innerHTML = html;
+        if (held !== null) el.querySelector(`[data-kind="${held}"]`)?.focus({ preventScroll: true });
+      }
+      // Hanya menyembunyikan kartu: KPI, daftar perhatian, dan grafik tetap menghitung semua line
+      function applyLineKind() {
+        renderKindFilter('lineKindFilter', [...cardKinds.values()], lineKind);
+        let shown = 0;
+        $('linesGrid').querySelectorAll('[data-line-card]').forEach(c => {
+          c.hidden = Boolean(lineKind) && cardKinds.get(c.dataset.lineCard) !== lineKind;
+          if (!c.hidden) shown += 1;
+        });
+        $('lineKindEmpty').hidden = shown > 0 || !cardKinds.size;
+        $('lineKindEmpty').textContent = lineKind ? `No ${lineKind === 'none' ? 'unlabeled' : lineKind} lines on ${dateFilterMode === 'range' ? 'these dates' : 'this date'}. Tap All to see every line.` : '';
+      }
       const TEAM_ROLES = { srIe: 'Senior IE', chiefSpv: 'Chief SPV', mechanic: 'Mechanic', qc: 'QC' };
       const tidyName = (v) => String(v || '').replace(/\s+/g, ' ').trim();
       const namesOf = (lines, field) => [...new Set(lines.map(l => tidyName(l[field])).filter(Boolean))].join(' / ');
@@ -7975,12 +8008,13 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
       // Setiap line dihitung untuk orang yang tercatat pada hari itu, jadi pergantian orang tidak mengubah hari sebelumnya
       // Line yang ditulis dengan dua nama ("Budi / Dewi") dihitung penuh untuk masing-masing orang
-      function teamPerformance(field, period) {
+      function teamPerformance(field, period, kind = '') {
         const people = new Map(), blank = () => ({ mp: 0, days: 0, target: 0, present: 0, actual: 0, prod: 0, avail: 0, out: 0, shift: 0 });
         getPeriodDateKeys(period).forEach(dk => {
           const elapsed = getElapsed(dk), teams = new Map();
           workLines(getDayRecord(dk)).forEach(l => { const b = lineBase(l.name); teams.set(b, [...(teams.get(b) || []), l]); });
           teams.forEach((parts, base) => {
+            if (kind && kindOfTeam(parts) !== kind) return;
             const p = productivityOf([{ lines: parts, elapsed }]), names = new Map(parts.flatMap(l => splitNames(l[field])).map(n => [n.toLowerCase(), n]));
             if (!names.size) names.set('', '');
             const day = { ...blank(), out: p.out, shift: p.shift };
@@ -8022,11 +8056,18 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         $('tpPeriodToggle').classList.toggle('hidden', isRange);
         $('tpRangeBadge').classList.toggle('hidden', !isRange);
         $('tpRangeBadge').textContent = isRange ? rangeText : '';
-        const role = PERSON_ROLES[tpBy], rows = teamPerformance(tpBy, tpPeriod), set = rows.filter(r => r.name);
+        const role = PERSON_ROLES[tpBy], rows = teamPerformance(tpBy, tpPeriod, tpKind), set = rows.filter(r => r.name);
         const label = isRange ? `Range (${rangeText})` : tpPeriod === 'weekly' ? 'Weekly (7 Days)' : tpPeriod === 'monthly' ? 'Monthly' : 'Daily';
-        $('tpSubtitle').textContent = `${label} · ${set.length} ${role} · Sorted by efficiency · Tap a name to see the lines${rows.some(r => r.shared) ? ' · A line with two names counts for both' : ''}`;
+        const kinds = new Map();
+        getPeriodDateKeys(tpPeriod).forEach(dk => {
+          const teams = new Map();
+          workLines(getDayRecord(dk)).forEach(l => { const b = lineBase(l.name); teams.set(b, [...(teams.get(b) || []), l]); });
+          teams.forEach((parts, base) => { const k = kindOfTeam(parts); kinds.set(`${base}|${k}`, k); }); // line yang berganti jenis dihitung di keduanya
+        });
+        renderKindFilter('tpKindFilter', [...kinds.values()], tpKind, new Set([...kinds.keys()].map(k => k.split('|')[0])).size);
+        $('tpSubtitle').textContent = `${label} · ${tpKind ? `${KIND_NAMES[tpKind]} lines only · ` : ''}${set.length} ${role} · Sorted by efficiency · Tap a name to see the lines${rows.some(r => r.shared) ? ' · A line with two names counts for both' : ''}`;
         if (!set.length) {
-          $('tpList').innerHTML = `<div class="col-span-full py-8 text-center text-xs font-bold text-slate-400">No ${role} recorded yet. Fill in ${role} in Line Information.</div>`;
+          $('tpList').innerHTML = `<div class="col-span-full py-8 text-center text-xs font-bold text-slate-400">${tpKind ? `No ${role} on ${tpKind === 'none' ? 'unlabeled' : tpKind} lines for this period.` : `No ${role} recorded yet. Fill in ${role} in Line Information.`}</div>`;
           return;
         }
         const pct = (v) => v === null ? '-' : `${v}%`, effText = (v) => v === null ? '-' : formatEff(v), tone = (v) => v === null ? '' : v < 70 ? 'lo' : 'hi';
@@ -11115,6 +11156,14 @@ async delh(d) {
       $('pmToday').addEventListener('click', () => movePerfDate(() => { dateFilterMode = 'single'; activeDate = activeEndDate = getTodayKey(); }));
       // Ketuk area kosong di luar jendela = tutup. Tekanan harus dimulai di luar juga, supaya memblok teks tidak menutupnya
       let perfDownOutside = false;
+      $('lineKindFilter').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-kind]');
+        if (b) { lineKind = b.dataset.kind; applyLineKind(); }
+      });
+      $('tpKindFilter').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-kind]');
+        if (b) { tpKind = b.dataset.kind; tpOpen.clear(); renderDashboard(); }
+      });
       document.addEventListener('click', (e) => {
         const b = e.target.closest('[data-bar-pick]');
         if (!b) return;
@@ -12049,7 +12098,7 @@ async delh(d) {
           if (!safeToReload() || !saveLocalRelease()) return;
           sessionStorage.setItem(UPDATE_KEY, JSON.stringify({
             file: fileTime, at: Date.now(), from: pageTime,
-            view: { date: activeDate === getTodayKey() ? '' : activeDate, end: activeEndDate, filter: dateFilterMode, line: activeLineName, chart: chartPeriod, eff: effPeriod, pd: pdPeriod, tp: tpPeriod, by: tpBy, who: personView, y: scrollY }
+            view: { date: activeDate === getTodayKey() ? '' : activeDate, end: activeEndDate, filter: dateFilterMode, line: activeLineName, chart: chartPeriod, eff: effPeriod, pd: pdPeriod, tp: tpPeriod, by: tpBy, kind: lineKind, tpKind, who: personView, y: scrollY }
           }));
           location.reload();
         } catch (_) { /* tidak ada internet: dicoba lagi nanti */ } finally { checking = false; }
@@ -12070,6 +12119,8 @@ async delh(d) {
           pdPeriod = v.pd || pdPeriod;
           tpPeriod = v.tp || tpPeriod;
           tpBy = v.by || tpBy;
+          lineKind = v.kind || '';
+          tpKind = v.tpKind || '';
           personView = v.who || null;
           return () => {
             scrollTo(0, v.y || 0);
