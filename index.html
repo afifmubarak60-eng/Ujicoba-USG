@@ -2817,6 +2817,35 @@ video {
     @media (prefers-reduced-transparency:reduce) { #navTabs { background:#fff; } }
     @media (prefers-reduced-motion:reduce) { #navTabs { transition:none; } }
 
+    /* ==================== MESIN RUSAK ==================== */
+    .mode-tab[data-mode=machine]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.500 6.500a4.500 4.500 0 0 0-6 5.800L3 17.800 6.200 21l5.500-5.500a4.500 4.500 0 0 0 5.800-6L14.500 12.500 11.500 9.500z'/%3E%3C/svg%3E")}
+    #mcBadge { min-width:20px; padding:0 6px; border-radius:99px; background:#be123c; color:#fff; font:800 12px/20px Inter,system-ui,sans-serif; text-align:center; } #mcBadge[hidden] { display:none; }
+    @media (max-width:899px) { #mcBadge { position:absolute; top:2px; left:calc(50% + 5px); min-width:18px; padding:0 5px; font-size:11px; line-height:18px; } }
+    @media (min-width:900px) and (max-width:1120px) { #navTabs:has(#tabMachineBtn:not(.hidden)):has(#tabAdminBtn:not(.hidden)) .mode-tab { padding:0 9px!important; gap:5px!important; font-size:12px!important; } }
+    @media (min-width:900px) and (max-width:970px) { #navTabs:has(#tabMachineBtn:not(.hidden)):has(#tabAdminBtn:not(.hidden)) .mode-tab { padding:0 6px!important; font-size:11px!important; } }
+    @media (max-width:430px) { #navTabs:has(#tabMachineBtn:not(.hidden)):has(#tabAdminBtn:not(.hidden)) .mode-tab::after { font-size:10px; letter-spacing:-.035em; } }
+    @media (max-width:350px) { #navTabs:has(#tabMachineBtn:not(.hidden)):has(#tabAdminBtn:not(.hidden)) .mode-tab::after { font-size:9px; letter-spacing:-.045em; } }
+    #machineView { color:#14243a; } #machineView.hidden { display:none; }
+    .mc-top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px; } .mc-top h2 { font-size:22px; line-height:1.2; font-weight:900; color:#0c2d57; } .mc-top p { font-size:13.5px; font-weight:600; color:#4a5a70; }
+    .mc-btn { min-height:46px; padding:0 20px; border-radius:14px; background:#0c2d57; color:#fff; font-size:14.5px; font-weight:800; } .mc-btn.red { background:#be123c; } .mc-btn.ok { background:#07704b; } .mc-btn.no { background:#fff; color:#be123c; border:1.5px solid #be123c; } .mc-btn:active { transform:scale(.98); }
+    .mc-kpi { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:16px; } .mc-kpi div { border-radius:18px; padding:12px 16px; color:#fff; font-size:13px; font-weight:700; } .mc-kpi b { display:block; font-size:28px; line-height:1.15; font-weight:900; font-variant-numeric:tabular-nums; }
+    .mc-cols { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; align-items:start; } .mc-col h3 { display:flex; justify-content:space-between; margin:0 4px 9px; font-size:15px; font-weight:900; color:#0c2d57; }
+    .mc-t { margin-bottom:12px; overflow:hidden; border-radius:20px; background:#fff; border:1px solid #d9e2ee; box-shadow:0 10px 28px -22px #12305a99; } .mc-t header { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 15px; background:#07704b; color:#fff; } .mc-t.stop header { background:#be123c; } .mc-t.slow header { background:#f6b93b; color:#3b2600; }
+    .mc-t header b { font-size:17px; font-weight:900; } .mc-t header span { font-size:13px; font-weight:800; text-align:right; font-variant-numeric:tabular-nums; } .mc-t > div { display:grid; gap:9px; padding:12px 15px 15px; overflow-wrap:anywhere; }
+    .mc-m { font-size:16px; line-height:1.3; font-weight:900; } .mc-m small { display:block; font-size:13px; font-weight:600; color:#4a5a70; } .mc-p { border-radius:12px; padding:8px 12px; background:#eef3fa; font-size:14px; font-weight:700; } .mc-p small { display:block; font-size:13px; font-weight:600; color:#4a5a70; }
+    .mc-h { font-size:12.5px; line-height:1.5; font-weight:600; color:#4a5a70; } .mc-mine { justify-self:start; border-radius:99px; padding:2px 10px; background:#dbe8f9; color:#0c2d57; font-size:12px; font-weight:800; } .mc-del { justify-self:start; min-height:44px; padding:0 4px; color:#be123c; font-size:13px; font-weight:800; text-decoration:underline; }
+    .mc-none { padding:22px 8px; border:1.5px dashed #a9b9cd; border-radius:18px; text-align:center; font-size:14px; font-weight:600; color:#4a5a70; }
+    .mc-f { display:grid; gap:5px; min-width:0; font-size:13px; font-weight:700; color:#4a5a70; } .mc-f input, .mc-f select { width:100%; height:46px; padding:0 13px; border:1px solid #a9b9cd; border-radius:13px; background:#fff; font-size:16px; font-weight:700; color:#14243a; } .mc-two { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .mc-form { display:grid; gap:14px; width:100%; max-width:600px; max-height:calc(100dvh - 24px); overflow-y:auto; padding:20px; border-radius:24px; background:#fff; color:#14243a; } .mc-fh { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; } .mc-fh h3 { font-size:20px; font-weight:900; color:#0c2d57; } .mc-fh p { font-size:13px; font-weight:600; color:#4a5a70; } .mc-x { min-height:44px; padding:0 16px; border-radius:99px; background:#e8eef6; font-size:13px; font-weight:800; }
+    .mc-chips { display:flex; flex-wrap:wrap; gap:8px; } .mc-chips button { min-height:44px; padding:0 14px; border:1px solid #a9b9cd; border-radius:99px; background:#fff; font-size:14px; font-weight:700; color:#14243a; } .mc-chips button[aria-pressed=true] { background:#0c2d57; border-color:#0c2d57; color:#fff; }
+    .mc-lv { display:grid; grid-template-columns:1fr 1fr; gap:10px; } .mc-lv button { min-height:60px; padding:8px 14px; border:2px solid #c3cfde; border-radius:16px; background:#fff; text-align:left; font-size:15px; font-weight:800; color:#14243a; } .mc-lv small { display:block; font-size:12.5px; font-weight:600; color:#4a5a70; } .mc-lv [data-v=stop][aria-pressed=true] { border-color:#be123c; background:#fff0f3; color:#be123c; } .mc-lv [data-v=slow][aria-pressed=true] { border-color:#b45309; background:#fff8ea; color:#8a3f05; }
+    .ie-l { flex-basis:100%; font-size:12px; font-weight:600; color:#4a5a70; } .ie-l b { color:#0c2d57; } .ie-l.no b { color:#be123c; } .ie-l .mc-chips { margin-top:8px; }
+    .mc-one { display:flex; align-items:center; min-height:46px; padding:0 14px; border-radius:13px; background:#e8eef6; font-size:16px; font-weight:800; color:#0c2d57; }
+    #mcLine[hidden], #mcLineOne[hidden] { display:none; }
+    .mc-err { font-size:14px; font-weight:700; color:#be123c; } .mc-err:empty { display:none; }
+    .lc-mc { display:block; width:100%; border-radius:12px; padding:8px 12px; text-align:left; font-size:13px; font-weight:800; background:#ffe9ee; color:#a30f33; } .lc-mc.slow { background:#fff3d6; color:#7a4b00; } .lc-mc.ok { background:#eef9f4; color:#07633f; } .lc-mc small { display:block; font-size:12px; font-weight:600; }
+    @media (max-width:820px) { .mc-cols { grid-template-columns:minmax(0,1fr); } .mc-kpi { grid-template-columns:1fr 1fr; gap:10px; } } @media (max-width:520px) { .mc-top .mc-btn { width:100%; } .mc-form { padding:16px; } }
+
     /* ==================== MOTION ==================== */
     .mo-float { position:fixed; z-index:60; pointer-events:none; font-weight:900; font-size:22px; color:#07805a; text-shadow:0 0 8px #fff,0 0 3px #fff; } .mo-float.neg { color:#be123c; }
     .mo-bit { position:fixed; z-index:60; pointer-events:none; width:9px; height:14px; border-radius:2px; }
@@ -3316,6 +3345,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           <button type="button" data-mode="operator" data-short="Login" id="tabOperatorBtn" class="mode-tab px-4 py-1.5 rounded-full text-xs font-bold transition">Login</button>
           <button type="button" data-mode="bottleneck" data-short="Bottleneck" id="tabBottleneckBtn" class="mode-tab hidden px-4 py-1.5 rounded-full text-xs font-bold transition">IE / Bottleneck &amp; Flow</button>
           <button type="button" data-mode="timestudy" data-short="Time Study" id="tabTimeStudyBtn" class="mode-tab hidden px-4 py-1.5 rounded-full text-xs font-bold transition">IE / Time Study</button>
+          <button type="button" data-mode="machine" data-short="Mesin" id="tabMachineBtn" class="mode-tab hidden px-4 py-1.5 rounded-full text-xs font-bold transition">Mesin Rusak<i id="mcBadge" hidden></i></button>
           <button type="button" data-mode="admin" data-short="Admin" id="tabAdminBtn" class="mode-tab hidden px-4 py-1.5 rounded-full text-xs font-bold transition">Admin / Akun</button>
         </div>
 
@@ -3957,6 +3987,13 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       </div>
     </section>
 
+    <!-- ==================== MESIN RUSAK ==================== -->
+    <section id="machineView" class="hidden">
+      <div class="mc-top"><div><h2>Mesin Rusak</h2><p id="mcIntro"></p></div><button type="button" id="btnMcReport" class="mc-btn red">Lapor Mesin Rusak</button></div>
+      <div id="mcKpi" class="mc-kpi"></div>
+      <div id="mcBoard" class="mc-cols"></div>
+    </section>
+
     <!-- ==================== TAB 5: ADMIN / MANAGE ACCOUNTS ==================== -->
     <section id="adminView" class="hidden flex-col gap-5">
       <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
@@ -3991,7 +4028,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             <div class="flex flex-wrap gap-2">
               <input id="admSearch" type="search" placeholder="Cari nama / username" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" />
               <select id="admRoleFilter" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold text-[#0c2d57] bg-white">
-                <option value="">Semua peran</option><option value="operator">Line Leader</option><option value="ie">IE</option><option value="admin">Admin</option>
+                <option value="">Semua peran</option><option value="operator">Line Leader</option><option value="ie">IE</option><option value="mechanic">Mekanik</option><option value="admin">Admin</option>
               </select>
             </div>
           </div>
@@ -4003,7 +4040,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           <input id="newAccUser" type="text" placeholder="Username / ID" autocapitalize="none" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" required />
           <input id="newAccPin" type="text" inputmode="numeric" maxlength="6" placeholder="PIN (4-6 angka)" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" required />
           <select id="newAccRole" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-[#0c2d57] bg-white">
-            <option value="operator">Line Leader</option><option value="ie">IE</option><option value="admin">Admin</option>
+            <option value="operator">Line Leader</option><option value="ie">IE</option><option value="mechanic">Mekanik</option><option value="admin">Admin</option>
           </select>
           <div id="accFormError" class="text-[11px] font-bold text-rose-600 min-h-[14px]"></div>
           <button type="submit" class="py-2.5 rounded-xl bg-[#0c2d57] hover:bg-sky-900 text-white text-xs font-extrabold uppercase transition">+ Tambah Akun</button>
@@ -4068,6 +4105,20 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   </div>
 
   <!-- ==================== RESET CONFIRMATION MODAL (2-STEP) ==================== -->
+  <div id="mcModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="mcFormTitle">
+    <form id="mcForm" class="modal-panel mc-form" novalidate>
+      <div class="mc-fh"><div><h3 id="mcFormTitle">Lapor Mesin Rusak</h3><p id="mcWho"></p></div><button type="button" id="btnMcClose" class="mc-x">Tutup</button></div>
+      <label class="mc-f">Line<select id="mcLine"></select><span id="mcLineOne" class="mc-one"></span></label>
+      <div class="mc-f"><span id="mcL1">Mesin apa</span><div class="mc-chips" data-mc-pick="type" role="group" aria-labelledby="mcL1"></div></div>
+      <div class="mc-two"><label class="mc-f">Seri mesin<input id="mcSeri" list="mcSeriList" maxlength="40" autocomplete="off" autocapitalize="characters" placeholder="mis. DDL-8700"></label><label class="mc-f">Unit nomor<input id="mcUnit" maxlength="20" autocomplete="off" placeholder="mis. 12"></label></div>
+      <datalist id="mcSeriList"></datalist>
+      <div class="mc-f"><span id="mcL2">Masalahnya</span><div class="mc-chips" data-mc-pick="prob" role="group" aria-labelledby="mcL2"></div></div>
+      <div class="mc-f"><span id="mcL3">Kondisi mesin</span><div class="mc-lv" data-mc-pick="lv" role="group" aria-labelledby="mcL3"><button type="button" data-v="stop">Berhenti total<small>Didahulukan</small></button><button type="button" data-v="slow">Masih bisa jalan<small>Perlu dicek</small></button></div></div>
+      <label class="mc-f">Keterangan<input id="mcNote" maxlength="160" autocomplete="off" placeholder="Boleh kosong"></label>
+      <div id="mcErr" class="mc-err" role="alert"></div>
+      <button type="submit" class="mc-btn red">Kirim laporan</button>
+    </form>
+  </div>
   <div id="resetConfirmModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 items-center justify-center p-4">
     <div class="modal-panel bg-white rounded-3xl w-full max-w-sm p-6 shadow-2xl flex flex-col gap-4 text-center">
       <div class="mx-auto w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center font-black text-xl">!</div>
@@ -5024,8 +5075,34 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       // Line Leader hanya boleh mengubah data hari ini
       const canEditDate = () => !dayWaiting(activeDate) && (hasFullAccess() || Boolean(currentUser && activeDate === getTodayKey()));
 
+      // IE hanya mengisi line-nya sendiri: line yang diatur Admin di akunnya (a.lines), atau line yang kolom IE-nya memuat namanya
+      const nameKey = (v) => String(v || '').replace(/\s+/g, ' ').trim().toLowerCase();
+      function linesOfIe(acc, rec = getActiveRecord()) {
+        const all = [...new Set((rec?.lines || []).map(l => lineBase(l.name)))];
+        if (Array.isArray(acc?.lines)) return all.filter(b => acc.lines.includes(b));
+        const key = nameKey(acc?.name);
+        return all.filter(b => rec.lines.some(l => lineBase(l.name) === b && splitNames(l.ie).some(n => n.toLowerCase() === key)));
+      }
+      function ownsLine(name, rec) {
+        if (!currentUser || !name) return false;
+        if (currentUser.role === 'admin') return true;
+        if (currentUser.role === 'ie') return linesOfIe(currentUser, rec).includes(lineBase(name));
+        return Boolean(currentUser.assignedLine) && lineBase(currentUser.assignedLine) === lineBase(name);
+      }
+      // Data yang boleh dilihat dan diisi di halaman Bottleneck: IE hanya line-nya sendiri
+      function ownRecord(rec) {
+        if (currentUser?.role !== 'ie') return rec;
+        ensureBnArrays(rec);
+        const mine = new Set(linesOfIe(currentUser, rec)), ok = (n) => mine.has(lineBase(n || '')), bnStyles = rec.bnStyles.filter(x => ok(x.lineName)), ids = new Set(bnStyles.map(x => x.id));
+        return { ...rec, lines: rec.lines.filter(l => ok(l.name)), bnStyles, bnProcesses: rec.bnProcesses.filter(x => ids.has(x.styleId)), bnDelays: rec.bnDelays.filter(x => ok(x.lineName)) };
+      }
+
       function resolveActiveLine(rec) {
         if (!currentUser) return null;
+        if (currentUser.role === 'ie') {
+          const mine = rec.lines.filter(l => ownsLine(l.name, rec));
+          return mine.find(l => l.name === activeLineName) || mine[0] || null;
+        }
         if (hasFullAccess()) return rec.lines.find(l => l.name === activeLineName) || rec.lines[0] || null;
         if (!currentUser.assignedLine) return null;
         const base = getLineBaseInfo(currentUser.assignedLine).base;
@@ -5059,8 +5136,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       }
 
       // ==================== MODE SWITCHER ====================
+      const isMechanic = () => currentUser?.role === 'mechanic';
+      const homeMode = () => isMechanic() ? 'machine' : 'operator';
       function canOpenMode(mode) {
         if (mode === 'admin') return currentUser?.role === 'admin';
+        if (mode === 'machine') return Boolean(currentUser);
+        if (mode === 'operator') return !isMechanic(); // mekanik tidak mengisi output
         if (mode === 'bottleneck' || mode === 'timestudy') return hasFullAccess();
         return true;
       }
@@ -5080,10 +5161,13 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           tsBtn.classList.toggle('hidden', !canAccessIe);
         }
         $('tabAdminBtn')?.classList.toggle('hidden', !canOpenMode('admin'));
+        opBtn?.classList.toggle('hidden', !canOpenMode('operator'));
+        $('tabMachineBtn')?.classList.toggle('hidden', !canOpenMode('machine'));
+        mcNotify();
       }
 
       function setMode(mode) {
-        currentMode = ['operator', 'bottleneck', 'timestudy', 'admin'].includes(mode) ? mode : 'dashboard';
+        currentMode = ['operator', 'bottleneck', 'timestudy', 'machine', 'admin'].includes(mode) ? mode : 'dashboard';
         const dashView = $('dashboardView');
         const opView = $('operatorView');
         const bnView = $('bottleneckView');
@@ -5091,8 +5175,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
         // Tab IE untuk Admin & IE, tab Admin hanya untuk Admin
         if (!canOpenMode(currentMode)) {
-          showToast(currentMode === 'admin' ? 'Halaman ini hanya untuk Admin.' : 'Silakan login sebagai Admin atau IE terlebih dahulu.');
-          currentMode = 'operator';
+          if (currentMode !== 'operator') showToast(currentMode === 'admin' ? 'Halaman ini hanya untuk Admin.' : currentMode === 'machine' ? 'Silakan login terlebih dahulu.' : 'Silakan login sebagai Admin atau IE terlebih dahulu.');
+          currentMode = homeMode();
         }
 
         if (currentMode !== 'dashboard') { personView = null; dashKind = ''; } // kembali ke dashboard selalu menampilkan semua line
@@ -5111,6 +5195,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           tsView.classList.toggle('hidden', currentMode !== 'timestudy');
           tsView.classList.toggle('flex', currentMode === 'timestudy');
         }
+        $('machineView')?.classList.toggle('hidden', currentMode !== 'machine');
         $('adminView')?.classList.toggle('hidden', currentMode !== 'admin');
         $('adminView')?.classList.toggle('flex', currentMode === 'admin');
         try { sessionStorage.setItem(SESSION_MODE_KEY, currentMode); } catch (_) {}
@@ -5125,7 +5210,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         movePill();
         if (MO.mode !== currentMode) {
           MO.mode = currentMode;
-          motionEnter({ dashboard: dashView, operator: opView, bottleneck: bnView, timestudy: tsView, admin: $('adminView') }[currentMode]);
+          motionEnter({ dashboard: dashView, operator: opView, bottleneck: bnView, timestudy: tsView, machine: $('machineView'), admin: $('adminView') }[currentMode]);
         }
         renderAll();
       }
@@ -6323,7 +6408,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       async function exportBottleneckPdf() {
         try {
           if (!window.jspdf?.jsPDF) { showToast('PDF belum siap. Coba lagi.'); return; }
-          const rec = getActiveRecord();
+          const rec = ownRecord(getActiveRecord());
           const m = computeBottleneckMetrics(rec);
           const logo = await getBusanaLogoPng();
           const doc = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
@@ -7914,6 +7999,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                   <div class="lc-hrs">${isRange ? `<b>${rangeKeys.length} Days</b><small>${esc(rangeTextShort)}</small>` : isDualGroup ? groupLines.map(gl => `<small>${esc(partName(gl))}: HR ${hrSpan(gl)}</small>`).join('') : `<b>${clockSpan(groupLines[0])}</b>`}${breaks ? `<em>${resting ? 'On break' : 'Break'} ${breaks}</em>` : ''}</div>
                 </div>
                 ${lineBn.length ? bnCardHtml(lineBn) : flowLines.has(lineBase(groupName)) ? `<div class="lc-ok">${icon('check')}No bottleneck</div>` : '<div class="lc-ok na">No flow data</div>'}
+                ${isRange ? '' : mcCardHtml(groupName)}
               </article>
             `;
           }).join('');
@@ -7921,6 +8007,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           grid.querySelectorAll('[data-line-card]').forEach(card => {
             card.addEventListener('click', (e) => {
               const who = e.target.closest('[data-person]');
+              if (currentUser && e.target.closest('[data-mc-open]')) { setMode('machine'); scrollTo(0, 0); return; }
               if (who) openPerson(who.dataset.personRole, who.dataset.person); else showPerf(card.dataset.lineCard);
             });
             card.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target === card) showPerf(card.dataset.lineCard); });
@@ -8537,11 +8624,11 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const isAdmin = currentUser.role === 'admin';
         const isIe = currentUser.role === 'ie';
         $('sessionLineTools')?.classList.toggle('hidden', currentMode !== 'operator');
-        $('sessionAvatar').textContent = isAdmin ? 'AD' : (isIe ? 'IE' : 'LL');
+        $('sessionAvatar').textContent = isAdmin ? 'AD' : (isIe ? 'IE' : isMechanic() ? 'MK' : 'LL');
         $('sessionUserName').textContent = currentUser.name;
-        $('sessionRoleBadge').textContent = isAdmin ? 'ADMIN' : (isIe ? 'IE' : 'LINE LEADER');
-        $('sessionLoginText').textContent = `Login sebagai ${isAdmin ? 'Admin' : (isIe ? 'IE' : 'Line Leader')}`;
-        const access = isAdmin || isIe ? 'Full Access' : `Assigned: ${currentUser.assignedLine || 'Not assigned yet'}`;
+        $('sessionRoleBadge').textContent = isAdmin ? 'ADMIN' : (isIe ? 'IE' : isMechanic() ? 'MEKANIK' : 'LINE LEADER');
+        $('sessionLoginText').textContent = `Login sebagai ${isAdmin ? 'Admin' : (isIe ? 'IE' : isMechanic() ? 'Mekanik' : 'Line Leader')}`;
+        const access = isAdmin ? 'Full Access' : isIe ? `Line: ${linesOfIe(currentUser).join(', ') || 'belum diatur Admin'}` : isMechanic() ? 'Laporan mesin rusak' : `Assigned: ${currentUser.assignedLine || 'Not assigned yet'}`;
         $('sessionLineText').textContent = currentMode === 'operator' ? `${access} · Date ${formatDateReadable(activeDate)}` : access;
       }
 
@@ -8577,15 +8664,17 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           }
         }
         $('adminLineBar')?.classList.toggle('hidden', !isFullLineAccess);
+        $('btnAddLine')?.classList.toggle('hidden', !isAdmin);
 
         const rec = getActiveRecord();
         if (isFullLineAccess) {
           const pills = $('adminLinePills');
-          pills.innerHTML = rec.lines.length
-            ? rec.lines.map(l => `
+          const pillLines = isIe ? rec.lines.filter(l => ownsLine(l.name, rec)) : rec.lines;
+          pills.innerHTML = pillLines.length
+            ? pillLines.map(l => `
                 <button type="button" data-select-line="${esc(l.name)}" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap shrink-0 transition ${l.name === activeLineName ? 'bg-[#0c2d57] text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-sky-50'}">${esc(labelOf(l))}${l.closed ? ' · Closed' : ''}</button>
               `).join('')
-            : `<span class="text-xs font-semibold text-slate-400">No lines created yet. Line Leaders will create lines on first login.</span>`;
+            : `<span class="text-xs font-semibold text-slate-400">${isIe ? 'Belum ada line untuk akun Anda. Minta Admin mengatur line akun ini.' : 'No lines created yet. Line Leaders will create lines on first login.'}</span>`;
           pills.querySelectorAll('[data-select-line]').forEach(b => {
             b.addEventListener('click', () => {
               activeLineName = b.dataset.selectLine;
@@ -8608,10 +8697,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           $('btnSaveLineInfo')?.classList.add('hidden');
           if (hourPillsEl) hourPillsEl.innerHTML = '';
           $('opLineTitle').textContent = 'NO LINE';
-          const canCreate = isFullLineAccess || (editable && !currentUser.assignedLine);
+          const canCreate = isAdmin || (!isIe && editable && !currentUser.assignedLine);
           const metaHtml = canCreate
             ? 'No line assigned or created for this date. <button id="btnInlineCreateLine" type="button" class="ml-1 underline font-extrabold text-[#0c2d57] hover:text-sky-800">Click here to Create / Setup Line</button>'
-            : 'Line Anda belum tersedia pada tanggal ini. Hubungi Admin.';
+            : isIe ? 'Belum ada line untuk akun Anda. Minta Admin mengatur line akun ini di halaman Admin.' : 'Line Anda belum tersedia pada tanggal ini. Hubungi Admin.';
           // Jangan buat ulang tombol yang mungkin sedang ditekan
           if (!(canCreate && $('btnInlineCreateLine'))) {
             $('opLineMeta').innerHTML = metaHtml;
@@ -8840,7 +8929,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
         const logEl = $('opActivityLog');
         const lineLogs = (rec.logs || []).filter(x => x.line === line.name).slice(0, 50);
-        const roleNames = { admin: 'Admin', ie: 'IE', operator: 'Line Leader' };
+        const roleNames = { admin: 'Admin', ie: 'IE', operator: 'Line Leader', mechanic: 'Mekanik' };
         const byText = (by) => by?.username ? `${by.name || by.username} (${by.username}) · ${roleNames[by.role] || by.role}` : 'Akun tidak tercatat';
         logEl.innerHTML = lineLogs.length === 0
           ? `<div class="text-xs text-slate-400 italic text-center py-6">No updates recorded for ${esc(labelOf(line))} yet.</div>`
@@ -8856,7 +8945,247 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             `).join('');
       }
 
+      // ==================== MESIN RUSAK ====================
+      // Laporan disimpan di data hari saat dilaporkan: rec.mcReports = [{ id, at, u, n, line, type, seri, unit, prob, lv, note, ev }].
+      // ev = kejadian sesudahnya: take (ditangani), fix (selesai), ok (sudah normal), back (masih rusak). Kejadian hanya ditambah,
+      // jadi dua perangkat yang menekan bersamaan tidak saling menimpa; yang lebih dulu yang berlaku.
+      const MC_TYPES = ['Single Needle', 'Double Needle', 'Overlock / Obras', 'Interlock / Kansai', 'Button Hole', 'Button Attach', 'Bartack', 'Lainnya'];
+      const MC_PROBS = ['Jarum patah', 'Benang putus', 'Jahitan loncat', 'Mesin mati', 'Oli bocor', 'Suara kasar', 'Lainnya'];
+      const MC_NOLINE = 'Di luar line';
+      const mcDraft = new Map(), mcPick = {};
+      let mcArmed = '', mcSeen = null, mcSeenFor = '', mcAudio = null, mcHtml = '';
+      const mcNext = { wait: { take: 'work' }, work: { fix: 'check' }, check: { ok: 'done', back: 'work' }, done: {} };
+      function mcState(r) {
+        const s = { ...r, st: 'wait', first: 0, end: 0 };
+        [...(Array.isArray(r.ev) ? r.ev : [])].sort((a, b) => a.at - b.at || (a.id < b.id ? -1 : 1)).forEach(e => {
+          const next = mcNext[s.st][e.t];
+          if (!next) return;
+          s.st = next;
+          if (e.t === 'take') { s.by = e.n; s.byU = e.u; s.first = s.takeAt = e.at; }
+          if (e.t === 'fix') { s.fix = e.note; s.end = e.at; s.by = e.n; s.byU = e.u; }
+          if (e.t === 'back') { s.again = (s.again || 0) + 1; s.takeAt = e.at; }
+          if (e.t === 'ok') { s.okBy = e.n; s.okAt = e.at; }
+        });
+        return s;
+      }
+      const mcAll = () => Object.entries(recordsByDate).flatMap(([dk, rec]) => (Array.isArray(rec?.mcReports) ? rec.mcReports : []).map(r => ({ ...mcState(r), dk })));
+      const mcMins = (a, b = Date.now()) => Math.max(0, Math.floor((b - a) / 60000));
+      const mcDur = (m) => m < 60 ? `${m} mnt` : m < 1440 ? `${Math.floor(m / 60)} jam ${m % 60} mnt` : `${Math.floor(m / 1440)} hari ${Math.floor(m % 1440 / 60)} jam`;
+      const mcDay = (ms) => { const d = new Date(ms); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+      const mcTime = (ms) => `${mcDay(ms) === getTodayKey() ? '' : `${shortDate(mcDay(ms))} `}${new Date(ms).toTimeString().slice(0, 5)}`;
+      const mcCanFix = () => Boolean(currentUser && ['mechanic', 'admin'].includes(currentUser.role));
+      // Yang memperbaiki tidak mengesahkan pekerjaannya sendiri, kecuali Admin
+      const mcCanConfirm = (r) => Boolean(currentUser) && (currentUser.role === 'admin' || r.byU !== currentUser.username && (r.u === currentUser.username || !isMechanic() && ownsLine(r.line, mcNowRec(r))));
+      const mcNowRec = (r) => getDayRecord(getTodayKey()) || recordsByDate[r.dk];
+      const mcCanDelete = (r) => currentUser?.role === 'admin' || Boolean(currentUser) && r.st === 'wait' && r.u === currentUser.username;
+      function mcMine(r) {
+        if (!currentUser) return false;
+        if (['ie', 'operator'].includes(currentUser.role)) return ownsLine(r.line, mcNowRec(r));
+        const name = String(currentUser.name || '').trim().toLowerCase();
+        return isMechanic() && (getDayRecord(getTodayKey())?.lines || recordsByDate[r.dk]?.lines || []).some(l => lineBase(l.name) === r.line && splitNames(l.mechanic).some(n => n.toLowerCase() === name));
+      }
+
+      // Data hari ini, walaupun Dashboard sedang membuka tanggal lain. null bila data lama masih dimuat.
+      function mcToday() {
+        const today = getTodayKey(), keep = activeDate;
+        if (dayWaiting(today)) return null;
+        activeDate = today;
+        try { return getActiveRecord(); } finally { activeDate = keep; }
+      }
+      function mcSave(dk) {
+        if ($('mcBoard').contains(document.activeElement)) document.activeElement.blur(); // Safari: tombol tidak mengambil fokus dari kotak isian
+        materializeVirtualDay();
+        touched.add(`day:${dk}`);
+        persistState();
+        renderAll();
+      }
+
+      function mcCard(r) {
+        const open = r.st === 'wait' || r.st === 'work', id = esc(r.id);
+        const time = r.st === 'wait' ? `Menunggu ${mcDur(mcMins(r.at))}` : r.st === 'work' ? `Dikerjakan ${mcDur(mcMins(r.takeAt))}` : `Berhenti ${mcDur(mcMins(r.at, r.end))}`;
+        const act = r.st === 'wait' && mcCanFix() ? `<button type="button" class="mc-btn" data-mc-do="take" data-id="${id}">Saya tangani</button>`
+          : r.st === 'work' && mcCanFix() ? `<label class="mc-f">Tindakan / suku cadang<input data-mc-fix="${id}" maxlength="160" autocomplete="off" placeholder="mis. ganti jarum DB×1"></label><button type="button" class="mc-btn ok" data-mc-do="fix" data-id="${id}">Selesai diperbaiki</button>`
+          : r.st === 'check' && mcCanConfirm(r) ? `<div class="mc-two"><button type="button" class="mc-btn ok" data-mc-do="ok" data-id="${id}">Sudah normal</button><button type="button" class="mc-btn no" data-mc-do="back" data-id="${id}">Masih rusak</button></div>` : '';
+        return `<article class="mc-t ${open ? r.lv === 'slow' ? 'slow' : 'stop' : 'done'}" data-mc-id="${id}"><header><b>${esc(r.line)}</b><span>${time}</span></header><div>
+          ${mcMine(r) ? '<span class="mc-mine">Line Anda</span>' : ''}
+          <div class="mc-m">${esc(r.type)}<small>Seri ${esc(r.seri)} · Unit ${esc(r.unit)}</small></div>
+          <div class="mc-p">${esc(r.prob)} · ${r.lv === 'slow' ? 'masih bisa jalan' : 'berhenti total'}${r.note ? `<small>${esc(r.note)}</small>` : ''}</div>
+          <div class="mc-h">Dilaporkan ${esc(r.n)}, ${mcTime(r.at)}${r.first ? `<br>Ditangani ${esc(r.by)}, ${mcTime(r.first)}` : ''}${r.again ? `<br><b>Dikembalikan ${r.again}x karena masih rusak</b>` : ''}${open ? '' : `<br>Tindakan: ${esc(r.fix || '-')} (${mcTime(r.end)})<br><b>${r.st === 'check' ? 'Menunggu konfirmasi pelapor' : `Sudah normal, dikonfirmasi ${esc(r.okBy)}`}</b>`}</div>
+          ${act}${mcCanDelete(r) ? `<button type="button" class="mc-del" data-mc-do="del" data-id="${id}">${mcArmed === r.id ? 'Tekan sekali lagi untuk menghapus' : 'Hapus laporan'}</button>` : ''}</div></article>`;
+      }
+
+      function renderMachines() {
+        const board = $('mcBoard');
+        if (!board || !currentUser) return;
+        // Sedang mengetik tindakan: jangan ganti kotaknya, digambar lagi setelah selesai
+        if (document.activeElement?.dataset?.mcFix) return;
+        const today = getTodayKey(), all = mcAll(), rank = (r) => (r.lv === 'slow' ? 2 : 0) + (mcMine(r) ? 0 : 1);
+        const wait = all.filter(r => r.st === 'wait').sort((a, b) => rank(a) - rank(b) || a.at - b.at);
+        const work = all.filter(r => r.st === 'work').sort((a, b) => rank(a) - rank(b) || a.at - b.at);
+        const done = all.filter(r => r.st === 'check' || r.st === 'done' && mcDay(r.okAt) === today).sort((a, b) => (a.st === 'done') - (b.st === 'done') || b.end - a.end);
+        const taken = all.filter(r => r.first && mcDay(r.first) === today);
+        $('mcIntro').textContent = mcCanFix() ? 'Yang berhenti total selalu di atas.' : 'Setelah mesin diperbaiki, pelapor menekan Sudah normal atau Masih rusak.';
+        const html = [['Menunggu', wait], ['Dikerjakan', work], ['Selesai hari ini', done]].map(([name, list]) => `<div class="mc-col"><h3>${name}<span>${list.length}</span></h3>${list.map(mcCard).join('') || '<div class="mc-none">Tidak ada</div>'}</div>`).join('');
+        $('mcKpi').innerHTML = [['#be123c', wait.length, 'Menunggu'], ['#1d4f91', work.length, 'Dikerjakan'], ['#07704b', done.length, 'Selesai hari ini'],
+          ['#0e6480', taken.length ? mcDur(Math.round(avgOf(taken.map(r => mcMins(r.at, r.first))))) : '-', 'Rata-rata respons']].map(([c, n, t]) => `<div style="background:${c}"><b>${n}</b>${t}</div>`).join('');
+        if (html !== mcHtml || !board.firstElementChild) { board.innerHTML = html; mcHtml = html; }
+        board.querySelectorAll('[data-mc-fix]').forEach(i => { i.value = mcDraft.get(i.dataset.mcFix) || ''; });
+      }
+
+      // Tanda di kartu line: hanya untuk hari ini, termasuk laporan kemarin yang belum selesai
+      function mcCardHtml(name) {
+        if (activeDate !== getTodayKey()) return '';
+        const list = mcAll().filter(r => r.line === lineBase(name) && r.st !== 'done'), open = list.filter(r => r.st !== 'check').sort((a, b) => (a.lv === 'slow') - (b.lv === 'slow') || a.at - b.at);
+        if (!list.length) return '';
+        const r = open[0] || list[0], who = r.st === 'wait' ? 'menunggu mekanik' : r.st === 'work' ? `ditangani ${esc(r.by)}` : 'menunggu konfirmasi';
+        return `<button type="button" data-mc-open class="lc-mc ${!open.length ? 'ok' : r.lv === 'slow' ? 'slow' : ''}">${open.length ? `${open.length} mesin rusak · ${mcDur(mcMins(r.at))}` : 'Mesin selesai diperbaiki'}<small>${esc(r.type)} · Unit ${esc(r.unit)} · ${who}</small></button>`;
+      }
+
+      // Angka di menu, bunyi, dan pesan untuk yang harus bertindak: mekanik (laporan baru) dan pelapor (sudah diperbaiki)
+      function mcNotify() {
+        const badge = $('mcBadge');
+        if (!badge) return;
+        const list = !currentUser ? [] : mcAll().filter(r => r.st === 'wait' ? mcCanFix() : r.st === 'check' && r.byU !== currentUser.username && (r.u === currentUser.username || mcMine(r)));
+        badge.hidden = !list.length;
+        badge.textContent = list.length;
+        const keys = new Set(list.map(r => `${r.id}|${r.st}|${r.again || 0}`)), user = currentUser?.username || '';
+        const fresh = mcSeen && mcSeenFor === user ? list.filter(r => !mcSeen.has(`${r.id}|${r.st}|${r.again || 0}`) && r.u !== (r.st === 'wait' ? user : '')) : [];
+        mcSeen = keys;
+        mcSeenFor = user;
+        if (!fresh.length) return;
+        const r = fresh[0];
+        showToast(r.st === 'wait' ? `Mesin rusak di ${r.line}: ${r.type}, unit ${r.unit}` : `${r.line}: ${r.type} unit ${r.unit} selesai diperbaiki. Sudah normal?`);
+        mcBeep();
+      }
+      function mcBeep() {
+        try {
+          if (mcAudio?.state !== 'running') return;
+          [0, .22, .44].forEach(t => {
+            const o = mcAudio.createOscillator(), g = mcAudio.createGain(), at = mcAudio.currentTime + t;
+            o.frequency.value = 880;
+            g.gain.setValueAtTime(.25, at);
+            g.gain.exponentialRampToValueAtTime(.001, at + .18);
+            o.connect(g).connect(mcAudio.destination);
+            o.start(at);
+            o.stop(at + .2);
+          });
+        } catch (_) {}
+      }
+      // Browser baru mengizinkan bunyi sesudah layar disentuh
+      document.addEventListener('click', () => {
+        if (!currentUser) return;
+        try {
+          mcAudio = mcAudio || new (window.AudioContext || window.webkitAudioContext)();
+          if (mcAudio.state !== 'running') mcAudio.resume().catch(() => {});
+        } catch (_) {}
+      });
+
+      function mcAct(id, t) {
+        const r = mcAll().find(x => x.id === id), raw = r && recordsByDate[r.dk].mcReports.find(x => x.id === id);
+        if (!raw) { showToast('Laporan ini sudah dihapus.'); renderMachines(); return; }
+        if (t === 'del') {
+          if (!mcCanDelete(r)) { showToast('Laporan ini sudah ditangani, hanya Admin yang bisa menghapus.'); return; }
+          if (mcArmed !== id) {
+            mcArmed = id;
+            setTimeout(() => { if (mcArmed === id) { mcArmed = ''; if (currentMode === 'machine') renderWhenFree(); } }, 4000);
+            renderMachines();
+            return;
+          }
+          mcArmed = '';
+          recordsByDate[r.dk].mcReports = recordsByDate[r.dk].mcReports.filter(x => x.id !== id);
+          mcSave(r.dk);
+          showToast('Laporan dihapus.');
+          return;
+        }
+        if (!mcNext[r.st][t]) { showToast(r.st === 'work' ? `Sudah ditangani ${r.by}.` : 'Laporan ini sudah berubah.'); renderMachines(); return; }
+        if (!(t === 'take' || t === 'fix' ? mcCanFix() : mcCanConfirm(r))) return;
+        const note = t === 'fix' ? (mcDraft.get(id) || '').trim() : '';
+        if (t === 'fix' && !note) { showToast('Isi tindakannya dulu.'); document.querySelector(`[data-mc-fix="${CSS.escape(id)}"]`)?.focus(); return; }
+        // Selalu sesudah kejadian terakhir, walaupun jam perangkat berbeda sedikit
+        const at = Math.max(Date.now(), r.at + 1, ...(raw.ev || []).map(e => e.at + 1));
+        raw.ev = [...(raw.ev || []), { id: bnUid('ev'), t, at, u: currentUser.username, n: currentUser.name, ...(note ? { note } : {}) }];
+        mcDraft.delete(id);
+        mcSave(r.dk);
+        showToast({ take: 'Anda menangani mesin ini.', fix: 'Selesai. Menunggu konfirmasi pelapor.', ok: 'Laporan ditutup.', back: 'Dikembalikan ke mekanik.' }[t]);
+      }
+
+      function mcShowPicks() {
+        document.querySelectorAll('[data-mc-pick]').forEach(g => g.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(mcPick[g.dataset.mcPick] === b.dataset.v))));
+        const series = [...new Set(mcAll().filter(r => !mcPick.type || r.type === mcPick.type).map(r => r.seri))].sort();
+        $('mcSeriList').innerHTML = series.map(x => `<option value="${esc(x)}"></option>`).join('');
+      }
+      // Admin dan mekanik bebas memilih line; IE dan Line Leader hanya line akunnya sendiri
+      const mcFree = () => currentUser?.role === 'admin' || isMechanic();
+      function mcLines(rec) {
+        if (currentUser?.role === 'operator') return currentUser.assignedLine ? [lineBase(currentUser.assignedLine)] : [];
+        if (currentUser?.role === 'ie') return linesOfIe(currentUser, rec);
+        return [...new Set(rec.lines.map(l => lineBase(l.name))), MC_NOLINE];
+      }
+      function openMcForm() {
+        const rec = currentUser && mcToday();
+        if (!rec) { showToast('Data hari ini masih dimuat. Coba lagi sebentar.'); return; }
+        const lines = mcLines(rec), one = !mcFree() && lines.length === 1 ? lines[0] : '';
+        if (!lines.length) { showToast('Akun Anda belum punya line. Minta Admin mengaturnya.'); return; }
+        $('mcForm').reset();
+        ['type', 'prob', 'lv'].forEach(k => { delete mcPick[k]; });
+        $('mcLine').innerHTML = `<option value="">Pilih line</option>${lines.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('')}`;
+        // Akun dengan satu line: langsung terisi dan tidak bisa diganti
+        $('mcLine').value = one;
+        $('mcLine').hidden = Boolean(one);
+        $('mcLineOne').hidden = !one;
+        $('mcLineOne').textContent = one;
+        $('mcWho').textContent = `Pelapor: ${currentUser.name}`;
+        $('mcErr').textContent = '';
+        mcShowPicks();
+        showModal('mcModal', true);
+        $('mcForm').scrollTop = 0;
+      }
+      const closeMcForm = () => { if (!$('mcModal').classList.contains('hidden')) showModal('mcModal', false); };
+      function sendMcReport() {
+        const val = (id) => $(id).value.replace(/\s+/g, ' ').trim(), line = val('mcLine'), seri = val('mcSeri').toUpperCase(), unit = val('mcUnit').toUpperCase(), note = val('mcNote');
+        const { type, prob, lv } = mcPick;
+        const miss = [[line, 'line'], [type, 'jenis mesin'], [seri, 'seri mesin'], [unit, 'nomor unit'], [prob, 'masalah'], [lv, 'kondisi mesin'], [note || type !== 'Lainnya' && prob !== 'Lainnya', 'keterangan untuk pilihan Lainnya']].filter(x => !x[0]).map(x => x[1]);
+        if (miss.length) { $('mcErr').textContent = `Belum diisi: ${miss.join(', ')}.`; return; }
+        const same = mcAll().find(r => r.st !== 'done' && r.type === type && r.seri === seri && r.unit === unit && r.line === line);
+        if (same) { $('mcErr').textContent = `Mesin ini sudah dilaporkan ${same.n} pukul ${mcTime(same.at)} dan belum selesai.`; return; }
+        const rec = currentUser && mcToday();
+        if (!rec) { $('mcErr').textContent = 'Belum terkirim: data hari ini masih dimuat. Coba lagi sebentar.'; return; }
+        if (!mcLines(rec).includes(line)) { $('mcErr').textContent = 'Line ini bukan line akun Anda. Tutup lalu buka lagi formulirnya.'; return; }
+        rec.mcReports = [...(rec.mcReports || []), { id: bnUid('mc'), at: Date.now(), u: currentUser.username, n: currentUser.name, line, type, seri, unit, prob, lv, ...(note ? { note } : {}), ev: [] }];
+        closeMcForm();
+        mcSave(getTodayKey());
+        showToast(syncPref.enabled && !cloudReady ? 'Laporan tersimpan, terkirim setelah ada internet.' : 'Laporan terkirim ke mekanik.');
+      }
+      function initMachines() {
+        const chips = (key, list) => { document.querySelector(`[data-mc-pick=${key}]`).innerHTML = list.map(x => `<button type="button" data-v="${esc(x)}">${esc(x)}</button>`).join(''); };
+        chips('type', MC_TYPES);
+        chips('prob', MC_PROBS);
+        $('btnMcReport').addEventListener('click', openMcForm);
+        $('btnMcClose').addEventListener('click', closeMcForm);
+        $('mcForm').addEventListener('submit', (e) => { e.preventDefault(); sendMcReport(); });
+        $('mcForm').addEventListener('input', () => { $('mcErr').textContent = ''; });
+        $('mcForm').addEventListener('click', (e) => {
+          const b = e.target.closest('[data-mc-pick] button');
+          if (!b) return;
+          mcPick[b.closest('[data-mc-pick]').dataset.mcPick] = b.dataset.v;
+          $('mcErr').textContent = '';
+          mcShowPicks();
+        });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMcForm(); });
+        $('mcBoard').addEventListener('input', (e) => { if (e.target.dataset.mcFix) mcDraft.set(e.target.dataset.mcFix, e.target.value); });
+        $('mcBoard').addEventListener('focusout', () => setTimeout(() => { if (currentMode === 'machine') renderWhenFree(); }, 0));
+        $('mcBoard').addEventListener('click', (e) => { const b = e.target.closest('[data-mc-do]'); if (b) mcAct(b.dataset.id, b.dataset.mcDo); });
+        setInterval(() => { if (currentMode === 'machine' && !pressing()) renderMachines(); }, 15000);
+      }
+
       // ==================== ADMIN DASHBOARD: MANAGE ACCOUNTS ====================
+      let ieOpen = '';
+      function ieLinesHtml(a, rec) {
+        const mine = linesOfIe(a, rec), auto = !Array.isArray(a.lines);
+        const note = `<b>Line: ${esc(mine.join(', ')) || 'belum ada'}</b> · ${auto ? 'otomatis dari kolom IE di data line' : 'diatur Admin'}`;
+        if (ieOpen !== a.username) return `<div class="ie-l ${mine.length ? '' : 'no'}">${note}</div>`;
+        return `<div class="ie-l ${mine.length ? '' : 'no'}">${note}<div class="mc-chips">${[...new Set(rec.lines.map(l => lineBase(l.name)))].map(b => `<button type="button" data-ie-line="${esc(b)}" aria-pressed="${mine.includes(b)}">${esc(b)}</button>`).join('')}${auto ? '' : '<button type="button" data-ie-auto>Kembali otomatis</button>'}</div></div>`;
+      }
       function renderAdminView() {
         const el = $('accountsList');
         if (!el) return;
@@ -8879,9 +9208,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         el.innerHTML = visible.map(a => {
           const isProtected = (a.role === 'admin' && accounts.filter(x => x.role === 'admin').length === 1) || (currentUser && a.username === currentUser.username);
           const isLineLeader = a.role === 'operator';
-          const roleLabel = isLineLeader ? 'Line Leader' : (a.role === 'ie' ? 'IE' : 'Admin');
-          const roleBadgeCls = a.role === 'ie' ? 'bg-amber-100 text-amber-800' : 'bg-indigo-100 text-indigo-700';
-          const roleBadgeText = a.role === 'ie' ? 'IE / FLOW' : 'ALL LINES';
+          const roleLabel = isLineLeader ? 'Line Leader' : ({ ie: 'IE', mechanic: 'Mekanik' }[a.role] || 'Admin');
+          const roleBadgeCls = a.role === 'ie' || a.role === 'mechanic' ? 'bg-amber-100 text-amber-800' : 'bg-indigo-100 text-indigo-700';
+          const roleBadgeText = a.role === 'ie' ? 'IE / FLOW' : a.role === 'mechanic' ? 'MESIN' : 'ALL LINES';
           const lineOptions = [
             `<option value="" ${!a.assignedLine ? 'selected' : ''}>-- Unassigned --</option>`,
             ...[...new Set([...lineNames, ...(a.assignedLine ? [a.assignedLine] : [])])].map(ln => `<option value="${esc(ln)}" ${a.assignedLine === ln ? 'selected' : ''}>${esc(lineLabel(ln))}</option>`)
@@ -8905,12 +9234,26 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                   <select data-assign-user="${esc(a.username)}" class="px-2 py-1 rounded-lg border border-slate-300 bg-white text-[11px] font-extrabold text-[#0c2d57] focus:outline-none focus:ring-2 focus:ring-[#0c2d57]" title="Swap or Reassign Line">
                     ${lineOptions}
                   </select>
-                ` : `<span class="px-2 py-1 rounded-lg ${roleBadgeCls} text-[10px] font-extrabold">${roleBadgeText}</span>`}
+                ` : a.role === 'ie' ? `<button type="button" data-ie-lines="${esc(a.username)}" aria-expanded="${ieOpen === a.username}" class="px-2 py-1 rounded-lg ${roleBadgeCls} text-[10px] font-extrabold">Atur line</button>` : `<span class="px-2 py-1 rounded-lg ${roleBadgeCls} text-[10px] font-extrabold">${roleBadgeText}</span>`}
                 ${!isProtected ? `<button type="button" data-del-acc="${esc(a.username)}" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-extrabold text-[10px] uppercase">Hapus</button>` : ''}
               </div>
+              ${a.role === 'ie' ? ieLinesHtml(a, rec) : ''}
             </div>
           `;
         }).join('') || '<div class="text-xs text-slate-400 italic text-center py-6">Tidak ada akun yang cocok.</div>';
+        el.querySelectorAll('[data-ie-lines]').forEach(b => b.addEventListener('click', () => { ieOpen = ieOpen === b.dataset.ieLines ? '' : b.dataset.ieLines; renderAdminView(); }));
+        el.querySelectorAll('[data-ie-line], [data-ie-auto]').forEach(b => b.addEventListener('click', () => {
+          const acc = accounts.find(x => x.username === ieOpen);
+          if (!acc || currentUser?.role !== 'admin') return;
+          const at = b.dataset.ieLine, now = linesOfIe(acc);
+          if (at) {
+            // Line yang tidak ada pada tanggal ini tetap disimpan
+            const keep = Array.isArray(acc.lines) ? acc.lines : now;
+            acc.lines = keep.includes(at) ? keep.filter(x => x !== at) : [...keep, at];
+          } else delete acc.lines;
+          persistState();
+          renderAdminView();
+        }));
 
         el.querySelectorAll('[data-pin-input]').forEach(i => {
           i.value = typed.get(i.dataset.pinInput) || '';
@@ -9571,6 +9914,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const rec = getActiveRecord(), proc = rec.bnProcesses.find(p => p.id === pid);
         if (!proc || !hasFullAccess()) return;
         const style = rec.bnStyles.find(s => s.id === proc.styleId);
+        if (currentUser.role === 'ie' && !ownsLine(style?.lineName, rec)) return;
         editProc = { pid, dk: activeDate, name: proc.name, smv: String(proc.smv), seq: String(proc.seq), sec: prepOf(proc) };
         $('bnEditTitle').textContent = `Edit ${procLabel(proc)}${style ? ` · ${style.lineName} · ${styleName(style)}` : ''}`;
         $('bnEditName').value = editProc.name;
@@ -9723,7 +10067,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         showRepeat();
       }
       function showRepeat() {
-        const x = pickedStyle(), lines = getActiveRecord().lines || [];
+        const x = pickedStyle(), lines = ownRecord(getActiveRecord()).lines || [];
         $('bnRepeatError').textContent = '';
         $('bnRepeatLine').innerHTML = lines.map(l => `<option value="${esc(l.name)}">${esc(labelOf(l))}</option>`).join('');
         if (!x) { $('bnRepeatInfo').textContent = 'Belum ada style yang bisa disalin. Tambah style dan prosesnya dulu.'; $('bnRepeatCode').value = ''; showRepeatName(); return; }
@@ -9774,7 +10118,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         if (!x) return fail('Pilih style yang akan diulang.');
         if (qty < 1) return fail('Isi qty order baru, minimal 1.');
         if (!code) return fail('Kode style harus diisi.');
-        if (!lineName) return fail('Pilih line.');
+        if (!lineName || !ownsLine(lineName)) return fail('Pilih line akun Anda.');
         const rec = getActiveRecord();
         if (activeDate !== repeatFor.dk || !hasFullAccess() || !canEditDate()) { showModal('bnRepeatModal', false); showToast('Tanggalnya berganti. Buka Repeat Order lagi.'); return; }
         ensureBnArrays(rec);
@@ -10067,7 +10411,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             <div class="rounded-2xl border border-rose-200 bg-rose-50 p-3 sm:p-4 flex flex-col gap-2.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2 text-rose-700"><span>${BELL}</span><h4 class="text-xs font-black uppercase tracking-wider">Bottleneck · ${esc(stuck[0].lineName)} · ${esc(stuck[0].styleCode)}</h4></div>
-                ${hasFullAccess() && !bn.isRange ? `<button type="button" data-bn-goto="${esc(sid)}" class="px-3 py-1.5 rounded-full bg-[#0c2d57] text-white text-[10px] font-extrabold uppercase">Buka Bottleneck &amp; Flow</button>` : ''}
+                ${hasFullAccess() && ownsLine(stuck[0].lineName) && !bn.isRange ? `<button type="button" data-bn-goto="${esc(sid)}" class="px-3 py-1.5 rounded-full bg-[#0c2d57] text-white text-[10px] font-extrabold uppercase">Buka Bottleneck &amp; Flow</button>` : ''}
               </div>
               ${stuck.map(b => `
                 <div data-bn-detail class="rounded-xl bg-white border border-rose-200 p-3 flex items-center justify-between gap-3">
@@ -10123,8 +10467,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         if (hours.length) showToast(`Angka HR ${hours.join(', ')} belum disimpan. Kembali ke jam itu lalu tekan Simpan Output.`);
       }
       function renderBottleneckView() {
-        const rec = getActiveRecord();
-        ensureBnArrays(rec);
+        const full = getActiveRecord();
+        ensureBnArrays(full);
+        const rec = ownRecord(full), noLine = currentUser?.role === 'ie' ? '<option value="">-- Belum ada line --</option>' : '<option value="LINE 1">LINE 1</option>';
         const metrics = computeBottleneckMetrics(rec);
 
         if ($('bnKpiStyles')) $('bnKpiStyles').textContent = rec.bnStyles.length;
@@ -10141,12 +10486,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const lineOpts = (rec.lines || []).map(l => `<option value="${esc(l.name)}">${esc(labelOf(l))}</option>`).join('');
         if ($('bnStyleLineSelect')) {
           const prev = $('bnStyleLineSelect').value;
-          $('bnStyleLineSelect').innerHTML = lineOpts || '<option value="LINE 1">LINE 1</option>';
+          $('bnStyleLineSelect').innerHTML = lineOpts || noLine;
           if (rec.lines.some(l => l.name === prev)) $('bnStyleLineSelect').value = prev;
         }
         if ($('bnDelayLineSelect')) {
           const prev = $('bnDelayLineSelect').value;
-          $('bnDelayLineSelect').innerHTML = lineOpts || '<option value="LINE 1">LINE 1</option>';
+          $('bnDelayLineSelect').innerHTML = lineOpts || noLine;
           if (rec.lines.some(l => l.name === prev)) $('bnDelayLineSelect').value = prev;
         }
 
@@ -10246,8 +10591,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
           $('bnDelayBody').querySelectorAll('[data-bn-del-delay]').forEach(btn => {
             btn.addEventListener('click', () => {
-              const delay = rec.bnDelays.find(d => d.id === btn.dataset.bnDelDelay);
-              if (delay) logActivity(rec, delay.lineName, `Delay ${delay.category} ${delay.minutes} menit dihapus`);
+              const rec = getActiveRecord(), delay = rec.bnDelays.find(d => d.id === btn.dataset.bnDelDelay);
+              if (!delay || !ownsLine(delay.lineName, rec)) return;
+              logActivity(rec, delay.lineName, `Delay ${delay.category} ${delay.minutes} menit dihapus`);
               rec.bnDelays = rec.bnDelays.filter(d => d.id !== btn.dataset.bnDelDelay);
               persistState();
               renderAll();
@@ -10302,6 +10648,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         if (currentMode === 'operator') renderOperatorHub();
         else { renderSessionCard(); watchLog(); }
         if (currentMode === 'bottleneck') renderBottleneckView();
+        if (currentMode === 'machine') renderMachines(); else closeMcForm();
+        mcNotify();
         renderAdminView(); // di luar halaman Admin hanya mengosongkan daftar akun
         // Time Study tidak bergantung pada data line; jangan render ulang saat sedang diisi
         if (currentMode === 'timestudy' && !$('tsFullApp')?.firstElementChild) renderTimeStudyView();
@@ -11427,7 +11775,7 @@ async delh(d) {
         if ($('loginPin')) $('loginPin').value = '';
         // Setiap peran langsung masuk ke dashboard-nya sendiri
         if (found.role === 'operator' && found.assignedLine) activeLineName = found.assignedLine;
-        setMode({ admin: 'admin', ie: 'bottleneck' }[found.role] || 'operator');
+        setMode({ admin: 'admin', ie: 'bottleneck', mechanic: 'machine' }[found.role] || 'operator');
         showToast(`Selamat datang, ${found.name}!`);
       });
 
@@ -12032,7 +12380,7 @@ async delh(d) {
         const rec = getActiveRecord();
         const name = ($('setupLineInput')?.value || '').trim().replace(/\s+/g, ' ').toUpperCase();
         if (!name || !currentUser || !canEditDate()) return;
-        if (!hasFullAccess() && currentUser.assignedLine) return;
+        if (currentUser.role !== 'admin' && (currentUser.role !== 'operator' || currentUser.assignedLine)) return;
         if (lineNameTaken(rec, name)) {
           showToast(hasFullAccess() ? `${name} sudah ada.` : `${name} sudah ada. Minta Admin menetapkan line ini untuk Anda.`);
           return;
@@ -12125,6 +12473,7 @@ async delh(d) {
         const lineName = $('bnStyleLineSelect')?.value || '';
         const code = ($('bnNewStyleCode')?.value || '').trim().toUpperCase();
         const orderQty = Math.floor(Number($('bnNewStyleOrder')?.value) || 0);
+        if (!ownsLine(lineName, rec)) { showToast('Line ini bukan line akun Anda.'); return; }
         if (!code || orderQty < 1) { showToast('Isi kode style dan order max.'); return; }
         rec.bnStyles.push({ id: bnUid('st'), lineName, code, orderQty });
         logActivity(rec, lineName, `Bottleneck: style ${code} ditambah (order ${orderQty})`);
@@ -12246,6 +12595,7 @@ async delh(d) {
         const rec = getActiveRecord();
         ensureBnArrays(rec);
         const lineName = $('bnDelayLineSelect')?.value || '-';
+        if (!ownsLine(lineName, rec)) { showToast('Line ini bukan line akun Anda.'); return; }
         const category = $('bnDelayCategory')?.value || 'Other';
         const minutes = Number($('bnDelayMinutes')?.value) || 0;
         if (minutes < 1) { showToast('Isi durasi delay (menit).'); return; }
@@ -12261,7 +12611,7 @@ async delh(d) {
       document.querySelectorAll('[data-bn-pdf]').forEach(b => b.addEventListener('click', () => withOldDays(exportBottleneckPdf, [])));
       $('btnBnToday')?.addEventListener('click', () => { activeDate = getTodayKey(); renderAll(); });
       $('btnBnExportCsv')?.addEventListener('click', () => withOldDays(() => {
-        const rec = getActiveRecord();
+        const rec = ownRecord(getActiveRecord());
         const metrics = computeBottleneckMetrics(rec);
         const rows = [
           ['Line', 'Style', 'Seq', 'Process', 'SMV', 'Target/Hr', 'Day', 'Cum', '7d', '30d', 'WIP', 'Status'],
@@ -12370,6 +12720,7 @@ async delh(d) {
       const afterUpdate = restoreView();
       initMotion();
       initNavDock();
+      initMachines();
       setMode(bootMode);
       afterUpdate?.();
       initAutoUpdate();
