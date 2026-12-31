@@ -2834,6 +2834,8 @@ video {
     }
     .bn-lead [data-bn-pid] { min-height:44px; font-size:16px; } .bn-lead #btnBnSaveHourly, .bn-lead #bnInputCard select { min-height:44px; }
 
+    .rn-btn { min-height:44px; padding:0 14px; border-radius:12px; background:#dbe8f9; color:#0c2d57; font-size:13px; font-weight:800; } .rn-btn.hidden { display:none; }
+
     /* ==================== MESIN RUSAK ==================== */
     .mode-tab[data-mode=machine]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.500 6.500a4.500 4.500 0 0 0-6 5.800L3 17.800 6.200 21l5.500-5.500a4.500 4.500 0 0 0 5.800-6L14.500 12.500 11.500 9.500z'/%3E%3C/svg%3E")}
     .tab-n { min-width:20px; padding:0 6px; border-radius:99px; background:#be123c; color:#fff; font:800 12px/20px Inter,system-ui,sans-serif; text-align:center; } .tab-n[hidden] { display:none; }
@@ -3812,7 +3814,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             <div id="lineSubSwitchBar" class="hidden flex flex-wrap items-center gap-2 pb-2 border-b border-slate-200/80"></div>
             <div class="flex items-start justify-between gap-2">
               <div>
-                <h3 id="opLineTitle" class="text-2xl font-black text-slate-800">LINE 1</h3>
+                <div class="flex flex-wrap items-center gap-2"><h3 id="opLineTitle" class="text-2xl font-black text-slate-800">LINE 1</h3><button type="button" id="btnRenameLine" class="rn-btn hidden">Edit Nama</button></div>
                 <p id="opLineMeta" class="text-xs font-semibold text-slate-500 mt-0.5"></p>
               </div>
               <span id="opStatusBadge" class="px-3 py-1 rounded-full text-xs font-extrabold uppercase bg-emerald-100 text-emerald-700">Complete</span>
@@ -4412,6 +4414,17 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     </div>
   </div>
 
+  <!-- ==================== GANTI NAMA LINE ==================== -->
+  <div id="renameLineModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 items-center justify-center p-4">
+    <form id="renameLineForm" class="modal-panel bg-white rounded-3xl w-full max-w-sm p-6 shadow-2xl flex flex-col gap-4">
+      <h3 id="renameLineTitle" class="text-lg font-black text-slate-800">Edit Nama Line</h3>
+      <label class="mc-f">Nama baru<input id="renameLineInput" type="text" maxlength="24" autocomplete="off" autocapitalize="characters" class="uppercase"></label>
+      <p class="text-xs font-semibold text-slate-600">Berlaku di semua tanggal. Output, riwayat, Bottleneck, laporan mesin, note, dan akun line ini ikut berganti nama.</p>
+      <p id="renameLineError" role="alert" class="text-xs font-bold text-rose-700"></p>
+      <div class="grid grid-cols-2 gap-2"><button id="btnCancelRename" type="button" class="mc-btn as">Batal</button><button id="btnSaveRename" type="submit" class="mc-btn">Simpan</button></div>
+    </form>
+  </div>
+
   <!-- ==================== DELETE LINE CONFIRMATION MODAL (2-STEP) ==================== -->
   <div id="deleteLineModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 items-center justify-center p-4">
     <div class="modal-panel bg-white rounded-3xl w-full max-w-sm p-6 shadow-2xl flex flex-col gap-4 text-center">
@@ -4656,7 +4669,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           bnStyles: clone(prevRec?.bnStyles || []),
           bnProcesses: clone(prevRec?.bnProcesses || []),
           bnLogs: [],
-          bnDelays: []
+          bnDelays: [],
+          ...(prevRec?.renames?.length ? { renames: clone(prevRec.renames).slice(-30) } : {})
         };
       }
 
@@ -4821,6 +4835,26 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           return { ...rec, lines: rec.lines.filter(l => l.name !== gone).map(l => l === old ? { ...l, name: w.name, hourlyActuals: [...Array(shift).fill(0), ...(l.hourlyActuals || [])] } : l) };
         }, r));
       }
+
+      // ---- Ganti nama line: rec.renames = [{ id, at, from, to, by }] di setiap hari yang diganti ----
+      // Nama bagian Startup (LINE 1A) ikut berganti: bagian hurufnya tetap
+      const renamed = (name, from, to) => { const i = getLineBaseInfo(name); return i.base === from ? to + i.part : name; };
+      function renameIn(rec, { from, to }) {
+        const map = (list, key) => Array.isArray(list) ? list.map(x => x && x[key] !== undefined ? { ...x, [key]: renamed(x[key], from, to) } : x) : list;
+        const out = { ...rec, lines: map(rec.lines, 'name').map(l => l.joined ? { ...l, joined: { ...l.joined, part: renamed(l.joined.part, from, to), gone: renamed(l.joined.gone, from, to) } } : l) };
+        [['bnStyles', 'lineName'], ['bnDelays', 'lineName'], ['mcReports', 'line'], ['lineNotes', 'line']].forEach(([k, key]) => { if (rec[k]) out[k] = map(rec[k], key); });
+        return out;
+      }
+      const hasLine = (rec, base) => (rec?.lines || []).some(l => getLineBaseInfo(l.name).base === base);
+      // Perangkat lain mungkin masih mengisi nama lama: samakan dulu namanya, supaya outputnya masuk ke line yang sama
+      function alignRenamed(...recs) {
+        const all = new Map(recs.flatMap(r => r?.renames || []).map(x => [x.id, x]));
+        if (!all.size) return recs;
+        const list = [...all.values()].sort((a, b) => a.at - b.at);
+        return recs.map(r => !Array.isArray(r?.lines) ? r : list.filter(x => !(r.renames || []).some(y => y.id === x.id)).reduce((rec, x) => hasLine(rec, x.to) ? rec : renameIn(rec, x), r));
+      }
+      // Nama lama yang masih dipegang layar atau catatan aktivitas -> nama sekarang
+      const nameNow = (name, rec) => !name || (rec?.lines || []).some(l => l.name === name) ? name : (rec?.renames || []).reduce((n, x) => renamed(n, x.from, x.to), name);
 
       function getTodayKey() {
         const d = new Date();
@@ -5239,6 +5273,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
       function resolveActiveLine(rec) {
         if (!currentUser) return null;
+        activeLineName = nameNow(activeLineName, rec);
         if (currentUser.role === 'ie') {
           const mine = rec.lines.filter(l => ownsLine(l.name, rec));
           return mine.find(l => l.name === activeLineName) || mine[0] || null;
@@ -5749,7 +5784,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         return { kind: 'log', date, logs: v, rev, savedAt: serverTimestamp() };
       }
 
-      const mergeUnit = (key, b, l, r) => key.startsWith('day:') ? merge3(...alignJoined(b, l, r)) : merge3(b, l, r, key.startsWith('log:') ? 'logs' : undefined);
+      const mergeUnit = (key, b, l, r) => key.startsWith('day:') ? merge3(...alignJoined(...alignRenamed(b, l, r))) : merge3(b, l, r, key.startsWith('log:') ? 'logs' : undefined);
       const baseOf = (key) => base[key] ?? (key.startsWith('day:') ? dayTemplates[key.slice(4)] : undefined);
 
       // Pasang hasil merge ke data lokal; true bila isi lokal berubah
@@ -8841,6 +8876,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         }
         $('adminLineBar')?.classList.toggle('hidden', !isFullLineAccess);
         $('btnAddLine')?.classList.toggle('hidden', !isAdmin);
+        $('btnRenameLine').classList.add('hidden');
 
         const rec = getActiveRecord();
         if (isFullLineAccess) {
@@ -8897,6 +8933,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           return;
         }
         activeLineName = line.name;
+        $('btnRenameLine').classList.toggle('hidden', !isAdmin);
         renderOpExtra(line);
         const canInput = editable && !line.closed;
         // Angka yang tampil mengikuti jam tutup, sama dengan Main Dashboard
@@ -9107,7 +9144,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         $('btnSaveLineInfo')?.classList.toggle('hidden', !isEditingLineInfo);
 
         const logEl = $('opActivityLog');
-        const lineLogs = (rec.logs || []).filter(x => x.line === line.name).slice(0, 50);
+        const lineLogs = (rec.logs || []).filter(x => nameNow(x.line, rec) === line.name).slice(0, 50);
         const roleNames = { admin: 'Admin', ie: 'IE', operator: 'Line Leader', mechanic: 'Mechanic', mechlead: 'Mechanic Leader' };
         const byText = (by) => by?.username ? `${by.name || by.username} (${by.username}) · ${roleNames[by.role] || by.role}` : 'Akun tidak tercatat';
         logEl.innerHTML = lineLogs.length === 0
@@ -9970,6 +10007,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       // Semua line: ikut filter jenis. Satu line: semua harinya, juga saat jenisnya dulu berbeda
       function openPerfModal(lineName = null) { withKind(!lineName, () => drawPerfModal(lineName)); }
       function drawPerfModal(lineName) {
+        lineName = lineName && nameNow(lineName, getActiveRecord());
         currentPerfModalLine = lineName;
         const modal = $('perfModal');
         if (!modal) return;
@@ -12548,6 +12586,79 @@ async delh(d) {
       };
       // MP bagian yang dihapus pindah mulai jam sekarang. Tanggal lama: hitungan hari itu tidak berubah
       const joinFrom = (keep) => activeDate === getTodayKey() ? Math.min(Math.ceil(lineWh(keep)), Math.round(calcLineMetrics(keep).hr)) : Math.ceil(lineWh(keep));
+      // Ganti nama line: hanya Admin
+      let renaming = ''; // nama line (tanpa huruf bagian Startup) yang sedang diganti
+      const closeRename = () => { renaming = ''; showModal('renameLineModal', false); };
+      $('btnRenameLine').addEventListener('click', () => {
+        const line = currentUser?.role === 'admin' && resolveActiveLine(getActiveRecord());
+        if (!line) return;
+        if (isEditingLineInfo) { showToast('Simpan atau batalkan Edit Info dulu.'); return; }
+        renaming = lineBase(line.name);
+        $('renameLineTitle').textContent = `Edit Nama ${renaming}`;
+        $('renameLineInput').value = renaming;
+        $('renameLineError').textContent = '';
+        showModal('renameLineModal', true);
+        $('renameLineInput').focus();
+      });
+      $('btnCancelRename').addEventListener('click', closeRename);
+      $('renameLineModal').addEventListener('click', (e) => { if (e.target.id === 'renameLineModal') closeRename(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && renaming) closeRename(); });
+      $('renameLineInput').addEventListener('input', () => { $('renameLineError').textContent = ''; });
+      // Alasan nama baru tidak bisa dipakai, atau '' bila boleh
+      function renameProblem(from, to) {
+        if (!to) return 'Isi nama baru.';
+        if (to === from) return 'Namanya masih sama.';
+        if (to === MC_NOLINE.toUpperCase()) return `${to} dipakai untuk laporan mesin di luar line.`;
+        if (getLineBaseInfo(to).type === 'dual') return `${to} tidak bisa dipakai: AA, AB, BA, dan BB dipakai untuk Startup.`;
+        const days = Object.entries(recordsByDate).concat(virtualDay && !virtualDay.waiting ? [[virtualDay.date, virtualDay.rec]] : []).filter(([, rec]) => hasLine(rec, from));
+        if (!days.length) return 'Line ini sudah berubah. Tutup lalu buka lagi.';
+        const clash = days.filter(([, rec]) => hasLine(rec, to)).map(([d]) => d).sort().pop();
+        if (clash) return `${to} sudah ada pada ${formatDateReadable(clash)}. Pakai nama lain.`;
+        const taken = accounts.find(a => a.role === 'operator' && a.assignedLine && lineBase(a.assignedLine) === to);
+        if (taken) return `${to} masih dipakai akun ${taken.name}. Ubah dulu di Admin / Akun.`;
+        if (days.some(([, rec]) => rec.lines.some(l => lineBase(l.name) === from && getLineBaseInfo(l.name).type === 'dual')) && lineBase(`${to}A`) !== to) return 'Line ini pernah Startup, jadi namanya harus berakhir angka, misalnya LINE 12.';
+        return '';
+      }
+      $('renameLineForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const from = renaming, btn = $('btnSaveRename'), fail = (t) => { $('renameLineError').textContent = t; };
+        if (!from || btn.disabled || currentUser?.role !== 'admin') return;
+        const to = $('renameLineInput').value.trim().replace(/\s+/g, ' ').toUpperCase().replace(/(\d)([AB])$/, '$1 $2');
+        const bad = renameProblem(from, to);
+        if (bad) { fail(bad); return; }
+        const older = Object.keys(oldDays).filter(isOld);
+        if (older.length) {
+          // Hari lama hanya ada di database: diambil dulu supaya semua tanggal ikut berganti
+          btn.disabled = true;
+          btn.textContent = 'Memuat...';
+          try { await fetchOldDays(older); } catch (_) { fail('Belum diganti: data tanggal lama belum bisa dimuat. Pastikan internet tersambung, lalu coba lagi.'); return; }
+          finally { btn.disabled = false; btn.textContent = 'Simpan'; }
+          if (renaming !== from || currentUser?.role !== 'admin') return;
+          const again = renameProblem(from, to);
+          if (again) { fail(again); return; }
+        }
+        const entry = { id: bnUid('rn'), at: Date.now(), from, to, by: currentUser.name || currentUser.username };
+        Object.entries(recordsByDate).forEach(([date, rec]) => {
+          const uses = hasLine(rec, from) || [...(rec.bnStyles || []), ...(rec.bnDelays || [])].some(x => lineBase(x.lineName) === from) || [...(rec.mcReports || []), ...(rec.lineNotes || [])].some(x => lineBase(x.line) === from);
+          if (!uses) return;
+          Object.assign(rec, renameIn(rec, entry), { renames: [...(rec.renames || []), entry].slice(-30) });
+          touched.add(`day:${date}`);
+        });
+        virtualDay = null;
+        accounts.forEach(a => {
+          if (a.assignedLine) a.assignedLine = renamed(a.assignedLine, from, to);
+          if (Array.isArray(a.lines)) a.lines = a.lines.map(n => renamed(n, from, to));
+        });
+        activeLineName = renamed(activeLineName, from, to);
+        if (pf.line === from) pf.line = to;
+        [...noteDraft].forEach(([k, v]) => { const [d, n] = k.split('|'); if (n === from) { noteDraft.delete(k); noteDraft.set(`${d}|${to}`, v); } });
+        const today = recordsByDate[activeDate];
+        if (today) logActivity(today, activeLineName, `Nama line diganti: ${from} → ${to}`);
+        closeRename();
+        persistState();
+        renderAll();
+        showToast(`${from} sekarang bernama ${to}.`);
+      });
       $('btnDeleteLine')?.addEventListener('click', () => {
         const rec = getActiveRecord(), line = rec.lines.find(l => l.name === activeLineName);
         if (!line) return;
