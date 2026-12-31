@@ -2808,6 +2808,7 @@ video {
     @container (min-width:350px) { .lc .lc-top { --ph:112px; --no:56px; --fs:15px; --vr:28px; } }
     .lc-vr { flex:none; text-align:center; padding:7px 11px; border-radius:14px; background:var(--soft); color:var(--c); font-size:11.5px; font-weight:700; line-height:1.2; } .lc-vr b { display:block; font-size:var(--vr); font-weight:800; }
     .lc-tr { position:relative; margin-top:5px; } .lc-tr .lc-bar { height:14px; background:#d3deea; } .lc-tr u { position:absolute; top:-5px; bottom:-5px; width:4px; margin-left:-2px; border-radius:3px; background:#14243a; box-shadow:0 0 0 2px #fff; }
+    .lc-tl .lc-ob { flex:1 0 100%; font-weight:700; color:#1d4f91; }
     .lc-tl { display:flex; flex-wrap:wrap; justify-content:space-between; gap:2px 8px; margin-top:8px; font-size:12px; font-weight:600; color:var(--mute); } .lc-tl b { color:#14243a; } .lc-tl i { display:inline-block; width:4px; height:12px; margin-right:5px; border-radius:2px; background:#14243a; vertical-align:-2px; }
     .lc-dr { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 8px; min-height:24px; } .lc-day { font-size:12.5px; font-weight:600; color:var(--mute); }
     .lc { container-type:inline-size; }
@@ -4749,7 +4750,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               ...(l.photo !== undefined ? { photo: l.photo } : {}),
               mp,
               smv: Math.max(0.1, Number(l.smv) || 1),
-              target: Math.max(0, Math.round((Number(l.target) || 0) * wh / (whole ? mpHours(l, lineWh(l)) / mp : lineWh(l)))),
+              target: Math.max(0, Math.round(paceOf(l) * wh / (whole ? mpHours(l, lineWh(l)) / mp : lineWh(l)))),
               wh,
               startHr,
               endHr: endHrOf(startHr, wh),
@@ -4767,7 +4768,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           bnDelays: [],
           ...(prevRec?.renames?.length ? { renames: clone(prevRec.renames).slice(-30) } : {})
         };
-        day.lines.forEach((l, i) => { if (templateLines[i].fc === 'psd') l.fc = 'psd'; setForecast(l, dateKey); });
+        day.lines.forEach((l, i) => { if (templateLines[i].fc === 'psd') l.fc = 'psd'; });
+        setForecasts(day.lines, dateKey);
         return day;
       }
 
@@ -4917,7 +4919,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const out = { ...withMpSteps(keep, st), name: getLineBaseInfo(keep.name).base, wh, startHr: start, endHr: endHrOf(start, wh) };
         delete out.partLabel;
         out.hourlyActuals = normalizeHourlyArray([...Array(shift).fill(0), ...normalizeHourlyArray(keep.hourlyActuals, keep.wh)], wh);
-        out.target = Math.max(1, Math.round((Number(keep.target) || 0) * mpHours(out, wh) / mpHours(keep, lineWh(keep))));
+        scaleForecast(out, keep, mpHours(out, wh) / mpHours(keep, lineWh(keep)));
         delete out.split;
         out.joined = { part: keep.name, gone: gone.name, split: keep.split || '', shift, startHr: first, wh: Math.min(12, Number((end - first + 1).toFixed(2))) };
         return out;
@@ -5034,16 +5036,53 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         return { day, pct, pcs: Math.max(1, capacityOf(line, pct / 100)) };
       }
       const fcIsAuto = (line, dk) => line.fc === 'psd' || (dk >= getTodayKey() && line.fc !== 'hand');
-      function setForecast(line, dk) {
-        const f = fcIsAuto(line, dk) && autoForecast(line, dk);
-        if (!f) { if (line.fc === 'psd') delete line.fc; return false; }
-        if (line.fc === 'psd' && line.target === f.pcs) return false;
+      // Order hampir habis: forecast hari itu = sisa Order di awal hari bila lebih kecil dari forecast PSD.
+      // line.fcFull = forecast PSD-nya (hanya ada saat dibatasi): kecepatan per jam tetap memakai angka ini dan berhenti di sisa Order.
+      const paceOf = (l) => Math.max(Number(l.target) || 0, Number(l.fcFull) || 0);
+      const hasOrder = (l) => Number(l.order) > 0;
+      // Output semua hari sebelum dk, dihitung sekali dan hanya bila diperlukan
+      const outsBefore = (dk) => { let o; return () => o ||= lineOutputs(shiftDateKey(dk, -1)); };
+      function forecastOf(line, dk, lines = [line], outs = outsBefore(dk)) {
+        const f = autoForecast(line, dk);
+        if (!f || !lines.some(hasOrder)) return f;
+        const open = lines.filter(l => l === line || !l.closed), gs = orderGroups(open, lines, outs()), g = gs[open.indexOf(line)];
+        if (!g) return f;
+        if (outs().wait) return { ...f, wait: true };
+        const left = g.order - g.made;
+        if (left <= 0) return f; // Order sudah habis sebelum hari ini tetapi line masih produksi
+        // Pecah line yang memakai satu Order: sisanya dibagi menurut forecast masing-masing
+        let sum = 0, before = 0;
+        open.forEach((l, i) => {
+          if (gs[i] !== g) return;
+          const pcs = l === line ? f.pcs : fcIsAuto(l, dk) && autoForecast(l, dk)?.pcs || paceOf(l);
+          if (l === line) before = sum;
+          sum += pcs;
+        });
+        if (sum <= left) return f;
+        const cut = (v) => Math.round(left * v / sum), pcs = Math.max(1, cut(before + f.pcs) - cut(before));
+        return { ...f, pcs, full: f.pcs, left };
+      }
+      function setForecast(line, dk, lines, outs) {
+        let f = fcIsAuto(line, dk) && forecastOf(line, dk, lines, outs);
+        if (!f) { if (line.fc === 'psd') delete line.fc; delete line.fcFull; return false; }
+        // Output hari lama belum termuat: batas yang sudah ada tetap dipakai
+        if (f.wait && line.fcFull && line.target < f.pcs) f = { ...f, full: f.pcs, pcs: line.target };
+        if (line.fc === 'psd' && line.target === f.pcs && line.fcFull === f.full) return false;
         line.fc = 'psd';
         line.target = f.pcs;
+        if (f.full) line.fcFull = f.full; else delete line.fcFull;
         return true;
       }
+      const setForecasts = (lines, dk) => { const outs = outsBefore(dk); return lines.filter(l => setForecast(l, dk, lines, outs)).length; };
       // Hari yang sudah lewat tidak dihitung ulang
-      const refreshForecast = (rec, dk) => dk >= getTodayKey() ? (rec?.lines || []).filter(l => setForecast(l, dk)).length : 0;
+      const refreshForecast = (rec, dk) => dk >= getTodayKey() ? setForecasts(rec?.lines || [], dk) : 0;
+      // Jam kerja atau MP berubah tanpa hitungan ulang: forecast ikut berubah, tetapi tidak melebihi sisa Order
+      function scaleForecast(out, src, ratio, min = 1) {
+        const pace = Math.max(min, Math.round(paceOf(src) * ratio)), cap = src.fcFull ? Number(src.target) : Infinity;
+        out.target = Math.min(pace, cap);
+        if (cap < pace) out.fcFull = pace; else delete out.fcFull;
+        return out;
+      }
       // Tanggal pertama style ini tercatat di line itu tanpa terputus, dari data yang ada di perangkat
       function firstSeen(line, dk) {
         const same = (l) => (lineBase(l.name) === lineBase(line.name) || l.name === line.half) && styleKey(l.style) === styleKey(line.style);
@@ -5069,11 +5108,11 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         return out;
       }
       // null bila Order belum diisi. Pecah line: B tanpa Order sendiri ikut Order A selama style-nya sama; A juga meneruskan output sebelum dipecah
-      function lineWip(lines, dk, outs = lineOutputs(dk)) {
-        const all = getDayRecord(dk)?.lines || [], ord = (l) => Math.max(0, Math.floor(Number(l.order) || 0)), same = (a, b) => styleKey(a.style) === styleKey(b.style);
+      function orderGroups(lines, all, outs) {
+        const ord = (l) => Math.max(0, Math.floor(Number(l.order) || 0)), same = (a, b) => styleKey(a.style) === styleKey(b.style);
         const half = (l, x) => l.half ? all.filter(o => lineBase(o.name) === `${l.half} ${x}` && same(o, l)) : [];
         const groups = new Map();
-        const parts = lines.map(l => {
+        return lines.map(l => {
           const src = ord(l) ? l : lineBase(l.name) === `${l.half} B` ? half(l, 'A').find(ord) : null;
           if (!src) return null;
           const key = orderKey(src.name, src.style), keys = new Set([key]);
@@ -5087,8 +5126,11 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           if (!g.from.has(src.name)) { g.from.add(src.name); g.order += ord(src); }
           return g;
         });
-        if (!groups.size) return null;
-        const gs = [...groups.values()], left = (g) => Math.max(0, g.order - g.made), sum = (fn) => gs.reduce((t, g) => t + fn(g), 0);
+      }
+      function lineWip(lines, dk, outs = lineOutputs(dk)) {
+        const parts = orderGroups(lines, getDayRecord(dk)?.lines || [], outs), gs = [...new Set(parts.filter(Boolean))];
+        if (!gs.length) return null;
+        const left = (g) => Math.max(0, g.order - g.made), sum = (fn) => gs.reduce((t, g) => t + fn(g), 0);
         return { wait: outs.wait, order: sum(g => g.order), made: sum(g => g.made), left: sum(left), over: sum(g => Math.max(0, g.made - g.order)), parts: parts.map(g => g ? left(g) : null) };
       }
       // Angka dan keterangan kecilnya, sama di kartu, jendela line, dan laporan
@@ -5219,7 +5261,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const k = Math.min(wh, lastOutputSlot(l));
         if (k <= 0) return null;
         if (k >= wh) return l;
-        return { ...l, wh: k, endHr: start + k - 1, target: Math.round((Number(l.target) || 0) * mpHours(l, k) / mpHours(l, wh)), hourlyActuals: (l.hourlyActuals || []).slice(0, Math.ceil(k)) };
+        return scaleForecast({ ...l, wh: k, endHr: start + k - 1, hourlyActuals: (l.hourlyActuals || []).slice(0, Math.ceil(k)) }, l, mpHours(l, k) / mpHours(l, wh), 0);
       }
       // Dashboard satu orang: { role, name }. Nama di kartu line bisa disentuh; seluruh dashboard dan laporan lalu hanya
       // memuat line yang dipegang orang itu pada tanggal masing-masing. Bagian A/B selalu ikut sebagai satu line.
@@ -6227,6 +6269,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
       function persistState() {
         materializeVirtualDay();
+        if (virtualDay && !virtualDay.waiting) virtualDay = null; // dibuat lagi: forecast-nya bisa bergantung pada output yang baru berubah
         refreshForecast(recordsByDate[activeDate], activeDate);
         ['meta', `day:${activeDate}`, `log:${activeDate}`].forEach(k => touched.add(k));
         setSyncStatus('saving', syncPref.enabled ? 'Syncing...' : 'Saving Local...');
@@ -6408,11 +6451,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const slots = normalizeHourlyArray(line.hourlyActuals, wh);
         // Target mengikuti MP: jam dengan MP lebih sedikit mendapat target lebih kecil
         const total = mpHours(line, wh);
-        const targetAt = (h) => target * mpHours(line, Math.min(h, wh)) / total;
+        const pace = paceOf(line); // lebih besar dari target hanya bila forecast dibatasi sisa Order
+        const targetAt = (h) => Math.min(target, pace * mpHours(line, Math.min(h, wh)) / total);
         const presentTarget = Math.min(target, Math.round(targetAt(hr)));
         const slotTargets = slots.map((_, i) => targetAt(i + 1) - targetAt(i));
         const slotDue = slots.map((_, i) => targetAt(Math.min(hr, i + 1)) - targetAt(Math.min(hr, i))); // bagian yang sudah berjalan
-        const perHour = Math.round(target * mpAt(line, Math.min(hr, wh - 0.01)) / total);
+        const perHour = Math.round(pace * mpAt(line, Math.min(hr, wh - 0.01)) / total);
         // Line yang mulai di tengah hari: seluruh output yang sudah diinput dihitung
         const counted = start > 1 || hr >= wh || elapsed < 0 ? slots.length : Math.floor(hr) + 1;
         const actual = slots.slice(0, counted).reduce((s, v) => s + v, 0);
@@ -7019,16 +7063,18 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             else d.smv = joinText(ls.map(l => String(l.smv ?? '')));
             // Target/jam dan jam kerja: hitungan yang sama dengan kartu di layar
             const span = new Map();
-            let rate = 0, wh = 0;
+            let rate = 0, wh = 0, full = 0;
             es.forEach(({ line, dk }) => {
               const m = calcLineMetrics(line, getElapsed(dk)), sp = span.get(dk) || [Infinity, 0];
               if (isDaily && m.running) rate += m.perHour;
+              full += paceOf(line);
               wh = Math.max(wh, m.wh);
               span.set(dk, [Math.min(sp[0], lineStart(line)), Math.max(sp[1], lineEnd(line))]);
             });
             const hours = [...span.values()].reduce((s, [a, b]) => s + b - a + 1, 0);
             d.running = rate > 0;
-            d.perHour = rate || Math.round(d.target / (hours || 1));
+            d.perHour = rate || Math.round(full / (hours || 1));
+            d.capped = isDaily && es.some(({ line }) => line.fcFull);
             const rest = isDaily ? joinText(ls.map(breakText)) : '';
             d.hoursText = `${d.dual ? Number(hours.toFixed(2)) : wh} HRS  |  ${!isDaily ? `${span.size} Day${span.size > 1 ? 's' : ''}` : d.dual ? ls.map(l => `${partName(l)}: HR ${lineStart(l)}-${lineEnd(l)}`).join(', ') : workSpan(ls[0])}${rest ? `  |  Break ${rest}` : ''}`;
             d.wip = wipText(wipOfName(d.name, pdfBn.dateKey, pdfOuts));
@@ -7345,7 +7391,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             }
             const nowText = `Forecast now ${fmt(goal)}`;
             doc.setFontSize(6);
-            pair(`${pctOf(d.actual, d.target)}% of Forecast`, fmt(d.target), px, curY + 32.2, pw / 2, NAVY);
+            pair(`${pctOf(d.actual, d.target)}% of ${d.capped ? 'Order Balance' : 'Forecast'}`, fmt(d.target), px, curY + 32.2, pw / 2, NAVY);
             if (!same) {
               doc.setTextColor(...SLATE);
               doc.text(nowText, right, curY + 32.2, { align: 'right' });
@@ -8254,7 +8300,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             let totalAvailMins = 0;
             let maxWh = 0;
             let maxHr = 0;
-            let nowRate = 0;
+            let nowRate = 0, fullForecast = 0;
             let restingNow = 0, workingNow = 0;
             const daySpan = new Map();
 
@@ -8263,6 +8309,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               actual += gm.actual;
               presentTarget += gm.presentTarget;
               dailyTarget += Number(gl.target) || 0;
+              fullForecast += paceOf(gl);
               capacity += capacityOf(gl);
               tis += tisOf(gl);
               totalProdMins += gm.producedMins;
@@ -8280,7 +8327,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             const idle = !totalAvailMins; // belum mulai kerja
             const pace = idle ? 'idle' : paceLevel(actual, presentTarget);
             // Sedang berjalan: jumlah target/jam bagian yang aktif. Selain itu: rata-rata selama jam kerja.
-            const perHour = nowRate || Math.round(dailyTarget / [...daySpan.values()].reduce((t, [a, b]) => t + b - a + 1, 0));
+            const perHour = nowRate || Math.round(fullForecast / [...daySpan.values()].reduce((t, [a, b]) => t + b - a + 1, 0));
             // Animasi hanya saat line sedang berjalan, dan sesudah satu jam pertama karena output baru diisi per jam
             const critical = pace === 'red' && nowRate > 0 && presentTarget >= perHour;
             const pctOfPresent = Math.min(100, pctOf(actual, presentTarget));
@@ -8376,7 +8423,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                 </div></div>
                 <div>
                   <div class="lc-tr"><div class="lc-bar"><i style="width:${ofForecast}%"></i></div>${dailyTarget > 0 && !same ? `<u style="left:${Math.min(100, presentTarget / dailyTarget * 100)}%"></u>` : ''}</div>
-                  <div class="lc-tl"><span><b>${pctOf(actual, dailyTarget)}%</b> of ${isRange ? 'Range ' : ''}Forecast <b>${fmt(dailyTarget)}</b></span>${same ? '' : `<span><i></i>${nowWord}</span>`}</div>
+                  <div class="lc-tl"><span><b>${pctOf(actual, dailyTarget)}%</b> of ${isRange ? 'Range ' : ''}Forecast <b>${fmt(dailyTarget)}</b></span>${same ? '' : `<span><i></i>${nowWord}</span>`}${!isRange && fullForecast > dailyTarget ? `<span class="lc-ob">Order balance (PSD forecast ${fmt(fullForecast)})</span>` : ''}</div>
                 </div>
                 <div class="lc-dr">${isDualGroup ? `<div class="pr-list">${groupLines.map(x => productHtml(x, cardDate, partName(x))).join('')}${groupLines.map(x => `<div class="su-f">Forecast<b>${fmt(Number(x.target) || 0)}</b><small>Output <strong>${fmt(calcLineMetrics(x).actual)}</strong></small></div>`).join('')}</div>` : `<div class="lc-day">${isDateKey(groupLines[0].psd) ? `<em>${psdText(groupLines[0], cardDate)}</em> PSD ${shortDate(groupLines[0].psd)}` : 'PSD not set'}</div>`}${!isRange && dailyTarget > 0 && actual >= dailyTarget ? `<span class="lc-done">${icon('cup')}Forecast Achieved</span>` : ''}</div>
                 <div class="lc-s">
@@ -10419,7 +10466,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                     <div class="text-[10px] font-bold text-[#0c2d57]">Jam: ${dmRangeTxt}</div>
                   </div>
                   <div class="flex items-baseline justify-between pt-1">
-                    <div class="text-2xl font-black text-slate-800 tabular-nums">${fmt(dmM.actual)} <span class="text-xs font-bold text-slate-500">/ ${fmt(dmM.presentTarget)}${dmM.presentTarget === dm.target ? '' : ' now'}</span><div data-part-forecast class="text-xs font-bold text-slate-500">Forecast <b class="text-base font-black text-[#0c2d57]">${fmt(Number(dm.target) || 0)}</b></div></div>
+                    <div class="text-2xl font-black text-slate-800 tabular-nums">${fmt(dmM.actual)} <span class="text-xs font-bold text-slate-500">/ ${fmt(dmM.presentTarget)}${dmM.presentTarget === dm.target ? '' : ' now'}</span><div data-part-forecast class="text-xs font-bold text-slate-500">Forecast <b class="text-base font-black text-[#0c2d57]">${fmt(Number(dm.target) || 0)}</b>${dm.fcFull ? ' (order balance)' : ''}</div></div>
                     <div class="text-right">
                       <div class="text-[9px] font-bold uppercase text-slate-400">TIS</div>
                       <div class="text-sm font-black text-[#0c2d57] tabular-nums">${fmt(tisOf(dm))}</div>
@@ -10496,7 +10543,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                   low: val < m.slotDue[idx] - 1e-6, wait: waits(val, idx),
                   tag: idx >= m.hr - 1e-6 && !val ? null : { out: val, plan: hourTargets[idx], ...rates[idx], mc: broken.length ? mcOf(idx) : null }
                 })))}
-                <div class="text-[10px] font-bold text-slate-400 mt-2">Achievement vs Forecast now${m.running ? ` (${clockNow()})` : ''}: ${pct}% · Forecast/Min: ${perMin(m.perHour)} (${fmt(m.perHour)}/Hr) PCS</div>
+                <div class="text-[10px] font-bold text-slate-400 mt-2">Achievement vs Forecast now${m.running ? ` (${clockNow()})` : ''}: ${pct}% · Forecast/Min: ${perMin(m.perHour)} (${fmt(m.perHour)}/Hr) PCS${line.fcFull ? ` · Forecast ${fmt(line.target)} = order balance (PSD forecast ${fmt(line.fcFull)})` : ''}</div>
               `;
             }
           }
@@ -12663,7 +12710,7 @@ async delh(d) {
       const editingLine = () => isEditingLineInfo ? getEditableLine(getActiveRecord()) : null;
       $('editPsd')?.addEventListener('input', (e) => { e.target.dataset.manual = '1'; const l = editingLine(); if (l) showPsdEdit(l); });
       $('editStyle')?.addEventListener('input', () => { const l = editingLine(); if (l) showPsdEdit(l); });
-      $('editOrder').addEventListener('input', (e) => { e.target.dataset.manual = '1'; const l = editingLine(); if (l) showPsdEdit(l); });
+      $('editOrder').addEventListener('input', (e) => { e.target.dataset.manual = '1'; autoEdit('editOrder'); });
       $('editPsdHint')?.addEventListener('click', (e) => {
         const b = e.target.closest('[data-use-psd]'), l = editingLine();
         if (!b || !l) return;
@@ -12685,10 +12732,9 @@ async delh(d) {
       });
       // Kapasitas hanya sebagai pembanding: forecast tidak pernah diubah otomatis
       // Keterangan asal forecast di bawah formulir
-      function fcNote(line, hand) {
-        const f = autoForecast(line, activeDate);
+      function fcNote(line, hand, f = forecastOf(line, activeDate, getActiveRecord().lines)) {
         if (!f) return line.psd > activeDate ? ' · PSD belum mulai, forecast diisi sendiri.' : ' · Isi PSD supaya forecast otomatis.';
-        const rule = `hari ke-${f.day}: ${f.pct}% × Capacity = ${fmt(f.pcs)} pcs`;
+        const rule = `hari ke-${f.day}: ${f.pct}% × Capacity = ${fmt(f.full || f.pcs)} pcs${f.full ? `, dibatasi sisa Order ${fmt(f.left)} pcs di awal hari${f.pcs < f.left ? `, bagian line ini ${fmt(f.pcs)} pcs` : ''}` : ''}`;
         return hand ? ` · Forecast diketik sendiri untuk hari ini saja. Kosongkan untuk kembali otomatis (${rule}).` : fcIsAuto(line, activeDate) ? ` · Forecast otomatis ${rule}.` : '';
       }
       function showCapacity(cap, tis, forecast = $('editTarget').value, note = '') {
@@ -12725,10 +12771,10 @@ async delh(d) {
         showPartHint(line);
         showPsdEdit(line);
         // Forecast mengikuti isian yang sedang diketik, kecuali diketik sendiri
-        const plan = { ...next, wh, smv: num('editSmv'), psd: $('editPsd').value }, el = $('editTarget'), f = mp >= 1 && wh > 0 && plan.smv > 0 ? autoForecast(plan, activeDate) : null;
+        const plan = { ...next, wh, smv: num('editSmv'), psd: $('editPsd').value, style: $('editStyle').value, order: Number($('editOrder').value) || 0 }, el = $('editTarget'), f = mp >= 1 && wh > 0 && plan.smv > 0 ? forecastOf(plan, activeDate, getActiveRecord().lines.map(l => l === line ? plan : l)) : null;
         el.placeholder = f ? `otomatis ${fmt(f.pcs)}` : '';
         if (f && src !== 'editTarget' && !el.dataset.manual && fcIsAuto(line, activeDate)) el.value = f.pcs;
-        showCapacity(...[1, 0.70].map(share => mp >= 1 && wh > 0 ? calcCapacity(mpHours(next, wh) / wh, wh, $('editSmv').value, share) : null), el.value, fcNote(plan, el.value !== '' && Boolean(el.dataset.manual || line.fc === 'hand')));
+        showCapacity(...[1, 0.70].map(share => mp >= 1 && wh > 0 ? calcCapacity(mpHours(next, wh) / wh, wh, $('editSmv').value, share) : null), el.value, fcNote(plan, el.value !== '' && Boolean(el.dataset.manual || line.fc === 'hand'), f || undefined));
       }
       ['editMp', 'editSmv', 'editTarget', 'editWh', 'editStartHr', 'editEndHr', 'editBreakAt', 'editBreakMin', 'editMachines', 'editOtMachines', 'editPartLabel'].forEach(id => $(id)?.addEventListener('input', () => autoEdit(id)));
       $('editMpFrom')?.addEventListener('change', () => autoEdit('editMpFrom'));
@@ -12804,7 +12850,7 @@ async delh(d) {
         }
         if (edited('editSmv')) line.smv = Math.max(0.1, parseDecimal($('editSmv').value, 1));
         const fcTyped = $('editTarget').dataset.manual && $('editTarget').value !== '';
-        if (fcTyped) { line.target = Math.max(1, Math.floor(Number($('editTarget').value)) || 1); line.fc = 'hand'; }
+        if (fcTyped) { line.target = Math.max(1, Math.floor(Number($('editTarget').value)) || 1); line.fc = 'hand'; delete line.fcFull; }
         else if ($('editTarget').value === '') line.fc = 'psd'; // dikosongkan: kembali otomatis
         if (edited('editWh')) line.wh = wh;
         if (edited('editStartHr')) line.startHr = Math.max(1, parseDecimal($('editStartHr').value, 1));
@@ -12827,7 +12873,7 @@ async delh(d) {
           if (edited('editMachines')) l.machines = mc || 0;
           if (useOt && edited('editOtMachines')) { if (otMc === '') delete l.otMachines; else l.otMachines = otMc; }
         });
-        setForecast(line, activeDate);
+        setForecast(line, activeDate, rec.lines);
         isEditingLineInfo = false;
         const changes = Object.keys(FIELDS).filter(k => String(beforeEdit[k] ?? '') !== String(line[k] ?? '')).map(k => `${FIELDS[k]}: ${beforeEdit[k] || '-'} → ${line[k] || '-'}${k === 'mp' && mpFrom ? ` (mulai HR ${Number((lineStart(line) + mpFrom).toFixed(2))})` : ''}`);
         if (photoId !== undefined) changes.push(photoId ? 'Product photo changed' : 'Product photo removed');
@@ -12927,7 +12973,8 @@ async delh(d) {
       function upgradeForecast() {
         const dk = getTodayKey(), rec = recordsByDate[dk];
         if (!currentUser || isMechanic() || !rec || isEditingLineInfo || savingInfo || pressing() || (syncPref.enabled && !cloudReady)) return;
-        if (!rec.lines.some(l => !l.fc && autoForecast(l, dk))) return;
+        // Sisa Order berubah bila output hari sebelumnya dikoreksi atau baru masuk
+        if (!rec.lines.some(l => !l.fc && autoForecast(l, dk)) && !(rec.lines.some(l => hasOrder(l) || l.fcFull) && refreshForecast({ lines: rec.lines.map(l => ({ ...l })) }, dk))) return;
         refreshForecast(rec, dk);
         touched.add(`day:${dk}`);
         persistState();
@@ -13023,7 +13070,7 @@ async delh(d) {
       function splitProblem(line) {
         if (!line || !/\d$/.test(line.name)) return 'Line ini sudah berubah. Tutup lalu buka lagi.';
         if (line.closed) return 'Line ini sedang tutup. Buka dulu line-nya.';
-        if (line.mp < 2 || line.target < 2) return 'MP dan forecast minimal 2 untuk dipecah.';
+        if (line.mp < 2 || paceOf(line) < 2) return 'MP dan forecast minimal 2 untuk dipecah.';
         for (const n of [`${line.name} A`, `${line.name} B`]) {
           if (hasLine(getActiveRecord(), n)) return `${n} sudah ada.`;
           const a = accounts.find(x => leadLines(x).includes(n));
@@ -13039,7 +13086,7 @@ async delh(d) {
         $('splitLineB').innerHTML = `<b class="text-slate-800">${esc(line.name)} B</b>: line baru, isi di bawah ini.`;
         if (!(smv > 0)) return;
         const other = nameKey($('splitStyle').value) !== nameKey(line.style), f = other || fcIsAuto(line, activeDate) ? autoForecast({ ...line, ...(other ? { psd: activeDate } : {}), mp, smv, mpLog: undefined, wh: lineWh(line) - Number($('splitFrom').value) }, activeDate) : null;
-        setAuto('splitTarget', f ? f.pcs : Math.round(line.target * share * line.smv / smv));
+        setAuto('splitTarget', f ? f.pcs : Math.round(paceOf(line) * share * line.smv / smv));
       }
       $('btnSplitLine').addEventListener('click', () => {
         const line = currentUser?.role === 'admin' && resolveActiveLine(getActiveRecord());
@@ -13078,14 +13125,14 @@ async delh(d) {
         const base = line.name, nameA = `${base} A`, nameB = `${base} B`, buyer = $('splitBuyer').value.trim(), style = $('splitStyle').value.trim();
         const whB = Number((lineWh(line) - from).toFixed(2)), startB = Number((lineStart(line) + from).toFixed(2)), same = nameKey(style) === nameKey(line.style);
         const partB = { ...clone(line), name: nameB, half: base, buyer, style, mp, smv, target, wh: whB, startHr: startB, endHr: endHrOf(startB, whB), hourlyActuals: normalizeHourlyArray([], whB) };
-        ['mpLog', 'joined', 'split', 'partLabel', 'order'].forEach(k => delete partB[k]); // Order B diisi sendiri; bila kosong dan style-nya sama, ikut Order A
+        ['mpLog', 'joined', 'split', 'partLabel', 'order', 'fcFull'].forEach(k => delete partB[k]); // Order B diisi sendiri; bila kosong dan style-nya sama, ikut Order A
         if (!same) { partB.psd = activeDate; delete partB.photo; delete partB.fc; } // style lain di B mulai hari ini
         if ($('splitTarget').dataset.manual) partB.fc = 'hand';
         // MP line A baru berkurang saat B mulai, jadi jam sebelumnya tetap dihitung dengan MP penuh
         const less = (v) => Math.max(1, v - mp), old = mpSteps(line);
         const partA = { ...withMpSteps(line, [...old.filter(x => x[0] < from), [from, less(mpAt(line, from))], ...old.filter(x => x[0] > from).map(x => [x[0], less(x[1])])]), half: base };
         ['joined', 'split', 'partLabel'].forEach(k => delete partA[k]);
-        partA.target = Math.max(1, Math.round(line.target * mpHours(partA, lineWh(line)) / mpHours(line, lineWh(line))));
+        scaleForecast(partA, line, mpHours(partA, lineWh(line)) / mpHours(line, lineWh(line)));
         if (all) {
           partA.machines = all - mc;
           partB.machines = mc;
@@ -13304,14 +13351,14 @@ async delh(d) {
         if (line) $('dualOldMp').textContent = `${Math.max(0, line.mp - (Number($('dualMp').value) || 0))} MP`;
         if (!line || !(smv > 0)) return;
         const share = (Number($('dualMp').value) || 0) * (lineWh(line) - Number($('dualFrom').value)) / mpHours(line, lineWh(line));
-        setAuto('dualTarget', activeDate >= getTodayKey() ? calcCapacity(Number($('dualMp').value), lineWh(line) - Number($('dualFrom').value), smv, fcPct(1) / 100) : Math.round(line.target * share * line.smv / smv));
+        setAuto('dualTarget', activeDate >= getTodayKey() ? calcCapacity(Number($('dualMp').value), lineWh(line) - Number($('dualFrom').value), smv, fcPct(1) / 100) : Math.round(paceOf(line) * share * line.smv / smv));
       }
       ['dualMp', 'dualSmv', 'dualFrom'].forEach(id => $(id)?.addEventListener('input', autoDual));
       $('btnActivateDualStyle')?.addEventListener('click', () => {
         const line = getEditableLine(getActiveRecord());
         if (!line || getLineBaseInfo(line.name).type !== 'normal') return;
         if (!/\d( [AB])?$/.test(line.name)) { showToast('Nama line harus diakhiri angka (mis. LINE 1) untuk startup.'); return; }
-        if (line.mp < 2 || line.target < 2) { showToast('MP dan forecast minimal 2 untuk memulai startup.'); return; }
+        if (line.mp < 2 || paceOf(line) < 2) { showToast('MP dan forecast minimal 2 untuk memulai startup.'); return; }
         $('dualTitle').textContent = `Startup ${line.name}`;
         $('dualLabelA').value = PART_LABELS.A;
         $('dualLabelB').value = PART_LABELS.B;
@@ -13345,6 +13392,7 @@ async delh(d) {
         const from = Number($('dualFrom').value) || 0, whB = Number((lineWh(line) - from).toFixed(2)), startB = Number((lineStart(line) + from).toFixed(2));
         const partB = { ...clone(line), name: `${base}B`, buyer: $('dualBuyer').value.trim(), style: $('dualStyle').value.trim(), mp, smv, target, wh: whB, startHr: startB, endHr: endHrOf(startB, whB), hourlyActuals: normalizeHourlyArray([], whB) };
         delete partB.mpLog;
+        delete partB.fcFull;
         partB.psd = activeDate; // style baru mulai hari ini
         if (Number($('dualOrder').value) > 0) partB.order = Number($('dualOrder').value); else delete partB.order;
         if ($('dualTarget').dataset.manual) partB.fc = 'hand'; else delete partB.fc;
@@ -13359,7 +13407,7 @@ async delh(d) {
         partA.style = $('dualStyleA').value.trim();
         setPartLabel(partA, $('dualLabelA').value);
         setPartLabel(partB, $('dualLabelB').value);
-        partA.target = Math.max(1, Math.round(line.target * mpHours(partA, lineWh(line)) / mpHours(line, lineWh(line))));
+        scaleForecast(partA, line, mpHours(partA, lineWh(line)) / mpHours(line, lineWh(line)));
         rec.lines.splice(rec.lines.indexOf(line), 1, partA, partB);
         (rec.logs || []).forEach(l => { if (l.line === base) l.line = partA.name; });
         accounts.forEach(a => { if (a.assignedLine === base) a.assignedLine = partA.name; });
