@@ -5257,11 +5257,19 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const key = nameKey(acc?.name);
         return all.filter(b => rec.lines.some(l => lineBase(l.name) === b && splitNames(l[roleField(acc?.role)]).some(n => n.toLowerCase() === key)));
       }
+      // Line Leader: a.assignedLine = line pertama, a.lines = semua line bila memegang lebih dari satu (diatur Admin)
+      const leadLines = (a) => a?.role === 'operator' && a.assignedLine ? [...new Set([a.assignedLine, ...(Array.isArray(a.lines) ? a.lines : [])].map(n => getLineBaseInfo(n).base))] : [];
+      const leadText = (a) => leadLines(a).sort((x, y) => x.localeCompare(y, 'en', { numeric: true })).join(', ');
+      function setLeadLines(a, list, rec) {
+        const first = list.includes(leadLines(a)[0]) ? a.assignedLine : rec.lines.find(l => lineBase(l.name) === list[0])?.name || list[0] || null;
+        a.assignedLine = first;
+        if (list.length > 1) a.lines = [lineBase(first), ...list.filter(b => b !== lineBase(first))]; else delete a.lines;
+      }
       function ownsLine(name, rec) {
         if (!currentUser || !name) return false;
         if (currentUser.role === 'admin') return true;
         if (currentUser.role === 'ie') return linesOfIe(currentUser, rec).includes(lineBase(name));
-        return Boolean(currentUser.assignedLine) && lineBase(currentUser.assignedLine) === lineBase(name);
+        return leadLines(currentUser).includes(lineBase(name));
       }
       // Data yang boleh dilihat dan diisi di halaman Bottleneck: IE dan Line Leader hanya line-nya sendiri
       function ownRecord(rec) {
@@ -5279,10 +5287,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           return mine.find(l => l.name === activeLineName) || mine[0] || null;
         }
         if (hasFullAccess()) return rec.lines.find(l => l.name === activeLineName) || rec.lines[0] || null;
-        if (!currentUser.assignedLine) return null;
-        const base = getLineBaseInfo(currentUser.assignedLine).base;
-        const own = rec.lines.filter(l => getLineBaseInfo(l.name).base === base);
-        return own.find(l => l.name === activeLineName) || own[0] || null;
+        const own = rec.lines.filter(l => ownsLine(l.name, rec));
+        return own.find(l => l.name === activeLineName) || own.find(l => l.name === currentUser.assignedLine) || own[0] || null;
       }
 
       // Catat perubahan beserta akun yang melakukannya (tampil di Recent Activity)
@@ -8839,7 +8845,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         $('sessionUserName').textContent = currentUser.name;
         $('sessionRoleBadge').textContent = isAdmin ? 'ADMIN' : (isIe ? 'IE' : isMechLead() ? 'MECHANIC LEADER' : isMechanic() ? 'MECHANIC' : 'LINE LEADER');
         $('sessionLoginText').textContent = `${isMechanic() ? 'Logged in as' : 'Login sebagai'} ${isAdmin ? 'Admin' : (isIe ? 'IE' : isMechLead() ? 'Mechanic Leader' : isMechanic() ? 'Mechanic' : 'Line Leader')}`;
-        const access = isAdmin ? 'Full Access' : isIe ? `Line: ${linesOfIe(currentUser).join(', ') || 'belum diatur Admin'}` : isMechanic() ? `Line: ${linesOfIe(currentUser).join(', ') || 'not set, ask Admin'}` : `Assigned: ${currentUser.assignedLine || 'Not assigned yet'}`;
+        const access = isAdmin ? 'Full Access' : isIe ? `Line: ${linesOfIe(currentUser).join(', ') || 'belum diatur Admin'}` : isMechanic() ? `Line: ${linesOfIe(currentUser).join(', ') || 'not set, ask Admin'}` : `Assigned: ${leadText(currentUser) || 'Not assigned yet'}`;
         $('sessionLineText').textContent = currentMode === 'operator' ? `${access} · Date ${formatDateReadable(activeDate)}` : access;
       }
 
@@ -8874,14 +8880,15 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             $('pastDateWarningText').textContent = formatDateReadable(activeDate);
           }
         }
-        $('adminLineBar')?.classList.toggle('hidden', !isFullLineAccess);
+        const manyLines = isFullLineAccess || leadLines(currentUser).length > 1; // Line Leader dengan beberapa line memilih line di sini
+        $('adminLineBar')?.classList.toggle('hidden', !manyLines);
         $('btnAddLine')?.classList.toggle('hidden', !isAdmin);
         $('btnRenameLine').classList.add('hidden');
 
         const rec = getActiveRecord();
-        if (isFullLineAccess) {
+        if (manyLines) {
           const pills = $('adminLinePills');
-          const pillLines = isIe ? rec.lines.filter(l => ownsLine(l.name, rec)) : rec.lines;
+          const pillLines = isAdmin ? rec.lines : rec.lines.filter(l => ownsLine(l.name, rec));
           pills.innerHTML = pillLines.length
             ? pillLines.map(l => `
                 <button type="button" data-select-line="${esc(l.name)}" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap shrink-0 transition ${l.name === activeLineName ? 'bg-[#0c2d57] text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-sky-50'}">${esc(labelOf(l))}${l.closed ? ' · Closed' : ''}${mcAccOf(lineBase(l.name)).length ? `<i class="pill-n">${mcAccOf(lineBase(l.name)).length}</i>` : ''}</button>
@@ -9213,7 +9220,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         return accounts.filter(a => a.role === 'mechanic').map(a => ({ a, own: own.has(a.username), n: busy.filter(x => x.byU === a.username).length })).sort((x, y) => y.own - x.own || x.a.name.localeCompare(y.a.name));
       }
       // Hasil perbaikan hanya disahkan Line Leader line itu sendiri. Line tanpa akun leader (juga Outside line): Admin
-      const mcLed = (r) => accounts.some(a => a.role === 'operator' && a.assignedLine && lineBase(a.assignedLine) === r.line);
+      const mcLed = (r) => accounts.some(a => leadLines(a).includes(r.line));
       const mcCanConfirm = (r) => currentUser?.role === (mcLed(r) ? 'operator' : 'admin') && ownsLine(r.line);
       // Tombolnya di halaman Line Leader / Output line itu. Line yang tidak ada hari ini (juga Outside line) tetap di halaman Breakdown
       const mcOnPage = (r) => (mcNowRec(r)?.lines || []).some(l => lineBase(l.name) === r.line);
@@ -9703,6 +9710,36 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         if (ieOpen !== a.username) return `<div class="ie-l ${mine.length ? '' : 'no'}">${note}</div>`;
         return `<div class="ie-l ${mine.length ? '' : 'no'}">${note}<div class="mc-chips">${[...new Set(rec.lines.map(l => lineBase(l.name)))].map(b => `<button type="button" data-ie-line="${esc(b)}" aria-pressed="${mine.includes(b)}">${esc(b)}</button>`).join('')}${auto ? '' : '<button type="button" data-ie-auto>Kembali otomatis</button>'}</div></div>`;
       }
+      function leadLinesHtml(a, rec) {
+        const mine = leadLines(a), note = `<b>Line: ${esc(leadText(a)) || 'belum ada'}</b>${mine.length > 1 ? ` · ${mine.length} line` : ''}`;
+        if (ieOpen !== a.username) return `<div class="ie-l ${mine.length ? '' : 'no'}">${note}</div>`;
+        const holder = (b) => accounts.find(x => x.username !== a.username && leadLines(x).includes(b));
+        return `<div class="ie-l ${mine.length ? '' : 'no'}">${note} · bisa pilih lebih dari satu<div class="mc-chips">${[...new Set([...rec.lines.map(l => lineBase(l.name)), ...mine])].map(b => `<button type="button" data-lead-line="${esc(b)}" aria-pressed="${mine.includes(b)}">${esc(b)}${!mine.includes(b) && holder(b) ? ` <small>${esc(holder(b).name)}</small>` : ''}</button>`).join('')}</div></div>`;
+      }
+      async function pickLeadLine(username, base) {
+        const find = () => currentUser?.role === 'admin' ? accounts.find(x => x.username === username && x.role === 'operator') : null;
+        let acc = find();
+        if (!acc) return;
+        const adding = !leadLines(acc).includes(base), holders = () => adding ? accounts.filter(x => x.username !== username && leadLines(x).includes(base)) : [];
+        const asked = holders().map(x => x.name).join(', ');
+        if (asked) {
+          if (!await ask(`${base} sekarang dipegang ${asked}. Pindahkan ke ${acc.name}?`, 'Pindahkan')) return;
+          acc = find(); // akun bisa berubah selama jendela terbuka
+          if (!acc || leadLines(acc).includes(base) || holders().map(x => x.name).join(', ') !== asked) { showToast('Data akun baru berubah. Coba lagi.'); renderAdminView(); return; }
+        }
+        const rec = getActiveRecord();
+        holders().forEach(x => setLeadLines(x, leadLines(x).filter(b => b !== base), rec));
+        setLeadLines(acc, adding ? [...leadLines(acc), base] : leadLines(acc).filter(b => b !== base), rec);
+        // Nama leader di data line hanya diubah untuk hari ini, arsip tidak ikut berubah
+        if (adding && activeDate === getTodayKey()) rec.lines.filter(l => lineBase(l.name) === base && l.leader !== acc.name).forEach(l => {
+          const prev = l.leader || '-';
+          l.leader = acc.name;
+          logActivity(rec, l.name, `Line Leader: ${prev} → ${acc.name}`);
+        });
+        persistState();
+        renderAdminView();
+        showToast(`${acc.name}: ${leadText(acc) || 'belum ada line'}.`);
+      }
       function renderAdminView() {
         const el = $('accountsList');
         if (!el) return;
@@ -9728,10 +9765,6 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           const roleLabel = isLineLeader ? 'Line Leader' : ({ ie: 'IE', mechanic: 'Mechanic', mechlead: 'Mechanic Leader' }[a.role] || 'Admin'), isMech = ['mechanic', 'mechlead'].includes(a.role);
           const roleBadgeCls = a.role === 'ie' || isMech ? 'bg-amber-100 text-amber-800' : 'bg-indigo-100 text-indigo-700';
           const roleBadgeText = 'ALL LINES';
-          const lineOptions = [
-            `<option value="" ${!a.assignedLine ? 'selected' : ''}>-- Unassigned --</option>`,
-            ...[...new Set([...lineNames, ...(a.assignedLine ? [a.assignedLine] : [])])].map(ln => `<option value="${esc(ln)}" ${a.assignedLine === ln ? 'selected' : ''}>${esc(lineLabel(ln))}</option>`)
-          ].join('');
 
           return `
             <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
@@ -9748,13 +9781,11 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               </div>
               <div class="flex items-center gap-1.5">
                 ${isLineLeader ? `
-                  <select data-assign-user="${esc(a.username)}" class="px-2 py-1 rounded-lg border border-slate-300 bg-white text-[11px] font-extrabold text-[#0c2d57] focus:outline-none focus:ring-2 focus:ring-[#0c2d57]" title="Swap or Reassign Line">
-                    ${lineOptions}
-                  </select>
+                  <button type="button" data-ie-lines="${esc(a.username)}" aria-expanded="${ieOpen === a.username}" class="px-2 py-1 rounded-lg ${roleBadgeCls} text-[10px] font-extrabold">Atur line</button>
                 ` : a.role === 'ie' || isMech ? `${isMech ? `<button type="button" data-mech-role="${esc(a.username)}" class="px-2 py-1 rounded-lg bg-slate-200 text-slate-700 text-[10px] font-extrabold">${a.role === 'mechlead' ? 'Jadikan Mechanic' : 'Jadikan Leader'}</button>` : ''}<button type="button" data-ie-lines="${esc(a.username)}" aria-expanded="${ieOpen === a.username}" class="px-2 py-1 rounded-lg ${roleBadgeCls} text-[10px] font-extrabold">Atur line</button>` : `<span class="px-2 py-1 rounded-lg ${roleBadgeCls} text-[10px] font-extrabold">${roleBadgeText}</span>`}
                 ${!isProtected ? `<button type="button" data-del-acc="${esc(a.username)}" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-extrabold text-[10px] uppercase">Hapus</button>` : ''}
               </div>
-              ${a.role === 'ie' || isMech ? ieLinesHtml(a, rec) : ''}
+              ${isLineLeader ? leadLinesHtml(a, rec) : a.role === 'ie' || isMech ? ieLinesHtml(a, rec) : ''}
             </div>
           `;
         }).join('') || '<div class="text-xs text-slate-400 italic text-center py-6">Tidak ada akun yang cocok.</div>';
@@ -9791,59 +9822,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             renderAdminView();
           });
         });
-        el.querySelectorAll('[data-assign-user]').forEach(sel => {
-          sel.addEventListener('change', () => {
-            const targetUsername = sel.dataset.assignUser;
-            const newLine = sel.value || null;
-            const acc = accounts.find(x => x.username === targetUsername);
-            if (!acc) return;
-
-            const oldLine = acc.assignedLine || null;
-            if (oldLine === newLine) return;
-
-            let swappedWith = null;
-            if (newLine) {
-              const other = accounts.find(x => x.role === 'operator' && x.username !== acc.username && x.assignedLine === newLine);
-              if (other) {
-                other.assignedLine = oldLine;
-                swappedWith = other;
-              }
-            }
-            acc.assignedLine = newLine;
-
-            // Nama leader di data line hanya diubah untuk hari ini, arsip tidak ikut berubah
-            const activeLines = activeDate === getTodayKey() ? getActiveRecord().lines : [];
-            if (newLine) {
-              const lnObj = activeLines.find(l => l.name === newLine);
-              if (lnObj && lnObj.leader !== acc.name) {
-                const prev = lnObj.leader || '-';
-                lnObj.leader = acc.name;
-                logActivity(getActiveRecord(), lnObj.name, `Line Leader: ${prev} → ${acc.name}`);
-              }
-            }
-            if (swappedWith && oldLine) {
-              const oldLnObj = activeLines.find(l => l.name === oldLine);
-              if (oldLnObj && oldLnObj.leader !== swappedWith.name) {
-                const prev = oldLnObj.leader || '-';
-                oldLnObj.leader = swappedWith.name;
-                logActivity(getActiveRecord(), oldLnObj.name, `Line Leader: ${prev} → ${swappedWith.name}`);
-              }
-            }
-
-            if (currentUser && currentUser.username === acc.username && acc.assignedLine) {
-              activeLineName = acc.assignedLine;
-            }
-
-            persistState();
-            renderAdminView();
-            renderAll();
-            if (swappedWith) {
-              showToast(`Swapped: ${acc.name} (${newLine}) ↔ ${swappedWith.name} (${oldLine || 'Unassigned'})`);
-            } else {
-              showToast(`${acc.name} assigned to ${newLine || 'Unassigned'}`);
-            }
-          });
-        });
+        el.querySelectorAll('[data-lead-line]').forEach(b => b.addEventListener('click', () => pickLeadLine(ieOpen, b.dataset.leadLine)));
 
         el.querySelectorAll('[data-pin-save]').forEach(btn => {
           btn.addEventListener('click', () => {
@@ -12614,7 +12593,7 @@ async delh(d) {
         if (!days.length) return 'Line ini sudah berubah. Tutup lalu buka lagi.';
         const clash = days.filter(([, rec]) => hasLine(rec, to)).map(([d]) => d).sort().pop();
         if (clash) return `${to} sudah ada pada ${formatDateReadable(clash)}. Pakai nama lain.`;
-        const taken = accounts.find(a => a.role === 'operator' && a.assignedLine && lineBase(a.assignedLine) === to);
+        const taken = accounts.find(a => leadLines(a).includes(to));
         if (taken) return `${to} masih dipakai akun ${taken.name}. Ubah dulu di Admin / Akun.`;
         if (days.some(([, rec]) => rec.lines.some(l => lineBase(l.name) === from && getLineBaseInfo(l.name).type === 'dual')) && lineBase(`${to}A`) !== to) return 'Line ini pernah Startup, jadi namanya harus berakhir angka, misalnya LINE 12.';
         return '';
