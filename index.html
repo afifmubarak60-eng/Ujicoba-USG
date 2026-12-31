@@ -2841,7 +2841,7 @@ video {
     @media (prefers-reduced-motion:reduce) { #navTabs { transition:none; } }
 
     /* Line Leader di halaman Bottleneck: hanya bagian 3 */
-    #bottleneckView.bn-lead > :not(:first-child):not(#bnInputCard), .bn-lead [data-bn-pdf], .bn-lead #bnInputCard :is(th,td):nth-child(10) { display:none; }
+    #bottleneckView.bn-lead > :not(:first-child):not(#bnInputCard), .bn-lead .bn-x, .bn-lead #bnInputCard :is(th,td):nth-child(10) { display:none; }
     @media (max-width:700px) {
       .bn-lead #bnInputCard table, .bn-lead #bnInputCard tbody { display:block; } .bn-lead #bnInputCard thead { display:none; }
       .bn-lead #bnInputCard tr { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) 84px; gap:4px 8px; align-items:center; margin-bottom:10px; padding:12px; border:1px solid #d9e2ee; border-radius:16px; }
@@ -3964,7 +3964,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           <span id="bnDateWarn" class="hidden px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-extrabold">BUKAN HARI INI</span>
           <button type="button" id="btnBnToday" class="hidden px-2.5 py-1 rounded-full border border-slate-300 bg-white text-[10px] font-extrabold text-[#0c2d57]">Ke hari ini</button>
         </div>
-        <button type="button" data-bn-pdf class="px-3.5 py-1.5 rounded-full bg-[#0c2d57] hover:bg-sky-900 text-white text-[11px] font-extrabold uppercase">Export PDF</button>
+        <div class="bn-x flex flex-wrap items-center gap-2">
+          <select data-bn-xline aria-label="Line yang diexport" class="px-3 py-1.5 rounded-xl border border-slate-300 font-bold bg-white text-xs"></select>
+          <button type="button" data-bn-pdf class="px-3.5 py-1.5 rounded-full bg-[#0c2d57] hover:bg-sky-900 text-white text-[11px] font-extrabold uppercase">Export PDF</button>
+        </div>
       </div>
       <!-- KPI Summary -->
       <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
@@ -4101,9 +4104,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         </div>
 
         <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col gap-3">
-          <div class="flex items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <h3 class="text-sm font-black text-[#0c2d57] uppercase tracking-wider">5. Laporan Proses &amp; Bottleneck</h3>
-            <div class="flex items-center gap-1.5 shrink-0">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <select data-bn-xline aria-label="Line yang diexport" class="px-3 py-1.5 rounded-xl border border-slate-300 font-bold bg-white text-xs"></select>
               <button type="button" data-bn-pdf class="px-3.5 py-1.5 rounded-full bg-[#0c2d57] hover:bg-sky-900 text-white text-[11px] font-extrabold uppercase">PDF</button>
               <button type="button" id="btnBnExportCsv" class="px-3.5 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold uppercase">CSV</button>
             </div>
@@ -5297,6 +5301,16 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const mine = new Set(rec.lines.concat(rec.bnStyles.map(x => ({ name: x.lineName }))).filter(l => ownsLine(l.name, rec)).map(l => lineBase(l.name))), ok = (n) => mine.has(lineBase(n || '')), bnStyles = rec.bnStyles.filter(x => ok(x.lineName)), ids = new Set(bnStyles.map(x => x.id));
         return { ...rec, lines: rec.lines.filter(l => ok(l.name)), bnStyles, bnProcesses: rec.bnProcesses.filter(x => ids.has(x.styleId)), bnDelays: rec.bnDelays.filter(x => ok(x.lineName)) };
       }
+
+      // Export Bottleneck per line: bnLine = line yang dipilih, '' = semua line
+      let bnLine = '';
+      const bnLinesOf = (rec) => [...new Set([...rec.bnStyles, ...rec.bnDelays].map(x => lineBase(x.lineName || '')).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+      function bnOnly(rec) {
+        if (!bnLine) return rec;
+        const ok = (x) => lineBase(x.lineName || '') === bnLine, bnStyles = rec.bnStyles.filter(ok), ids = new Set(bnStyles.map(x => x.id));
+        return { ...rec, bnStyles, bnProcesses: rec.bnProcesses.filter(x => ids.has(x.styleId)), bnDelays: rec.bnDelays.filter(ok) };
+      }
+      const bnFile = () => `USG_Bottleneck_Flow_${bnLine ? `${bnLine.replace(/[^A-Za-z0-9]+/g, '-')}_` : ''}${activeDate}`;
 
       function resolveActiveLine(rec) {
         if (!currentUser) return null;
@@ -6614,7 +6628,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       async function exportBottleneckPdf() {
         try {
           if (!window.jspdf?.jsPDF) { showToast('PDF belum siap. Coba lagi.'); return; }
-          const rec = ownRecord(getActiveRecord());
+          const rec = bnOnly(ownRecord(getActiveRecord()));
           const m = computeBottleneckMetrics(rec);
           const logo = await getBusanaLogoPng();
           const doc = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
@@ -6634,7 +6648,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           font(13.5, NAVY, 'bold'); doc.text('PT UNGARAN SARI GARMENTS', M + 65, y + 9.2);
           font(9.5, NAVY, 'bold'); doc.text('KARANGJATI', M + 65, y + 14.5);
           font(12, NAVY, 'bold'); doc.text('LAPORAN BOTTLENECK & FLOW', W - M - 4, y + 9.2, { align: 'right' });
-          font(8.5, SLATE); doc.text(`Data tanggal ${dateText}`, W - M - 4, y + 14.5, { align: 'right' });
+          font(8.5, SLATE); doc.text(`${bnLine ? `${bnLine}  |  ` : ''}Data tanggal ${dateText}`, W - M - 4, y + 14.5, { align: 'right' });
           y += 24;
 
           const kw = (CW - 9) / 4;
@@ -6720,11 +6734,11 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           for (let i = 1; i <= pages; i++) {
             doc.setPage(i);
             font(7, SLATE);
-            doc.text(`PT Ungaran Sari Garments Karangjati  |  Bottleneck & Flow ${dateText}  |  Dicetak ${printed}${currentUser ? ` oleh ${currentUser.name}` : ''}`, M, H - 5);
+            doc.text(`PT Ungaran Sari Garments Karangjati  |  Bottleneck & Flow ${bnLine ? `${bnLine} ` : ''}${dateText}  |  Dicetak ${printed}${currentUser ? ` oleh ${currentUser.name}` : ''}`, M, H - 5);
             doc.text(`Halaman ${i} dari ${pages}`, W - M, H - 5, { align: 'right' });
           }
-          doc.save(`USG_Bottleneck_Flow_${activeDate}.pdf`);
-          showToast('PDF Bottleneck & Flow diunduh.');
+          doc.save(`${bnFile()}.pdf`);
+          showToast(`PDF Bottleneck & Flow ${bnLine || 'semua line'} diunduh.`);
         } catch (err) {
           console.error('Bottleneck PDF error:', err);
           showToast('PDF gagal dibuat.');
@@ -10931,6 +10945,13 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const rec = ownRecord(full), noLine = currentUser?.role === 'ie' ? '<option value="">-- Belum ada line --</option>' : '<option value="LINE 1">LINE 1</option>';
         const metrics = computeBottleneckMetrics(rec);
         const lead = isLineLeader(), canFill = canEditDate();
+        const xLines = bnLinesOf(rec);
+        if (!xLines.includes(bnLine)) bnLine = '';
+        document.querySelectorAll('[data-bn-xline]').forEach(x => {
+          const now = `<option value="">Semua line</option>${xLines.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('')}`;
+          if (x.dataset.has !== now) { x.innerHTML = now; x.dataset.has = now; } // daftar yang sedang terbuka tidak tertutup sendiri
+          x.value = bnLine;
+        });
         $('bottleneckView').classList.toggle('bn-lead', lead);
         $('btnBnSaveHourly').classList.toggle('hidden', !canFill);
         $('bnLeadHint').classList.toggle('hidden', !lead);
@@ -11067,8 +11088,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
         // Report table
         if ($('bnReportBody')) {
-          $('bnReportBody').innerHTML = metrics.rows.length
-            ? metrics.rows.map(r => `
+          const reportRows = bnLine ? metrics.rows.filter(r => lineBase(r.lineName) === bnLine) : metrics.rows; // sama dengan isi exportnya
+          $('bnReportBody').innerHTML = reportRows.length
+            ? reportRows.map(r => `
                 <tr>
                   <td class="p-2 border border-slate-200 font-bold">${esc(r.lineName)}</td>
                   <td class="p-2 border border-slate-200">${esc(r.styleCode)}</td>
@@ -13152,10 +13174,11 @@ async delh(d) {
         renderAll();
         showToast('Delay dicatat.');
       });
-      document.querySelectorAll('[data-bn-pdf]').forEach(b => b.addEventListener('click', () => withOldDays(exportBottleneckPdf, [])));
+      document.querySelectorAll('[data-bn-pdf]').forEach(b => b.addEventListener('click', () => withOldDays(exportBottleneckPdf, [], () => bnLine)));
+      document.querySelectorAll('[data-bn-xline]').forEach(x => x.addEventListener('change', () => { bnLine = x.value; renderBottleneckView(); }));
       $('btnBnToday')?.addEventListener('click', () => { activeDate = getTodayKey(); renderAll(); });
       $('btnBnExportCsv')?.addEventListener('click', () => withOldDays(() => {
-        const rec = ownRecord(getActiveRecord());
+        const rec = bnOnly(ownRecord(getActiveRecord()));
         const metrics = computeBottleneckMetrics(rec);
         const rows = [
           ['Line', 'Style', 'Seq', 'Process', 'SMV', 'Target/Hr', 'Day', 'Cum', '7d', '30d', 'WIP', 'Status'],
@@ -13166,13 +13189,13 @@ async delh(d) {
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `USG_Bottleneck_Flow_${activeDate}.csv`;
+        a.download = `${bnFile()}.csv`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
-        showToast('CSV Bottleneck & Flow diunduh.');
-      }, []));
+        showToast(`CSV Bottleneck & Flow ${bnLine || 'semua line'} diunduh.`);
+      }, [], () => bnLine));
 
       // ==================== UPDATE OTOMATIS ====================
       // Bila file di server lebih baru daripada halaman ini, muat ulang saat tidak ada yang sedang memakai.
