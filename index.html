@@ -2789,7 +2789,9 @@ video {
     .pm-mi { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:9px 12px; border:1px solid #e2e8f0; border-left:4px solid #047857; border-radius:10px; background:#fff; } .pm-mi + .pm-mi { margin-top:6px; } .pm-mi.stop { border-left-color:#be123c; } .pm-mi.slow { border-left-color:#d97706; } .pm-mi div { min-width:0; overflow-wrap:anywhere; } .pm-mi b { display:block; font-size:12.5px; font-weight:800; color:#1e293b; } .pm-mi small { display:block; font-size:11.5px; line-height:16px; font-weight:600; color:#475569; } .pm-mi > div:last-child { flex:none; max-width:42%; text-align:right; } .pm-mi > div:last-child b { font-variant-numeric:tabular-nums; }
     .pm-mc h4 + p { margin-bottom:8px; } .pm-mi + p { margin-top:8px; }
     .cap-n { font-size:15px; line-height:20px; font-weight:900; color:#0c2d57; font-variant-numeric:tabular-nums; white-space:nowrap; }
-    #perfModalKpis { grid-template-columns:repeat(auto-fit,minmax(128px,1fr)); } @media (min-width:480px) and (max-width:959.9px) { #perfModalKpis:has(> :nth-child(6):last-child) { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+    #perfModalKpis { grid-template-columns:repeat(auto-fit,minmax(128px,1fr)); } @media (min-width:480px) and (max-width:959.9px) { #perfModalKpis:has(> :nth-child(6):last-child) { grid-template-columns:repeat(3,minmax(0,1fr)); } #perfModalKpis:has(> :nth-child(7):last-child) { grid-template-columns:repeat(4,minmax(0,1fr)); } } @media (max-width:479.9px) { #perfModalKpis > [data-wip]:nth-child(odd) > div { grid-column:1 / -1; } }
+    #perfModalKpis > [data-wip] { display:contents; }
+    @media (min-width:960px) { #perfModalKpis:has(> :nth-child(7):last-child) { grid-template-columns:repeat(7,minmax(0,1fr)); } }
     .pace-key { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:12px; font-weight:700; color:var(--mute); } .pace-key span { display:inline-flex; align-items:center; gap:5px; white-space:nowrap; } .pace-key i { width:12px; height:12px; border-radius:4px; }
     html:root .lc [data-bn-alert] { background:#fff1d6; color:#8a4508; } html:root [data-bn-alert] .text-rose-100 { color:#8a4508; }
 
@@ -2808,7 +2810,8 @@ video {
     .lc-tr { position:relative; margin-top:5px; } .lc-tr .lc-bar { height:14px; background:#d3deea; } .lc-tr u { position:absolute; top:-5px; bottom:-5px; width:4px; margin-left:-2px; border-radius:3px; background:#14243a; box-shadow:0 0 0 2px #fff; }
     .lc-tl { display:flex; flex-wrap:wrap; justify-content:space-between; gap:2px 8px; margin-top:8px; font-size:12px; font-weight:600; color:var(--mute); } .lc-tl b { color:#14243a; } .lc-tl i { display:inline-block; width:4px; height:12px; margin-right:5px; border-radius:2px; background:#14243a; vertical-align:-2px; }
     .lc-dr { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 8px; min-height:24px; } .lc-day { font-size:12.5px; font-weight:600; color:var(--mute); }
-    .lc-s { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:8px 6px; padding:10px 12px; border-radius:14px; background:#edf3fa; } .lc-s div { grid-column:span 3; } .lc-s .big { grid-column:span 4; } .lc-s div { min-width:0; font-size:11.5px; font-weight:600; color:var(--mute); } .lc-s b { display:block; font-size:15px; line-height:1.25; font-weight:800; letter-spacing:-.02em; color:#14243a; } .lc-s .big b { font-size:17px; white-space:nowrap; } .lc-s b.lo { color:#a14807; } .lc-s b.hi { color:#076b47; } .lc-s small { display:block; font-size:11.5px; line-height:1.2; }
+    .lc { container-type:inline-size; }
+    .lc-s { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:8px 6px; padding:10px 12px; border-radius:14px; background:#edf3fa; } .lc-s div { grid-column:span 3; } .lc-s .big { grid-column:span 3; } .lc-s div { min-width:0; font-size:11.5px; font-weight:600; color:var(--mute); } .lc-s b { display:block; font-size:15px; line-height:1.25; font-weight:800; letter-spacing:-.02em; color:#14243a; } .lc-s .big b { font-size:16px; white-space:nowrap; } .lc-s b.lo { color:#a14807; } .lc-s b.hi { color:#076b47; } .lc-s small { display:block; font-size:11.5px; line-height:1.2; }
     .lc .lc-ok, .lc [data-bn-alert] { min-height:46px; }
     .lc-t { display:grid; grid-template-columns:repeat(auto-fit,minmax(88px,1fr)); gap:8px 10px; padding:10px 12px; border-radius:14px; background:#edf3fa; } .lc-t > div { min-width:0; font-size:11.5px; font-weight:600; color:var(--mute); } .lc-t b { display:block; font-size:13.5px; line-height:1.3; font-weight:700; color:#14243a; overflow-wrap:anywhere; } .lc-t .pn { padding:3px 0; margin:-1px 0; text-align:left; }
     .lc .lc-wh { margin-top:auto; } .lc-dr .pr-list { width:100%; } .lc-dr .pr-list em { display:table; }
@@ -2858,6 +2861,7 @@ video {
     .ru-l { flex:1 1 300px; min-width:0; align-self:center; padding:12px 14px; border-radius:16px; background:#e9f1fb; font-size:13px; font-weight:600; font-variant-numeric:tabular-nums; color:#4a5a70; } .ru-l h4 { margin:0 0 8px; font-size:13px; font-weight:800; color:#0c2d57; }
     .ru-l > div { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(4,auto); grid-auto-flow:column; gap:4px 10px; } .ru-l p { margin:0; display:flex; align-items:center; justify-content:space-between; gap:6px; min-height:34px; padding:3px 10px; border-radius:9px; background:#fff; line-height:1.2; } .ru-l p span { min-width:0; } .ru-l em { display:inline-block; white-space:nowrap; font-style:normal; font-size:12px; font-weight:800; }
     .ru-l b { font-size:15px; font-weight:900; color:#14243a; } .ru-l .dn { background:#f3f7fc; color:#64748b; } .ru-l .dn b { color:#64748b; } .ru-l .on, .ru-l .on b { background:#0c2d57; color:#fff; }
+    @container (max-width:320px) { .lc-s .big { grid-column:span 6; } }
     .su-f { min-width:0; padding:7px 10px; border-radius:12px; background:#e9f1fb; font-size:12px; font-weight:600; line-height:1.3; color:var(--mute); font-variant-numeric:tabular-nums; } .su-f b { display:block; font-size:17px; font-weight:900; color:#0c2d57; } .su-f small { display:block; font-size:12px; } .su-f strong { color:#14243a; font-weight:800; }
     .rn-btn { min-height:44px; padding:0 14px; border-radius:12px; background:#dbe8f9; color:#0c2d57; font-size:13px; font-weight:800; } .rn-btn.hidden { display:none; }
 
@@ -3921,6 +3925,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                 <label class="col-span-2 flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Style</span><input id="editStyle" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
                 <label class="col-span-2 flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">PSD (Production Start Date)</span><input id="editPsd" type="date" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
                 <div id="editPsdHint" class="col-span-2 text-[11px] font-semibold text-slate-500"></div>
+                <label class="col-span-2 flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Order (total pcs style ini di line ini)</span><input id="editOrder" type="number" inputmode="numeric" min="0" max="9999999" step="1" placeholder="e.g. 5000" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
+                <div id="editOrderHint" class="col-span-2 text-[11px] font-semibold text-slate-500"></div>
                 <div id="editPhotoBox" class="col-span-2 flex items-center gap-3">
                   <span id="editPhotoView"></span>
                   <div id="editPhotoBtns" class="hidden flex-wrap gap-2">
@@ -4562,6 +4568,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           <input id="setupPsd" type="date" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" />
           <span class="text-[11px] font-semibold text-slate-500">Forecast otomatis = persen Capacity menurut hari produksi sejak PSD.</span>
         </label>
+        <label class="col-span-2 flex flex-col gap-1"><span class="text-[10px] font-bold uppercase text-slate-400">Order (total pcs)</span><input id="setupOrder" type="number" inputmode="numeric" min="0" max="9999999" step="1" placeholder="Opsional, untuk menghitung WIP" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" /></label>
         <label class="flex flex-col gap-1">
           <span class="text-[10px] font-bold uppercase text-slate-400">Forecast</span>
           <input id="setupTarget" type="number" min="1" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required />
@@ -4598,6 +4605,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         <label class="flex flex-col gap-1"><span class="text-[10px] font-bold uppercase text-slate-400">SMV</span><input id="dualSmv" type="text" inputmode="decimal" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required /></label>
         <label class="flex flex-col gap-1"><span class="text-[10px] font-bold uppercase text-slate-400">Mulai</span><select id="dualFrom" class="px-3 py-2 rounded-xl border border-slate-300 font-bold bg-white"></select></label>
         <label class="col-span-2 flex flex-col gap-1"><span class="text-[10px] font-bold uppercase text-slate-400">Forecast New Style</span><input id="dualTarget" type="number" min="1" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required /></label>
+        <label class="col-span-2 flex flex-col gap-1"><span class="text-[10px] font-bold uppercase text-slate-400">Order New Style (total pcs)</span><input id="dualOrder" type="number" inputmode="numeric" min="0" max="9999999" step="1" placeholder="Opsional, untuk menghitung WIP" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" /></label>
         <p class="col-span-2 text-[11px] font-semibold text-slate-500">Semua isian ini, termasuk namanya, bisa diubah lagi lewat Edit Info di masing-masing bagian.</p>
         <div id="dualError" class="col-span-2 text-[11px] font-bold text-rose-600 min-h-[14px]"></div>
         <button type="submit" class="col-span-2 py-2.5 rounded-xl bg-[#0c2d57] hover:bg-sky-900 text-white text-xs font-extrabold uppercase transition">Mulai Startup</button>
@@ -4709,6 +4717,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               ...(l.mechLead ? { mechLead: l.mechLead } : {}),
               ...(l.qc ? { qc: l.qc } : {}),
               ...(l.psd ? { psd: l.psd } : {}),
+              ...(l.order ? { order: l.order } : {}),
               ...(l.photo !== undefined ? { photo: l.photo } : {}),
               mp,
               smv: Math.max(0.1, Number(l.smv) || 1),
@@ -5017,6 +5026,51 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         }
         return first;
       }
+
+      // ---- WIP line = Order (diisi di Edit Info) dikurangi semua output style itu di line itu sampai tanggal tersebut ----
+      const orderKey = (name, style) => `o:${lineBase(name)}|${styleKey(style)}`;
+      // Output per line dan style dari semua hari sampai dk. wait = ada hari lama yang ringkasannya belum memuat output
+      function lineOutputs(dk) {
+        const sum = {}, out = { sum, wait: false }, add = (k, q) => { sum[k] = (sum[k] || 0) + q; };
+        Object.keys(recordsByDate).forEach(d => { if (d <= dk) (recordsByDate[d].lines || []).forEach(l => { const q = getLineFullDayActual(l); if (q) add(orderKey(l.name, l.style), q); }); });
+        Object.keys(oldDays).forEach(d => {
+          if (d > dk || !isOld(d)) return;
+          if (!oldDays[d]['#']) out.wait = true;
+          else Object.entries(oldDays[d]).forEach(([k, q]) => { if (k.startsWith('o:')) add(k, q); });
+        });
+        return out;
+      }
+      // null bila Order belum diisi. Pecah line: B tanpa Order sendiri ikut Order A selama style-nya sama; A juga meneruskan output sebelum dipecah
+      function lineWip(lines, dk, outs = lineOutputs(dk)) {
+        const all = getDayRecord(dk)?.lines || [], ord = (l) => Math.max(0, Math.floor(Number(l.order) || 0)), same = (a, b) => styleKey(a.style) === styleKey(b.style);
+        const half = (l, x) => l.half ? all.filter(o => lineBase(o.name) === `${l.half} ${x}` && same(o, l)) : [];
+        const groups = new Map();
+        const parts = lines.map(l => {
+          const src = ord(l) ? l : lineBase(l.name) === `${l.half} B` ? half(l, 'A').find(ord) : null;
+          if (!src) return null;
+          const key = orderKey(src.name, src.style), keys = new Set([key]);
+          if (lineBase(src.name) === `${src.half} A`) {
+            keys.add(orderKey(src.half, src.style));
+            const b = half(src, 'B');
+            if (b.length && !b.some(ord)) keys.add(orderKey(b[0].name, b[0].style));
+          }
+          if (!groups.has(key)) groups.set(key, { order: 0, from: new Set(), made: [...keys].reduce((t, k) => t + (outs.sum[k] || 0), 0) });
+          const g = groups.get(key);
+          if (!g.from.has(src.name)) { g.from.add(src.name); g.order += ord(src); }
+          return g;
+        });
+        if (!groups.size) return null;
+        const gs = [...groups.values()], left = (g) => Math.max(0, g.order - g.made), sum = (fn) => gs.reduce((t, g) => t + fn(g), 0);
+        return { wait: outs.wait, order: sum(g => g.order), made: sum(g => g.made), left: sum(left), over: sum(g => Math.max(0, g.made - g.order)), parts: parts.map(g => g ? left(g) : null) };
+      }
+      // Angka dan keterangan kecilnya, sama di kartu, jendela line, dan laporan
+      function wipText(w) {
+        if (!w) return { v: '-', sub: 'Order not set' };
+        if (w.wait) return { v: '...', sub: 'Loading' };
+        const many = new Set(w.parts).size > 1;
+        return { v: fmt(w.left), sub: many ? w.parts.map(p => p === null ? '-' : fmt(p)).join(' / ') : w.over ? `Over ${fmt(w.over)}` : `of ${fmt(w.order)}` };
+      }
+      const wipOfName = (name, dk, outs) => lineWip((getDayRecord(dk)?.lines || []).filter(l => l.name === name || lineBase(l.name) === name), dk, outs);
 
       // ==================== FOTO PRODUK ====================
       // Foto disimpan di dokumen sendiri (v2_ts_ph_ID, nama yang sudah diizinkan aturan database) dan di IndexedDB perangkat.
@@ -5536,7 +5590,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       // ==================== RIWAYAT LAMA DI PERANGKAT ====================
       // Perangkat menyimpan DEVICE_DAYS hari terakhir. Hari yang lebih lama dan sudah ada di cloud dilepas dari
       // perangkat, lalu diunduh lagi saat tanggalnya dibuka. oldDays = { tanggal: { idProses: qty } } menyisakan
-      // total Bottleneck per hari supaya WIP kumulatif tetap tepat.
+      // total Bottleneck dan output line per hari supaya WIP kumulatif tetap tepat.
       const DEVICE_DAYS = [35, 21, 10, 4]; // dipersempit bertahap hanya bila memori perangkat penuh
       let oldDays = {};
       let oldBusy = false, oldFailedAt = 0;
@@ -5545,7 +5599,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       function bnSumOf(date) {
         const day = base[`day:${date}`];
         if (!bnSums.has(day)) {
-          const sum = {};
+          const sum = { '#': 1 }; // tanda: ringkasan ini sudah memuat output per line dan style (untuk WIP)
+          (day.lines || []).forEach(l => { const q = getLineFullDayActual(l), k = orderKey(l.name, l.style); if (q) sum[k] = (sum[k] || 0) + q; });
           (day.bnLogs || []).forEach(l => { if (!l.date || l.date === date) sum[l.processId] = (sum[l.processId] || 0) + (Number(l.qty) || 0); });
           bnSums.set(day, sum);
         }
@@ -5638,6 +5693,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         if (!['dashboard', 'operator', 'bottleneck'].includes(currentMode)) { showOldNote(0); return; }
         const need = oldDaysNeeded(currentMode === 'dashboard' ? [chartPeriod, effPeriod, pdPeriod, pmPeriod, tpPeriod, pf.period] : []);
         showOldNote(need.length);
+        // Ringkasan dari versi sebelumnya belum memuat output line: diambil sekali, hanya bila ada line yang memakai Order
+        if (!need.length && (getActiveRecord()?.lines || []).some(l => Number(l.order) > 0)) need.push(...Object.keys(oldDays).filter(d => isOld(d) && !oldDays[d]['#']));
         if (!need.length || oldBusy || !cloudReady || Date.now() - oldFailedAt < 10000) return;
         oldBusy = true;
         let ok = false;
@@ -5647,7 +5704,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           setTimeout(loadOldDays, 10500);
         }
         oldBusy = false;
-        if (!ok) { showOldNote(need.length); return; }
+        if (!ok) { showOldNote(oldDaysNeeded(currentMode === 'dashboard' ? [chartPeriod, effPeriod, pdPeriod, pmPeriod, tpPeriod, pf.period] : []).length); return; }
         afterRemoteChange(true, true);
         if (!$('perfModal')?.classList.contains('hidden')) openPerfModal(currentPerfModalLine);
       }
@@ -6860,7 +6917,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             ['Production Gap', Math.max(0, plan - out), 'pcs'], ['Achievement', `${pctOf(out, plan)}%`, 'vs Forecast'], ['Overall Efficiency', formatEff(efficiencySummary(agg).avg), 'Std 70%'], ['Productivity', pdNum(pd.value), PD_UNIT], ['Machine-Shift', two(pd.shift), 'shift']
           ] };
         }
-        if (id === 'cards') return { head: ['Line', 'Buyer', 'Style', 'Line Leader', 'IE', 'SPV', 'MP', 'SMV', 'Forecast', 'Forecast Now', 'Output', 'Plus/Minus', 'Status', 'EFF', `Productivity (${PD_UNIT})`, 'TIS', 'Capacity'], rows: agg.map(d => [d.name, d.buyer, d.style, d.leader, d.ie || '-', d.spv || '-', d.mp, d.smv, d.target, d.present, d.actual, variance(d), PACE_WORD[d.availMins ? paceLevel(d.actual, d.present) : 'idle'], formatEff(d.eff), pdNum(d.productivity), d.tis, d.capacity]) };
+        const wipDay = dateFilterMode === 'range' && activeEndDate > activeDate ? activeEndDate : activeDate, wipOuts = id === 'cards' ? lineOutputs(wipDay) : null;
+        const wipCells = (name) => { const w = wipOfName(name, wipDay, wipOuts); return [w ? w.order : '-', w && !w.wait ? w.left : '-']; };
+        if (id === 'cards') return { head: ['Line', 'Buyer', 'Style', 'Line Leader', 'IE', 'SPV', 'MP', 'SMV', 'Forecast', 'Forecast Now', 'Output', 'Plus/Minus', 'Status', 'EFF', `Productivity (${PD_UNIT})`, 'TIS', 'Capacity', 'Order', 'WIP'], rows: agg.map(d => [d.name, d.buyer, d.style, d.leader, d.ie || '-', d.spv || '-', d.mp, d.smv, d.target, d.present, d.actual, variance(d), PACE_WORD[d.availMins ? paceLevel(d.actual, d.present) : 'idle'], formatEff(d.eff), pdNum(d.productivity), d.tis, d.capacity, ...wipCells(d.name)]) };
         if (id === 'att') return { head: ['Line', 'Buyer', 'Style', 'Output', 'Forecast Now', 'Minus (pcs)', 'EFF', '% of Forecast Now', 'Status'], rows: byPace(agg.filter(d => variance(d) < 0), d => [d.actual, d.present]).map(d => [d.name, d.buyer, d.style, d.actual, d.present, variance(d), formatEff(d.eff), `${pctOf(d.actual, d.present)}%`, PACE_WORD[paceLevel(d.actual, d.present)]]) };
         if (id === 'low') return { head: ['Line', 'Buyer', 'MP', 'SMV', 'EFF'], rows: agg.filter(d => d.availMins > 0 && d.eff < 70).map(d => [d.name, d.buyer, d.mp, d.smv, formatEff(d.eff)]) };
         if (id === 'lines') {
@@ -6919,7 +6978,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             const info = getLineBaseInfo(line.name), k = info.type === 'dual' ? info.base : line.name;
             pdfLines.set(k, [...(pdfLines.get(k) || []), { line, dk }]);
           }));
-          const pdfBn = dashBottleneck(), pdfFlow = new Set((getDayRecord(pdfBn.dateKey)?.bnStyles || []).map(x => lineBase(x.lineName)));
+          const pdfBn = dashBottleneck(), pdfOuts = lineOutputs(pdfBn.dateKey), pdfFlow = new Set((getDayRecord(pdfBn.dateKey)?.bnStyles || []).map(x => lineBase(x.lineName)));
           const joinText = (list) => [...new Set(list.filter(Boolean))].join(' / ');
           aggData.forEach(d => {
             const es = pdfLines.get(d.name) || [], ls = es.map(e => e.line);
@@ -6943,6 +7002,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             d.perHour = rate || Math.round(d.target / (hours || 1));
             const rest = isDaily ? joinText(ls.map(breakText)) : '';
             d.hoursText = `${d.dual ? Number(hours.toFixed(2)) : wh} HRS  |  ${!isDaily ? `${span.size} Day${span.size > 1 ? 's' : ''}` : d.dual ? ls.map(l => `${partName(l)}: HR ${lineStart(l)}-${lineEnd(l)}`).join(', ') : workSpan(ls[0])}${rest ? `  |  Break ${rest}` : ''}`;
+            d.wip = wipText(wipOfName(d.name, pdfBn.dateKey, pdfOuts));
             const stuck = bnOfLine(pdfBn, d.name);
             d.bnText = stuck.length ? `BOTTLENECK WIP ${fmt(stuck[0].wip)}  |  ${stuck[0].label} ${stuck[0].processName}` : pdfFlow.has(lineBase(d.name)) ? 'No bottleneck' : 'No flow data';
             d.stuck = stuck.length > 0;
@@ -7238,7 +7298,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             pair('MP', `${d.mp}${d.machines ? ` · ${d.machines} MC` : ' · MC not set'}`, tx + c1, curY + 23.4, c2);
             pair('SMV', d.smv, tx, curY + 23.4, c1);
             pair('TIS', fmt(d.tis), tx, curY + 26, c1);
-            pair('Capacity', fmt(d.capacity), tx + c1, curY + 26, c2 + c3);
+            pair('Capacity', fmt(d.capacity), tx + c1, curY + 26, c2);
+            pair('WIP', d.wip.v, tx + c1 + c2, curY + 26, c3);
 
             // Bar: output terhadap Forecast; garis tegak = target saat ini
             const barY = curY + 27.6, share = (v) => d.target > 0 ? Math.min(1, v / d.target) : 0;
@@ -8064,6 +8125,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         $('hourlyActiveBadge').textContent = isRange ? `Range: ${rangeKeys.length} Days` : `Active: HR ${activeHr}`;
 
         const bn = dashBottleneck();
+        const outs = lineOutputs(bn.dateKey);
         const flowLines = new Set((getDayRecord(bn.dateKey)?.bnStyles || []).map(x => lineBase(x.lineName)));
         const grid = $('linesGrid');
         const behindList = [];
@@ -8256,6 +8318,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             const resting = restingNow > 0 && !workingNow;
             const pd = productivityOf([...new Set(groupEntries.map(e => e.dk))].map(dk => ({ lines: groupEntries.filter(e => e.dk === dk).map(e => e.line), elapsed: getElapsed(dk) })));
             const cardDate = isRange ? activeEndDate : activeDate;
+            const wip = lineWip(isRange ? groupEntries.filter(e => e.dk === groupEntries.reduce((m, x) => x.dk > m ? x.dk : m, '')).map(e => e.line) : groupLines, cardDate, outs), wt = wipText(wip);
             const breaks = isRange ? '' : [...new Set(groupLines.map(breakText).filter(Boolean))].join(' / ');
             // Bar kartu: output terhadap Forecast; garis tegak = target saat ini
             const same = presentTarget === dailyTarget, nowWord = same ? 'Forecast' : 'Forecast now'; // sesudah jam kerja selesai keduanya sama
@@ -8287,6 +8350,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                   <div class="big">EFF<b class="${eff < 70 ? 'lo' : 'hi'}">${formatEff(eff)}</b></div>
                   <div class="big">Productivity<b>${prodText(pd.value)}</b><small>${pd.value === null ? '' : PD_UNIT}</small></div>
                   <div class="big">Forecast/Hr<b>${fmt(perHour)}</b><small>${perMin(perHour)}/min</small></div>
+                  <div class="big" data-wip>WIP<b>${wt.v}</b><small>${wt.sub}</small></div>
                   <div>MP<b>${isDualGroup ? groupLines.map(x => x.mp).join(' / ') : totalMp}</b><small>${pd.unset && !pd.shift ? 'MC not set' : `${fmt(Math.max(...groupLines.map(machinesOf)))} MC`}</small></div>
                   <div>SMV<b>${isDualGroup ? groupLines.map(x => x.smv).join(' / ') : smvText}</b></div>
                   <div>TIS<b>${fmt(tis)}</b></div>
@@ -9197,6 +9261,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           ['editBuyer', line.buyer],
           ['editStyle', line.style],
           ['editPsd', line.psd || ''],
+          ['editOrder', line.order || ''],
           ['editLeader', line.leader],
           ['editIe', line.ie || ''],
           ['editSpv', line.spv || ''],
@@ -9224,7 +9289,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         if (!isEditingLineInfo) { showCapacity(capacityOf(line), tisOf(line), line.target, fcNote(line, line.fc === 'hand')); $('editBreakHint').textContent = ''; $('editMachineHint').textContent = ''; $('editPartHint').textContent = ''; $('editOtBox').classList.toggle('hidden', workHoursOf(teamOf(rec, line)) <= SHIFT_HOURS); }
         if (!keepTyped) photoDraft = undefined;
         showPhotoEdit(line);
-        if (!keepTyped) { delete $('editPsd').dataset.manual; delete $('editTarget').dataset.manual; $('editMpFromBox').classList.add('hidden'); }
+        if (!isEditingLineInfo) $('editOrderHint').textContent = orderNote(line);
+        if (!keepTyped) { delete $('editPsd').dataset.manual; delete $('editOrder').dataset.manual; delete $('editTarget').dataset.manual; $('editMpFromBox').classList.add('hidden'); }
         editFields.forEach(([id, val]) => {
           const el = $(id);
           if (!el) return;
@@ -9982,6 +10048,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         if ($('setupSmv')) $('setupSmv').value = 12;
         if ($('setupWh')) $('setupWh').value = 8;
         delete $('setupTarget')?.dataset.manual;
+        $('setupOrder').value = '';
         $('setupPsd').value = activeDate;
         autoSetup();
         const m = $('firstLoginSetupModal');
@@ -10316,6 +10383,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             kpisEl.insertAdjacentHTML('beforeend', kpiBox('Actual / Plan', `${pctOf(act, plan)}%`, 'text-[#0c2d57]', 'vs Forecast'));
           }
           kpisEl.insertAdjacentHTML('beforeend', kpiBox('Productivity', prodText(pdLine.value), 'pd-tx', pdLine.value === null ? 'Machines not set' : PD_UNIT));
+          if (lineName) {
+            const wd = isRangeModal ? activeEndDate : activeDate, wt = wipText(wipOfName(lineName, wd));
+            kpisEl.insertAdjacentHTML('beforeend', `<div data-wip class="contents">${kpiBox('WIP', wt.v, 'text-[#0c2d57]', wt.sub.replace(/^of /, 'of Order '))}</div>`);
+          }
         }
 
         if (lineName) chartEl.insertAdjacentHTML('beforeend', lineBreakdownList(lineBreakdowns(lineName, pdKeys)));
@@ -12444,11 +12515,22 @@ async delh(d) {
           const first = firstSeen(line, activeDate);
           hint.innerHTML = `This style first appears on ${esc(formatDateReadable(first))}. <button type="button" class="underline font-extrabold text-[#0c2d57]" data-use-psd="${first}">Use this date</button>`;
         }
+        // Order milik style: style diganti berarti Order diisi lagi
+        const od = $('editOrder');
+        if (!od.dataset.manual) od.value = changed ? '' : od.dataset.orig;
+        $('editOrderHint').textContent = orderNote({ ...line, style: $('editStyle').value, order: od.value });
         showPhotoEdit(line);
+      }
+      function orderNote(line) {
+        const w = lineWip([line], activeDate);
+        if (!w) return 'Isi Order supaya WIP muncul di kartu line. WIP = Order dikurangi semua output style ini.';
+        if (w.wait) return 'Memuat output hari-hari lama untuk menghitung WIP...';
+        return `WIP ${fmt(w.left)} = Order ${fmt(w.order)} − output style ini ${fmt(w.made)} pcs${w.over ? `. Output lebih ${fmt(w.over)} pcs dari Order, cek angkanya` : ''}.${Number(line.order) > 0 ? '' : ` Memakai Order ${line.half} A.`}`;
       }
       const editingLine = () => isEditingLineInfo ? getEditableLine(getActiveRecord()) : null;
       $('editPsd')?.addEventListener('input', (e) => { e.target.dataset.manual = '1'; const l = editingLine(); if (l) showPsdEdit(l); });
       $('editStyle')?.addEventListener('input', () => { const l = editingLine(); if (l) showPsdEdit(l); });
+      $('editOrder').addEventListener('input', (e) => { e.target.dataset.manual = '1'; const l = editingLine(); if (l) showPsdEdit(l); });
       $('editPsdHint')?.addEventListener('click', (e) => {
         const b = e.target.closest('[data-use-psd]'), l = editingLine();
         if (!b || !l) return;
@@ -12523,6 +12605,7 @@ async delh(d) {
       // Line info edit
       $('btnToggleEditLineInfo')?.addEventListener('click', () => { if (!hasFullAccess()) return; isEditingLineInfo = !isEditingLineInfo; if (isEditingLineInfo) fillNameLists(); renderOperatorHub(); if (isEditingLineInfo) autoEdit(); });
       let savingInfo = false;
+      const badOrder = (id) => $(id).validity.badInput || ($(id).value !== '' && !(Number.isInteger(Number($(id).value)) && Number($(id).value) >= 0 && Number($(id).value) <= 9999999)) ? 'Order harus angka bulat, 0 sampai 9.999.999.' : '';
       $('lineInfoForm')?.addEventListener('submit', async (e) => {
         e.preventDefault();
         if (!hasFullAccess()) { showToast('Hanya IE dan Admin yang bisa mengubah Line Info.'); return; }
@@ -12544,7 +12627,7 @@ async delh(d) {
           || (!(parseDecimal($('editStartHr')?.value, 0) >= 1) ? 'Mulai Jam harus angka, minimal 1.' : '')
           || (parseDecimal($('editStartHr')?.value, 1) + parseDecimal($('editWh')?.value, 8) - 1 > 24 - FIRST_HOUR || toClock(planned, lineStart(planned) - 1 + lineWh(planned), true) > 24 - FIRST_HOUR + 1e-6 ? 'Jam kerja melewati tengah malam. Cek Mulai Jam, Work Hours, dan istirahat.' : '')
           || (breakEdited && newBreak.error) || (restOk ? '' : 'Istirahat harus di dalam jam kerja line.');
-        if (bad) { showToast(bad); return; }
+        if (bad || badOrder('editOrder')) { showToast(bad || badOrder('editOrder')); return; }
         const wh = Math.min(12, Math.max(0.5, parseDecimal($('editWh')?.value, 8)));
         const lost = (line.hourlyActuals || []).slice(Math.ceil(wh)).reduce((t, v) => t + (Number(v) || 0), 0);
         if (lost > 0) {
@@ -12562,7 +12645,7 @@ async delh(d) {
           if (editFormKey !== key || !editingLine() || getActiveRecord() !== rec || !rec.lines.includes(line)) { showToast('Data was just updated. Please press Save Changes again.'); return; }
         }
         // Hanya kolom yang diubah yang ditulis, supaya perubahan pengguna lain tidak tertimpa
-        const FIELDS = { psd: 'PSD', breakAt: 'Istirahat', breakMin: 'Lama Istirahat', machines: 'Mesin Jahit', otMachines: 'Mesin Lembur', buyer: 'Buyer', style: 'Style', leader: 'Line Leader', ie: 'IE', spv: 'SPV', srIe: 'Senior IE', chiefSpv: 'Chief SPV', mechanic: 'Mechanic', mechLead: 'Mechanic Leader', qc: 'QC', kind: 'Jenis Line', mp: 'MP', smv: 'SMV', target: 'Forecast', wh: 'Jam Kerja', startHr: 'Mulai Jam', endHr: 'Sampai Jam' };
+        const FIELDS = { psd: 'PSD', order: 'Order', breakAt: 'Istirahat', breakMin: 'Lama Istirahat', machines: 'Mesin Jahit', otMachines: 'Mesin Lembur', buyer: 'Buyer', style: 'Style', leader: 'Line Leader', ie: 'IE', spv: 'SPV', srIe: 'Senior IE', chiefSpv: 'Chief SPV', mechanic: 'Mechanic', mechLead: 'Mechanic Leader', qc: 'QC', kind: 'Jenis Line', mp: 'MP', smv: 'SMV', target: 'Forecast', wh: 'Jam Kerja', startHr: 'Mulai Jam', endHr: 'Sampai Jam' };
         const beforeEdit = { ...line };
         const edited = (id) => $(id) && $(id).value !== $(id).dataset.orig;
         const oldPart = partName(line);
@@ -12573,6 +12656,7 @@ async delh(d) {
           line.style = $('editStyle').value;
         }
         if (edited('editPsd')) { if (isDateKey($('editPsd').value)) line.psd = $('editPsd').value; else delete line.psd; }
+        if (edited('editOrder')) { if (Number($('editOrder').value) > 0) line.order = Number($('editOrder').value); else delete line.order; }
         if (photoId !== undefined) line.photo = photoId;
         if (edited('editLeader')) line.leader = $('editLeader').value;
         if (edited('editIe')) line.ie = $('editIe').value;
@@ -12860,7 +12944,7 @@ async delh(d) {
         const base = line.name, nameA = `${base} A`, nameB = `${base} B`, buyer = $('splitBuyer').value.trim(), style = $('splitStyle').value.trim();
         const whB = Number((lineWh(line) - from).toFixed(2)), startB = Number((lineStart(line) + from).toFixed(2)), same = nameKey(style) === nameKey(line.style);
         const partB = { ...clone(line), name: nameB, half: base, buyer, style, mp, smv, target, wh: whB, startHr: startB, endHr: endHrOf(startB, whB), hourlyActuals: normalizeHourlyArray([], whB) };
-        ['mpLog', 'joined', 'split', 'partLabel'].forEach(k => delete partB[k]);
+        ['mpLog', 'joined', 'split', 'partLabel', 'order'].forEach(k => delete partB[k]); // Order B diisi sendiri; bila kosong dan style-nya sama, ikut Order A
         if (!same) { partB.psd = activeDate; delete partB.photo; delete partB.fc; } // style lain di B mulai hari ini
         if ($('splitTarget').dataset.manual) partB.fc = 'hand';
         // MP line A baru berkurang saat B mulai, jadi jam sebelumnya tetap dihitung dengan MP penuh
@@ -13105,6 +13189,7 @@ async delh(d) {
         $('dualFrom').innerHTML = slotOptions(line, `Dari awal (HR ${lineStart(line)})`);
         $('dualFrom').value = String(nearestSlot(line));
         delete $('dualTarget').dataset.manual;
+        $('dualOrder').value = '';
         autoDual();
         $('dualError').textContent = '';
         toggleDualModal(true);
@@ -13126,6 +13211,7 @@ async delh(d) {
         const partB = { ...clone(line), name: `${base}B`, buyer: $('dualBuyer').value.trim(), style: $('dualStyle').value.trim(), mp, smv, target, wh: whB, startHr: startB, endHr: endHrOf(startB, whB), hourlyActuals: normalizeHourlyArray([], whB) };
         delete partB.mpLog;
         partB.psd = activeDate; // style baru mulai hari ini
+        if (Number($('dualOrder').value) > 0) partB.order = Number($('dualOrder').value); else delete partB.order;
         if ($('dualTarget').dataset.manual) partB.fc = 'hand'; else delete partB.fc;
         delete partB.photo;
         delete partB.joined;
@@ -13166,13 +13252,13 @@ async delh(d) {
           return;
         }
         if (getLineBaseInfo(name).type === 'dual') { showToast(`${name} tidak bisa dipakai: AA, AB, BA, dan BB dipakai untuk Startup.`); return; }
-        const bad = badNumbers('setupMp', 'setupSmv', 'setupWh');
+        const bad = badNumbers('setupMp', 'setupSmv', 'setupWh') || badOrder('setupOrder');
         if (bad) { showToast(bad); return; }
         const mp = Math.max(1, Number($('setupMp')?.value) || 25);
         const smv = Math.max(0.1, parseDecimal($('setupSmv')?.value, 12));
         const wh = Math.min(12, Math.max(0.5, parseDecimal($('setupWh')?.value, 8)));
         const target = Math.max(1, Number($('setupTarget')?.value) || calcTis(mp, wh, smv) || 400);
-        rec.lines.push({ name, buyer: $('setupBuyer')?.value || '', style: $('setupStyle')?.value || '', leader: hasFullAccess() ? $('setupLeader').value.trim() : currentUser.name || '', ie: $('setupIe')?.value || '', spv: $('setupSpv')?.value || '', srIe: cleanName('srIe', $('setupSrIe').value), chiefSpv: cleanName('chiefSpv', $('setupChiefSpv').value), ...($('setupKind').value ? { kind: $('setupKind').value } : {}), mechanic: cleanName('mechanic', $('setupMechanic').value), mechLead: cleanName('mechLead', $('setupMechLead').value), qc: cleanName('qc', $('setupQc').value), mp, smv, wh, startHr: 1, endHr: wh, target, ...(isDateKey($('setupPsd').value) ? { psd: $('setupPsd').value } : {}), ...($('setupTarget').dataset.manual ? { fc: 'hand' } : {}), hourlyActuals: normalizeHourlyArray([], wh) });
+        rec.lines.push({ name, buyer: $('setupBuyer')?.value || '', style: $('setupStyle')?.value || '', leader: hasFullAccess() ? $('setupLeader').value.trim() : currentUser.name || '', ie: $('setupIe')?.value || '', spv: $('setupSpv')?.value || '', srIe: cleanName('srIe', $('setupSrIe').value), chiefSpv: cleanName('chiefSpv', $('setupChiefSpv').value), ...($('setupKind').value ? { kind: $('setupKind').value } : {}), mechanic: cleanName('mechanic', $('setupMechanic').value), mechLead: cleanName('mechLead', $('setupMechLead').value), qc: cleanName('qc', $('setupQc').value), mp, smv, wh, startHr: 1, endHr: wh, target, ...(isDateKey($('setupPsd').value) ? { psd: $('setupPsd').value } : {}), ...($('setupTarget').dataset.manual ? { fc: 'hand' } : {}), ...(Number($('setupOrder').value) > 0 ? { order: Number($('setupOrder').value) } : {}), hourlyActuals: normalizeHourlyArray([], wh) });
         logActivity(rec, name, 'Line dibuat');
         activeLineName = name;
         selectedInputHour = null;
