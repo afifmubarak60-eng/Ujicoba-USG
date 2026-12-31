@@ -3662,9 +3662,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       <!-- Top 10 Bottleneck Summary (Integrated from One-Piece Flow Engine) -->
       <section class="glass-card rounded-2xl p-4 flex flex-col gap-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h3 class="text-xs font-black uppercase tracking-wider text-rose-700">Top 10 Bottleneck (One-Piece Flow P2+, WIP &gt; 30)</h3>
-            <p class="text-[10px] font-semibold text-slate-500">Proses 1 (P1) dikecualikan dari status bottleneck. Klik tab Bottleneck &amp; Flow untuk detail.</p>
+          <div style="flex:1 1 240px">
+            <h3 class="text-xs font-black uppercase tracking-wider text-rose-700">Top 10 Bottleneck (One-Piece Flow P2+, WIP tertinggi)</h3>
+            <p class="text-[10px] font-semibold text-slate-500">Bottleneck = WIP &gt; 30, Warning = 20-30. Proses 1 (P1) tidak dihitung. Detail di tab Bottleneck &amp; Flow.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <select id="dashBnLine" class="db-line" aria-label="Pilih line untuk Top 10 Bottleneck"></select>
@@ -6897,7 +6897,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const period = sectionPeriod(id), two = (v) => Number(v.toFixed(2));
         if (id === 'mech') return pfExport();
         if (id === 'hourly') return { head: ['Hour', 'Forecast/Hr (pcs)', 'Output/Hr (pcs)', '% Output/Forecast', 'Status'], rows: hourlyRows().map(d => [d.name, d.target, d.isFuture ? '-' : d.actual, d.isFuture || !d.target ? '-' : `${pctOf(d.actual, d.target)}%`, d.isFuture ? 'Not yet' : d.actual < d.present ? 'Below target' : 'On target']) };
-        if (id === 'bn') return { head: ['No', 'Line', 'Style', 'Process', 'Process Name', 'WIP (pcs)'], rows: dashBottleneck().topBottlenecks.map((b, i) => [i + 1, b.lineName, b.styleCode, b.label, b.processName, b.wip]) };
+        if (id === 'bn') return { head: ['No', 'Line', 'Style', 'Process', 'Process Name', 'WIP (pcs)', 'Status'], rows: dashBottleneck().topBottlenecks.map((b, i) => [i + 1, b.lineName, b.styleCode, b.label, b.processName, b.wip, b.status]) };
         if (id === 'team') {
           const rows = [], strong = [], effOf = (v) => v === null ? '-' : formatEff(v);
           const cells = (d) => [d.actual, d.present, d.ach === null ? '-' : `${d.ach}%`, d.target, effOf(d.eff), pdNum(d.pd), d.mpDay];
@@ -10996,11 +10996,14 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         // Barang yang menumpuk tetap tercatat di halaman Bottleneck, tetapi line tutup tidak memberi peringatan
         const shut = new Set((getDayRecord(dateKey)?.lines || []).filter(l => l.closed).map(l => lineBase(l.name)));
         const shown = new Set(visibleLines(getDayRecord(dateKey)).map(l => lineBase(l.name)));
-        const allBottlenecks = m.allBottlenecks.filter(b => !shut.has(lineBase(b.lineName)) && (!(personView || (kindOn && dashKind)) || shown.has(lineBase(b.lineName))));
+        const inView = b => !shut.has(lineBase(b.lineName)) && (!(personView || (kindOn && dashKind)) || shown.has(lineBase(b.lineName)));
+        const allBottlenecks = m.allBottlenecks.filter(inView);
         const per = new Map([...shown].filter(b => !shut.has(b)).map(b => [b, 0]));
         allBottlenecks.forEach(b => per.set(lineBase(b.lineName), (per.get(lineBase(b.lineName)) || 0) + 1));
-        const pick = per.has(dashBnLine) ? dashBnLine : '', picked = pick ? allBottlenecks.filter(b => lineBase(b.lineName) === pick) : allBottlenecks;
-        return { ...m, allBottlenecks, per, pick, picked, topBottlenecks: picked.slice(0, 10), bottleneckCount: allBottlenecks.length, dateKey, isRange, live: dateKey === getTodayKey() };
+        const pick = per.has(dashBnLine) ? dashBnLine : '', ofPick = b => !pick || lineBase(b.lineName) === pick, picked = allBottlenecks.filter(ofPick);
+        // Top 10 berisi WIP tertinggi walaupun belum melewati batas. Jumlah dan peringatan tetap hanya yang di atas batas
+        const topBottlenecks = m.rows.filter(b => !b.isP1 && b.wip > 0 && inView(b) && ofPick(b)).sort((a, b) => b.wip - a.wip).slice(0, 10);
+        return { ...m, allBottlenecks, per, pick, picked, topBottlenecks, bottleneckCount: allBottlenecks.length, dateKey, isRange, live: dateKey === getTodayKey() };
       }
 
       const lineBase = (name) => getLineBaseInfo(name).base;
@@ -11061,7 +11064,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       }
 
       function renderDashBottleneck(bn) {
-        if ($('dashBnCountBadge')) $('dashBnCountBadge').textContent = bn.picked.length;
+        if ($('dashBnCountBadge')) $('dashBnCountBadge').textContent = `${bn.picked.length} bottleneck`;
         const sel = $('dashBnLine'), opts = `<option value="">Semua line (${bn.bottleneckCount})</option>${[...bn.per].sort((a, b) => a[0].localeCompare(b[0], 'en', { numeric: true })).map(([n, c]) => `<option value="${esc(n)}">${esc(n)} (${c})</option>`).join('')}`;
         if (sel.dataset.has !== opts) { sel.innerHTML = opts; sel.dataset.has = opts; } // daftar yang sedang terbuka tidak tertutup sendiri
         sel.value = bn.pick;
@@ -11069,17 +11072,20 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const el = $('dashTopBottleneckContainer');
         if (el) {
           el.innerHTML = bn.topBottlenecks.length === 0
-            ? `<div class="col-span-full text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-center">Tidak ada bottleneck (WIP &gt; ${BN_LIMIT}) pada proses P2+${bn.pick ? ` di ${esc(bn.pick)}` : ''}.</div>`
-            : bn.topBottlenecks.map(b => `
-                <div data-bn-line="${esc(b.lineName)}" class="cursor-pointer rounded-xl bg-rose-50/90 hover:bg-rose-100/70 border border-rose-200 p-3 flex flex-col gap-1 transition">
-                  <div class="flex items-center justify-between text-[10px] font-extrabold text-rose-700">
+            ? `<div class="col-span-full text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-center">Tidak ada WIP pada proses P2+${bn.pick ? ` di ${esc(bn.pick)}` : ''}.</div>`
+            : bn.topBottlenecks.map(b => {
+              const [box, head, num] = b.status === 'Bottleneck' ? ['bg-rose-50/90 hover:bg-rose-100/70 border-rose-200', 'text-rose-700', 'text-rose-600'] : b.status === 'Warning' ? ['bg-amber-50 hover:bg-amber-100 border-amber-200', 'text-amber-700', 'text-amber-700'] : ['bg-slate-50 hover:bg-slate-100 border-slate-200', 'text-slate-600', 'text-slate-700'];
+              return `
+                <div data-bn-line="${esc(b.lineName)}" data-bn-status="${b.status}" class="cursor-pointer rounded-xl ${box} border p-3 flex flex-col gap-1 transition">
+                  <div class="flex items-center justify-between text-[10px] font-extrabold ${head}">
                     <span>${esc(b.lineName)} · ${esc(b.styleCode)}</span>
                     <span>${esc(b.label)}</span>
                   </div>
                   <div class="text-xs font-black text-slate-800 truncate">${esc(b.processName)}</div>
-                  <div class="text-sm font-black text-rose-600 tabular-nums">WIP: ${fmt(b.wip)} PCS</div>
+                  <div class="flex items-center justify-between gap-2"><span class="text-sm font-black ${num} tabular-nums">WIP: ${fmt(b.wip)} PCS</span><span class="text-[10px] font-extrabold ${head}">${b.status}</span></div>
                 </div>
-              `).join('');
+              `;
+            }).join('');
           el.querySelectorAll('[data-bn-line]').forEach(x => x.addEventListener('click', () => showPerf(cardNameOf(x.dataset.bnLine))));
         }
         if (!$('perfModal')?.classList.contains('hidden')) renderPerfBottleneck(bn);
