@@ -2823,8 +2823,10 @@ video {
 
     /* ==================== MESIN RUSAK ==================== */
     .mode-tab[data-mode=machine]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.500 6.500a4.500 4.500 0 0 0-6 5.800L3 17.800 6.200 21l5.500-5.500a4.500 4.500 0 0 0 5.800-6L14.500 12.500 11.500 9.500z'/%3E%3C/svg%3E")}
-    #mcBadge { min-width:20px; padding:0 6px; border-radius:99px; background:#be123c; color:#fff; font:800 12px/20px Inter,system-ui,sans-serif; text-align:center; } #mcBadge[hidden] { display:none; }
-    @media (max-width:899px) { #mcBadge { position:absolute; top:2px; left:calc(50% + 5px); min-width:18px; padding:0 5px; font-size:11px; line-height:18px; } }
+    .tab-n { min-width:20px; padding:0 6px; border-radius:99px; background:#be123c; color:#fff; font:800 12px/20px Inter,system-ui,sans-serif; text-align:center; } .tab-n[hidden] { display:none; }
+    .op-acc { display:grid; gap:12px; } .op-acc[hidden] { display:none; } .op-acc article { display:grid; grid-template-columns:minmax(0,1fr) minmax(280px,360px); align-items:center; gap:14px; padding:16px 18px; border-radius:20px; background:#eef9f4; border:2px solid #07704b; overflow-wrap:anywhere; } .op-acc b { display:block; font-size:17px; font-weight:900; color:#07503a; } .op-acc span { display:block; margin-top:3px; font-size:14px; font-weight:700; color:#14243a; } .op-acc small { display:block; margin-top:2px; font-size:13px; font-weight:600; color:#4a5a70; } .pill-n { display:inline-block; margin-left:6px; min-width:18px; padding:0 5px; border-radius:99px; background:#be123c; color:#fff; font:800 11px/18px Inter,system-ui,sans-serif; text-align:center; }
+    @media (max-width:700px) { .op-acc article { grid-template-columns:minmax(0,1fr); } }
+    @media (max-width:899px) { .tab-n { position:absolute; top:2px; left:calc(50% + 5px); min-width:18px; padding:0 5px; font-size:11px; line-height:18px; } }
     @media (min-width:900px) and (max-width:1120px) { #navTabs:has(#tabMachineBtn:not(.hidden)):has(#tabAdminBtn:not(.hidden)) .mode-tab { padding:0 9px!important; gap:5px!important; font-size:12px!important; } }
     @media (min-width:900px) and (max-width:970px) { #navTabs:has(#tabMachineBtn:not(.hidden)):has(#tabAdminBtn:not(.hidden)) .mode-tab { padding:0 6px!important; font-size:11px!important; } }
     @media (max-width:430px) { #navTabs:has(#tabMachineBtn:not(.hidden)):has(#tabAdminBtn:not(.hidden)) .mode-tab::after { font-size:10px; letter-spacing:-.035em; } }
@@ -3425,10 +3427,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         <div id="navTabs" class="flex flex-wrap items-center justify-center gap-y-1 max-w-full p-1 rounded-3xl bg-slate-100/90 border border-slate-200 shadow-inner self-center">
           <span id="navPill" aria-hidden="true"></span>
           <button type="button" data-mode="dashboard" data-short="Dashboard" class="mode-tab px-4 py-1.5 rounded-full text-xs font-extrabold transition">Main Dashboard</button>
-          <button type="button" data-mode="operator" data-short="Login" id="tabOperatorBtn" class="mode-tab px-4 py-1.5 rounded-full text-xs font-bold transition">Login</button>
+          <button type="button" data-mode="operator" data-short="Login" id="tabOperatorBtn" class="mode-tab px-4 py-1.5 rounded-full text-xs font-bold transition">Login<i id="opBadge" class="tab-n" hidden></i></button>
           <button type="button" data-mode="bottleneck" data-short="Bottleneck" id="tabBottleneckBtn" class="mode-tab hidden px-4 py-1.5 rounded-full text-xs font-bold transition">IE / Bottleneck &amp; Flow</button>
           <button type="button" data-mode="timestudy" data-short="Time Study" id="tabTimeStudyBtn" class="mode-tab hidden px-4 py-1.5 rounded-full text-xs font-bold transition">IE / Time Study</button>
-          <button type="button" data-mode="machine" data-short="Machine" id="tabMachineBtn" class="mode-tab hidden px-4 py-1.5 rounded-full text-xs font-bold transition">Breakdown<i id="mcBadge" hidden></i></button>
+          <button type="button" data-mode="machine" data-short="Machine" id="tabMachineBtn" class="mode-tab hidden px-4 py-1.5 rounded-full text-xs font-bold transition">Breakdown<i id="mcBadge" class="tab-n" hidden></i></button>
           <button type="button" data-mode="admin" data-short="Admin" id="tabAdminBtn" class="mode-tab hidden px-4 py-1.5 rounded-full text-xs font-bold transition">Admin / Akun</button>
         </div>
 
@@ -3791,6 +3793,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           </div>
         </div>
 
+        <div id="opAcc" class="op-acc" hidden></div>
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
           <div class="lg:col-span-2 glass-card rounded-2xl p-5 flex flex-col gap-4">
             <div id="lineSubSwitchBar" class="hidden flex flex-wrap items-center gap-2 pb-2 border-b border-slate-200/80"></div>
@@ -5276,7 +5279,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const tsBtn = $('tabTimeStudyBtn');
         const canAccessIe = Boolean(currentUser && (currentUser.role === 'admin' || currentUser.role === 'ie'));
         if (opBtn) {
-          opBtn.textContent = currentUser ? 'Line Leader / Output' : 'Login';
+          opBtn.firstChild.data = currentUser ? 'Line Leader / Output' : 'Login';
         }
         if (bnBtn) {
           bnBtn.classList.toggle('hidden', !canAccessIe);
@@ -6269,7 +6272,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         });
         return { ...r, unset: r.unset.size, value: r.shift > 0 ? r.out / r.shift : null };
       }
-      const prodText = (v) => v === null || v === undefined ? '-' : v.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+      const prodText = (v) => v === null || v === undefined ? '-' : v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       const PD_UNIT = 'pcs/mcshift';
       const prodUnit = (v) => v === null || v === undefined ? '-' : `${prodText(v)} ${PD_UNIT}`;
       const shiftText = (v) => Number(v.toFixed(2)).toLocaleString('en-US');
@@ -6677,13 +6680,13 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       }
       // Tabel satu bagian: { head, rows, strong } — strong = nomor baris yang ditebalkan
       function sectionTable(id) {
-        const period = sectionPeriod(id), two = (v) => Number(v.toFixed(2)), one = (v) => v === null || v === undefined ? '-' : Number(v.toFixed(1));
+        const period = sectionPeriod(id), two = (v) => Number(v.toFixed(2)), pdNum = (v) => v === null || v === undefined ? '-' : v.toFixed(2);
         if (id === 'mech') return pfExport();
         if (id === 'hourly') return { head: ['Hour', 'Forecast/Hr (pcs)', 'Output/Hr (pcs)', '% Output/Forecast', 'Status'], rows: hourlyRows().map(d => [d.name, d.target, d.isFuture ? '-' : d.actual, d.isFuture || !d.target ? '-' : `${pctOf(d.actual, d.target)}%`, d.isFuture ? 'Not yet' : d.actual < d.present ? 'Below target' : 'On target']) };
         if (id === 'bn') return { head: ['No', 'Line', 'Style', 'Process', 'Process Name', 'WIP (pcs)'], rows: dashBottleneck().topBottlenecks.map((b, i) => [i + 1, b.lineName, b.styleCode, b.label, b.processName, b.wip]) };
         if (id === 'team') {
           const rows = [], strong = [], effOf = (v) => v === null ? '-' : formatEff(v);
-          const cells = (d) => [d.actual, d.present, d.ach === null ? '-' : `${d.ach}%`, d.target, effOf(d.eff), one(d.pd), d.mpDay];
+          const cells = (d) => [d.actual, d.present, d.ach === null ? '-' : `${d.ach}%`, d.target, effOf(d.eff), pdNum(d.pd), d.mpDay];
           const people = teamPerformance(tpBy, period);
           if (people.some(p => p.name)) people.forEach(p => {
             strong.push(rows.length);
@@ -6698,14 +6701,14 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           const plan = agg.reduce((s, d) => s + d.target, 0), out = agg.reduce((s, d) => s + d.actual, 0), pd = totalProductivity(agg);
           return { head: ['Summary', 'Value', 'Unit'], rows: [
             [dateFilterMode === 'range' && activeEndDate > activeDate ? 'Range Forecast' : 'Daily Forecast', plan, 'pcs'], ['TIS', agg.reduce((s, d) => s + d.tis, 0), 'pcs'], ['Capacity', agg.reduce((s, d) => s + d.capacity, 0), 'pcs'], ['Actual Output', out, 'pcs'],
-            ['Production Gap', Math.max(0, plan - out), 'pcs'], ['Achievement', `${pctOf(out, plan)}%`, 'vs Forecast'], ['Overall Efficiency', formatEff(efficiencySummary(agg).avg), 'Std 70%'], ['Productivity', one(pd.value), PD_UNIT], ['Machine-Shift', two(pd.shift), 'shift']
+            ['Production Gap', Math.max(0, plan - out), 'pcs'], ['Achievement', `${pctOf(out, plan)}%`, 'vs Forecast'], ['Overall Efficiency', formatEff(efficiencySummary(agg).avg), 'Std 70%'], ['Productivity', pdNum(pd.value), PD_UNIT], ['Machine-Shift', two(pd.shift), 'shift']
           ] };
         }
-        if (id === 'cards') return { head: ['Line', 'Buyer', 'Style', 'Line Leader', 'IE', 'SPV', 'MP', 'SMV', 'Forecast', 'Forecast Now', 'Output', 'Plus/Minus', 'Status', 'EFF', `Productivity (${PD_UNIT})`, 'TIS', 'Capacity'], rows: agg.map(d => [d.name, d.buyer, d.style, d.leader, d.ie || '-', d.spv || '-', d.mp, d.smv, d.target, d.present, d.actual, variance(d), PACE_WORD[d.availMins ? paceLevel(d.actual, d.present) : 'idle'], formatEff(d.eff), one(d.productivity), d.tis, d.capacity]) };
+        if (id === 'cards') return { head: ['Line', 'Buyer', 'Style', 'Line Leader', 'IE', 'SPV', 'MP', 'SMV', 'Forecast', 'Forecast Now', 'Output', 'Plus/Minus', 'Status', 'EFF', `Productivity (${PD_UNIT})`, 'TIS', 'Capacity'], rows: agg.map(d => [d.name, d.buyer, d.style, d.leader, d.ie || '-', d.spv || '-', d.mp, d.smv, d.target, d.present, d.actual, variance(d), PACE_WORD[d.availMins ? paceLevel(d.actual, d.present) : 'idle'], formatEff(d.eff), pdNum(d.productivity), d.tis, d.capacity]) };
         if (id === 'att') return { head: ['Line', 'Buyer', 'Style', 'Output', 'Forecast Now', 'Minus (pcs)', 'EFF', '% of Forecast Now', 'Status'], rows: byPace(agg.filter(d => variance(d) < 0), d => [d.actual, d.present]).map(d => [d.name, d.buyer, d.style, d.actual, d.present, variance(d), formatEff(d.eff), `${pctOf(d.actual, d.present)}%`, PACE_WORD[paceLevel(d.actual, d.present)]]) };
         if (id === 'low') return { head: ['Line', 'Buyer', 'MP', 'SMV', 'EFF'], rows: agg.filter(d => d.availMins > 0 && d.eff < 70).map(d => [d.name, d.buyer, d.mp, d.smv, formatEff(d.eff)]) };
         if (id === 'lines') {
-          const cols = [['target', 'Forecast', d => d.target], ['actual', 'Total Production', d => d.actual], ['plan', '% Actual/Plan', d => d.target > 0 ? `${pctOf(d.actual, d.target)}%` : '-'], ['eff', '% Efficiency', d => d.availMins > 0 ? formatEff(d.eff) : '-'], ['pd', `Productivity (${PD_UNIT})`, d => one(d.productivity)]].filter(c => barsOf(false).has(c[0]));
+          const cols = [['target', 'Forecast', d => d.target], ['actual', 'Total Production', d => d.actual], ['plan', '% Actual/Plan', d => d.target > 0 ? `${pctOf(d.actual, d.target)}%` : '-'], ['eff', '% Efficiency', d => d.availMins > 0 ? formatEff(d.eff) : '-'], ['pd', `Productivity (${PD_UNIT})`, d => pdNum(d.productivity)]].filter(c => barsOf(false).has(c[0]));
           return { head: ['Line', ...cols.map(c => c[1])], rows: agg.map(d => [d.name, ...cols.map(c => c[2](d))]) };
         }
         if (id === 'eff') {
@@ -6713,7 +6716,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           return { head: ['Line', 'EFF', 'Produced Minutes', 'Available Minutes', 'MP', 'SMV', 'Std 70%'], rows: s.sorted.length ? [...s.sorted.map(d => [d.name, d.availMins > 0 ? formatEff(d.eff) : '-', Math.round(d.prodMins), Math.round(d.availMins), d.mp, d.smv, d.availMins <= 0 ? '-' : d.eff >= 70 ? 'Met' : 'Below']), ['OVERALL', formatEff(s.avg), Math.round(s.prod), Math.round(s.avail), '', '', `${s.onStd} / ${s.active.length} lines met`]] : [], strong: [s.sorted.length] };
         }
         const p = productivitySummary(agg), multi = period !== 'daily' || (dateFilterMode === 'range' && activeEndDate > activeDate);
-        return { head: ['Line', `Productivity (${PD_UNIT})`, 'Output (pcs)', 'Machine-Shift', 'Machines', 'Overtime', 'Total Mcshift (Normal + OT)'], rows: p.sorted.length ? [...p.sorted.map(d => [d.name, one(d.productivity), d.prodOut, two(d.shift), mcLine(d), otLine(d, multi) || 'No OT', machineKpis([d], multi).all]), ['OVERALL', one(p.value), p.out, two(p.shift), machineKpis(p.rows, multi).mc, machineKpis(p.rows, multi).ot, machineKpis(p.rows, multi).all]] : [], strong: [p.sorted.length] };
+        return { head: ['Line', `Productivity (${PD_UNIT})`, 'Output (pcs)', 'Machine-Shift', 'Machines', 'Overtime', 'Total Mcshift (Normal + OT)'], rows: p.sorted.length ? [...p.sorted.map(d => [d.name, pdNum(d.productivity), d.prodOut, two(d.shift), mcLine(d), otLine(d, multi) || 'No OT', machineKpis([d], multi).all]), ['OVERALL', pdNum(p.value), p.out, two(p.shift), machineKpis(p.rows, multi).mc, machineKpis(p.rows, multi).ot, machineKpis(p.rows, multi).all]] : [], strong: [p.sorted.length] };
       }
       const exportSection = (id, type) => withOldDays(() => withKind(true, () => {
         const { name } = SECTIONS[id];
@@ -6729,7 +6732,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             const n = table.head.length, strong = new Set(table.strong || []);
             saveFile(file, new Blob([`\uFEFF<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="UTF-8"><style>body { font-family: Arial, sans-serif; } th { background:#0c2d57; color:#ffffff; border:1px solid #cbd5e1; padding:6px; } td { border:1px solid #cbd5e1; padding:5px; } .s td { font-weight:bold; background:#e6eef8; }</style></head><body><table>
               <tr><th colspan="${n}" style="font-size:16px;">PT UNGARAN SARI GARMENTS KARANGJATI — ${esc(name.toUpperCase())}</th></tr>${info.map(x => `<tr><td colspan="${n}">${esc(x)}</td></tr>`).join('')}<tr><td colspan="${n}"></td></tr>
-              <tr>${table.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr>${table.rows.map((row, i) => `<tr${strong.has(i) ? ' class="s"' : ''}>${row.map(v => `<td>${esc(csvSafe(v))}</td>`).join('')}</tr>`).join('')}</table>${table.more ? `<br><table><tr>${table.more.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr>${table.more.rows.map(row => `<tr>${row.map(v => `<td>${esc(csvSafe(v))}</td>`).join('')}</tr>`).join('')}</table>` : ''}</body></html>`], { type: 'application/vnd.ms-excel;charset=utf-8;' }));
+              <tr>${table.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr>${table.rows.map((row, i) => `<tr${strong.has(i) ? ' class="s"' : ''}>${row.map((v, c) => `<td${table.head[c]?.startsWith('Productivity') || row[0] === 'Productivity' && c === 1 ? ' style="mso-number-format:\'0.00\';"' : ''}>${esc(csvSafe(v))}</td>`).join('')}</tr>`).join('')}</table>${table.more ? `<br><table><tr>${table.more.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr>${table.more.rows.map(row => `<tr>${row.map(v => `<td>${esc(csvSafe(v))}</td>`).join('')}</tr>`).join('')}</table>` : ''}</body></html>`], { type: 'application/vnd.ms-excel;charset=utf-8;' }));
           }
           showToast(`${name} downloaded.`);
         } catch (err) {
@@ -7608,7 +7611,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               doc.setTextColor(...(kind === 'head' ? [255, 255, 255] : kind === 'strong' ? NAVY : TEXT));
               let x = M;
               cells.forEach((v, i) => {
-                const s = fit(typeof v === 'number' && only === 'team' && table.head[i].startsWith('Productivity') ? prodText(v) : typeof v === 'number' ? fmt(v) : v, ws[i] - 4);
+                const s = fit(typeof v === 'number' ? fmt(v) : v, ws[i] - 4);
                 if (i < text) doc.text(s, x + 2, y + 4.7); else doc.text(s, x + ws[i] - 2, y + 4.7, { align: 'right' });
                 x += ws[i];
               });
@@ -7689,7 +7692,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                 <td>=K${r}-J${r}</td>
                 <td>${formatEff(d.eff)}</td>
                 <td>${d.shift ? Number(d.shift.toFixed(2)) : '-'}</td>
-                <td>${d.shift ? Number(d.productivity.toFixed(1)) : '-'}</td>
+                <td style="mso-number-format:'0.00';">${d.shift ? d.productivity.toFixed(2) : '-'}</td>
                 <td>${d.tis}</td>
                 <td>${d.capacity}</td>
               </tr>
@@ -7726,7 +7729,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                   <th>=K${totalRowIdx}-J${totalRowIdx}</th>
                   <th>${formatEff(avgEff)}</th>
                   <th>${totalPd.shift ? Number(totalPd.shift.toFixed(2)) : '-'}</th>
-                  <th>${totalPd.shift ? Number(totalPd.value.toFixed(1)) : '-'}</th>
+                  <th style="mso-number-format:'0.00';">${totalPd.shift ? totalPd.value.toFixed(2) : '-'}</th>
                   <th>${aggData.reduce((t, d) => t + d.tis, 0)}</th>
                   <th>${aggData.reduce((t, d) => t + d.capacity, 0)}</th>
                 </tr>
@@ -7780,7 +7783,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           aggData.forEach(d => {
             csvRows.push([
               d.name, d.buyer, d.style, d.leader, d.ie || '-', d.spv || '-',
-              d.mp, d.smv, d.days, d.target, d.actual, d.actual - d.target, formatEff(d.eff), d.shift ? Number(d.shift.toFixed(2)) : '-', d.shift ? Number(d.productivity.toFixed(1)) : '-', d.tis, d.capacity
+              d.mp, d.smv, d.days, d.target, d.actual, d.actual - d.target, formatEff(d.eff), d.shift ? Number(d.shift.toFixed(2)) : '-', d.shift ? d.productivity.toFixed(2) : '-', d.tis, d.capacity
             ]);
           });
 
@@ -8146,7 +8149,13 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           grid.querySelectorAll('[data-line-card]').forEach(card => {
             card.addEventListener('click', (e) => {
               const who = e.target.closest('[data-person]');
-              if (currentUser && e.target.closest('[data-mc-open]')) { setMode('machine'); scrollTo(0, 0); return; }
+              if (currentUser && e.target.closest('[data-mc-open]')) {
+                const base = lineBase(card.dataset.lineCard), own = mcAccOf(base).length ? getDayRecord(activeDate)?.lines.find(l => lineBase(l.name) === base) : null;
+                if (own) activeLineName = own.name;
+                setMode(own ? 'operator' : 'machine');
+                scrollTo(0, 0);
+                return;
+              }
               if (who) openPerson(who.dataset.personRole, who.dataset.person); else showPerf(card.dataset.lineCard);
             });
             card.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target === card) showPerf(card.dataset.lineCard); });
@@ -8818,7 +8827,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           const pillLines = isIe ? rec.lines.filter(l => ownsLine(l.name, rec)) : rec.lines;
           pills.innerHTML = pillLines.length
             ? pillLines.map(l => `
-                <button type="button" data-select-line="${esc(l.name)}" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap shrink-0 transition ${l.name === activeLineName ? 'bg-[#0c2d57] text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-sky-50'}">${esc(labelOf(l))}${l.closed ? ' · Closed' : ''}</button>
+                <button type="button" data-select-line="${esc(l.name)}" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap shrink-0 transition ${l.name === activeLineName ? 'bg-[#0c2d57] text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-sky-50'}">${esc(labelOf(l))}${l.closed ? ' · Closed' : ''}${mcAccOf(lineBase(l.name)).length ? `<i class="pill-n">${mcAccOf(lineBase(l.name)).length}</i>` : ''}</button>
               `).join('')
             : `<span class="text-xs font-semibold text-slate-400">${isIe ? 'Belum ada line untuk akun Anda. Minta Admin mengatur line akun ini.' : 'No lines created yet. Line Leaders will create lines on first login.'}</span>`;
           pills.querySelectorAll('[data-select-line]').forEach(b => {
@@ -9148,6 +9157,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       // Hasil perbaikan hanya disahkan Line Leader line itu sendiri. Line tanpa akun leader (juga Outside line): Admin
       const mcLed = (r) => accounts.some(a => a.role === 'operator' && a.assignedLine && lineBase(a.assignedLine) === r.line);
       const mcCanConfirm = (r) => currentUser?.role === (mcLed(r) ? 'operator' : 'admin') && ownsLine(r.line);
+      // Tombolnya di halaman Line Leader / Output line itu. Line yang tidak ada hari ini (juga Outside line) tetap di halaman Breakdown
+      const mcOnPage = (r) => (mcNowRec(r)?.lines || []).some(l => lineBase(l.name) === r.line);
+      const mcAccOf = (base) => mcAll().filter(r => r.st === 'check' && r.line === base && mcCanConfirm(r) && mcOnPage(r));
+      const mcAccBtns = (r) => `<div class="mc-two"><button type="button" class="mc-btn ok" data-mc-do="ok" data-id="${esc(r.id)}">Running well</button><button type="button" class="mc-btn no" data-mc-do="back" data-id="${esc(r.id)}">Still broken</button></div>`;
       const mcWaitFor = (r) => mcLed(r) ? `the ${r.line} leader` : 'Admin';
       const mcNowRec = (r) => getDayRecord(getTodayKey()) || recordsByDate[r.dk];
       const mcCanDelete = (r) => currentUser?.role === 'admin' || Boolean(currentUser) && r.st === 'wait' && r.u === currentUser.username;
@@ -9178,7 +9191,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const crew = mcCanAssign(r) ? mcCrew(r) : [], take = `<button type="button" class="mc-btn" data-mc-do="take" data-id="${id}">Take this job</button>`;
         const act = r.st === 'wait' && mcCanFix(r) ? !crew.length ? take : `<div class="mc-two">${take}<button type="button" class="mc-btn as" data-mc-do="pick" data-id="${id}" aria-expanded="${mcAssign === r.id}">${r.toU ? 'Reassign' : 'Assign'}</button></div>${mcAssign === r.id ? `<div class="mc-as"><b>Who should do this job?</b><div class="mc-chips">${crew.map(x => `<button type="button" data-mc-do="assign" data-id="${id}" data-to="${esc(x.a.username)}" aria-pressed="${r.toU === x.a.username}">${esc(x.a.name)}<small>${[x.own ? 'This line' : '', x.n ? `${x.n} job${x.n > 1 ? 's' : ''} now` : ''].filter(Boolean).join(' · ') || 'Free'}</small></button>`).join('')}</div></div>` : ''}`
           : r.st === 'work' && mcCanFix(r) ? `<label class="mc-f">Action / spare parts<input data-mc-fix="${id}" maxlength="160" autocomplete="off" placeholder="e.g. replaced needle DB×1"></label><button type="button" class="mc-btn ok" data-mc-do="fix" data-id="${id}">Repair done</button>`
-          : r.st === 'check' && mcCanConfirm(r) ? `<div class="mc-two"><button type="button" class="mc-btn ok" data-mc-do="ok" data-id="${id}">Running well</button><button type="button" class="mc-btn no" data-mc-do="back" data-id="${id}">Still broken</button></div>` : '';
+          : r.st === 'check' && mcCanConfirm(r) ? mcOnPage(r) ? '<div class="mc-to on">Confirm on the Line Leader / Output page</div>' : mcAccBtns(r) : '';
         const own = r.st === 'wait' ? mcOwners(r) : [];
         const names = esc(own.map(mcName).join(', ')), to = r.st !== 'wait' ? '' : mcLate(r) && (own.length || r.toU) ? `All mechanics (${r.toU ? esc(r.toN) : names} did not take it in ${MC_OPEN_AFTER} min)` : !own.length ? 'All mechanics (no mechanic account for this line)' : names;
         return `<article class="mc-t ${open ? r.lv === 'slow' ? 'slow' : 'stop' : 'done'}" data-mc-id="${id}"><header><b>${esc(r.line)}</b><span>${time}</span></header><div>
@@ -9200,7 +9213,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const work = all.filter(r => r.st === 'work').sort((a, b) => rank(a) - rank(b) || a.at - b.at);
         const done = all.filter(r => r.st === 'check' || r.st === 'done' && mcDay(r.okAt) === today).sort((a, b) => (a.st === 'done') - (b.st === 'done') || b.end - a.end);
         const taken = all.filter(r => r.first && mcDay(r.first) === today);
-        $('mcIntro').textContent = isMechLead() ? 'Reports for your lines. Take a job yourself or assign it to a mechanic.' : isMechanic() ? 'Reports for your lines. Stopped machines are always on top.' : 'New reports are made on the Line Leader / Output page. After a repair, only the Line Leader of that line taps Running well or Still broken.';
+        $('mcIntro').textContent = isMechLead() ? 'Reports for your lines. Take a job yourself or assign it to a mechanic.' : isMechanic() ? 'Reports for your lines. Stopped machines are always on top.' : 'New reports are made on the Line Leader / Output page. After a repair, the Line Leader of that line confirms it there.';
         const html = [['Waiting', wait], ['In repair', work], ['Done today', done]].map(([name, list]) => `<div class="mc-col"><h3>${name}<span>${list.length}</span></h3>${list.map(mcCard).join('') || '<div class="mc-none">None</div>'}</div>`).join('');
         $('mcKpi').innerHTML = [['#be123c', wait.length, 'Waiting'], ['#1d4f91', work.length, 'In repair'], ['#07704b', done.length, 'Done today'],
           ['#0e6480', taken.length ? mcDur(Math.round(avgOf(taken.map(r => mcSpan(r.at, r.first, r.line))))) : '-', 'Avg response today']].map(([c, n, t]) => `<div style="background:${c}"><b>${n}</b>${t}</div>`).join('');
@@ -9222,8 +9235,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const badge = $('mcBadge');
         if (!badge) return;
         const list = !currentUser ? [] : mcAll().filter(r => r.st === 'wait' ? mcCanFix(r) : r.st === 'check' && mcCanConfirm(r));
-        badge.hidden = !list.length;
-        badge.textContent = list.length;
+        const acc = list.filter(r => r.st === 'check' && mcOnPage(r)).length;
+        [[badge, list.length - acc], [$('opBadge'), acc]].forEach(([el, n]) => { el.hidden = !n; el.textContent = n || ''; });
         const sig = (r) => `${r.id}|${r.st}|${r.again || 0}|${r.st === 'wait' && r.asAt || ''}`, keys = new Set(list.map(sig)), user = currentUser?.username || '';
         const fresh = mcSeen && mcSeenFor === user ? list.filter(r => !mcSeen.has(sig(r)) && r.u !== (r.st === 'wait' ? user : '') && (!mcHeld(r) || r.toU === user)) : [];
         mcSeen = keys;
@@ -9310,7 +9323,16 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       const noteBy = (x) => `${esc(x.n)} · ${esc({ operator: 'Line Leader', ie: 'IE', admin: 'Admin' }[x.r] || x.r)} · ${mcDay(x.at) === activeDate ? '' : `${shortDate(mcDay(x.at))} `}${new Date(x.at).toTimeString().slice(0, 5)}`;
       const noteHtml = (name) => notesOf(name).map(x => `<div class="lc-note">${esc(x.text)}<small>Note · ${noteBy(x)}</small></div>`).join('');
       const canNote = (name) => Boolean(currentUser) && !isMechanic() && canEditDate() && ownsLine(name);
+      // Mesin yang selesai diperbaiki dan menunggu disahkan, di atas halaman Line Leader / Output
+      let accHtml = '';
+      function renderAcc(line) {
+        const list = line ? mcAccOf(lineBase(line.name)) : [], box = $('opAcc');
+        const html = list.map(r => `<article><div><b>${esc(r.line)}: machine repaired. Running well?</b><span>${esc(r.type)} ${esc(r.seri)} · Unit ${esc(r.unit)} · ${esc(r.prob)}</span><small>${esc(r.fix || '-')} · ${esc(r.by)}, ${mcTime(r.end)}</small></div>${mcAccBtns(r)}</article>`).join('');
+        box.hidden = !list.length;
+        if (html !== accHtml) { box.innerHTML = html; accHtml = html; }
+      }
       function renderOpExtra(line) {
+        renderAcc(line);
         $('opExtra').classList.toggle('hidden', !line);
         const key = line ? `${activeDate}|${lineBase(line.name)}` : '', box = $('noteText');
         // Ketikan yang belum disimpan tetap milik line dan tanggalnya
@@ -9609,6 +9631,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMcForm(); });
         $('mcBoard').addEventListener('input', (e) => { if (e.target.dataset.mcFix) mcDraft.set(e.target.dataset.mcFix, e.target.value); });
         $('mcBoard').addEventListener('focusout', () => setTimeout(() => { if (currentMode === 'machine') renderWhenFree(); }, 0));
+        $('opAcc').addEventListener('click', (e) => { const b = e.target.closest('[data-mc-do]'); if (b) mcAct(b.dataset.id, b.dataset.mcDo); });
         $('mcBoard').addEventListener('click', (e) => { const b = e.target.closest('[data-mc-do]'); if (b) mcAct(b.dataset.id, b.dataset.mcDo, b.dataset.to); });
         setInterval(() => { if (currentMode === 'machine' && !pressing()) renderMachines(); mcNotify(); }, 15000); // laporan yang lewat 10 menit ikut berbunyi
         initPerf();
