@@ -3789,6 +3789,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               <button type="button" data-tp-by="mechanic" class="tp-by-btn">Mechanic</button>
               <button type="button" data-tp-by="mechLead" class="tp-by-btn">Mechanic Leader</button>
               <button type="button" data-tp-by="qc" class="tp-by-btn">QC</button>
+              <button type="button" data-tp-by="buyer" class="tp-by-btn">Customer</button>
             </div>
             <div id="tpPeriodToggle" class="inline-flex items-center p-0.5 rounded-full bg-slate-100 border border-slate-200">
               <button type="button" data-tp-period="daily" class="tp-period-btn">Daily</button>
@@ -6977,9 +6978,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           if (people.some(p => p.name)) people.forEach(p => {
             strong.push(rows.length);
             rows.push([p.name || 'Not set', `${p.lines.length} line${p.lines.length > 1 ? 's' : ''}`, ...cells(p)]);
-            p.lines.forEach(l => rows.push([p.name || 'Not set', l.name, ...cells(l)]));
+            p.lines.forEach(l => rows.push([p.name || 'Not set', tpBy === 'buyer' && l.styles.size ? `${l.name} (${[...l.styles.values()].join(', ')})` : l.name, ...cells(l)]));
           });
-          return { head: [PERSON_ROLES[tpBy], 'Line', 'Output', 'Forecast Now', 'Achievement', 'Forecast', 'EFF', `Productivity (${PD_UNIT})`, 'MP (avg/day)'], rows, strong };
+          return { head: [tpRole(), tpBy === 'buyer' ? 'Line (Style)' : 'Line', 'Output', 'Forecast Now', 'Achievement', 'Forecast', 'EFF', `Productivity (${PD_UNIT})`, 'MP (avg/day)'], rows, strong };
         }
         const agg = aggregateLinesForPeriod(period), variance = (d) => d.actual - d.present;
         if (id === 'kpi') {
@@ -8728,32 +8729,47 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
       // Setiap line dihitung untuk orang yang tercatat pada hari itu, jadi pergantian orang tidak mengubah hari sebelumnya
       // Line yang ditulis dengan dua nama ("Budi / Dewi") dihitung penuh untuk masing-masing orang
+      // Customer: dihitung per bagian, jadi output line Startup dengan dua customer masuk ke customer-nya masing-masing.
+      // Mesin line itu dibagi menurut menit kerja tiap bagian, sehingga jumlah semua customer = jumlah semua line.
+      const tpRole = () => tpBy === 'buyer' ? 'Customer' : PERSON_ROLES[tpBy];
       function teamPerformance(field, period) {
         const people = new Map(), blank = () => ({ mp: 0, days: 0, target: 0, present: 0, actual: 0, prod: 0, avail: 0, out: 0, shift: 0 });
         getPeriodDateKeys(period).forEach(dk => {
           const elapsed = getElapsed(dk), teams = new Map();
           workLines(getDayRecord(dk)).forEach(l => { const b = lineBase(l.name); teams.set(b, [...(teams.get(b) || []), l]); });
           teams.forEach((parts, base) => {
-            const p = productivityOf([{ lines: parts, elapsed }]), names = new Map(parts.flatMap(l => splitNames(l[field])).map(n => [n.toLowerCase(), n]));
+            const p = productivityOf([{ lines: parts, elapsed }]), byPart = field === 'buyer';
+            const names = new Map(parts.flatMap(l => byPart ? [tidyName(l.buyer)] : splitNames(l[field])).map(n => [n.toLowerCase(), n]));
             if (!names.size) names.set('', '');
-            const day = { ...blank(), out: p.out, shift: p.shift };
-            delete day.days;
-            day.mp = mpOfLine(parts);
-            parts.forEach(l => {
-              const m = calcLineMetrics(l, elapsed);
-              day.target += Number(l.target) || 0;
-              day.present += m.presentTarget;
-              day.actual += m.actual;
-              day.prod += m.producedMins;
-              day.avail += m.availableMins;
-            });
+            const metrics = new Map(parts.map(l => [l, calcLineMetrics(l, elapsed)]));
+            const minutes = (ls) => ls.reduce((t, l) => t + metrics.get(l).availableMins, 0), worked = minutes(parts);
+            const dayOf = (own) => {
+              const day = { ...blank(), out: p.out, shift: p.shift };
+              delete day.days;
+              if (own.length < parts.length) {
+                day.out = parts.some(machinesOf) ? own.reduce((t, l) => t + metrics.get(l).actual, 0) : 0;
+                day.shift = p.shift * (worked ? minutes(own) / worked : own.length / parts.length);
+              }
+              day.mp = mpOfLine(own);
+              own.forEach(l => {
+                const m = metrics.get(l);
+                day.target += Number(l.target) || 0;
+                day.present += m.presentTarget;
+                day.actual += m.actual;
+                day.prod += m.producedMins;
+                day.avail += m.availableMins;
+              });
+              return day;
+            };
             names.forEach((name, key) => {
+              const own = byPart ? parts.filter(l => tidyName(l.buyer).toLowerCase() === key) : parts, day = dayOf(own);
               if (!people.has(key)) people.set(key, { ...blank(), key, name, shared: 0, lines: new Map() });
               const person = people.get(key);
               person.name = name;
               if (names.size > 1) person.shared += 1;
               if (person.last !== dk) { person.last = dk; person.days += 1; }
-              if (!person.lines.has(base)) person.lines.set(base, { ...blank(), name: base });
+              if (!person.lines.has(base)) person.lines.set(base, { ...blank(), name: base, styles: new Map() });
+              own.forEach(l => { const st = tidyName(l.style); if (st) person.lines.get(base).styles.set(styleKey(st), st); });
               person.lines.get(base).days += 1;
               [person, person.lines.get(base)].forEach(t => Object.keys(day).forEach(k => { t[k] += day[k]; }));
             });
@@ -8775,11 +8791,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         $('tpPeriodToggle').classList.toggle('hidden', isRange);
         $('tpRangeBadge').classList.toggle('hidden', !isRange);
         $('tpRangeBadge').textContent = isRange ? rangeText : '';
-        const role = PERSON_ROLES[tpBy], rows = teamPerformance(tpBy, tpPeriod), set = rows.filter(r => r.name);
+        const customer = tpBy === 'buyer', stylesOf = (r) => new Set(r.lines.flatMap(l => [...l.styles.keys()])).size;
+        const role = tpRole(), rows = teamPerformance(tpBy, tpPeriod), set = rows.filter(r => r.name);
         const label = isRange ? `Range (${rangeText})` : tpPeriod === 'weekly' ? 'Weekly (7 Days)' : tpPeriod === 'monthly' ? 'Monthly' : 'Daily';
-        $('tpSubtitle').textContent = `${label} · ${dashKind ? `${kindOnly()} · ` : ''}${set.length} ${role} · Sorted by efficiency · Tap a name to see the lines${rows.some(r => r.shared) ? ' · A line with two names counts for both' : ''}`;
+        $('tpSubtitle').textContent = `${label} · ${dashKind ? `${kindOnly()} · ` : ''}${set.length} ${role}${customer && set.length > 1 ? 's' : ''} · Sorted by efficiency · ${customer ? 'Tap a customer to see the lines and styles' : 'Tap a name to see the lines'}${rows.some(r => r.shared) ? customer ? ' · A startup line with two customers is split by style' : ' · A line with two names counts for both' : ''}`;
         if (!set.length) {
-          $('tpList').innerHTML = `<div class="col-span-full py-8 text-center text-xs font-bold text-slate-400">${dashKind ? `No ${role} on ${dashKind === 'none' ? 'unlabeled' : dashKind} lines for this period.` : `No ${role} recorded yet. Fill in ${role} in Line Information.`}</div>`;
+          $('tpList').innerHTML = `<div class="col-span-full py-8 text-center text-xs font-bold text-slate-400">${dashKind ? `No ${role} on ${dashKind === 'none' ? 'unlabeled' : dashKind} lines for this period.` : `No ${role} recorded yet. Fill in ${customer ? 'Buyer' : role} in Line Information.`}</div>`;
           return;
         }
         const pct = (v) => v === null ? '-' : `${v}%`, effText = (v) => v === null ? '-' : formatEff(v), tone = (v) => v === null ? '' : v < 70 ? 'lo' : 'hi';
@@ -8788,7 +8805,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           return `
             <article class="tp" data-tp-person="${esc(r.key)}">
               <button type="button" class="tp-hd" data-tp-toggle="${esc(r.key)}" aria-expanded="${open}">
-                <div class="tp-row"><span class="tp-nm">${esc(r.name || 'Not set')}</span><span class="tp-ln">${r.lines.length} line${r.lines.length > 1 ? 's' : ''} ${open ? '▴' : '▾'}</span></div>
+                <div class="tp-row"><span class="tp-nm">${esc(r.name || 'Not set')}</span><span class="tp-ln">${r.lines.length} line${r.lines.length > 1 ? 's' : ''}${customer ? ` · ${stylesOf(r)} style${stylesOf(r) === 1 ? '' : 's'}` : ''} ${open ? '▴' : '▾'}</span></div>
                 <div class="tp-row"><span class="tp-ln">${esc(r.lines.map(l => l.name).join(', '))}</span></div>
                 <div class="tp-st">
                   <div><b class="${tone(r.eff)}">${effText(r.eff)}</b>Efficiency</div>
@@ -8799,7 +8816,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                 <div class="tp-bar"><i style="width:${Math.min(100, r.ach ?? 0)}%;background:${tint}"></i></div>
                 <div class="tp-row" style="margin-top:6px"><span class="tp-ln">${fmt(r.actual)} / ${fmt(r.present)} pcs</span><span class="tp-ln">Forecast ${fmt(r.target)}</span></div>
               </button>
-              ${open ? `<div class="tp-ls">${r.lines.map(l => `<button type="button" class="tp-li" data-tp-line="${esc(l.name)}"><span><b>${esc(l.name)}</b><br>${fmt(l.actual)} / ${fmt(l.present)}<br>${fmt(l.mpDay)} MP</span><span>EFF <b>${effText(l.eff)}</b></span><span>${prodText(l.pd)} ${PD_UNIT}</span></button>`).join('')}</div>` : ''}
+              ${open ? `<div class="tp-ls">${r.lines.map(l => `<button type="button" class="tp-li" data-tp-line="${esc(l.name)}"><span><b>${esc(l.name)}</b>${customer && l.styles.size ? `<br>${esc([...l.styles.values()].join(', '))}` : ''}<br>${fmt(l.actual)} / ${fmt(l.present)}<br>${fmt(l.mpDay)} MP</span><span>EFF <b>${effText(l.eff)}</b></span><span>${prodText(l.pd)} ${PD_UNIT}</span></button>`).join('')}</div>` : ''}
             </article>`;
         }).join('');
         $('tpList').querySelectorAll('[data-tp-toggle]').forEach(b => b.addEventListener('click', () => {
