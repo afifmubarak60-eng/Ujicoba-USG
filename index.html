@@ -2853,6 +2853,7 @@ video {
     }
     .bn-lead [data-bn-pid] { min-height:44px; font-size:16px; } .bn-lead #btnBnSaveHourly, .bn-lead #bnInputCard select { min-height:44px; }
 
+    .db-line { min-height:44px; max-width:100%; padding:0 12px; border:1px solid #fda4af; border-radius:12px; background:#fff; color:#0c2d57; font-size:14px; font-weight:800; } .db-line.on { background:#be123c; border-color:#be123c; color:#fff; } .db-line option { background:#fff; color:#0c2d57; } @media (max-width:520px) { .db-line { flex:1 0 100%; } }
     .rn-btn { min-height:44px; padding:0 14px; border-radius:12px; background:#dbe8f9; color:#0c2d57; font-size:13px; font-weight:800; } .rn-btn.hidden { display:none; }
 
     /* ==================== MESIN RUSAK ==================== */
@@ -3655,7 +3656,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             <h3 class="text-xs font-black uppercase tracking-wider text-rose-700">Top 10 Bottleneck (One-Piece Flow P2+, WIP &gt; 30)</h3>
             <p class="text-[10px] font-semibold text-slate-500">Proses 1 (P1) dikecualikan dari status bottleneck. Klik tab Bottleneck &amp; Flow untuk detail.</p>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="dashBnLine" class="db-line" aria-label="Pilih line untuk Top 10 Bottleneck"></select>
             <span id="dashBnCountBadge" class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[11px] font-black">0</span>
             <button type="button" id="btnDashOpenBottleneck" class="px-3 py-1 rounded-full bg-[#0c2d57] hover:bg-sky-900 text-white text-[10px] font-extrabold uppercase">Buka Flow</button>
             <button type="button" class="xp" data-sec-export="bn" aria-haspopup="menu" aria-label="Export Top 10 Bottleneck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Export</button>
@@ -5423,7 +5425,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           currentMode = homeMode();
         }
 
-        if (currentMode !== 'dashboard') { personView = null; dashKind = ''; } // kembali ke dashboard selalu menampilkan semua line
+        if (currentMode !== 'dashboard') { personView = null; dashKind = ''; dashBnLine = ''; } // kembali ke dashboard selalu menampilkan semua line
         updateNavTabsVisibility();
 
         dashView?.classList.toggle('hidden', currentMode !== 'dashboard');
@@ -6779,7 +6781,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       };
       const sectionPeriod = (id) => SECTIONS[id].period?.() || 'daily';
       function sectionMeta(id) {
-        const m = getExportMeta(sectionPeriod(id));
+        const m = getExportMeta(sectionPeriod(id)), pick = id === 'bn' ? withKind(true, dashBottleneck).pick : '';
+        if (pick) { m.dataPeriodText += ` · ${pick}`; m.fileRangeTag += `_${pick.replace(/[^A-Za-z0-9]+/g, '-')}`; }
         if (!dashKind) return m;
         return { ...m, dataPeriodText: `${m.dataPeriodText} · ${kindOnly()}`, fileRangeTag: `${m.fileRangeTag}_${KIND_NAMES[dashKind].replace(' ', '-')}` };
       }
@@ -6859,7 +6862,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           console.error('Export section error:', err);
           showToast(`Could not export ${name}.`);
         }
-      }), [sectionPeriod(id)], () => [id, dashKind, tpBy, pf.who, pf.line, sectionPeriod(id)].join());
+      }), [sectionPeriod(id)], () => [id, dashKind, dashBnLine, tpBy, pf.who, pf.line, sectionPeriod(id)].join());
 
       // only = satu bagian saja (kunci SECTIONS). Semua data dibaca sebelum menunggu foto, jadi filter yang aktif tidak tertukar di tengah jalan
       async function exportPdfReport(only = '', table = null) {
@@ -10863,6 +10866,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       }
 
       // Data bottleneck untuk Main Dashboard. Pada mode Range dipakai keadaan di tanggal akhir.
+      let dashBnLine = ''; // line yang dipilih di Top 10 Bottleneck, '' = semua. Kartu line dan export lain tidak ikut
       function dashBottleneck() {
         const isRange = dateFilterMode === 'range' && Boolean(activeEndDate && activeEndDate > activeDate);
         const dateKey = isRange ? activeEndDate : activeDate;
@@ -10873,7 +10877,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const shut = new Set((getDayRecord(dateKey)?.lines || []).filter(l => l.closed).map(l => lineBase(l.name)));
         const shown = new Set(visibleLines(getDayRecord(dateKey)).map(l => lineBase(l.name)));
         const allBottlenecks = m.allBottlenecks.filter(b => !shut.has(lineBase(b.lineName)) && (!(personView || (kindOn && dashKind)) || shown.has(lineBase(b.lineName))));
-        return { ...m, allBottlenecks, topBottlenecks: allBottlenecks.slice(0, 10), bottleneckCount: allBottlenecks.length, dateKey, isRange, live: dateKey === getTodayKey() };
+        const per = new Map([...shown].filter(b => !shut.has(b)).map(b => [b, 0]));
+        allBottlenecks.forEach(b => per.set(lineBase(b.lineName), (per.get(lineBase(b.lineName)) || 0) + 1));
+        const pick = per.has(dashBnLine) ? dashBnLine : '', picked = pick ? allBottlenecks.filter(b => lineBase(b.lineName) === pick) : allBottlenecks;
+        return { ...m, allBottlenecks, per, pick, picked, topBottlenecks: picked.slice(0, 10), bottleneckCount: allBottlenecks.length, dateKey, isRange, live: dateKey === getTodayKey() };
       }
 
       const lineBase = (name) => getLineBaseInfo(name).base;
@@ -10934,11 +10941,15 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       }
 
       function renderDashBottleneck(bn) {
-        if ($('dashBnCountBadge')) $('dashBnCountBadge').textContent = bn.bottleneckCount;
+        if ($('dashBnCountBadge')) $('dashBnCountBadge').textContent = bn.picked.length;
+        const sel = $('dashBnLine'), opts = `<option value="">Semua line (${bn.bottleneckCount})</option>${[...bn.per].sort((a, b) => a[0].localeCompare(b[0], 'en', { numeric: true })).map(([n, c]) => `<option value="${esc(n)}">${esc(n)} (${c})</option>`).join('')}`;
+        if (sel.dataset.has !== opts) { sel.innerHTML = opts; sel.dataset.has = opts; } // daftar yang sedang terbuka tidak tertutup sendiri
+        sel.value = bn.pick;
+        sel.classList.toggle('on', Boolean(bn.pick));
         const el = $('dashTopBottleneckContainer');
         if (el) {
           el.innerHTML = bn.topBottlenecks.length === 0
-            ? `<div class="col-span-full text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-center">Tidak ada bottleneck (WIP &gt; ${BN_LIMIT}) pada proses P2+.</div>`
+            ? `<div class="col-span-full text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-center">Tidak ada bottleneck (WIP &gt; ${BN_LIMIT}) pada proses P2+${bn.pick ? ` di ${esc(bn.pick)}` : ''}.</div>`
             : bn.topBottlenecks.map(b => `
                 <div data-bn-line="${esc(b.lineName)}" class="cursor-pointer rounded-xl bg-rose-50/90 hover:bg-rose-100/70 border border-rose-200 p-3 flex flex-col gap-1 transition">
                   <div class="flex items-center justify-between text-[10px] font-extrabold text-rose-700">
@@ -12241,6 +12252,7 @@ async delh(d) {
       $('pmToday').addEventListener('click', () => movePerfDate(() => { dateFilterMode = 'single'; activeDate = activeEndDate = getTodayKey(); }));
       // Ketuk area kosong di luar jendela = tutup. Tekanan harus dimulai di luar juga, supaya memblok teks tidak menutupnya
       let perfDownOutside = false;
+      $('dashBnLine').addEventListener('change', (e) => { dashBnLine = e.target.value; renderDashboard(); });
       $('dashKindFilter').addEventListener('click', (e) => { const b = e.target.closest('[data-kind]'); if (b) setDashKind(b.dataset.kind); });
       $('btnKindAll').addEventListener('click', () => { setDashKind(''); $('dashKindFilter').querySelector('button')?.focus({ preventScroll: true }); });
       document.addEventListener('click', (e) => {
@@ -13357,7 +13369,7 @@ async delh(d) {
           if (!safeToReload() || !saveLocalRelease()) return;
           sessionStorage.setItem(UPDATE_KEY, JSON.stringify({
             file: fileTime, at: Date.now(), from: pageTime,
-            view: { date: activeDate === getTodayKey() ? '' : activeDate, end: activeEndDate, filter: dateFilterMode, line: activeLineName, chart: chartPeriod, eff: effPeriod, pd: pdPeriod, tp: tpPeriod, by: tpBy, pf: pf.period, dashKind, who: personView, y: scrollY }
+            view: { date: activeDate === getTodayKey() ? '' : activeDate, end: activeEndDate, filter: dateFilterMode, line: activeLineName, chart: chartPeriod, eff: effPeriod, pd: pdPeriod, tp: tpPeriod, by: tpBy, pf: pf.period, dashKind, bnLine: dashBnLine, who: personView, y: scrollY }
           }));
           location.reload();
         } catch (_) { /* tidak ada internet: dicoba lagi nanti */ } finally { checking = false; }
@@ -13380,6 +13392,7 @@ async delh(d) {
           tpBy = v.by || tpBy;
           pf.period = v.pf || pf.period;
           dashKind = Object.keys(KIND_NAMES).includes(v.dashKind) ? v.dashKind : '';
+          dashBnLine = v.bnLine || '';
           personView = v.who || null;
           return () => {
             scrollTo(0, v.y || 0);
