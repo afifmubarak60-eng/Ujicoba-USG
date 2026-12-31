@@ -2854,6 +2854,7 @@ video {
     .bn-lead [data-bn-pid] { min-height:44px; font-size:16px; } .bn-lead #btnBnSaveHourly, .bn-lead #bnInputCard select { min-height:44px; }
 
     .db-line { min-height:44px; max-width:100%; padding:0 12px; border:1px solid #fda4af; border-radius:12px; background:#fff; color:#0c2d57; font-size:14px; font-weight:800; } .db-line.on { background:#be123c; border-color:#be123c; color:#fff; } .db-line option { background:#fff; color:#0c2d57; } @media (max-width:520px) { .db-line { flex:1 0 100%; } }
+    .su-f { min-width:0; padding:7px 10px; border-radius:12px; background:#e9f1fb; font-size:12px; font-weight:600; line-height:1.3; color:var(--mute); font-variant-numeric:tabular-nums; } .su-f b { display:block; font-size:17px; font-weight:900; color:#0c2d57; } .su-f small { display:block; font-size:12px; } .su-f strong { color:#14243a; font-weight:800; }
     .rn-btn { min-height:44px; padding:0 14px; border-radius:12px; background:#dbe8f9; color:#0c2d57; font-size:13px; font-weight:800; } .rn-btn.hidden { display:none; }
 
     /* ==================== MESIN RUSAK ==================== */
@@ -8249,7 +8250,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                   <div class="lc-tr"><div class="lc-bar"><i style="width:${ofForecast}%"></i></div>${dailyTarget > 0 && !same ? `<u style="left:${Math.min(100, presentTarget / dailyTarget * 100)}%"></u>` : ''}</div>
                   <div class="lc-tl"><span><b>${pctOf(actual, dailyTarget)}%</b> of ${isRange ? 'Range ' : ''}Forecast <b>${fmt(dailyTarget)}</b></span>${same ? '' : `<span><i></i>${nowWord}</span>`}</div>
                 </div>
-                <div class="lc-dr">${isDualGroup ? `<div class="pr-list">${groupLines.map(x => productHtml(x, cardDate, partName(x))).join('')}</div>` : `<div class="lc-day">${isDateKey(groupLines[0].psd) ? `<em>${psdText(groupLines[0], cardDate)}</em> PSD ${shortDate(groupLines[0].psd)}` : 'PSD not set'}</div>`}${!isRange && dailyTarget > 0 && actual >= dailyTarget ? `<span class="lc-done">${icon('cup')}Forecast Achieved</span>` : ''}</div>
+                <div class="lc-dr">${isDualGroup ? `<div class="pr-list">${groupLines.map(x => productHtml(x, cardDate, partName(x))).join('')}${groupLines.map(x => `<div class="su-f">Forecast<b>${fmt(Number(x.target) || 0)}</b><small>Output <strong>${fmt(calcLineMetrics(x).actual)}</strong></small></div>`).join('')}</div>` : `<div class="lc-day">${isDateKey(groupLines[0].psd) ? `<em>${psdText(groupLines[0], cardDate)}</em> PSD ${shortDate(groupLines[0].psd)}` : 'PSD not set'}</div>`}${!isRange && dailyTarget > 0 && actual >= dailyTarget ? `<span class="lc-done">${icon('cup')}Forecast Achieved</span>` : ''}</div>
                 <div class="lc-s">
                   <div class="big">EFF<b class="${eff < 70 ? 'lo' : 'hi'}">${formatEff(eff)}</b></div>
                   <div class="big">Productivity<b>${prodText(pd.value)}</b><small>${pd.value === null ? '' : PD_UNIT}</small></div>
@@ -10186,7 +10187,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                     <div class="text-[10px] font-bold text-[#0c2d57]">Jam: ${dmRangeTxt}</div>
                   </div>
                   <div class="flex items-baseline justify-between pt-1">
-                    <div class="text-2xl font-black text-slate-800 tabular-nums">${fmt(dmM.actual)} <span class="text-xs font-bold text-slate-400">/ ${fmt(dmM.presentTarget)}</span></div>
+                    <div class="text-2xl font-black text-slate-800 tabular-nums">${fmt(dmM.actual)} <span class="text-xs font-bold text-slate-500">/ ${fmt(dmM.presentTarget)}${dmM.presentTarget === dm.target ? '' : ' now'}</span><div data-part-forecast class="text-xs font-bold text-slate-500">Forecast <b class="text-base font-black text-[#0c2d57]">${fmt(Number(dm.target) || 0)}</b></div></div>
                     <div class="text-right">
                       <div class="text-[9px] font-bold uppercase text-slate-400">TIS</div>
                       <div class="text-sm font-black text-[#0c2d57] tabular-nums">${fmt(tisOf(dm))}</div>
@@ -12196,6 +12197,7 @@ async delh(d) {
 
       // Export satu bagian: menu kecil di dekat tombolnya
       let secOpen = null;
+      let secAt = 0;
       const closeSecMenu = (back) => {
         if (!secOpen) return;
         secOpen.setAttribute('aria-expanded', 'false');
@@ -12212,6 +12214,7 @@ async delh(d) {
         const menu = $('secMenu'), id = btn.dataset.secExport, meta = sectionMeta(id), z = pageZoom(), box = btn.getBoundingClientRect(), at = { top: box.top / z, bottom: box.bottom / z, right: box.right / z };
         secOpen = btn;
         btn.setAttribute('aria-expanded', 'true');
+        secAt = scrollY;
         $('secMenuName').textContent = SECTIONS[id].name;
         $('secMenuInfo').textContent = `${meta.periodLabel} · ${meta.dataPeriodText}`;
         menu.hidden = false;
@@ -12220,7 +12223,8 @@ async delh(d) {
         menu.style.top = `${Math.max(8, below ? at.bottom + 6 : at.top - 6 - menu.offsetHeight)}px`;
         if (!e.detail) menu.querySelector('button').focus({ preventScroll: true }); // dibuka dari keyboard
       });
-      addEventListener('scroll', () => closeSecMenu(), { passive: true });
+      // Sisa geseran dari sebelum menu dibuka tidak menutupnya; menutup bila halaman bergeser sesudah itu
+      addEventListener('scroll', () => { if (Math.abs(scrollY - secAt) > 8) closeSecMenu(); }, { passive: true });
       addEventListener('resize', () => closeSecMenu());
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSecMenu(true); });
 
