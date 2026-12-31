@@ -2895,7 +2895,14 @@ video {
     .op-x { display:grid; gap:14px; padding-top:16px; border-top:1px solid #d9e2ee; } .op-x.hidden, .op-nf.hidden { display:none; } .op-xb { display:grid; gap:10px; } .op-xb > div:empty, .op-nl:empty { display:none; }
     .op-nf { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px; align-items:end; } .op-nf textarea { width:100%; min-height:64px; padding:10px 13px; border:1px solid #a9b9cd; border-radius:13px; background:#fff; font-size:16px; line-height:1.4; font-weight:600; color:#14243a; resize:vertical; } @media (max-width:520px) { .op-nf { grid-template-columns:minmax(0,1fr); } }
     .op-nl { display:grid; gap:8px; } .op-nl > div { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:4px 6px 4px 13px; border-radius:13px; background:#eef3fa; } .op-nl p { min-width:0; padding:6px 0; font-size:14px; font-weight:700; color:#14243a; overflow-wrap:anywhere; white-space:pre-line; } .op-nl small { display:block; font-size:12px; font-weight:600; color:#4a5a70; } .op-nl button { min-height:44px; padding:0 10px; font-size:13px; font-weight:800; color:#be123c; }
-    .lc-note { border-radius:12px; padding:8px 12px; background:#eae7fb; color:#2f2568; font-size:13px; line-height:1.4; font-weight:700; text-align:left; overflow-wrap:anywhere; white-space:pre-line; } .lc-note small { display:block; font-size:12px; font-weight:600; } [data-line-closed] .lc-note { margin-top:0; }
+    .op-nk { grid-column:1/-1; display:grid; gap:8px; font-size:13px; color:#4a5a70; } .op-nk .mc-chips button { display:inline-flex; align-items:center; gap:8px; } .nt-dot { width:11px; height:11px; flex:none; border-radius:50%; background:var(--c); box-shadow:0 0 0 2px #fff; }
+    .op-nl > div { border-left:6px solid var(--c); } .op-nl p { flex:1 1 auto; } .op-nl select { min-height:44px; max-width:130px; padding:0 8px; border:1px solid #a9b9cd; border-radius:12px; background:#fff; font-size:14px; font-weight:700; color:#14243a; } @media (max-width:520px) { .op-nl > div { flex-wrap:wrap; justify-content:flex-end; padding-bottom:8px; } .op-nl p { flex:1 0 100%; } }
+    .nt-k { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:10px; } .nt-k button { min-width:0; padding:11px 14px; border-radius:16px; background:var(--c); color:#fff; text-align:left; font-size:13px; font-weight:800; transition:transform .16s, box-shadow .16s; } .nt-k b { display:block; font-size:25px; line-height:1.2; font-weight:900; font-variant-numeric:tabular-nums; } .nt-k small { display:block; font-size:12px; font-weight:600; }
+    .nt-k button:hover { transform:translateY(-2px); } .nt-k button[aria-pressed=true] { box-shadow:0 0 0 3px #fff, 0 0 0 6px var(--c); } @media (max-width:1100px) { .nt-k { grid-template-columns:repeat(4,minmax(0,1fr)); } .nt-k button:first-child { grid-column:span 2; } } @media (max-width:560px) { .nt-k { grid-template-columns:repeat(2,minmax(0,1fr)); } } @media (prefers-reduced-motion:reduce) { .nt-k button { transition:none; } .nt-k button:hover { transform:none; } }
+    .nt-g { columns:3; column-gap:14px; margin:16px 0 -14px; } .nt-g.one, .nt-g.n1 { columns:1; } .nt-g.n2 { columns:2; } @media (max-width:1100px) { .nt-g { columns:2; } } @media (max-width:700px) { .nt-g, .nt-g.n2 { columns:1; } }
+    .nt-c { break-inside:avoid; margin-bottom:14px; min-width:0; padding:14px; border-radius:18px; background:#fff; border:1px solid #d9e2ee; border-top:5px solid var(--c); } .nt-c h4 { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; font-size:15px; font-weight:900; color:var(--c); } .nt-c h4 span { min-width:26px; padding:2px 9px; border-radius:99px; background:var(--c); color:#fff; font-size:12.5px; text-align:center; }
+    .nt-l { display:grid; gap:8px; } .nt-g.one .nt-l, .nt-g.n1 .nt-l { grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr)); align-items:start; } .nt-l > div { min-width:0; padding:9px 12px; border-radius:12px; background:#f1f5fb; } .nt-l b { font-size:14px; font-weight:900; color:#0c2d57; } .nt-l b span { font-size:12px; font-weight:700; color:#4a5a70; } .nt-l p { margin:2px 0 3px; font-size:14px; line-height:1.4; font-weight:700; color:#14243a; overflow-wrap:anywhere; white-space:pre-line; } .nt-l small { display:block; font-size:12px; font-weight:600; color:#4a5a70; }
+    .nt-m { min-height:44px; margin-top:6px; font-size:13px; font-weight:800; color:#1d4f91; text-decoration:underline; } .nt-0 { margin-top:16px; padding:18px; border-radius:16px; background:#f1f5fb; text-align:center; font-size:14px; font-weight:700; color:#33445c; }
     .mc-seg { display:inline-flex; gap:4px; padding:4px; border-radius:99px; background:#e3eaf3; } .mc-seg button { min-height:44px; padding:0 18px; border-radius:99px; font-size:14px; font-weight:800; color:#33445c; white-space:nowrap; } .mc-seg button[aria-pressed=true] { background:#0c2d57; color:#fff; }
     .pf-sel { min-height:36px; max-width:190px; padding:0 10px; border:1px solid #cbd5e1; border-radius:99px; background:#fff; font-size:13px; font-weight:700; color:#0c2d57; } @media (pointer:coarse) { .pf-sel { min-height:44px; font-size:16px; } }
     .pf-k { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px; margin-bottom:14px; } .pf-k > div { border-radius:18px; padding:12px 16px; color:#fff; font-size:13px; font-weight:700; } .pf-k b { display:block; font-size:25px; line-height:1.2; font-weight:900; } .pf-k small { display:block; font-size:12px; line-height:1.35; font-weight:600; }
@@ -3659,6 +3666,26 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         </div>
       </section>
 
+      <!-- Line Notes: rangkuman note semua line per kategori -->
+      <section id="ntDash" class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col gap-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-black text-slate-800 uppercase tracking-wider">Line Notes Summary</h3>
+            <p id="ntSubtitle" class="text-[11px] font-semibold text-slate-500"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="ntLine" class="pf-sel" aria-label="Line"></select>
+            <div id="ntPeriodToggle" class="inline-flex items-center p-0.5 rounded-full bg-slate-100 border border-slate-200">
+              <button type="button" data-nt-period="daily" class="nt-period-btn">Daily</button>
+              <button type="button" data-nt-period="weekly" class="nt-period-btn">Weekly</button>
+              <button type="button" data-nt-period="monthly" class="nt-period-btn">Monthly</button>
+            </div>
+            <span id="ntRangeBadge" class="hidden px-3 py-1 rounded-full bg-[#0c2d57]/10 text-[#0c2d57] text-[10px] font-extrabold uppercase tracking-wider">Range</span><button type="button" class="xp" data-sec-export="note" aria-haspopup="menu" aria-label="Export Line Notes Summary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Export</button>
+          </div>
+        </div>
+        <div id="ntBody"></div>
+      </section>
+
       <!-- Top 10 Bottleneck Summary (Integrated from One-Piece Flow Engine) -->
       <section class="glass-card rounded-2xl p-4 flex flex-col gap-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -3907,7 +3934,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             </div>
             <div id="opExtra" class="op-x hidden">
               <div class="op-xb"><button type="button" id="btnMcReport" class="mc-btn red">Report Breakdown</button><div id="opMc"></div></div>
-              <form id="noteForm" class="op-nf"><label class="mc-f"><span id="noteLabel">Note untuk kartu line</span><textarea id="noteText" rows="2" maxlength="200" placeholder="Tampil di kartu line pada Main Dashboard"></textarea></label><button type="submit" class="mc-btn">Simpan note</button></form>
+              <form id="noteForm" class="op-nf"><div class="op-nk"><b id="noteLabel">Note</b><div id="noteCats" class="mc-chips" role="group" aria-label="Kategori note"></div></div><label class="mc-f"><span>Isi note</span><textarea id="noteText" rows="2" maxlength="200" placeholder="Tampil di Line Notes Summary pada Main Dashboard"></textarea></label><button type="submit" class="mc-btn">Simpan note</button></form>
               <div id="noteList" class="op-nl"></div>
             </div>
           </div>
@@ -5512,7 +5539,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           currentMode = homeMode();
         }
 
-        if (currentMode !== 'dashboard') { personView = null; dashKind = ''; dashBnLine = ''; } // kembali ke dashboard selalu menampilkan semua line
+        if (currentMode !== 'dashboard') { personView = null; dashKind = ''; dashBnLine = ''; nt.line = nt.cat = ''; } // kembali ke dashboard selalu menampilkan semua line
         updateNavTabsVisibility();
 
         dashView?.classList.toggle('hidden', currentMode !== 'dashboard');
@@ -5692,7 +5719,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       // Dipanggil setiap layar digambar. Tidak melakukan apa pun bila semua data sudah ada.
       async function loadOldDays() {
         if (!['dashboard', 'operator', 'bottleneck'].includes(currentMode)) { showOldNote(0); return; }
-        const need = oldDaysNeeded(currentMode === 'dashboard' ? [chartPeriod, effPeriod, pdPeriod, pmPeriod, tpPeriod, pf.period] : []);
+        const need = oldDaysNeeded(currentMode === 'dashboard' ? [chartPeriod, effPeriod, pdPeriod, pmPeriod, tpPeriod, pf.period, nt.period] : []);
         showOldNote(need.length);
         // Ringkasan dari versi sebelumnya belum memuat output line: diambil sekali, hanya bila ada line yang memakai Order
         if (!need.length && (getActiveRecord()?.lines || []).some(l => Number(l.order) > 0)) need.push(...Object.keys(oldDays).filter(d => isOld(d) && !oldDays[d]['#']));
@@ -5705,7 +5732,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           setTimeout(loadOldDays, 10500);
         }
         oldBusy = false;
-        if (!ok) { showOldNote(oldDaysNeeded(currentMode === 'dashboard' ? [chartPeriod, effPeriod, pdPeriod, pmPeriod, tpPeriod, pf.period] : []).length); return; }
+        if (!ok) { showOldNote(oldDaysNeeded(currentMode === 'dashboard' ? [chartPeriod, effPeriod, pdPeriod, pmPeriod, tpPeriod, pf.period, nt.period] : []).length); return; }
         afterRemoteChange(true, true);
         if (!$('perfModal')?.classList.contains('hidden')) openPerfModal(currentPerfModalLine);
       }
@@ -6868,11 +6895,11 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       const SECTIONS = {
         kpi: { name: 'Summary' }, cards: { name: 'Line Performance' }, att: { name: 'Attention Required' }, low: { name: 'Efficiency Below 70%' },
         bn: { name: 'Top 10 Bottleneck' }, hourly: { name: 'Hourly Production' }, lines: { name: 'All Lines Performance', period: () => chartPeriod },
-        eff: { name: 'Efficiency Dashboard', period: () => effPeriod }, pd: { name: 'Productivity Dashboard', period: () => pdPeriod }, team: { name: 'Team Performance', period: () => tpPeriod }, mech: { name: 'Mechanic Performance', period: () => pf.period }
+        eff: { name: 'Efficiency Dashboard', period: () => effPeriod }, pd: { name: 'Productivity Dashboard', period: () => pdPeriod }, team: { name: 'Team Performance', period: () => tpPeriod }, mech: { name: 'Mechanic Performance', period: () => pf.period }, note: { name: 'Line Notes Summary', period: () => nt.period }
       };
       const sectionPeriod = (id) => SECTIONS[id].period?.() || 'daily';
       function sectionMeta(id) {
-        const m = getExportMeta(sectionPeriod(id)), pick = id === 'bn' ? withKind(true, dashBottleneck).pick : '';
+        const m = getExportMeta(sectionPeriod(id)), pick = id === 'bn' ? withKind(true, dashBottleneck).pick : id === 'note' ? withKind(true, ntPick) : '';
         if (pick) { m.dataPeriodText += ` · ${pick}`; m.fileRangeTag += `_${pick.replace(/[^A-Za-z0-9]+/g, '-')}`; }
         if (!dashKind) return m;
         return { ...m, dataPeriodText: `${m.dataPeriodText} · ${kindOnly()}`, fileRangeTag: `${m.fileRangeTag}_${KIND_NAMES[dashKind].replace(' ', '-')}` };
@@ -6896,6 +6923,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       function sectionTable(id) {
         const period = sectionPeriod(id), two = (v) => Number(v.toFixed(2));
         if (id === 'mech') return pfExport();
+        if (id === 'note') return ntExport();
         if (id === 'hourly') return { head: ['Hour', 'Forecast/Hr (pcs)', 'Output/Hr (pcs)', '% Output/Forecast', 'Status'], rows: hourlyRows().map(d => [d.name, d.target, d.isFuture ? '-' : d.actual, d.isFuture || !d.target ? '-' : `${pctOf(d.actual, d.target)}%`, d.isFuture ? 'Not yet' : d.actual < d.present ? 'Below target' : 'On target']) };
         if (id === 'bn') return { head: ['No', 'Line', 'Style', 'Process', 'Process Name', 'WIP (pcs)', 'Status'], rows: dashBottleneck().topBottlenecks.map((b, i) => [i + 1, b.lineName, b.styleCode, b.label, b.processName, b.wip, b.status]) };
         if (id === 'team') {
@@ -6955,7 +6983,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           console.error('Export section error:', err);
           showToast(`Could not export ${name}.`);
         }
-      }), [sectionPeriod(id)], () => [id, dashKind, dashBnLine, tpBy, pf.who, pf.line, sectionPeriod(id)].join());
+      }), [sectionPeriod(id)], () => [id, dashKind, dashBnLine, tpBy, pf.who, pf.line, nt.line, nt.cat, sectionPeriod(id)].join());
 
       // only = satu bagian saja (kunci SECTIONS). Semua data dibaca sebelum menunggu foto, jadi filter yang aktif tidak tertukar di tengah jalan
       async function exportPdfReport(only = '', table = null) {
@@ -7812,12 +7840,15 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
           // Bottleneck dan Team Performance: tabel, disambung ke halaman berikutnya bila panjang
           let tableY = row1Y;
-          if (['bn', 'team', 'mech'].includes(only)) [table, ...(table.more ? [{ head: table.more.head.slice(0, table.more.pdf.length), wide: table.more.pdf, rows: table.more.rows.map(r => r.slice(0, table.more.pdf.length)) }] : [])].forEach(table => {
+          if (['bn', 'team', 'mech', 'note'].includes(only)) [table, ...(table.more ? [{ head: table.more.head.slice(0, table.more.pdf.length), wide: table.more.pdf, rows: table.more.rows.map(r => r.slice(0, table.more.pdf.length)) }] : [])].forEach(table => {
             const strong = new Set(table.strong || []), wide = table.wide || only === 'team' ? table.wide || [.18, .12] : [.06, .14, .16, .12, .4], rest = (1 - wide.reduce((s, v) => s + v, 0)) / (table.head.length - wide.length);
             const ws = table.head.map((_, i) => (wide[i] ?? rest) * contentW), text = wide.length, rowH = 7;
             let y = tableY;
             if (y + rowH * 2 > H - 9) { doc.addPage(); drawPageBg(); drawHeader(''); y = row1Y; }
-            const row = (cells, kind) => {
+            // Note ditulis utuh: barisnya meninggi, tidak dipotong
+            const wrap = (cells) => { doc.setFont('helvetica', 'normal'); doc.setFontSize(7.8); return cells.map((v, i) => doc.splitTextToSize(tsLatin(String(v)), ws[i] - 4)); };
+            const row = (cells, kind, lines = null) => {
+              const rowH = lines ? 3.7 + 3.3 * Math.max(...lines.map(l => l.length)) : 7;
               if (kind === 'head') doc.setFillColor(...NAVY);
               else if (kind === 'strong') doc.setFillColor(224, 234, 246);
               else doc.setFillColor(255, 255, 255);
@@ -7829,6 +7860,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               doc.setTextColor(...(kind === 'head' ? [255, 255, 255] : kind === 'strong' ? NAVY : TEXT));
               let x = M;
               cells.forEach((v, i) => {
+                if (lines) { doc.text(lines[i], x + 2, y + 4.7, { lineHeightFactor: 1.2 }); x += ws[i]; return; }
                 const s = fit(typeof v === 'number' ? fmt(v) : v, ws[i] - 4);
                 if (i < text) doc.text(s, x + 2, y + 4.7); else doc.text(s, x + ws[i] - 2, y + 4.7, { align: 'right' });
                 x += ws[i];
@@ -7838,8 +7870,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             const head = table.head.map(h => h.startsWith('Productivity') ? PD_UNIT : h);
             row(head, 'head');
             table.rows.forEach((cells, i) => {
-              if (y + rowH * (strong.has(i) ? 2 : 1) > H - 9) { doc.addPage(); drawPageBg(); drawHeader(''); y = row1Y; row(head, 'head'); }
-              row(only === 'team' && !strong.has(i) ? ['', ...cells.slice(1)] : cells, strong.has(i) ? 'strong' : '');
+              const lines = only === 'note' ? wrap(cells) : null;
+              if (y + (lines ? 3.7 + 3.3 * Math.max(...lines.map(l => l.length)) : rowH * (strong.has(i) ? 2 : 1)) > H - 9) { doc.addPage(); drawPageBg(); drawHeader(''); y = row1Y; row(head, 'head'); }
+              row(only === 'team' && !strong.has(i) ? ['', ...cells.slice(1)] : cells, strong.has(i) ? 'strong' : '', lines);
             });
             tableY = y + 6;
           });
@@ -8208,7 +8241,6 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                     <div class="text-xs font-bold break-words">${esc(closedWhy(l.closed))}</div>
                   </div>
                   <div class="text-[10px] font-semibold text-center">Not counted in forecast and efficiency</div>
-                  ${isRange ? '' : noteHtml(groupName)}
                 </article>`;
             }
             const partClosed = isRange ? null : (rec.lines || []).find(l => l.closed && lineBase(l.name) === lineBase(groupName))?.closed;
@@ -8362,7 +8394,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                   <div class="lc-hrs">${isRange ? `<b>${rangeKeys.length} Days</b><small>${esc(rangeTextShort)}</small>` : isDualGroup ? groupLines.map(gl => `<small>${esc(partName(gl))}: HR ${hrSpan(gl)}</small>`).join('') : `<b>${clockSpan(groupLines[0])}</b>`}${breaks ? `<em>${resting ? 'On break' : 'Break'} ${breaks}</em>` : ''}</div>
                 </div>
                 ${lineBn.length ? bnCardHtml(lineBn) : flowLines.has(lineBase(groupName)) ? `<div class="lc-ok">${icon('check')}No bottleneck</div>` : '<div class="lc-ok na">No flow data</div>'}
-                ${isRange ? '' : mcCardHtml(groupName) + noteHtml(groupName)}
+                ${isRange ? '' : mcCardHtml(groupName)}
               </article>
             `;
           }).join('');
@@ -8606,6 +8638,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         renderProductivityDashboard(isRange, rangeTextShort, effAgg);
         renderTeamPerformance(isRange, rangeTextShort);
         renderPerf();
+        renderNotes();
         motionDashboard();
       }
 
@@ -9546,12 +9579,24 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         return activeLineName && ownsLine(activeLineName, rec) ? [lineBase(activeLineName)] : [];
       }
 
-      // ---- Note di kartu line: rec.lineNotes = [{ id, line, at, u, n, r, text }], hanya untuk tanggal itu ----
-      const noteDraft = new Map();
+      // ---- Note line: rec.lineNotes = [{ id, line, at, u, n, r, cat, text }], hanya untuk tanggal itu. Tampil di Line Notes Summary ----
+      const NOTE_CATS = [['man', 'Man Power', '#1d4f91'], ['machine', 'Machine', '#6d28d9'], ['material', 'Material', '#a14a06'], ['method', 'Method', '#0b6b62'], ['quality', 'Quality', '#ad1457'], ['other', 'Other', '#475569']];
+      const noteCat = (x) => NOTE_CATS.find(c => c[0] === x?.cat) || NOTE_CATS[NOTE_CATS.length - 1]; // note lama belum punya kategori: Other
+      const noteDraft = new Map(); // "tanggal|line" -> { t: ketikan, c: kategori }
       let noteKey = '';
       const notesOf = (name, rec = getActiveRecord()) => (Array.isArray(rec?.lineNotes) ? rec.lineNotes : []).filter(x => x.line === lineBase(name)).sort((a, b) => b.at - a.at);
       const noteBy = (x) => `${esc(x.n)} · ${esc({ operator: 'Line Leader', ie: 'IE', admin: 'Admin' }[x.r] || x.r)} · ${mcDay(x.at) === activeDate ? '' : `${shortDate(mcDay(x.at))} `}${new Date(x.at).toTimeString().slice(0, 5)}`;
-      const noteHtml = (name) => notesOf(name).map(x => `<div class="lc-note">${esc(x.text)}<small>Note · ${noteBy(x)}</small></div>`).join('');
+      const noteDraftNow = () => noteDraft.get(noteKey) || { t: '', c: '' };
+      function setNoteDraft(part) {
+        const d = { ...noteDraftNow(), ...part };
+        if (d.t || d.c) noteDraft.set(noteKey, d); else noteDraft.delete(noteKey);
+      }
+      function drawNoteCats() {
+        const c = noteDraftNow().c;
+        $('noteCats').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.noteCat === c)));
+      }
+      const canEditNote = (x) => canNote(x.line) && (x.u === currentUser.username || mcFree());
+      let noteListHtml = '';
       const canNote = (name) => Boolean(currentUser) && !isMechanic() && canEditDate() && ownsLine(name);
       // Mesin yang selesai diperbaiki dan menunggu disahkan, di atas halaman Line Leader / Output
       let accHtml = '';
@@ -9566,34 +9611,123 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         $('opExtra').classList.toggle('hidden', !line);
         const key = line ? `${activeDate}|${lineBase(line.name)}` : '', box = $('noteText');
         // Ketikan yang belum disimpan tetap milik line dan tanggalnya
-        if (key !== noteKey) { box.value = noteDraft.get(key) || ''; noteKey = key; }
+        if (key !== noteKey) { noteKey = key; box.value = noteDraftNow().t; }
+        drawNoteCats();
         if (!line) return;
         const base = lineBase(line.name);
         $('opMc').innerHTML = mcCardHtml(base);
-        $('noteLabel').textContent = `Note untuk kartu ${base} · ${formatDateReadable(activeDate)}`;
+        $('noteLabel').textContent = `Note ${base} · ${formatDateReadable(activeDate)} · pilih kategori`;
         $('noteForm').classList.toggle('hidden', !canNote(base));
-        $('noteList').innerHTML = notesOf(base).map(x => `<div><p>${esc(x.text)}<small>${noteBy(x)}</small></p>${canNote(base) && (x.u === currentUser.username || mcFree()) ? `<button type="button" data-note-del="${esc(x.id)}">Hapus</button>` : ''}</div>`).join('');
+        const html = notesOf(base).map(x => {
+          const c = noteCat(x), edit = canEditNote(x);
+          return `<div style="--c:${c[2]}"><p>${esc(x.text)}<small>${c[1]} · ${noteBy(x)}</small></p>${edit ? `<select data-note-move="${esc(x.id)}" aria-label="Ganti kategori">${NOTE_CATS.map(k => `<option value="${k[0]}"${k === c ? ' selected' : ''}>${k[1]}</option>`).join('')}</select><button type="button" data-note-del="${esc(x.id)}">Hapus</button>` : ''}</div>`;
+        }).join('');
+        if (html !== noteListHtml) { $('noteList').innerHTML = html; noteListHtml = html; } // pilihan yang sedang terbuka tidak tertutup sendiri
       }
       function saveNote() {
-        const rec = getActiveRecord(), line = resolveActiveLine(rec), text = $('noteText').value.replace(/[ \t]+/g, ' ').replace(/\n{2,}/g, '\n').trim();
+        const rec = getActiveRecord(), line = resolveActiveLine(rec), cat = noteDraftNow().c, text = $('noteText').value.replace(/[ \t]+/g, ' ').replace(/\n{2,}/g, '\n').trim();
         if (!line || !canNote(line.name) || noteKey !== `${activeDate}|${lineBase(line.name)}`) { showToast('Belum disimpan: line atau tanggalnya berganti. Coba lagi.'); renderAll(); return; }
+        if (!cat) { showToast('Pilih kategori note dulu.'); $('noteCats').querySelector('button').focus(); return; }
         if (!text) { showToast('Tulis note-nya dulu.'); $('noteText').focus(); return; }
-        rec.lineNotes = [...(rec.lineNotes || []), { id: bnUid('nt'), line: lineBase(line.name), at: Date.now(), u: currentUser.username, n: currentUser.name, r: currentUser.role, text }];
-        logActivity(rec, line.name, `Note: ${text}`);
+        rec.lineNotes = [...(rec.lineNotes || []), { id: bnUid('nt'), line: lineBase(line.name), at: Date.now(), u: currentUser.username, n: currentUser.name, r: currentUser.role, cat, text }];
+        logActivity(rec, line.name, `Note (${noteCat({ cat })[1]}): ${text}`);
         noteDraft.delete(noteKey);
         $('noteText').value = '';
         persistState();
         renderAll();
-        showToast('Note tampil di kartu line.');
+        showToast('Note masuk ke Line Notes Summary di Main Dashboard.');
       }
       function deleteNote(id) {
         const rec = getActiveRecord(), x = (rec.lineNotes || []).find(n => n.id === id);
-        if (!x || !canNote(x.line) || !(x.u === currentUser.username || mcFree())) return;
+        if (!x || !canEditNote(x)) return;
         rec.lineNotes = rec.lineNotes.filter(n => n.id !== id);
         logActivity(rec, resolveActiveLine(rec)?.name || x.line, `Note dihapus: ${x.text}`);
         persistState();
         renderAll();
         showToast('Note dihapus.');
+      }
+
+      function moveNote(id, cat) {
+        const rec = getActiveRecord(), x = (rec.lineNotes || []).find(n => n.id === id), to = noteCat({ cat });
+        noteListHtml = ''; // bila ditolak, pilihan kembali seperti semula
+        if (!x || !canEditNote(x) || noteCat(x) === to) { renderAll(); return; }
+        logActivity(rec, resolveActiveLine(rec)?.name || x.line, `Kategori note: ${noteCat(x)[1]} → ${to[1]} (${x.text})`);
+        rec.lineNotes = rec.lineNotes.map(n => n.id === id ? { ...n, cat: to[0] } : n);
+        persistState();
+        renderAll();
+        showToast('Kategori note diganti.');
+      }
+
+      // ---- Line Notes Summary di Main Dashboard: semua line, dikelompokkan per kategori ----
+      const nt = { period: 'daily', line: '', cat: '', open: new Set() };
+      const NT_FEW = 6; // note per kategori sebelum "Show all"
+      const byLine = (a, b) => a.localeCompare(b, 'en', { numeric: true });
+      function ntAll() {
+        const m = periodMeta(nt.period), shown = dashLineCheck();
+        return Object.keys(recordsByDate).filter(dk => dk >= m.startDate && dk <= m.endDate).flatMap(dk => (Array.isArray(recordsByDate[dk]?.lineNotes) ? recordsByDate[dk].lineNotes : []).filter(x => shown(dk, x.line))
+          .map(x => ({ ...x, dk, k: noteCat(x)[0], style: [...new Set((recordsByDate[dk].lines || []).filter(l => lineBase(l.name) === x.line).map(l => l.style).filter(Boolean))].join(' / ') })))
+          .sort((a, b) => a.dk < b.dk ? 1 : a.dk > b.dk ? -1 : byLine(a.line, b.line) || b.at - a.at);
+      }
+      function ntData() {
+        const all = ntAll(), per = new Map(visibleLines(getActiveRecord()).map(l => [lineBase(l.name), 0]));
+        all.forEach(x => per.set(x.line, (per.get(x.line) || 0) + 1));
+        const line = per.has(nt.line) ? nt.line : '', ofLine = all.filter(x => !line || x.line === line);
+        return { all, per, line, ofLine, list: ofLine.filter(x => !nt.cat || x.k === nt.cat) };
+      }
+      const ntPick = () => [ntData().line, nt.cat && noteCat({ cat: nt.cat })[1]].filter(Boolean).join(' · ');
+      const ntWho = (x) => `${x.n} · ${{ operator: 'Line Leader', ie: 'IE', admin: 'Admin' }[x.r] || x.r}`;
+      // Jam ditulis dengan tanggalnya bila note diisi belakangan
+      const ntTime = (x) => `${mcDay(x.at) === x.dk ? '' : `${shortDate(mcDay(x.at))} `}${new Date(x.at).toTimeString().slice(0, 5)}`;
+      let ntHtml = '';
+      function renderNotes() {
+        const isRange = dateFilterMode === 'range' && Boolean(activeEndDate && activeEndDate > activeDate), meta = periodMeta(nt.period), d = ntData(), many = meta.startDate !== meta.endDate;
+        document.querySelectorAll('.nt-period-btn').forEach(x => { const on = x.dataset.ntPeriod === nt.period; x.className = `nt-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider transition ${on ? 'bg-[#0c2d57] text-white shadow-sm' : 'text-slate-600 hover:bg-white'}`; x.setAttribute('aria-pressed', String(on)); });
+        $('ntPeriodToggle').classList.toggle('hidden', isRange);
+        $('ntRangeBadge').classList.toggle('hidden', !isRange);
+        $('ntSubtitle').textContent = `Notes from Line Leader / Output · ${meta.periodLabel} · ${meta.dataPeriodText}${dashKind ? ` · ${kindOnly()}` : ''}`;
+        const sel = $('ntLine'), opts = `<option value="">All lines (${d.all.length})</option>${[...d.per].sort((a, b) => byLine(a[0], b[0])).map(([n, c]) => `<option value="${esc(n)}">${esc(n)} (${c})</option>`).join('')}`;
+        if (sel.dataset.has !== opts) { sel.innerHTML = opts; sel.dataset.has = opts; }
+        sel.value = d.line;
+        const tile = (k, name, color, list) => { const n = new Set(list.map(x => x.line)).size; return `<button type="button" data-nt-cat="${k}" aria-pressed="${nt.cat === k}" style="--c:${color}">${name}<b>${fmt(list.length)}</b><small>${n ? `${n} line${n > 1 ? 's' : ''}` : 'No notes'}</small></button>`; };
+        const groups = NOTE_CATS.map(c => [c, d.list.filter(x => x.k === c[0])]).filter(g => g[1].length);
+        const html = `<div class="nt-k" role="group" aria-label="Note category">${tile('', 'All notes', '#0c2d57', d.ofLine)}${NOTE_CATS.map(([k, n, c]) => tile(k, n, c, d.ofLine.filter(x => x.k === k))).join('')}</div>` + (groups.length ? `<div class="nt-g ${nt.cat ? 'one' : `n${groups.length}`}">${groups.map(([[k, name, color], list]) => {
+          const few = nt.cat ? NT_FEW * 3 : NT_FEW, open = nt.open.has(k);
+          return `<section class="nt-c" style="--c:${color}"><h4>${name}<span>${fmt(list.length)}</span></h4><div class="nt-l">${(open ? list : list.slice(0, few)).map(x => `<div><b>${esc(x.line)}${x.style ? ` <span>${esc(x.style)}</span>` : ''}</b><p>${esc(x.text)}</p><small>${many ? `${esc(shortDate(x.dk))} · ` : ''}${esc(ntTime(x))} · ${esc(ntWho(x))}</small></div>`).join('')}</div>${list.length > few ? `<button type="button" class="nt-m" data-nt-more="${k}" aria-expanded="${open}">${open ? 'Show less' : `Show all ${fmt(list.length)}`}</button>` : ''}</section>`;
+        }).join('')}</div>` : `<p class="nt-0">No notes${nt.cat ? ` for ${noteCat({ cat: nt.cat })[1]}` : ''}${d.line ? ` on ${esc(d.line)}` : ''} in this period.</p>`);
+        if (html === ntHtml) return;
+        const at = document.activeElement?.closest?.('#ntBody [data-nt-cat], #ntBody [data-nt-more]'), key = at && (at.dataset.ntMore ? `[data-nt-more="${at.dataset.ntMore}"]` : `[data-nt-cat="${at.dataset.ntCat}"]`);
+        $('ntBody').innerHTML = ntHtml = html;
+        if (key) $('ntBody').querySelector(key)?.focus({ preventScroll: true });
+      }
+      function ntExport() {
+        const rank = (x) => NOTE_CATS.findIndex(c => c[0] === x.k), list = ntData().list.map((x, i) => [x, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]);
+        return { head: ['Category', 'Date', 'Time', 'Line', 'Style', 'Note', 'Written By'], wide: [.09, .08, .08, .08, .13, .38, .16], rows: list.map(([x]) => [noteCat(x)[1], shortDate(x.dk), ntTime(x), x.line, x.style || '-', x.text, ntWho(x)]) };
+      }
+      function initNotes() {
+        $('noteCats').innerHTML = NOTE_CATS.map(([k, n, c]) => `<button type="button" data-note-cat="${k}" aria-pressed="false"><i class="nt-dot" style="--c:${c}"></i>${n}</button>`).join('');
+        $('noteCats').addEventListener('click', (e) => { const b = e.target.closest('[data-note-cat]'); if (b) { setNoteDraft({ c: b.dataset.noteCat }); drawNoteCats(); } });
+        $('noteForm').addEventListener('submit', (e) => { e.preventDefault(); saveNote(); });
+        $('noteText').addEventListener('input', (e) => setNoteDraft({ t: e.target.value }));
+        $('noteList').addEventListener('click', (e) => { const b = e.target.closest('[data-note-del]'); if (b) deleteNote(b.dataset.noteDel); });
+        $('noteList').addEventListener('change', (e) => { if (e.target.dataset.noteMove) moveNote(e.target.dataset.noteMove, e.target.value); });
+        document.querySelectorAll('.nt-period-btn').forEach(b => b.addEventListener('click', () => { nt.period = b.dataset.ntPeriod; loadOldDays(); renderDashboard(); }));
+        $('ntLine').addEventListener('change', (e) => { nt.line = e.target.value; renderDashboard(); });
+        $('ntBody').addEventListener('click', (e) => {
+          const b = e.target.closest('[data-nt-cat], [data-nt-more]'), k = b?.dataset.ntMore;
+          if (!b) return;
+          if (k) { if (!nt.open.delete(k)) nt.open.add(k); } else nt.cat = nt.cat === b.dataset.ntCat ? '' : b.dataset.ntCat;
+          renderDashboard();
+        });
+      }
+
+      // Line yang sedang tampil di Dashboard (filter SPS / Reguler atau orang), per tanggal
+      function dashLineCheck() {
+        const own = new Map();
+        return (dk, line) => {
+          if (!dashKind && !personView) return true;
+          if (!own.has(dk)) own.set(dk, new Set(visibleLines(recordsByDate[dk]).map(l => lineBase(l.name))));
+          return own.get(dk).has(line);
+        };
       }
 
       // ---- Performa mekanik ----
@@ -9656,13 +9790,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           rep: fixes.length ? avgOf(fixes.map(f => mcSpan(f.from, f.to, f.line))) : null, bad: fixes.filter(f => f.bad).length, good: fixes.length ? fixes.filter(f => !f.bad).length / fixes.length : null, down: list.reduce((t, r) => t + pfDown(r), 0) };
       }
       function pfAll() {
-        const [a, b] = pfRange(), own = new Map();
-        const mine = (r) => {
-          if (!dashKind && !personView) return true;
-          if (!own.has(r.dk)) own.set(r.dk, new Set(visibleLines(recordsByDate[r.dk]).map(l => lineBase(l.name))));
-          return own.get(r.dk).has(r.line);
-        };
-        return mcAll().filter(r => r.dk >= a && r.dk <= b && mine(r)).sort((x, y) => y.at - x.at);
+        const [a, b] = pfRange(), shown = dashLineCheck();
+        return mcAll().filter(r => r.dk >= a && r.dk <= b && shown(r.dk, r.line)).sort((x, y) => y.at - x.at);
       }
       const pfList = () => pfAll().filter(r => (!pf.line || r.line === pf.line) && (!pf.who || r.takeU === pf.who || r.fixes.some(f => f.u === pf.who)));
       // Semua mekanik yang punya akun atau pernah mengerjakan laporan
@@ -9845,9 +9974,6 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         chips('prob', MC_PROBS);
         $('btnMcReport').addEventListener('click', openMcForm);
         $('opMc').addEventListener('click', (e) => { if (e.target.closest('[data-mc-open]')) { setMode('machine'); scrollTo(0, 0); } });
-        $('noteForm').addEventListener('submit', (e) => { e.preventDefault(); saveNote(); });
-        $('noteText').addEventListener('input', (e) => { if (e.target.value) noteDraft.set(noteKey, e.target.value); else noteDraft.delete(noteKey); });
-        $('noteList').addEventListener('click', (e) => { const b = e.target.closest('[data-note-del]'); if (b) deleteNote(b.dataset.noteDel); });
         $('btnMcClose').addEventListener('click', closeMcForm);
         $('mcForm').addEventListener('submit', (e) => { e.preventDefault(); sendMcReport(); });
         $('mcForm').addEventListener('input', () => { $('mcErr').textContent = ''; });
@@ -9865,6 +9991,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         $('mcBoard').addEventListener('click', (e) => { const b = e.target.closest('[data-mc-do]'); if (b) mcAct(b.dataset.id, b.dataset.mcDo, b.dataset.to); });
         setInterval(() => { if (currentMode === 'machine' && !pressing()) renderMachines(); mcNotify(); }, 15000); // laporan yang lewat 10 menit ikut berbunyi
         initPerf();
+        initNotes();
       }
 
       // ==================== ADMIN DASHBOARD: MANAGE ACCOUNTS ====================
@@ -12880,6 +13007,7 @@ async delh(d) {
         });
         activeLineName = renamed(activeLineName, from, to);
         if (pf.line === from) pf.line = to;
+        if (nt.line === from) nt.line = to;
         [...noteDraft].forEach(([k, v]) => { const [d, n] = k.split('|'); if (n === from) { noteDraft.delete(k); noteDraft.set(`${d}|${to}`, v); } });
         const today = recordsByDate[activeDate];
         if (today) logActivity(today, activeLineName, `Nama line diganti: ${from} → ${to}`);
@@ -12981,6 +13109,7 @@ async delh(d) {
         });
         activeLineName = nameA;
         if (pf.line === base) pf.line = nameA;
+        if (nt.line === base) nt.line = nameA;
         [...noteDraft].forEach(([k, v]) => { const [d, n] = k.split('|'); if (n === base && d === activeDate) { noteDraft.delete(k); noteDraft.set(`${d}|${nameA}`, v); } });
         [nameA, nameB].forEach(n => logActivity(rec, n, `${base} dipecah menjadi ${nameA} (${partA.mp} MP) dan ${nameB} (${mp} MP)`));
         closeSplit();
@@ -13543,7 +13672,7 @@ async delh(d) {
           if (!safeToReload() || !saveLocalRelease()) return;
           sessionStorage.setItem(UPDATE_KEY, JSON.stringify({
             file: fileTime, at: Date.now(), from: pageTime,
-            view: { date: activeDate === getTodayKey() ? '' : activeDate, end: activeEndDate, filter: dateFilterMode, line: activeLineName, chart: chartPeriod, eff: effPeriod, pd: pdPeriod, tp: tpPeriod, by: tpBy, pf: pf.period, dashKind, bnLine: dashBnLine, who: personView, y: scrollY }
+            view: { date: activeDate === getTodayKey() ? '' : activeDate, end: activeEndDate, filter: dateFilterMode, line: activeLineName, chart: chartPeriod, eff: effPeriod, pd: pdPeriod, tp: tpPeriod, by: tpBy, pf: pf.period, nt: [nt.period, nt.line, nt.cat], dashKind, bnLine: dashBnLine, who: personView, y: scrollY }
           }));
           location.reload();
         } catch (_) { /* tidak ada internet: dicoba lagi nanti */ } finally { checking = false; }
@@ -13565,6 +13694,7 @@ async delh(d) {
           tpPeriod = v.tp || tpPeriod;
           tpBy = v.by || tpBy;
           pf.period = v.pf || pf.period;
+          if (Array.isArray(v.nt)) [nt.period, nt.line, nt.cat] = v.nt;
           dashKind = Object.keys(KIND_NAMES).includes(v.dashKind) ? v.dashKind : '';
           dashBnLine = v.bnLine || '';
           personView = v.who || null;
