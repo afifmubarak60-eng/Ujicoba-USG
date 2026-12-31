@@ -2821,6 +2821,19 @@ video {
     @media (prefers-reduced-transparency:reduce) { #navTabs { background:#fff; } }
     @media (prefers-reduced-motion:reduce) { #navTabs { transition:none; } }
 
+    /* Line Leader di halaman Bottleneck: hanya bagian 3 */
+    #bottleneckView.bn-lead > :not(:first-child):not(#bnInputCard), .bn-lead [data-bn-pdf], .bn-lead #bnInputCard :is(th,td):nth-child(10) { display:none; }
+    @media (max-width:700px) {
+      .bn-lead #bnInputCard table, .bn-lead #bnInputCard tbody { display:block; } .bn-lead #bnInputCard thead { display:none; }
+      .bn-lead #bnInputCard tr { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) 84px; gap:4px 8px; align-items:center; margin-bottom:10px; padding:12px; border:1px solid #d9e2ee; border-radius:16px; }
+      .bn-lead #bnInputCard td { padding:0; border:0; font-size:14px; overflow-wrap:anywhere; } .bn-lead #bnInputCard tr:has(td[colspan]) { background:#f1f5f9; } .bn-lead #bnInputCard td[colspan] { grid-column:1/-1; background:none; }
+      .bn-lead #bnInputCard td:nth-child(1):not([colspan]) { grid-area:1/1; font-size:16px; } .bn-lead #bnInputCard td:nth-child(2) { grid-area:1/2/auto/span 2; font-size:16px; } .bn-lead #bnInputCard td:nth-child(7) { grid-area:1/4; } .bn-lead #bnInputCard td:nth-child(7) input { width:100%; }
+      .bn-lead #bnInputCard td:nth-child(9) { grid-column:span 3; }
+      .bn-lead #bnInputCard td:nth-child(n+3):nth-child(-n+8):not(:nth-child(7))::before { display:block; font-size:12px; font-weight:600; color:#5b6b80; content:'SMV'; } .bn-lead #bnInputCard td:nth-child(4)::before { content:'Tgt/Hr'!important; } .bn-lead #bnInputCard td:nth-child(5)::before { content:'Order Max'!important; } .bn-lead #bnInputCard td:nth-child(6)::before { content:'Cum'!important; } .bn-lead #bnInputCard td:nth-child(8)::before { content:'WIP'!important; }
+      .bn-lead #btnBnSaveHourly { flex:1 1 100%; } .bn-lead #bnHourlyStyleSelect { flex:1 1 0; min-width:0; }
+    }
+    .bn-lead [data-bn-pid] { min-height:44px; font-size:16px; } .bn-lead #btnBnSaveHourly, .bn-lead #bnInputCard select { min-height:44px; }
+
     /* ==================== MESIN RUSAK ==================== */
     .mode-tab[data-mode=machine]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.500 6.500a4.500 4.500 0 0 0-6 5.800L3 17.800 6.200 21l5.500-5.500a4.500 4.500 0 0 0 5.800-6L14.500 12.500 11.500 9.500z'/%3E%3C/svg%3E")}
     .tab-n { min-width:20px; padding:0 6px; border-radius:99px; background:#be123c; color:#fff; font:800 12px/20px Inter,system-ui,sans-serif; text-align:center; } .tab-n[hidden] { display:none; }
@@ -3998,7 +4011,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       </div>
 
       <!-- Input Output per Jam per Proses -->
-      <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col gap-3">
+      <div id="bnInputCard" class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col gap-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="text-sm font-black text-[#0c2d57] uppercase tracking-wider">3. Input Output per Jam &amp; Monitor WIP</h3>
           <div class="flex flex-wrap items-center gap-2 text-xs">
@@ -4030,6 +4043,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             <tbody id="bnHourlyBody"></tbody>
           </table>
         </div>
+        <p id="bnLeadHint" class="hidden text-xs font-semibold text-slate-600"></p>
       </div>
 
       <!-- IE Delay Tracker & Laporan CSV -->
@@ -5215,11 +5229,11 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         if (currentUser.role === 'ie') return linesOfIe(currentUser, rec).includes(lineBase(name));
         return Boolean(currentUser.assignedLine) && lineBase(currentUser.assignedLine) === lineBase(name);
       }
-      // Data yang boleh dilihat dan diisi di halaman Bottleneck: IE hanya line-nya sendiri
+      // Data yang boleh dilihat dan diisi di halaman Bottleneck: IE dan Line Leader hanya line-nya sendiri
       function ownRecord(rec) {
-        if (currentUser?.role !== 'ie') return rec;
+        if (!currentUser || currentUser.role === 'admin') return rec;
         ensureBnArrays(rec);
-        const mine = new Set(linesOfIe(currentUser, rec)), ok = (n) => mine.has(lineBase(n || '')), bnStyles = rec.bnStyles.filter(x => ok(x.lineName)), ids = new Set(bnStyles.map(x => x.id));
+        const mine = new Set(rec.lines.concat(rec.bnStyles.map(x => ({ name: x.lineName }))).filter(l => ownsLine(l.name, rec)).map(l => lineBase(l.name))), ok = (n) => mine.has(lineBase(n || '')), bnStyles = rec.bnStyles.filter(x => ok(x.lineName)), ids = new Set(bnStyles.map(x => x.id));
         return { ...rec, lines: rec.lines.filter(l => ok(l.name)), bnStyles, bnProcesses: rec.bnProcesses.filter(x => ids.has(x.styleId)), bnDelays: rec.bnDelays.filter(x => ok(x.lineName)) };
       }
 
@@ -5264,12 +5278,14 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       // ==================== MODE SWITCHER ====================
       const isMechLead = () => currentUser?.role === 'mechlead';
       const isMechanic = () => currentUser?.role === 'mechanic' || isMechLead(); // leader mekanik memakai halaman yang sama
+      const isLineLeader = () => currentUser?.role === 'operator' && Boolean(currentUser.assignedLine);
       const homeMode = () => isMechanic() ? 'machine' : 'operator';
       function canOpenMode(mode) {
         if (mode === 'admin') return currentUser?.role === 'admin';
         if (mode === 'machine') return Boolean(currentUser);
         if (mode === 'operator') return !isMechanic(); // mekanik tidak mengisi output
-        if (mode === 'bottleneck' || mode === 'timestudy') return hasFullAccess();
+        if (mode === 'bottleneck') return hasFullAccess() || isLineLeader(); // Line Leader: hanya bagian 3 untuk line-nya
+        if (mode === 'timestudy') return hasFullAccess();
         return true;
       }
 
@@ -5282,7 +5298,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           opBtn.firstChild.data = currentUser ? 'Line Leader / Output' : 'Login';
         }
         if (bnBtn) {
-          bnBtn.classList.toggle('hidden', !canAccessIe);
+          bnBtn.classList.toggle('hidden', !canOpenMode('bottleneck'));
+          const name = isLineLeader() ? 'Bottleneck' : 'IE / Bottleneck & Flow';
+          if (bnBtn.textContent !== name) bnBtn.textContent = name;
         }
         if (tsBtn) {
           tsBtn.classList.toggle('hidden', !canAccessIe);
@@ -10814,7 +10832,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             <div class="rounded-2xl border border-rose-200 bg-rose-50 p-3 sm:p-4 flex flex-col gap-2.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2 text-rose-700"><span>${BELL}</span><h4 class="text-xs font-black uppercase tracking-wider">Bottleneck · ${esc(stuck[0].lineName)} · ${esc(stuck[0].styleCode)}</h4></div>
-                ${hasFullAccess() && ownsLine(stuck[0].lineName) && !bn.isRange ? `<button type="button" data-bn-goto="${esc(sid)}" class="px-3 py-1.5 rounded-full bg-[#0c2d57] text-white text-[10px] font-extrabold uppercase">Buka Bottleneck &amp; Flow</button>` : ''}
+                ${canOpenMode('bottleneck') && ownsLine(stuck[0].lineName) && !bn.isRange ? `<button type="button" data-bn-goto="${esc(sid)}" class="px-3 py-1.5 rounded-full bg-[#0c2d57] text-white text-[10px] font-extrabold uppercase">Buka Bottleneck &amp; Flow</button>` : ''}
               </div>
               ${stuck.map(b => `
                 <div data-bn-detail class="rounded-xl bg-white border border-rose-200 p-3 flex items-center justify-between gap-3">
@@ -10874,6 +10892,11 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         ensureBnArrays(full);
         const rec = ownRecord(full), noLine = currentUser?.role === 'ie' ? '<option value="">-- Belum ada line --</option>' : '<option value="LINE 1">LINE 1</option>';
         const metrics = computeBottleneckMetrics(rec);
+        const lead = isLineLeader(), canFill = canEditDate();
+        $('bottleneckView').classList.toggle('bn-lead', lead);
+        $('btnBnSaveHourly').classList.toggle('hidden', !canFill);
+        $('bnLeadHint').classList.toggle('hidden', !lead);
+        $('bnLeadHint').textContent = canFill ? 'Isi Qty Jam tiap proses, lalu tekan Simpan Output. Style dan proses diatur oleh IE.' : 'Line Leader hanya mengisi data hari ini. Tanggal lain hanya bisa dilihat.';
 
         if ($('bnKpiStyles')) $('bnKpiStyles').textContent = rec.bnStyles.length;
         if ($('bnKpiWip')) $('bnKpiWip').textContent = fmt(metrics.totalWip);
@@ -10957,14 +10980,14 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                     <td class="p-2 border border-slate-200 tabular-nums">${fmt(r.targetPerHr)}</td>
                     <td class="p-2 border border-slate-200 tabular-nums">${fmt(r.orderQty)}</td>
                     <td class="p-2 border border-slate-200 font-bold tabular-nums">${fmt(r.cumQty)}</td>
-                    <td class="p-2 border border-slate-200"><input type="number" min="0" data-bn-pid="${esc(r.processId)}" data-bn-slot="${activeDate}-${hour}" value="${curQty}" class="w-20 px-2 py-1 rounded-lg border border-slate-300 font-bold text-center" /></td>
+                    <td class="p-2 border border-slate-200"><input type="number" min="0" data-bn-pid="${esc(r.processId)}" data-bn-slot="${activeDate}-${hour}" value="${curQty}" ${canFill ? '' : 'disabled'} class="w-20 px-2 py-1 rounded-lg border border-slate-300 font-bold text-center" /></td>
                     <td class="p-2 border border-slate-200 font-black tabular-nums">${r.isP1 ? '-' : fmt(r.wip)}${r.over ? `<div class="text-[10px] font-bold text-amber-700 whitespace-nowrap">Cek angka: lebih ${fmt(r.over)} dari ${r.prevLabel ? esc(r.prevLabel.split(' ')[0]) : 'order'}</div>` : ''}</td>
                     <td class="p-2 border border-slate-200"><span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${badgeCls}">${esc(r.status)}</span></td>
-                    <td class="p-2 border border-slate-200 whitespace-nowrap"><button type="button" data-bn-edit-proc="${esc(r.processId)}" class="px-2 py-1 rounded bg-sky-50 text-[#0c2d57] text-[10px] font-extrabold">Edit</button> <button type="button" data-bn-del-proc="${esc(r.processId)}" class="px-2 py-1 rounded bg-rose-50 text-rose-700 text-[10px] font-extrabold">Hapus</button></td>
+                    <td class="p-2 border border-slate-200 whitespace-nowrap">${lead ? '' : `<button type="button" data-bn-edit-proc="${esc(r.processId)}" class="px-2 py-1 rounded bg-sky-50 text-[#0c2d57] text-[10px] font-extrabold">Edit</button> <button type="button" data-bn-del-proc="${esc(r.processId)}" class="px-2 py-1 rounded bg-rose-50 text-rose-700 text-[10px] font-extrabold">Hapus</button>`}</td>
                   </tr>
                 `;
               }).join('')
-            : `<tr><td colspan="10" class="p-4 text-center text-slate-400 italic">Pilih atau tambahkan style &amp; proses terlebih dahulu.</td></tr>`;
+            : `<tr><td colspan="10" class="p-4 text-center text-slate-400 italic">${lead ? 'Belum ada style dan proses untuk line ini. Minta IE menambahkannya.' : 'Pilih atau tambahkan style &amp; proses terlebih dahulu.'}</td></tr>`;
 
           $('bnHourlyBody').querySelectorAll('[data-bn-pid]').forEach(inp => {
             const k = `${inp.dataset.bnPid}|${inp.dataset.bnSlot}`;
@@ -12970,11 +12993,14 @@ async delh(d) {
         const hour = Number($('bnLogHour')?.value || 1);
         const saved = {};
         let changed = 0;
+        if (!canEditDate()) { showToast('Tanggalnya sudah berganti. Tekan "Ke hari ini" dulu.'); renderAll(); return; }
         document.querySelectorAll('[data-bn-pid]').forEach(inp => {
           const pid = inp.dataset.bnPid;
           const qty = Math.max(0, Math.floor(Number(inp.value) || 0));
           inp.value = inp.defaultValue = qty;
           bnDraft.delete(`${pid}|${inp.dataset.bnSlot}`);
+          const owner = rec.bnStyles.find(s => s.id === rec.bnProcesses.find(p => p.id === pid)?.styleId);
+          if (isLineLeader() && !ownsLine(owner?.lineName, rec)) return;
           const olds = bnLogsOf(rec, pid, hour);
           const prevQty = bnQtyOf(rec, pid, hour);
           if (prevQty === qty) return;
