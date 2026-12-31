@@ -4755,6 +4755,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const st = isObj(l.mpLog) ? Object.entries(l.mpLog).map(([h, v]) => [Number(h), Number(v)]).sort((a, b) => a[0] - b[0]) : [];
         return st.length && st[0][0] === 0 && st[st.length - 1][1] === mp ? st : [[0, mp]];
       }
+      // MP satu line. Dua style yang berjalan bersamaan: MP-nya memang dibagi, jadi dijumlahkan. Yang bergantian: orangnya sama, dihitung sekali.
+      const mpOfLine = (parts) => Math.max(0, ...parts.map(p => parts.filter(x => lineStart(x) <= lineStart(p) && lineStart(p) < lineStart(x) + lineWh(x)).reduce((t, x) => t + (Number(x.mp) || 0), 0)));
       const mpAt = (l, h) => mpSteps(l).filter(x => x[0] <= h).pop()[1];
       const mpHours = (l, h) => mpSteps(l).reduce((t, [at, mp], i, st) => t + mp * Math.max(0, Math.min(h, st[i + 1]?.[0] ?? Infinity) - at), 0);
       function withMpSteps(l, st) {
@@ -6370,14 +6372,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           const info = getLineBaseInfo(l.name);
           const groupKey = info.type === 'dual' ? info.base : l.name;
           if (!map.has(groupKey)) {
-            map.set(groupKey, { name: groupKey, buyer: l.buyer, style: l.style, leader: l.leader, ie: l.ie || '', spv: l.spv || '', mp: 0, smv: l.smv, target: 0, present: 0, hr: 0, actual: 0, prodMins: 0, availMins: 0, prodOut: 0, shift: 0, machines: 0, days: 0, isDual: info.type === 'dual', _mpSet: new Set() });
+            map.set(groupKey, { name: groupKey, buyer: l.buyer, style: l.style, leader: l.leader, ie: l.ie || '', spv: l.spv || '', mp: mpOfLine(workLines(activeRec).filter(x => lineBase(x.name) === info.base)), smv: l.smv, target: 0, present: 0, hr: 0, actual: 0, prodMins: 0, availMins: 0, prodOut: 0, shift: 0, machines: 0, days: 0, isDual: info.type === 'dual' });
           }
           const agg = map.get(groupKey);
           if (info.type === 'dual') agg.isDual = true;
-          if (!agg._mpSet.has(l.name)) {
-            agg._mpSet.add(l.name);
-            agg.mp += Number(l.mp) || 0;
-          }
         });
 
         keys.forEach(dk => {
@@ -6387,10 +6385,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             const info = getLineBaseInfo(l.name);
             const groupKey = info.type === 'dual' ? info.base : l.name;
             if (!map.has(groupKey)) {
-              map.set(groupKey, { name: groupKey, buyer: l.buyer, style: l.style, leader: l.leader, ie: l.ie || '', spv: l.spv || '', mp: Number(l.mp) || 0, smv: l.smv, target: 0, present: 0, hr: 0, actual: 0, prodMins: 0, availMins: 0, prodOut: 0, shift: 0, machines: 0, days: 0, isDual: info.type === 'dual', _mpSet: new Set([l.name]), _mpDay: dk });
+              map.set(groupKey, { name: groupKey, buyer: l.buyer, style: l.style, leader: l.leader, ie: l.ie || '', spv: l.spv || '', mp: mpOfLine(workLines(rec).filter(x => lineBase(x.name) === info.base)), smv: l.smv, target: 0, present: 0, hr: 0, actual: 0, prodMins: 0, availMins: 0, prodOut: 0, shift: 0, machines: 0, days: 0, isDual: info.type === 'dual' });
             }
             const agg = map.get(groupKey);
-            if (agg._mpDay === dk && !agg._mpSet.has(l.name)) { agg._mpSet.add(l.name); agg.mp += Number(l.mp) || 0; }
             if (info.type === 'dual') agg.isDual = true;
             if (l.ie && !agg.ie) agg.ie = l.ie;
             if (l.spv && !agg.spv) agg.spv = l.spv;
@@ -6419,7 +6416,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         });
 
         return Array.from(map.values())
-          .map(({ _mpSet, _mpDay, _lastDay, ...a }) => ({
+          .map(({ _lastDay, ...a }) => ({
             ...a,
             eff: a.availMins > 0 ? Math.min(150, Math.round((a.prodMins / a.availMins) * 10000) / 100) : 0,
             productivity: a.shift > 0 ? a.prodOut / a.shift : null,
@@ -7998,7 +7995,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             let actual = 0;
             let presentTarget = 0;
             let dailyTarget = 0, capacity = 0, tis = 0;
-            let totalMp = 0;
+            const totalMp = mpOfLine(groupEntries.filter(e => e.dk === groupEntries[0].dk).map(e => e.line));
             let totalProdMins = 0;
             let totalAvailMins = 0;
             let maxWh = 0;
@@ -8006,7 +8003,6 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             let nowRate = 0;
             let restingNow = 0, workingNow = 0;
             const daySpan = new Map();
-            const seenMpNames = new Set();
 
             groupEntries.forEach(({ line: gl, dk }) => {
               const gm = calcLineMetrics(gl, getElapsed(dk));
@@ -8015,10 +8011,6 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               dailyTarget += Number(gl.target) || 0;
               capacity += capacityOf(gl);
               tis += tisOf(gl);
-              if (!isRange || !seenMpNames.has(gl.name)) {
-                seenMpNames.add(gl.name);
-                totalMp += Number(gl.mp) || 0;
-              }
               totalProdMins += gm.producedMins;
               totalAvailMins += gm.availableMins;
               maxWh = Math.max(maxWh, gm.wh);
@@ -8436,9 +8428,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             if (!names.size) names.set('', '');
             const day = { ...blank(), out: p.out, shift: p.shift };
             delete day.days;
+            day.mp = mpOfLine(parts);
             parts.forEach(l => {
               const m = calcLineMetrics(l, elapsed);
-              day.mp += Number(l.mp) || 0;
               day.target += Number(l.target) || 0;
               day.present += m.presentTarget;
               day.actual += m.actual;
@@ -9180,7 +9172,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
       function mcCard(r) {
         const open = r.st === 'wait' || r.st === 'work', id = esc(r.id);
-        const time = r.st === 'wait' ? `Waiting ${mcDur(mcMins(r.at))}` : r.st === 'work' ? `In repair ${mcDur(mcMins(r.takeAt))}` : `Down ${mcDur(mcMins(r.at, r.end))}`;
+        const time = r.st === 'wait' ? `Waiting ${mcDur(mcMins(r.at))}` : r.st === 'work' ? `In repair ${mcDur(mcMins(r.takeAt))}` : `Down ${r.lv === 'slow' ? mcDur(mcMins(r.at, r.end)) : pfDur(pfDown(r))}`;
         const crew = mcCanAssign(r) ? mcCrew(r) : [], take = `<button type="button" class="mc-btn" data-mc-do="take" data-id="${id}">Take this job</button>`;
         const act = r.st === 'wait' && mcCanFix(r) ? !crew.length ? take : `<div class="mc-two">${take}<button type="button" class="mc-btn as" data-mc-do="pick" data-id="${id}" aria-expanded="${mcAssign === r.id}">${r.toU ? 'Reassign' : 'Assign'}</button></div>${mcAssign === r.id ? `<div class="mc-as"><b>Who should do this job?</b><div class="mc-chips">${crew.map(x => `<button type="button" data-mc-do="assign" data-id="${id}" data-to="${esc(x.a.username)}" aria-pressed="${r.toU === x.a.username}">${esc(x.a.name)}<small>${[x.own ? 'This line' : '', x.n ? `${x.n} job${x.n > 1 ? 's' : ''} now` : ''].filter(Boolean).join(' · ') || 'Free'}</small></button>`).join('')}</div></div>` : ''}`
           : r.st === 'work' && mcCanFix(r) ? `<label class="mc-f">Action / spare parts<input data-mc-fix="${id}" maxlength="160" autocomplete="off" placeholder="e.g. replaced needle DB×1"></label><button type="button" class="mc-btn ok" data-mc-do="fix" data-id="${id}">Repair done</button>`
@@ -9220,7 +9212,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const list = mcAll().filter(r => r.line === lineBase(name) && r.st !== 'done'), open = list.filter(r => r.st !== 'check').sort((a, b) => (a.lv === 'slow') - (b.lv === 'slow') || a.at - b.at);
         if (!list.length) return '';
         const r = open[0] || list[0], who = r.st === 'wait' ? mcHeld(r) ? `assigned to ${esc(r.toN)}` : 'waiting for mechanic' : r.st === 'work' ? `in repair by ${esc(r.by)}` : 'waiting for confirmation';
-        return `<button type="button" data-mc-open class="lc-mc ${!open.length ? 'ok' : r.lv === 'slow' ? 'slow' : ''}">${open.length ? `${open.length} breakdown${open.length > 1 ? 's' : ''} · ${mcDur(mcMins(r.at))}` : 'Machine repaired'}<small>${esc(r.type)} · Unit ${esc(r.unit)} · ${who}</small></button>`;
+        return `<button type="button" data-mc-open class="lc-mc ${!open.length ? 'ok' : r.lv === 'slow' ? 'slow' : ''}">${open.length ? `${open.length} breakdown${open.length > 1 ? 's' : ''} · ${r.lv === 'slow' ? mcDur(mcMins(r.at)) : pfDur(pfDown(r))}` : 'Machine repaired'}<small>${esc(r.type)} · Unit ${esc(r.unit)} · ${who}</small></button>`;
       }
 
       // Angka di menu, bunyi, dan pesan untuk yang harus bertindak: mekanik (laporan baru) dan pelapor (sudah diperbaiki)
@@ -9374,19 +9366,26 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       const pfDur = (m) => m === null ? '-' : Math.round(m) < 60 ? `${Math.round(m)} min` : `${fmt(Math.floor(Math.round(m) / 60))} h ${Math.round(m) % 60} min`;
       const pfPct = (v) => v === null ? '-' : `${Math.round(v * 100)}%`;
       const pfFixed = (r) => r.st === 'check' || r.st === 'done';
-      const pfDown = (r) => r.lv === 'slow' ? 0 : mcSpan(r.at, pfFixed(r) ? r.end : Date.now(), r.line);
+      // Waktu mesin berhenti yang mengganggu produksi: istirahat line tidak dihitung
+      const downParts = (r) => r.lv === 'slow' ? [] : mcParts(r.at, pfFixed(r) ? r.end : Date.now(), r.line).flatMap(x => {
+        const b = breakOf((recordsByDate[x.d]?.lines || []).find(l => lineBase(l.name) === r.line && breakOf(l)));
+        if (!b) return [x];
+        const at = new Date(`${x.d}T00:00:00`).getTime() + Math.round((FIRST_HOUR + b.at) * 3600000);
+        return [{ ...x, to: Math.min(x.to, at) }, { ...x, from: Math.max(x.from, at + Math.round(b.len * 3600000)) }].filter(p => p.to > p.from);
+      });
+      const pfDown = (r) => Math.floor(downParts(r).reduce((t, x) => t + x.to - x.from, 0) / 60000);
       // Kerusakan mesin satu line pada tanggal-tanggal itu, untuk grafik di jendela detail: laporan yang dibuat atau masih berhenti di tanggal itu
       function lineBreakdowns(name, keys) {
         const days = new Set(keys);
         return mcAll().filter(r => r.line === lineBase(name)).map(r => {
-          const all = r.lv === 'slow' ? [] : mcParts(r.at, pfFixed(r) ? r.end : Date.now(), r.line), parts = all.filter(x => days.has(x.d));
+          const parts = downParts(r).filter(x => days.has(x.d));
           return { r, parts, down: parts.reduce((t, x) => t + x.to - x.from, 0) / 60000 };
         }).filter(x => days.has(mcDay(x.r.at)) || x.parts.length).sort((x, y) => y.r.at - x.r.at);
       }
-      // Batang Breakdown: menit mesin berhenti (min) dan jumlah laporan (n) di dalam rentang waktu itu; except = istirahat
-      const mcBar = (list, from, to, except = [0, 0]) => {
+      // Batang Breakdown: menit mesin berhenti (min) dan jumlah laporan (n) di dalam rentang waktu itu
+      const mcBar = (list, from, to) => {
         const hit = (x, a, b) => Math.max(0, Math.min(x.to, b) - Math.max(x.from, a));
-        return { min: list.reduce((t, x) => t + x.parts.reduce((u, q) => u + hit(q, from, to) - hit(q, Math.max(from, except[0]), Math.min(to, except[1])), 0), 0) / 60000, n: list.filter(x => x.r.at >= from && x.r.at < to).length };
+        return { min: list.reduce((t, x) => t + x.parts.reduce((u, q) => u + hit(q, from, to), 0), 0) / 60000, n: list.filter(x => x.r.at >= from && x.r.at < to).length };
       };
       function lineBreakdownList(list) {
         const down = Math.floor(list.reduce((t, x) => t + x.down, 0) + 1e-6), top = list.slice(0, 10);
@@ -9492,7 +9491,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         let html = `<div class="mc-none">No breakdown reports in this period.</div>`;
         if (list.length) {
           const kpi = [['#1d4f91', fmt(all.n), 'Reports', `${all.stop} stopped · ${all.n - all.stop} still running`], ['#07704b', fmt(all.fixed), 'Fixed', `${all.open} still open`], ['#0e6480', pfDur(all.resp), 'Avg response', all.fast === null ? 'No job taken yet' : `${pfPct(all.fast)} within ${MC_OPEN_AFTER} min`],
-            ['#5b2fb0', pfDur(all.rep), 'Avg repair', 'From taken to repaired'], ['#be123c', pfDur(all.down), 'Downtime', 'Stopped machines only'], ['#33445c', pfPct(all.good), 'Fix success', `${all.bad} came back`]];
+            ['#5b2fb0', pfDur(all.rep), 'Avg repair', 'From taken to repaired'], ['#be123c', pfDur(all.down), 'Downtime', 'Stopped machines, break not counted'], ['#33445c', pfPct(all.good), 'Fix success', `${all.bad} came back`]];
           const m = PF_RANK[pf.rank], team = pfTeam(list).sort((x, y) => { const p = m[1](x.s), q = m[1](y.s); return (p === null) - (q === null) || (p - q) * m[3] || x.n.localeCompare(y.n); });
           const units = new Map();
           list.forEach(r => { const k = [r.type, r.seri, r.unit].join('|'); units.set(k, [...(units.get(k) || []), r]); });
@@ -10034,14 +10033,13 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             .sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }));
 
           if (dualMembers.length > 1) {
-            let totalAct = 0, totalPresentTgt = 0, totalProd = 0, totalAvail = 0, totalMp = 0;
+            let totalAct = 0, totalPresentTgt = 0, totalProd = 0, totalAvail = 0;
             const memberCards = dualMembers.map(dm => {
               const dmM = calcLineMetrics(dm);
               totalAct += dmM.actual;
               totalPresentTgt += dmM.presentTarget;
               totalProd += dmM.producedMins;
               totalAvail += dmM.availableMins;
-              totalMp += Number(dm.mp) || 0;
               const isBehindDm = dmM.variance < 0, dmPace = dmM.started ? paceLevel(dmM.actual, dmM.presentTarget) : 'idle';
               const pctDm = Math.min(100, pctOf(dmM.actual, dmM.presentTarget));
               const dmRangeTxt = `HR ${lineStart(dm)}-${lineEnd(dm)} (${dm.wh}H)`;
@@ -10082,7 +10080,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             const totalVar = totalAct - totalPresentTgt;
             const isBehindTotal = totalVar < 0;
 
-            $('perfModalSub').textContent = `Startup Breakdown · MP Total: ${totalMp} · ${formatDateReadable(activeDate)}`;
+            $('perfModalSub').textContent = `Startup Breakdown · MP Total: ${mpOfLine(dualMembers)} · ${formatDateReadable(activeDate)}`;
             $('perfModalTitle').textContent = `${lineName} — Startup (${dualMembers.map(partName).join(' & ')})`;
             $('perfChartCaption').textContent = `Startup: pergantian style di ${lineName}. Tekan "Lihat Grafik Jam" untuk melihat detail per jam masing-masing style.`;
 
@@ -10125,10 +10123,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               let sum = 0;
               const hourTargets = m.slotTargets.map(v => { const before = Math.round(sum); sum += v; return Math.round(sum) - before; });
               const rates = slotRates(line, m, rec.lines.filter(l => lineBase(l.name) === lineBase(line.name)));
-              const broken = lineBreakdowns(lineName, [activeDate]), dayMs = new Date(`${activeDate}T00:00:00`).getTime(), atMs = (h) => dayMs + Math.round((FIRST_HOUR + h) * 3600000), rest = breakOf(line);
+              const broken = lineBreakdowns(lineName, [activeDate]), dayMs = new Date(`${activeDate}T00:00:00`).getTime(), atMs = (h) => dayMs + Math.round((FIRST_HOUR + h) * 3600000);
               const mcOf = (idx) => {
                 const w = lineStart(line) - 1 + idx, end = Math.min(w + 1, lineStart(line) - 1 + m.wh);
-                return mcBar(broken, atMs(toClock(line, w)), atMs(toClock(line, end, true)), rest ? [atMs(rest.at), atMs(rest.at + rest.len)] : undefined);
+                return mcBar(broken, atMs(toClock(line, w)), atMs(toClock(line, end, true)));
               };
               const waits = (val, idx) => m.hr < m.wh && idx > Math.floor(m.hr) && !val;
               chartEl.innerHTML = `
