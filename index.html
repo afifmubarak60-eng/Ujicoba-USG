@@ -2858,6 +2858,7 @@ video {
 
     .db-line { min-height:44px; max-width:100%; padding:0 12px; border:1px solid #fda4af; border-radius:12px; background:#fff; color:#0c2d57; font-size:14px; font-weight:800; } .db-line.on { background:#be123c; border-color:#be123c; color:#fff; } .db-line option { background:#fff; color:#0c2d57; } @media (max-width:520px) { .db-line { flex:1 0 100%; } }
     .pr-ru strong { font-size:18px; font-weight:900; color:#0c2d57; font-variant-numeric:tabular-nums; }
+    .pr-one { flex:1 1 300px; min-width:0; display:flex; flex-direction:column; gap:10px; } .pr-one .ru-l { flex:none; align-self:stretch; }
     .ru-l { flex:1 1 300px; min-width:0; align-self:center; padding:12px 14px; border-radius:16px; background:#e9f1fb; font-size:13px; font-weight:600; font-variant-numeric:tabular-nums; color:#4a5a70; } .ru-l h4 { margin:0 0 8px; font-size:13px; font-weight:800; color:#0c2d57; }
     .ru-l > div { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(4,auto); grid-auto-flow:column; gap:4px 10px; } .ru-l p { margin:0; display:flex; align-items:center; justify-content:space-between; gap:6px; min-height:34px; padding:3px 10px; border-radius:9px; background:#fff; line-height:1.2; } .ru-l p span { min-width:0; } .ru-l em { display:inline-block; white-space:nowrap; font-style:normal; font-size:12px; font-weight:800; }
     .ru-l b { font-size:15px; font-weight:900; color:#14243a; } .ru-l .dn { background:#f3f7fc; color:#64748b; } .ru-l .dn b { color:#64748b; } .ru-l .on, .ru-l .on b { background:#0c2d57; color:#fff; }
@@ -10413,15 +10414,14 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       }
 
       // Nama yang tertera di kartu line, ditampilkan juga di jendela detailnya
-      // Daftar Eff Ramp-up: semua tahap, dengan tanda di tahap line ini (Startup: satu tanda per style)
-      function rampList(lines, dk) {
-        const steps = [...FC_STEPS].reverse(), marks = steps.map(() => []);
-        lines.forEach(l => { const a = autoForecast(l, dk); if (a) marks[steps.filter(([from]) => a.day >= from).length - 1].push(lines.length > 1 ? partName(l) : dk === getTodayKey() ? 'today' : ''); });
-        const first = marks.findIndex(m => m.length);
-        if (first < 0) return '';
+      // Daftar Eff Ramp-up satu line atau satu style: semua tahap, dengan tanda di tahap yang sedang berjalan
+      function rampList(line, dk) {
+        const steps = [...FC_STEPS].reverse(), now = autoForecast(line, dk);
+        if (!now) return '';
+        const on = steps.filter(([from]) => now.day >= from).length - 1;
         return `<div class="ru-l"><h4>Eff Ramp-up list</h4><div>${steps.map(([from, pct], i) => {
-          const next = steps[i + 1]?.[0], tag = marks[i].filter(Boolean).join(' + ');
-          return `<p class="${marks[i].length ? 'on' : i < first ? 'dn' : ''}"><span>Day ${!next ? from + '+' : next - 1 > from ? from + '-' + (next - 1) : from}${tag ? ` <em>${esc(tag)}</em>` : ''}</span><b>${pct}%</b></p>`;
+          const next = steps[i + 1]?.[0];
+          return `<p class="${i === on ? 'on' : i < on ? 'dn' : ''}"><span>Day ${!next ? from + '+' : next - 1 > from ? from + '-' + (next - 1) : from}${i === on && dk === getTodayKey() ? ' <em>today</em>' : ''}</span><b>${pct}%</b></p>`;
         }).join('')}</div></div>`;
       }
       function renderPerfTeam(lineName, isRange) {
@@ -10431,7 +10431,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         el.classList.toggle('hidden', !team.length);
         const latest = [...new Map(team.map(l => [l.name, l])).values()], product = $('perfModalProduct');
         product.classList.toggle('hidden', !latest.length);
-        product.innerHTML = latest.map(l => productHtml(l, isRange ? activeEndDate : activeDate, latest.length > 1 ? partName(l) : '', true)).join('') + rampList(latest, isRange ? activeEndDate : activeDate);
+        product.innerHTML = latest.map(l => productHtml(l, isRange ? activeEndDate : activeDate, latest.length > 1 ? partName(l) : '', true) + rampList(l, isRange ? activeEndDate : activeDate)).map(h => latest.length > 1 ? `<div class="pr-one">${h}</div>` : h).join('');
         el.innerHTML = team.length ? Object.entries(PERSON_ROLES).map(([k, role]) => `<div>${role}<b>${personButtons(k, namesOf(team, k))}</b></div>`).join('') : '';
         el.querySelectorAll('[data-person]').forEach(b => b.addEventListener('click', () => {
           closePerfModal();
