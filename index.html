@@ -3833,7 +3833,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             <div id="lineSubSwitchBar" class="hidden flex flex-wrap items-center gap-2 pb-2 border-b border-slate-200/80"></div>
             <div class="flex items-start justify-between gap-2">
               <div>
-                <div class="flex flex-wrap items-center gap-2"><h3 id="opLineTitle" class="text-2xl font-black text-slate-800">LINE 1</h3><button type="button" id="btnRenameLine" class="rn-btn hidden">Edit Nama</button></div>
+                <div class="flex flex-wrap items-center gap-2"><h3 id="opLineTitle" class="text-2xl font-black text-slate-800">LINE 1</h3><button type="button" id="btnRenameLine" class="rn-btn hidden">Edit Nama</button><button type="button" id="btnSplitLine" class="rn-btn hidden">Pecah A / B</button></div>
                 <p id="opLineMeta" class="text-xs font-semibold text-slate-500 mt-0.5"></p>
               </div>
               <span id="opStatusBadge" class="px-3 py-1 rounded-full text-xs font-extrabold uppercase bg-emerald-100 text-emerald-700">Complete</span>
@@ -4448,6 +4448,26 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     </form>
   </div>
 
+  <!-- Pecah line: LINE 11 menjadi LINE 11 A dan LINE 11 B -->
+  <div id="splitLineModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="splitLineTitle">
+    <form id="splitLineForm" class="modal-panel mc-form" style="max-width:460px" novalidate>
+      <h3 id="splitLineTitle" class="text-lg font-black text-slate-800">Pecah Line</h3>
+      <p id="splitLineA" class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs font-semibold text-slate-600"></p>
+      <p id="splitLineB" class="rounded-xl bg-sky-50 border border-sky-200 p-3 text-xs font-semibold text-slate-600"></p>
+      <div class="grid grid-cols-2 gap-2.5">
+        <label class="mc-f">Buyer<input id="splitBuyer" type="text"></label>
+        <label class="mc-f">Style<input id="splitStyle" type="text"></label>
+        <label class="mc-f">MP<input id="splitMp" type="number" min="1" inputmode="numeric"></label>
+        <label class="mc-f">SMV<input id="splitSmv" type="text" inputmode="decimal"></label>
+        <label class="mc-f">Mesin<input id="splitMc" type="number" min="0" inputmode="numeric"></label>
+        <label class="mc-f">Mulai<select id="splitFrom"></select></label>
+        <label class="mc-f col-span-2">Forecast<input id="splitTarget" type="number" min="1" inputmode="numeric"></label>
+      </div>
+      <p id="splitLineError" role="alert" class="mc-err"></p>
+      <div class="grid grid-cols-2 gap-2"><button id="btnCancelSplit" type="button" class="mc-btn as">Batal</button><button id="btnSaveSplit" type="submit" class="mc-btn">Pecah Line</button></div>
+    </form>
+  </div>
+
   <!-- ==================== DELETE LINE CONFIRMATION MODAL (2-STEP) ==================== -->
   <div id="deleteLineModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 items-center justify-center p-4">
     <div class="modal-panel bg-white rounded-3xl w-full max-w-sm p-6 shadow-2xl flex flex-col gap-4 text-center">
@@ -4644,10 +4664,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         { username: 'admin.IE', pin: '1212', name: 'Admin', role: 'admin', assignedLine: null }
       ];
 
+      // Line hasil pecah (l.half = nama sebelum dipecah) memakai riwayat line asalnya untuk tanggal sebelum dipecah
+      const pastLine = (rec, l) => rec?.lines?.find(x => x.name === l.name) || (l.half ? rec?.lines?.find(x => x.name === l.half) : undefined);
       // Lembur atau pulang cepat satu hari tidak terbawa: dipakai nilai tengah dari 3 hari terakhir line itu
       function usualWh(l, dateKey) {
         const recent = Object.keys(recordsByDate).filter(k => k < dateKey).sort().reverse()
-          .map(k => recordsByDate[k]?.lines?.find(x => x.name === l.name)).filter(Boolean).slice(0, 3).map(lineWh);
+          .map(k => pastLine(recordsByDate[k], l)).filter(Boolean).slice(0, 3).map(lineWh);
         if (recent.length < 2) return lineWh(l);
         if (recent.length === 2) recent.push(8);
         return recent.sort((a, b) => a - b)[1];
@@ -4667,6 +4689,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               ie: l.ie || '',
               spv: l.spv || '',
               ...(l.partLabel && !lone ? { partLabel: l.partLabel } : {}),
+              ...(l.half ? { half: l.half } : {}),
               ...(l.srIe ? { srIe: l.srIe } : {}),
               ...(l.chiefSpv ? { chiefSpv: l.chiefSpv } : {}),
               ...(kindOf(l) ? { kind: l.kind } : {}),
@@ -4799,8 +4822,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       const isFriday = (dateKey) => { const [y, m, d] = dateKey.split('-').map(Number); return new Date(y, m - 1, d).getDay() === 5; };
       function usualBreak(l, dateKey) {
         const day = Object.keys(recordsByDate).filter(k => k < dateKey && isFriday(k) === isFriday(dateKey)).sort().reverse()
-          .find(k => recordsByDate[k]?.lines?.some(x => x.name === l.name && x.breakAt !== undefined));
-        const src = day ? recordsByDate[day].lines.find(x => x.name === l.name) : l;
+          .find(k => pastLine(recordsByDate[k], l)?.breakAt !== undefined);
+        const src = day ? pastLine(recordsByDate[day], l) : l;
         return breakOf(src) ? { breakAt: src.breakAt, breakMin: src.breakMin } : src.breakAt !== undefined ? { breakAt: '', breakMin: 0 } : {};
       }
       // line.mpLog = { jamKe: MP } dicatat bila MP berubah di tengah hari, mis. { 0: 25, 4: 20 }
@@ -4943,7 +4966,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         if (!isDateKey(line.psd) || line.psd > dk) return 0;
         let n = 0;
         for (let d = line.psd, i = 0; d <= dk && i < 1500; d = shiftDateKey(d, 1), i++) {
-          const rec = getDayRecord(d), own = (rec?.lines || []).filter(l => lineBase(l.name) === lineBase(line.name));
+          const rec = getDayRecord(d), mine = (rec?.lines || []).filter(l => lineBase(l.name) === lineBase(line.name)), own = mine.length || !line.half ? mine : rec?.lines?.filter(l => lineBase(l.name) === line.half) || [];
           if (own.length && own.every(l => l.closed)) continue;
           if (!dayStatus(d).off) n += 1;
         }
@@ -4952,7 +4975,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       const psdText = (line, dk) => !isDateKey(line.psd) ? 'PSD not set' : line.psd > dk ? `Starts ${shortDate(line.psd)}` : `Day ${runningDay(line, dk)}`;
       // Tanggal pertama style ini tercatat di line itu tanpa terputus, dari data yang ada di perangkat
       function firstSeen(line, dk) {
-        const same = (l) => lineBase(l.name) === lineBase(line.name) && styleKey(l.style) === styleKey(line.style);
+        const same = (l) => (lineBase(l.name) === lineBase(line.name) || l.name === line.half) && styleKey(l.style) === styleKey(line.style);
         let first = dk;
         for (const d of Object.keys(recordsByDate).filter(k => k < dk).sort().reverse()) {
           if (!(recordsByDate[d].lines || []).some(same)) break;
@@ -5274,9 +5297,11 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       const nameKey = (v) => String(v || '').replace(/\s+/g, ' ').trim().toLowerCase();
       // Line milik akun IE (kolom IE), mekanik (kolom Mechanic), atau leader mekanik (kolom Mechanic Leader)
       const roleField = (role) => ({ mechanic: 'mechanic', mechlead: 'mechLead' }[role] || 'ie');
+      // Line yang sudah dipecah: pemegang LINE 11 A atau LINE 11 B tetap bisa membuka LINE 11 di tanggal lama
+      const holds = (list, b) => list.includes(b) || [' A', ' B'].some(x => list.includes(b + x)) && !hasLine(getDayRecord(getTodayKey()), b);
       function linesOfIe(acc, rec = getActiveRecord()) {
         const all = [...new Set((rec?.lines || []).map(l => lineBase(l.name)))];
-        if (Array.isArray(acc?.lines)) return all.filter(b => acc.lines.includes(b));
+        if (Array.isArray(acc?.lines)) return all.filter(b => holds(acc.lines, b));
         const key = nameKey(acc?.name);
         return all.filter(b => rec.lines.some(l => lineBase(l.name) === b && splitNames(l[roleField(acc?.role)]).some(n => n.toLowerCase() === key)));
       }
@@ -5292,7 +5317,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         if (!currentUser || !name) return false;
         if (currentUser.role === 'admin') return true;
         if (currentUser.role === 'ie') return linesOfIe(currentUser, rec).includes(lineBase(name));
-        return leadLines(currentUser).includes(lineBase(name));
+        return holds(leadLines(currentUser), lineBase(name));
       }
       // Data yang boleh dilihat dan diisi di halaman Bottleneck: IE dan Line Leader hanya line-nya sendiri
       function ownRecord(rec) {
@@ -8919,6 +8944,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         $('adminLineBar')?.classList.toggle('hidden', !manyLines);
         $('btnAddLine')?.classList.toggle('hidden', !isAdmin);
         $('btnRenameLine').classList.add('hidden');
+        $('btnSplitLine').classList.add('hidden');
 
         const rec = getActiveRecord();
         if (manyLines) {
@@ -8976,6 +9002,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         }
         activeLineName = line.name;
         $('btnRenameLine').classList.toggle('hidden', !isAdmin);
+        $('btnSplitLine').classList.toggle('hidden', !isAdmin || activeDate !== getTodayKey() || !/\d$/.test(line.name));
         renderOpExtra(line);
         const canInput = editable && !line.closed;
         // Angka yang tampil mengikuti jam tutup, sama dengan Main Dashboard
@@ -9255,7 +9282,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         return accounts.filter(a => a.role === 'mechanic').map(a => ({ a, own: own.has(a.username), n: busy.filter(x => x.byU === a.username).length })).sort((x, y) => y.own - x.own || x.a.name.localeCompare(y.a.name));
       }
       // Hasil perbaikan hanya disahkan Line Leader line itu sendiri. Line tanpa akun leader (juga Outside line): Admin
-      const mcLed = (r) => accounts.some(a => leadLines(a).includes(r.line));
+      const mcLed = (r) => accounts.some(a => holds(leadLines(a), r.line));
       const mcCanConfirm = (r) => currentUser?.role === (mcLed(r) ? 'operator' : 'admin') && ownsLine(r.line);
       // Tombolnya di halaman Line Leader / Output line itu. Line yang tidak ada hari ini (juga Outside line) tetap di halaman Breakdown
       const mcOnPage = (r) => (mcNowRec(r)?.lines || []).some(l => lineBase(l.name) === r.line);
@@ -12680,6 +12707,103 @@ async delh(d) {
         persistState();
         renderAll();
         showToast(`${from} sekarang bernama ${to}.`);
+      });
+      // Pecah line: LINE 11 -> LINE 11 A (melanjutkan line lama) dan LINE 11 B, mulai hari ini. Tanggal lama tetap LINE 11
+      let splitting = '';
+      const closeSplit = () => { splitting = ''; showModal('splitLineModal', false); };
+      const splitLineNow = () => currentUser?.role === 'admin' && activeDate === getTodayKey() && getActiveRecord().lines.find(l => l.name === splitting);
+      function splitProblem(line) {
+        if (!line || !/\d$/.test(line.name)) return 'Line ini sudah berubah. Tutup lalu buka lagi.';
+        if (line.closed) return 'Line ini sedang tutup. Buka dulu line-nya.';
+        if (line.mp < 2 || line.target < 2) return 'MP dan forecast minimal 2 untuk dipecah.';
+        for (const n of [`${line.name} A`, `${line.name} B`]) {
+          if (hasLine(getActiveRecord(), n)) return `${n} sudah ada.`;
+          const a = accounts.find(x => leadLines(x).includes(n));
+          if (a) return `${n} masih dipakai akun ${a.name}. Ubah dulu di Admin / Akun.`;
+        }
+        return '';
+      }
+      function drawSplit() {
+        const line = splitLineNow(), mp = Number($('splitMp').value) || 0, mc = Number($('splitMc').value) || 0, smv = parseDecimal($('splitSmv').value, 0);
+        if (!line) return;
+        const all = machinesOf(line), share = mp * (lineWh(line) - Number($('splitFrom').value)) / mpHours(line, lineWh(line));
+        $('splitLineA').innerHTML = `<b class="text-slate-800">${esc(line.name)} A</b>: melanjutkan line ini, termasuk output yang sudah diisi. Style ${esc(line.style || '-')}, <b class="tabular-nums">${Math.max(0, line.mp - mp)} MP</b>${all ? `, <b class="tabular-nums">${Math.max(0, all - mc)} mesin</b>` : ''}.`;
+        $('splitLineB').innerHTML = `<b class="text-slate-800">${esc(line.name)} B</b>: line baru, isi di bawah ini.`;
+        if (smv > 0) setAuto('splitTarget', Math.round(line.target * share * line.smv / smv));
+      }
+      $('btnSplitLine').addEventListener('click', () => {
+        const line = currentUser?.role === 'admin' && resolveActiveLine(getActiveRecord());
+        if (!line) return;
+        if (isEditingLineInfo) { showToast('Simpan atau batalkan Edit Info dulu.'); return; }
+        const bad = splitProblem(line);
+        if (bad) { showToast(bad); return; }
+        splitting = line.name;
+        $('splitLineTitle').textContent = `Pecah ${line.name}`;
+        $('splitBuyer').value = line.buyer || '';
+        $('splitStyle').value = line.style || '';
+        $('splitMp').value = Math.floor(line.mp / 2);
+        $('splitSmv').value = line.smv;
+        $('splitMc').value = Math.floor(machinesOf(line) / 2);
+        $('splitFrom').innerHTML = slotOptions(line, `Dari awal (HR ${lineStart(line)})`);
+        $('splitFrom').value = lastOutputSlot(line) ? String(nearestSlot(line)) : '0';
+        delete $('splitTarget').dataset.manual;
+        $('splitLineError').textContent = '';
+        drawSplit();
+        showModal('splitLineModal', true);
+      });
+      ['splitMp', 'splitSmv', 'splitMc', 'splitFrom'].forEach(id => $(id).addEventListener('input', drawSplit));
+      $('splitTarget').addEventListener('input', (e) => { if (e.target.value) e.target.dataset.manual = '1'; else { delete e.target.dataset.manual; drawSplit(); } });
+      $('btnCancelSplit').addEventListener('click', closeSplit);
+      $('splitLineForm').addEventListener('input', () => { $('splitLineError').textContent = ''; });
+      $('splitLineModal').addEventListener('click', (e) => { if (e.target.id === 'splitLineModal') closeSplit(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && splitting) closeSplit(); });
+      $('splitLineForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const line = splitLineNow(), all = line ? machinesOf(line) : 0, int = (id) => Number($(id).value);
+        const mp = int('splitMp'), mc = int('splitMc') || 0, target = int('splitTarget'), smv = parseDecimal($('splitSmv').value, 0), from = int('splitFrom') || 0;
+        const bad = splitProblem(line) || (!(Number.isInteger(mp) && mp >= 1 && mp < line.mp) ? `MP ${line.name} B harus 1 sampai ${line.mp - 1}.`
+          : !(smv >= 0.1) ? 'SMV minimal 0,1.' : !(Number.isInteger(mc) && mc >= 0 && mc <= all) ? `Mesin ${line.name} B paling banyak ${all}.`
+          : !(Number.isInteger(target) && target >= 1) ? 'Forecast minimal 1.' : from >= lineWh(line) ? 'Jam mulai sudah lewat jam kerja.' : '');
+        if (bad) { $('splitLineError').textContent = bad; return; }
+        const base = line.name, nameA = `${base} A`, nameB = `${base} B`, buyer = $('splitBuyer').value.trim(), style = $('splitStyle').value.trim();
+        const whB = Number((lineWh(line) - from).toFixed(2)), startB = Number((lineStart(line) + from).toFixed(2)), same = nameKey(style) === nameKey(line.style);
+        const partB = { ...clone(line), name: nameB, half: base, buyer, style, mp, smv, target, wh: whB, startHr: startB, endHr: endHrOf(startB, whB), hourlyActuals: normalizeHourlyArray([], whB) };
+        ['mpLog', 'joined', 'split', 'partLabel'].forEach(k => delete partB[k]);
+        if (!same) { partB.psd = activeDate; delete partB.photo; } // style lain di B mulai hari ini
+        // MP line A baru berkurang saat B mulai, jadi jam sebelumnya tetap dihitung dengan MP penuh
+        const less = (v) => Math.max(1, v - mp), old = mpSteps(line);
+        const partA = { ...withMpSteps(line, [...old.filter(x => x[0] < from), [from, less(mpAt(line, from))], ...old.filter(x => x[0] > from).map(x => [x[0], less(x[1])])]), half: base };
+        ['joined', 'split', 'partLabel'].forEach(k => delete partA[k]);
+        partA.target = Math.max(1, Math.round(line.target * mpHours(partA, lineWh(line)) / mpHours(line, lineWh(line))));
+        if (all) {
+          partA.machines = all - mc;
+          partB.machines = mc;
+          if (line.otMachines !== undefined && line.otMachines !== '') { partB.otMachines = Math.round(otMachinesOf(line) * mc / all); partA.otMachines = otMachinesOf(line) - partB.otMachines; }
+        }
+        const rec = getActiveRecord(), entry = { id: bnUid('rn'), at: Date.now(), from: base, to: nameA, by: currentUser.name || currentUser.username };
+        rec.lines.splice(rec.lines.indexOf(line), 1, partA); // masih bernama lama: namanya diganti bersama Bottleneck, delay, laporan mesin, dan note hari ini
+        Object.assign(rec, renameIn(rec, entry), { renames: [...(rec.renames || []), entry].slice(-30) });
+        rec.lines.splice(rec.lines.findIndex(l => l.name === nameA) + 1, 0, partB);
+        // Laporan mesin dari tanggal lama yang belum selesai ikut pindah, supaya masih bisa disahkan leader-nya
+        Object.entries(recordsByDate).forEach(([date, old]) => {
+          if (old === rec || !(old.mcReports || []).some(x => x.line === base && mcState(x).st !== 'done')) return;
+          old.mcReports = old.mcReports.map(x => x.line === base && mcState(x).st !== 'done' ? { ...x, line: nameA } : x);
+          touched.add(`day:${date}`);
+        });
+        accounts.forEach(a => {
+          const lead = leadLines(a).includes(base);
+          if (a.assignedLine === base) a.assignedLine = nameA;
+          if (Array.isArray(a.lines) && a.lines.includes(base)) a.lines = a.lines.flatMap(n => n === base ? [nameA, nameB] : [n]);
+          else if (lead) a.lines = [nameA, nameB];
+        });
+        activeLineName = nameA;
+        if (pf.line === base) pf.line = nameA;
+        [...noteDraft].forEach(([k, v]) => { const [d, n] = k.split('|'); if (n === base && d === activeDate) { noteDraft.delete(k); noteDraft.set(`${d}|${nameA}`, v); } });
+        [nameA, nameB].forEach(n => logActivity(rec, n, `${base} dipecah menjadi ${nameA} (${partA.mp} MP) dan ${nameB} (${mp} MP)`));
+        closeSplit();
+        persistState();
+        renderAll();
+        showToast(`${base} dipecah menjadi ${nameA} dan ${nameB}.`);
       });
       $('btnDeleteLine')?.addEventListener('click', () => {
         const rec = getActiveRecord(), line = rec.lines.find(l => l.name === activeLineName);
