@@ -9145,8 +9145,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const own = new Set(mcOwners(r).map(a => a.username)), busy = mcAll().filter(x => x.st === 'work');
         return accounts.filter(a => a.role === 'mechanic').map(a => ({ a, own: own.has(a.username), n: busy.filter(x => x.byU === a.username).length })).sort((x, y) => y.own - x.own || x.a.name.localeCompare(y.a.name));
       }
-      // Yang memperbaiki tidak mengesahkan pekerjaannya sendiri, kecuali Admin
-      const mcCanConfirm = (r) => Boolean(currentUser) && (currentUser.role === 'admin' || r.byU !== currentUser.username && (r.u === currentUser.username || !isMechanic() && ownsLine(r.line, mcNowRec(r))));
+      // Hasil perbaikan hanya disahkan Line Leader line itu sendiri. Line tanpa akun leader (juga Outside line): Admin
+      const mcLed = (r) => accounts.some(a => a.role === 'operator' && a.assignedLine && lineBase(a.assignedLine) === r.line);
+      const mcCanConfirm = (r) => currentUser?.role === (mcLed(r) ? 'operator' : 'admin') && ownsLine(r.line);
+      const mcWaitFor = (r) => mcLed(r) ? `the ${r.line} leader` : 'Admin';
       const mcNowRec = (r) => getDayRecord(getTodayKey()) || recordsByDate[r.dk];
       const mcCanDelete = (r) => currentUser?.role === 'admin' || Boolean(currentUser) && r.st === 'wait' && r.u === currentUser.username;
       function mcMine(r) {
@@ -9184,7 +9186,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           <div class="mc-m">${esc(r.type)}<small>Series ${esc(r.seri)} · Unit ${esc(r.unit)}</small></div>
           <div class="mc-p">${esc(r.prob)} · ${r.lv === 'slow' ? 'still running' : 'stopped'}${r.note ? `<small>${esc(r.note)}</small>` : ''}</div>
           ${mcHeld(r) ? `<div class="mc-to on">${r.toU === currentUser?.username ? 'Assigned to you' : `Assigned to ${esc(r.toN)}`} by ${esc(r.asN)}, ${mcTime(r.asAt)}</div>` : to ? `<div class="mc-to">Sent to: ${to}</div>` : ''}
-          <div class="mc-h">Reported by ${esc(r.n)}, ${mcTime(r.at)}${r.toU && r.st !== 'wait' ? `<br>Assigned to ${esc(r.toN)} by ${esc(r.asN)}, ${mcTime(r.asAt)}` : ''}${r.first ? `<br>Taken by ${esc(r.takeN)}, ${mcTime(r.first)}` : ''}${r.again ? `<br><b>Returned ${r.again}x, still broken</b>` : ''}${open ? '' : `<br>Action by ${esc(r.by)}: ${esc(r.fix || '-')} (${mcTime(r.end)})<br><b>${r.st === 'check' ? 'Waiting for the reporter to confirm' : `Running well, confirmed by ${esc(r.okBy)}`}</b>`}</div>
+          <div class="mc-h">Reported by ${esc(r.n)}, ${mcTime(r.at)}${r.toU && r.st !== 'wait' ? `<br>Assigned to ${esc(r.toN)} by ${esc(r.asN)}, ${mcTime(r.asAt)}` : ''}${r.first ? `<br>Taken by ${esc(r.takeN)}, ${mcTime(r.first)}` : ''}${r.again ? `<br><b>Returned ${r.again}x, still broken</b>` : ''}${open ? '' : `<br>Action by ${esc(r.by)}: ${esc(r.fix || '-')} (${mcTime(r.end)})<br><b>${r.st === 'check' ? `Waiting for ${esc(mcWaitFor(r))} to confirm` : `Running well, confirmed by ${esc(r.okBy)}`}</b>`}</div>
           ${act}${mcCanDelete(r) ? `<button type="button" class="mc-del" data-mc-do="del" data-id="${id}">${mcArmed === r.id ? 'Tap again to delete' : 'Delete report'}</button>` : ''}</div></article>`;
       }
 
@@ -9198,7 +9200,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const work = all.filter(r => r.st === 'work').sort((a, b) => rank(a) - rank(b) || a.at - b.at);
         const done = all.filter(r => r.st === 'check' || r.st === 'done' && mcDay(r.okAt) === today).sort((a, b) => (a.st === 'done') - (b.st === 'done') || b.end - a.end);
         const taken = all.filter(r => r.first && mcDay(r.first) === today);
-        $('mcIntro').textContent = isMechLead() ? 'Reports for your lines. Take a job yourself or assign it to a mechanic.' : isMechanic() ? 'Reports for your lines. Stopped machines are always on top.' : 'New reports are made on the Line Leader / Output page. After a repair, tap Running well or Still broken.';
+        $('mcIntro').textContent = isMechLead() ? 'Reports for your lines. Take a job yourself or assign it to a mechanic.' : isMechanic() ? 'Reports for your lines. Stopped machines are always on top.' : 'New reports are made on the Line Leader / Output page. After a repair, only the Line Leader of that line taps Running well or Still broken.';
         const html = [['Waiting', wait], ['In repair', work], ['Done today', done]].map(([name, list]) => `<div class="mc-col"><h3>${name}<span>${list.length}</span></h3>${list.map(mcCard).join('') || '<div class="mc-none">None</div>'}</div>`).join('');
         $('mcKpi').innerHTML = [['#be123c', wait.length, 'Waiting'], ['#1d4f91', work.length, 'In repair'], ['#07704b', done.length, 'Done today'],
           ['#0e6480', taken.length ? mcDur(Math.round(avgOf(taken.map(r => mcSpan(r.at, r.first, r.line))))) : '-', 'Avg response today']].map(([c, n, t]) => `<div style="background:${c}"><b>${n}</b>${t}</div>`).join('');
@@ -9219,7 +9221,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       function mcNotify() {
         const badge = $('mcBadge');
         if (!badge) return;
-        const list = !currentUser ? [] : mcAll().filter(r => r.st === 'wait' ? mcCanFix(r) : r.st === 'check' && r.byU !== currentUser.username && (r.u === currentUser.username || mcMine(r)));
+        const list = !currentUser ? [] : mcAll().filter(r => r.st === 'wait' ? mcCanFix(r) : r.st === 'check' && mcCanConfirm(r));
         badge.hidden = !list.length;
         badge.textContent = list.length;
         const sig = (r) => `${r.id}|${r.st}|${r.again || 0}|${r.st === 'wait' && r.asAt || ''}`, keys = new Set(list.map(sig)), user = currentUser?.username || '';
@@ -9285,7 +9287,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         mcDraft.delete(id);
         mcAssign = '';
         mcSave(r.dk);
-        showToast({ assign: `Assigned to ${to?.name}.`, take: 'You took this job.', fix: 'Done. Waiting for the reporter to confirm.', ok: 'Report closed.', back: 'Returned to the mechanic.' }[t]);
+        showToast({ assign: `Assigned to ${to?.name}.`, take: 'You took this job.', fix: `Done. Waiting for ${mcWaitFor(r)} to confirm.`, ok: 'Report closed.', back: 'Returned to the mechanic.' }[t]);
       }
 
       function mcShowPicks() {
