@@ -6272,7 +6272,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         });
         return { ...r, unset: r.unset.size, value: r.shift > 0 ? r.out / r.shift : null };
       }
-      const prodText = (v) => v === null || v === undefined ? '-' : v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      // Dua angka di belakang koma; angka bulat ditulis tanpa koma
+      const pdNum = (v) => v === null || v === undefined ? '-' : v.toFixed(2).replace('.00', '');
+      const prodText = (v) => pdNum(v).replace(/^\d+/, (n) => Number(n).toLocaleString('en-US'));
+      const pdFmt = (t) => String(t).includes('.') ? ` style="mso-number-format:'0.00';"` : '';
       const PD_UNIT = 'pcs/mcshift';
       const prodUnit = (v) => v === null || v === undefined ? '-' : `${prodText(v)} ${PD_UNIT}`;
       const shiftText = (v) => Number(v.toFixed(2)).toLocaleString('en-US');
@@ -6680,7 +6683,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       }
       // Tabel satu bagian: { head, rows, strong } — strong = nomor baris yang ditebalkan
       function sectionTable(id) {
-        const period = sectionPeriod(id), two = (v) => Number(v.toFixed(2)), pdNum = (v) => v === null || v === undefined ? '-' : v.toFixed(2);
+        const period = sectionPeriod(id), two = (v) => Number(v.toFixed(2));
         if (id === 'mech') return pfExport();
         if (id === 'hourly') return { head: ['Hour', 'Forecast/Hr (pcs)', 'Output/Hr (pcs)', '% Output/Forecast', 'Status'], rows: hourlyRows().map(d => [d.name, d.target, d.isFuture ? '-' : d.actual, d.isFuture || !d.target ? '-' : `${pctOf(d.actual, d.target)}%`, d.isFuture ? 'Not yet' : d.actual < d.present ? 'Below target' : 'On target']) };
         if (id === 'bn') return { head: ['No', 'Line', 'Style', 'Process', 'Process Name', 'WIP (pcs)'], rows: dashBottleneck().topBottlenecks.map((b, i) => [i + 1, b.lineName, b.styleCode, b.label, b.processName, b.wip]) };
@@ -6732,7 +6735,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             const n = table.head.length, strong = new Set(table.strong || []);
             saveFile(file, new Blob([`\uFEFF<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="UTF-8"><style>body { font-family: Arial, sans-serif; } th { background:#0c2d57; color:#ffffff; border:1px solid #cbd5e1; padding:6px; } td { border:1px solid #cbd5e1; padding:5px; } .s td { font-weight:bold; background:#e6eef8; }</style></head><body><table>
               <tr><th colspan="${n}" style="font-size:16px;">PT UNGARAN SARI GARMENTS KARANGJATI — ${esc(name.toUpperCase())}</th></tr>${info.map(x => `<tr><td colspan="${n}">${esc(x)}</td></tr>`).join('')}<tr><td colspan="${n}"></td></tr>
-              <tr>${table.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr>${table.rows.map((row, i) => `<tr${strong.has(i) ? ' class="s"' : ''}>${row.map((v, c) => `<td${table.head[c]?.startsWith('Productivity') || row[0] === 'Productivity' && c === 1 ? ' style="mso-number-format:\'0.00\';"' : ''}>${esc(csvSafe(v))}</td>`).join('')}</tr>`).join('')}</table>${table.more ? `<br><table><tr>${table.more.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr>${table.more.rows.map(row => `<tr>${row.map(v => `<td>${esc(csvSafe(v))}</td>`).join('')}</tr>`).join('')}</table>` : ''}</body></html>`], { type: 'application/vnd.ms-excel;charset=utf-8;' }));
+              <tr>${table.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr>${table.rows.map((row, i) => `<tr${strong.has(i) ? ' class="s"' : ''}>${row.map((v, c) => `<td${table.head[c]?.startsWith('Productivity') || row[0] === 'Productivity' && c === 1 ? pdFmt(v) : ''}>${esc(csvSafe(v))}</td>`).join('')}</tr>`).join('')}</table>${table.more ? `<br><table><tr>${table.more.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr>${table.more.rows.map(row => `<tr>${row.map(v => `<td>${esc(csvSafe(v))}</td>`).join('')}</tr>`).join('')}</table>` : ''}</body></html>`], { type: 'application/vnd.ms-excel;charset=utf-8;' }));
           }
           showToast(`${name} downloaded.`);
         } catch (err) {
@@ -7692,7 +7695,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                 <td>=K${r}-J${r}</td>
                 <td>${formatEff(d.eff)}</td>
                 <td>${d.shift ? Number(d.shift.toFixed(2)) : '-'}</td>
-                <td style="mso-number-format:'0.00';">${d.shift ? d.productivity.toFixed(2) : '-'}</td>
+                <td${pdFmt(d.shift ? pdNum(d.productivity) : '-')}>${d.shift ? pdNum(d.productivity) : '-'}</td>
                 <td>${d.tis}</td>
                 <td>${d.capacity}</td>
               </tr>
@@ -7729,7 +7732,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                   <th>=K${totalRowIdx}-J${totalRowIdx}</th>
                   <th>${formatEff(avgEff)}</th>
                   <th>${totalPd.shift ? Number(totalPd.shift.toFixed(2)) : '-'}</th>
-                  <th style="mso-number-format:'0.00';">${totalPd.shift ? totalPd.value.toFixed(2) : '-'}</th>
+                  <th${pdFmt(totalPd.shift ? pdNum(totalPd.value) : '-')}>${totalPd.shift ? pdNum(totalPd.value) : '-'}</th>
                   <th>${aggData.reduce((t, d) => t + d.tis, 0)}</th>
                   <th>${aggData.reduce((t, d) => t + d.capacity, 0)}</th>
                 </tr>
@@ -7783,7 +7786,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           aggData.forEach(d => {
             csvRows.push([
               d.name, d.buyer, d.style, d.leader, d.ie || '-', d.spv || '-',
-              d.mp, d.smv, d.days, d.target, d.actual, d.actual - d.target, formatEff(d.eff), d.shift ? Number(d.shift.toFixed(2)) : '-', d.shift ? d.productivity.toFixed(2) : '-', d.tis, d.capacity
+              d.mp, d.smv, d.days, d.target, d.actual, d.actual - d.target, formatEff(d.eff), d.shift ? Number(d.shift.toFixed(2)) : '-', d.shift ? pdNum(d.productivity) : '-', d.tis, d.capacity
             ]);
           });
 
