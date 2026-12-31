@@ -5088,7 +5088,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       // Helper untuk mengenali base name dari Dual-Style (A/B)
       function getLineBaseInfo(name) {
         const str = String(name || '').trim().toUpperCase();
-        const dualMatch = str.match(/^(.*\d)([AB])$/);
+        const dualMatch = str.match(/^(.*\d(?: [AB])?)([AB])$/); // LINE 1A = bagian LINE 1; LINE 11 A (pakai spasi) = line tersendiri, bagiannya LINE 11 AA dan LINE 11 AB
         if (dualMatch) return { type: 'dual', base: dualMatch[1].trim(), part: dualMatch[2] };
         return { type: 'normal', base: str, part: '' };
       }
@@ -12690,7 +12690,7 @@ async delh(d) {
       $('btnActivateDualStyle')?.addEventListener('click', () => {
         const line = getEditableLine(getActiveRecord());
         if (!line || getLineBaseInfo(line.name).type !== 'normal') return;
-        if (!/\d$/.test(line.name)) { showToast('Nama line harus diakhiri angka (mis. LINE 1) untuk startup.'); return; }
+        if (!/\d( [AB])?$/.test(line.name)) { showToast('Nama line harus diakhiri angka (mis. LINE 1) untuk startup.'); return; }
         if (line.mp < 2 || line.target < 2) { showToast('MP dan forecast minimal 2 untuk memulai startup.'); return; }
         $('dualTitle').textContent = `Startup ${line.name}`;
         $('dualLabelA').value = PART_LABELS.A;
@@ -12754,13 +12754,16 @@ async delh(d) {
       $('firstLoginSetupForm')?.addEventListener('submit', (e) => {
         e.preventDefault();
         const rec = getActiveRecord();
-        const name = ($('setupLineInput')?.value || '').trim().replace(/\s+/g, ' ').toUpperCase();
+        const typed = ($('setupLineInput')?.value || '').trim().replace(/\s+/g, ' ').toUpperCase();
+        // A/B yang menempel di angka adalah bagian Startup: line baru LINE 11A disimpan sebagai LINE 11 A supaya tetap line tersendiri
+        const name = rec.lines.some(l => l.name === typed) ? typed : typed.replace(/(\d)([AB])$/, '$1 $2');
         if (!name || !currentUser || !canEditDate()) return;
         if (currentUser.role !== 'admin' && (currentUser.role !== 'operator' || currentUser.assignedLine)) return;
         if (lineNameTaken(rec, name)) {
           showToast(hasFullAccess() ? `${name} sudah ada.` : `${name} sudah ada. Minta Admin menetapkan line ini untuk Anda.`);
           return;
         }
+        if (getLineBaseInfo(name).type === 'dual') { showToast(`${name} tidak bisa dipakai: AA, AB, BA, dan BB dipakai untuk Startup.`); return; }
         const bad = badNumbers('setupMp', 'setupSmv', 'setupWh');
         if (bad) { showToast(bad); return; }
         const mp = Math.max(1, Number($('setupMp')?.value) || 25);
