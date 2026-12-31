@@ -2854,6 +2854,7 @@ video {
     .bn-lead [data-bn-pid] { min-height:44px; font-size:16px; } .bn-lead #btnBnSaveHourly, .bn-lead #bnInputCard select { min-height:44px; }
 
     .db-line { min-height:44px; max-width:100%; padding:0 12px; border:1px solid #fda4af; border-radius:12px; background:#fff; color:#0c2d57; font-size:14px; font-weight:800; } .db-line.on { background:#be123c; border-color:#be123c; color:#fff; } .db-line option { background:#fff; color:#0c2d57; } @media (max-width:520px) { .db-line { flex:1 0 100%; } }
+    .pr-ru strong { font-size:18px; font-weight:900; color:#0c2d57; font-variant-numeric:tabular-nums; }
     .su-f { min-width:0; padding:7px 10px; border-radius:12px; background:#e9f1fb; font-size:12px; font-weight:600; line-height:1.3; color:var(--mute); font-variant-numeric:tabular-nums; } .su-f b { display:block; font-size:17px; font-weight:900; color:#0c2d57; } .su-f small { display:block; font-size:12px; } .su-f strong { color:#14243a; font-weight:800; }
     .rn-btn { min-height:44px; padding:0 14px; border-radius:12px; background:#dbe8f9; color:#0c2d57; font-size:13px; font-weight:800; } .rn-btn.hidden { display:none; }
 
@@ -5111,7 +5112,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       }
       const SHIRT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4L3 7l2 4 2-1v10h10V10l2 1 2-4-5-3a4 4 0 0 1-8 0z"/></svg>';
       const photoHtml = (line) => { const src = photoOf(photoIdOf(line)); return `<span class="pr-ph">${src ? `<img src="${src}" alt="${esc(line.style || 'Product')}">` : SHIRT}</span>`; };
-      const productHtml = (line, dk, part = '') => `<div class="pr">${photoHtml(line)}<div class="pr-tx">${part ? `<small>${esc(part)}</small>` : ''}<b>${esc(line.style || '-')}</b><span>${isDateKey(line.psd) ? `<em>${psdText(line, dk)}</em> PSD ${shortDate(line.psd)}` : 'PSD not set'}</span></div></div>`;
+      const productHtml = (line, dk, part = '', ramp = false) => `<div class="pr">${photoHtml(line)}<div class="pr-tx">${part ? `<small>${esc(part)}</small>` : ''}<b>${esc(line.style || '-')}</b><span>${isDateKey(line.psd) ? `<em>${psdText(line, dk)}</em> PSD ${shortDate(line.psd)}` : 'PSD not set'}</span>${ramp && autoForecast(line, dk) ? `<span class="pr-ru">Eff Ramp-up <strong>${autoForecast(line, dk).pct}%</strong></span>` : ''}</div></div>`;
 
       function normalizeHourlyArray(arr, wh) {
         const len = Math.max(1, Math.min(12, Math.ceil(Number(wh) || 8)));
@@ -10345,7 +10346,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         el.classList.toggle('hidden', !team.length);
         const latest = [...new Map(team.map(l => [l.name, l])).values()], product = $('perfModalProduct');
         product.classList.toggle('hidden', !latest.length);
-        product.innerHTML = latest.map(l => productHtml(l, isRange ? activeEndDate : activeDate, latest.length > 1 ? partName(l) : '')).join('');
+        product.innerHTML = latest.map(l => productHtml(l, isRange ? activeEndDate : activeDate, latest.length > 1 ? partName(l) : '', true)).join('');
         el.innerHTML = team.length ? Object.entries(PERSON_ROLES).map(([k, role]) => `<div>${role}<b>${personButtons(k, namesOf(team, k))}</b></div>`).join('') : '';
         el.querySelectorAll('[data-person]').forEach(b => b.addEventListener('click', () => {
           closePerfModal();
