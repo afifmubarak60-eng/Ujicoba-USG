@@ -47,16 +47,7 @@
       border: 1px solid rgba(203, 213, 225, 0.72);
       box-shadow: 0 8px 24px -10px rgba(12, 45, 87, 0.08), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
     }
-    .kpi-watermark {
-      position: absolute;
-      right: -28px;
-      bottom: -28px;
-      width: 112px;
-      height: 112px;
-      border-radius: 9999px;
-      pointer-events: none;
-      opacity: 0.42;
-    }
+    
     @keyframes livePulse {
       0%, 100% { transform: scale(1); opacity: 1; }
       50% { transform: scale(1.28); opacity: 0.6; }
@@ -68,7 +59,7 @@
       100% { transform: scale(1); }
     }
     .pin-key { touch-action: none; user-select: none; -webkit-user-select: none; }
-    .counter-bump { animation: bump 0.22s ease-out; }
+    
     @keyframes modalIn {
       from { opacity: 0; transform: translateY(10px) scale(0.98); }
       to { opacity: 1; transform: translateY(0) scale(1); }
@@ -2724,9 +2715,9 @@ video {
     .tp-by { flex-wrap:wrap; border-radius:18px; } .kind { display:inline-block; font-size:11px; font-weight:800; border-radius:6px; padding:2px 7px; vertical-align:3px; white-space:nowrap; background:#ede9fe; color:#5b21b6; } .kind.reg { background:#fff; color:#334155; }
     .lc-done { white-space:nowrap; }
     .lc-top { display:flex; align-items:center; gap:12px; } .lc-top .pr-ph { width:76px; height:76px; } .lc-fig { min-width:0; display:flex; flex-direction:column; gap:4px; font-size:12.5px; font-weight:600; color:var(--mute); } .lc-fig .lc-num b { font-size:30px; color:#14243a; } .lc-num span { white-space:nowrap; } .lc-pc b { color:#14243a; font-weight:800; } .lc-day em { font-style:normal; font-weight:800; color:#0c2d57; background:#dcebfa; border-radius:6px; padding:1px 7px; margin-right:2px; white-space:nowrap; }
-    .lc-k { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; background:#dfe7f0; border-radius:11px; overflow:hidden; } .lc .lc-k > div { background:#f4f7fb; padding:5px 4px 5px 9px; min-width:0; text-align:left; font-size:11.5px; font-weight:600; line-height:1.3; color:var(--mute); } .lc .lc-k b { display:block; font-size:15px; font-weight:800; letter-spacing:-.02em; line-height:1.3; color:#14243a; font-variant-numeric:tabular-nums; } .lc .lc-k .lc-var b { color:var(--c); } .lc .lc-k .lc-eff b { font-size:14px; letter-spacing:-.035em; line-height:20px; } .lc .lc-k b.lo { color:#b45309; } .lc .lc-k b.hi { color:var(--ok); } .lc .lc-k.two > div:nth-child(n+4) b { font-size:13px; }
-    .lc-g { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px 10px; font-size:11.5px; font-weight:600; line-height:1.3; color:var(--mute); } .lc .lc-pp, .lc .lc-tm { display:contents; } .lc .lc-pp > span, .lc .lc-tm > span { display:block; min-width:0; } .lc .lc-pp b, .lc .lc-tm b { display:block; font-size:13px; font-weight:700; color:#14243a; white-space:normal; overflow:visible; overflow-wrap:anywhere; } .lc .lc-tm > span:last-child { grid-column:1 / -1; } .lc .pr-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; } .lc .pr-list .pr { gap:8px; } .lc .pr-list .pr-ph { width:44px; height:44px; border-radius:9px; } .lc .pr-list .pr-ph svg { width:22px; height:22px; } .lc .pr-list .pr-tx b { display:none; } .lc .pr-list .pr-tx span, .lc .pr-list .pr-tx small { font-size:11.5px; line-height:1.4; }
-    .lc-g .pn { padding:3px 0; margin:-3px 0; text-align:left; }
+           
+         .lc .pr-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; } .lc .pr-list .pr { gap:8px; } .lc .pr-list .pr-ph { width:44px; height:44px; border-radius:9px; } .lc .pr-list .pr-ph svg { width:22px; height:22px; } .lc .pr-list .pr-tx b { display:none; } .lc .pr-list .pr-tx span, .lc .pr-list .pr-tx small { font-size:11.5px; line-height:1.4; }
+    
     .lc .lc-wh { padding:7px 10px; } .lc-wh small { display:block; font-size:11.5px; font-weight:600; color:var(--mute); white-space:nowrap; } .lc-hrs { margin-left:auto; text-align:right; } .lc .lc-wh em { color:#a85208; font-weight:800; white-space:nowrap; } .lc > .lc-done { align-self:flex-start; } .lc .lc-ok { min-height:38px; padding:5px 12px; }
     #askModal { z-index:60; } #toast { z-index:70; }
 
@@ -2747,13 +2738,13 @@ video {
     .lc-row { display:flex; justify-content:space-between; align-items:center; gap:10px; } .lc-ab { font-size:11px; font-weight:800; background:#dcebfa; color:#0c2d57; border-radius:6px; padding:2px 7px; vertical-align:3px; }
     .lc-st { flex:none; padding:4px 11px; border-radius:99px; font-size:11.5px; font-weight:800; text-transform:uppercase; background:var(--soft); color:var(--c); }
     .lc-wh { display:flex; align-items:center; gap:7px; padding:6px 10px; border-radius:10px; background:#edf3fa; color:var(--nv); font-size:12.5px; font-weight:600; } .lc-wh b { font-weight:800; font-size:13.5px; white-space:nowrap; } .lc-wh span { margin-left:auto; color:var(--mute); text-align:right; } .lc-wh svg.i { width:16px; height:16px; flex:none; }
-    .lc-pp { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 12px; font-size:12.5px; color:var(--mute); } .lc-pp span { display:grid; grid-template-columns:32px minmax(0,1fr); } .lc-pp b { color:#14243a; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .pn { font:inherit; color:var(--nv); padding:5px 0; margin:-1px 0; text-decoration:underline; text-decoration-color:#9fb6d1; text-underline-offset:3px; } .pn:hover { text-decoration-color:var(--nv); } .pn-av { flex:none; width:44px; height:44px; border-radius:50%; display:grid; place-items:center; background:var(--nv); color:#fff; font-size:15px; font-weight:800; } .lc-pp span, .lc-tm span { align-items:center; } .lc-tm { display:grid; gap:2px; margin-top:-6px; font-size:12.5px; color:var(--mute); } .lc-tm span { display:grid; grid-template-columns:68px minmax(0,1fr); } .lc-tm b { color:#14243a; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .lc-pp b.hi { color:var(--ok); } .lc-pp b.lo { color:#b45309; }
+       .pn { font:inherit; color:var(--nv); padding:5px 0; margin:-1px 0; text-decoration:underline; text-decoration-color:#9fb6d1; text-underline-offset:3px; } .pn:hover { text-decoration-color:var(--nv); } .pn-av { flex:none; width:44px; height:44px; border-radius:50%; display:grid; place-items:center; background:var(--nv); color:#fff; font-size:15px; font-weight:800; }      
     .lc-num { font-size:32px; font-weight:800; line-height:1; letter-spacing:-.025em; } .lc-num span { font-size:15px; font-weight:700; letter-spacing:0; color:var(--mute); }
-    .lc-dt { text-align:right; font-size:11.5px; font-weight:600; color:var(--mute); } .lc-dt b { display:block; font-size:18px; line-height:1.2; font-weight:800; color:var(--nv); }
-    .lc-var { font-size:13.5px; font-weight:800; color:var(--c); } .lc-sm { font-size:12px; font-weight:600; color:var(--mute); } .lc-tg { flex-wrap:wrap; row-gap:2px; } .lc-tg span { white-space:nowrap; } .lc-pd b { color:#0e7490; font-size:13.5px; font-weight:800; } .pd-tx { color:#0e7490; } .pd-bar { background:linear-gradient(to top,#0e7490,#38bdd8); } .kpi-u { font-size:13px; line-height:1; font-weight:700; letter-spacing:0; white-space:nowrap; } .lc-wh em { display:block; font-style:normal; font-size:11.5px; } .lc-wh em.on { color:#a85208; font-weight:800; }
+     
+         .pd-tx { color:#0e7490; } .pd-bar { background:linear-gradient(to top,#0e7490,#38bdd8); } .kpi-u { font-size:13px; line-height:1; font-weight:700; letter-spacing:0; white-space:nowrap; } .lc-wh em { display:block; font-style:normal; font-size:11.5px; } .lc-wh em.on { color:#a85208; font-weight:800; }
     .lc-bar { height:12px; border-radius:99px; background:#e5ebf2; overflow:hidden; } .lc-bar i { display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c)); }
     .lc-ok { min-height:46px; display:flex; align-items:center; gap:10px; border-radius:12px; padding:7px 12px; font-size:13px; font-weight:700; background:#eef9f4; color:#07633f; } .lc-ok.na { background:#f1f5f9; color:#5b6b80; } .lc-ok svg.i { width:18px; height:18px; }
-    .lc [data-bn-alert] { min-height:46px; border-radius:12px; background:linear-gradient(100deg,#e11d48,#be123c); } .lc-end { margin-top:auto; display:flex; flex-direction:column; gap:8px; }
+    .lc [data-bn-alert] { min-height:46px; border-radius:12px; background:linear-gradient(100deg,#e11d48,#be123c); } 
     .lc-done { display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:800; color:#8a4508; background:#fdeab9; border-radius:99px; padding:3px 10px; } .lc-done svg.i { width:14px; height:14px; }
 
 
@@ -3002,7 +2993,7 @@ video {
     }
     @media (max-width:639px) { header h1 { font-size:18px; } .kpi { padding:14px; min-height:104px; } .kpi .kic { width:34px; height:34px; right:10px; top:10px; } .kpi > .text-\[11px\] { font-size:12px; padding-right:36px; } .kpi .text-3xl { font-size:26px; } }
 </style>
-  <script>/** @license
+  <script type="text/plain" id="pdfLib">/** @license
  *
  * jsPDF - PDF Document creation from JavaScript
  * Version 2.5.1 Built on 2022-01-28T15:37:57.789Z
@@ -5058,7 +5049,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
       // ---- PSD (tanggal mulai produksi style di line): line.psd = 'YYYY-MM-DD' ----
       const isDateKey = (v) => /^\d{4}-\d{2}-\d{2}$/.test(v || '');
-      const shortDate = (dk) => { const [y, m, d] = dk.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: y === Number(activeDate.slice(0, 4)) ? undefined : 'numeric' }); };
+      const dateTexts = new Map(); // format tanggal bawaan browser lambat: hasilnya diingat
+      const shortDate = (dk) => {
+        const [y, m, d] = dk.split('-').map(Number), sameYear = y === Number(activeDate.slice(0, 4)), key = `${dk}${sameYear}`;
+        if (!dateTexts.has(key)) dateTexts.set(key, new Date(y, m - 1, d).toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: sameYear ? undefined : 'numeric' }));
+        return dateTexts.get(key);
+      };
       // Hari kerja sejak PSD sampai tanggal itu, PSD dihitung hari ke-1. Hari line tutup tidak dihitung
       function runningDay(line, dk) {
         if (!isDateKey(line.psd) || line.psd > dk) return 0;
@@ -5538,11 +5534,27 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       const labelOf = (l) => getLineBaseInfo(l.name).type === 'dual' ? `${getLineBaseInfo(l.name).base} · ${partName(l)}` : l.name;
       const lineLabel = (name, rec = getActiveRecord()) => labelOf((rec?.lines || []).find(l => l.name === name) || { name });
       // Helper untuk mengenali base name dari Dual-Style (A/B)
+      const baseInfo = new Map(); // dipanggil ribuan kali tiap gambar: hasil per nama diingat
       function getLineBaseInfo(name) {
-        const str = String(name || '').trim().toUpperCase();
-        const dualMatch = str.match(/^(.*\d(?: [AB])?)([AB])$/); // LINE 1A = bagian LINE 1; LINE 11 A (pakai spasi) = line tersendiri, bagiannya LINE 11 AA dan LINE 11 AB
-        if (dualMatch) return { type: 'dual', base: dualMatch[1].trim(), part: dualMatch[2] };
-        return { type: 'normal', base: str, part: '' };
+        const key = String(name || '');
+        let info = baseInfo.get(key);
+        if (!info) {
+          const str = key.trim().toUpperCase();
+          const dualMatch = str.match(/^(.*\d(?: [AB])?)([AB])$/); // LINE 1A = bagian LINE 1; LINE 11 A (pakai spasi) = line tersendiri, bagiannya LINE 11 AA dan LINE 11 AB
+          info = Object.freeze(dualMatch ? { type: 'dual', base: dualMatch[1].trim(), part: dualMatch[2] } : { type: 'normal', base: str, part: '' });
+          if (baseInfo.size > 3000) baseInfo.clear();
+          baseInfo.set(key, info);
+        }
+        return info;
+      }
+      // Pustaka PDF (355 KB) baru dijalankan saat export pertama, supaya aplikasi lebih cepat terbuka
+      function loadPdf() {
+        const src = $('pdfLib');
+        if (window.jspdf || !src) return;
+        const run = document.createElement('script');
+        run.textContent = src.textContent;
+        document.head.append(run);
+        src.remove();
       }
 
       // ==================== STATE ====================
@@ -5692,16 +5704,22 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       }
       const bnFile = () => `USG_Bottleneck_Flow_${bnLine ? `${bnLine.replace(/[^A-Za-z0-9]+/g, '-')}_` : ''}${activeDate}`;
 
+      // Saat Admin mengganti nama line, data hari dan data akun bisa tiba bergantian. Di sela itu line yang sedang dibuka
+      // seolah bukan milik akun ini: line lain ditampilkan sesaat, lalu kembali ke line yang tadi dibuka (paling lama 15 detik)
+      let lostLine = null;
       function resolveActiveLine(rec) {
         if (!currentUser) return null;
         activeLineName = nameNow(activeLineName, rec);
-        if (currentUser.role === 'ie') {
-          const mine = rec.lines.filter(l => ownsLine(l.name, rec));
-          return mine.find(l => l.name === activeLineName) || mine[0] || null;
-        }
-        if (hasFullAccess()) return rec.lines.find(l => l.name === activeLineName) || rec.lines[0] || null;
-        const own = rec.lines.filter(l => ownsLine(l.name, rec));
-        return own.find(l => l.name === activeLineName) || own.find(l => l.name === currentUser.assignedLine) || own[0] || null;
+        const mine = hasFullAccess() && currentUser.role !== 'ie' ? rec.lines : rec.lines.filter(l => ownsLine(l.name, rec));
+        const byName = (n) => mine.find(l => l.name === n);
+        if (lostLine && (activeLineName !== lostLine.shown || Date.now() - lostLine.at > 15000)) lostLine = null; // sudah memilih line lain sendiri
+        const back = lostLine && byName(nameNow(lostLine.name, rec));
+        if (back) { lostLine = null; return back; }
+        const open = byName(activeLineName);
+        if (open) return open;
+        const next = (currentUser.role === 'operator' && byName(currentUser.assignedLine)) || mine[0] || null;
+        if (activeLineName && next) lostLine = { name: lostLine?.name || activeLineName, shown: next.name, at: lostLine?.at || Date.now() };
+        return next;
       }
 
       // Catat perubahan beserta akun yang melakukannya (tampil di Recent Activity)
@@ -5781,6 +5799,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         if (currentMode !== 'dashboard') { personView = null; setMine(false); dashKind = dashBuyer = ''; dashBnLine = ''; nt.line = nt.cat = ''; } // kembali ke dashboard selalu menampilkan semua line
         updateNavTabsVisibility();
 
+        if (dashView && !dashView.classList.contains('hidden') && currentMode !== 'dashboard') leftScroll = chartScroll();
         dashView?.classList.toggle('hidden', currentMode !== 'dashboard');
         if (opView) {
           opView.classList.toggle('hidden', currentMode !== 'operator');
@@ -5806,12 +5825,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             ? `mode-tab${hiddenCls} px-4 py-1.5 rounded-full text-xs font-extrabold bg-[#0c2d57] text-white shadow-sm transition`
             : `mode-tab${hiddenCls} px-4 py-1.5 rounded-full text-xs font-bold text-slate-600 hover:bg-white transition`;
         });
-        movePill();
         if (MO.mode !== currentMode) {
           MO.mode = currentMode;
           motionEnter({ dashboard: dashView, operator: opView, bottleneck: bnView, timestudy: tsView, machine: $('machineView'), admin: $('adminView') }[currentMode]);
         }
         renderAll();
+        movePill(); // membaca ukuran layar: setelah isi baru digambar, supaya tata letak dihitung sekali saja
       }
 
       // ==================== STORAGE & SYNC ====================
@@ -7025,6 +7044,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       // ==================== PDF BOTTLENECK & FLOW ====================
       async function exportBottleneckPdf() {
         try {
+          loadPdf();
           if (!window.jspdf?.jsPDF) { showToast('PDF belum siap. Coba lagi.'); return; }
           const rec = bnOnly(ownRecord(getActiveRecord()));
           const m = computeBottleneckMetrics(rec);
@@ -7242,6 +7262,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       // only = satu bagian saja (kunci SECTIONS). Semua data dibaca sebelum menunggu foto, jadi filter yang aktif tidak tertukar di tengah jalan
       async function exportPdfReport(only = '', table = null) {
         try {
+          loadPdf();
           if (!window.jspdf || !window.jspdf.jsPDF) {
             showToast('PDF library is still loading. Please try again.');
             return;
@@ -8364,7 +8385,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       let heldCard = ''; // kartu yang terakhir ditahan, didahulukan dari kartu lain di baris yang sama
       function holdView() {
         const view = $('dashboardView'), z = pageZoom();
-        if (!view.offsetParent || !$('dashBarIn').classList.contains('db-float')) return null;
+        if (!$('dashBarIn').classList.contains('db-float') || !view.offsetParent) return null; // kelas dulu: murah, tanpa menghitung tata letak
         const topOf = (el) => { let y = 0; for (; el; el = el.offsetParent) y += el.offsetTop; return y * z - scrollY; };
         const eye = innerHeight * .35, seen = (el) => el.offsetHeight > 0 && topOf(el) <= eye;
         const sec = [...view.children].filter(el => el.id !== 'dashBar' && seen(el)).pop();
@@ -9179,8 +9200,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       function motionEnter(view) {
         if (!view || noMotion()) return;
         const at = MO.start = performance.now();
-        view.classList.remove('enter');
-        void view.offsetWidth;
+        // Hitung ulang tata letak hanya bila animasi sebelumnya belum selesai
+        if (view.classList.contains('enter')) { view.classList.remove('enter'); void view.offsetWidth; }
         view.classList.add('enter');
         setTimeout(() => { if (MO.start === at) view.classList.remove('enter'); }, 1700);
       }
@@ -9326,7 +9347,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         };
         addEventListener('scroll', place, { passive: true });
         addEventListener('resize', () => { home.style.height = ''; bar.classList.remove('db-float'); place(); });
-        new MutationObserver(place).observe($('dashboardView'), { attributes: true, attributeFilter: ['class'] });
+        let shut = null;
+        new MutationObserver(() => { const now = $('dashboardView').classList.contains('hidden'); if (now !== shut) { shut = now; place(); } }).observe($('dashboardView'), { attributes: true, attributeFilter: ['class'] });
         place();
       }
 
@@ -11864,9 +11886,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       }, 80), true));
 
       // Grafik digambar ulang tiap menit dan tiap ada output baru; posisi gulirnya dikembalikan
+      const chartBoxes = () => ['hourlyBarChart', 'allLinesDashChart', 'effDashChart', 'pdDashChart'].map(id => $(id)?.querySelector('.overflow-x-auto'));
+      const chartScroll = () => chartBoxes().map(e => e?.scrollLeft || 0);
+      let leftScroll = null; // posisi grafik saat Dashboard ditinggalkan: dipakai saat dibuka lagi, supaya data lama tidak ditata ulang dulu
       function keepScroll(draw) {
-        const boxes = () => ['hourlyBarChart', 'allLinesDashChart', 'effDashChart', 'pdDashChart'].map(id => $(id)?.querySelector('.overflow-x-auto'));
-        const at = boxes().map(e => e?.scrollLeft || 0);
+        const boxes = chartBoxes, at = leftScroll || chartScroll();
+        leftScroll = null;
         draw();
         boxes().forEach((e, i) => { if (e && at[i]) e.scrollLeft = at[i]; });
       }
@@ -12712,6 +12737,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
       async function tsSavePdf(X) {
         try {
+          loadPdf();
           if (!window.jspdf || !window.jspdf.jsPDF) { tsMsg('PDF library still loading.'); return; }
           const b = await tsMkPdf(X);
           const clean = v => (v || '').trim().toLowerCase().replace(/[^\w-]+/g, '_').replace(/^_+|_+$/g, '');
