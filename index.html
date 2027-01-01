@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    // iPhone/iPad: Safari memperbesar dan menggeser layar saat kolom bertulisan kecil disentuh. Batas ini mencegahnya; cubit dua jari tetap bisa
+    if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) document.querySelector('meta[name=viewport]').content = 'width=device-width, initial-scale=1, maximum-scale=1';
+  </script>
   <title>PT UNGARAN SARI GARMENTS KARANGJATI — Production Control Center (Release v2.0)</title>
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
@@ -2681,7 +2685,8 @@ video {
     .text-slate-400 { color:#64748b; } .text-\[10px\] { font-size:11px; } .text-\[9px\] { font-size:10px; }
     #dashboardView h2, #dashboardView h3 { text-transform:none; letter-spacing:0; font-size:16px; font-weight:800; }
     #dashboardView h2, #dashboardView h3.text-slate-800 { color:var(--nv); }
-    button, select, input { touch-action:manipulation; }
+    html, body, button, select, input, [data-line-card] { touch-action:manipulation; } /* ketuk dua kali tidak memperbesar layar */
+    #dashboardView { overflow-anchor:none; } /* posisi dijaga holdView, sama di semua browser */
     button:focus-visible, [data-line-card]:focus-visible { outline:3px solid #f0b429; outline-offset:2px; }
     #navTabs { position:relative; } #navTabs .mode-tab { position:relative; z-index:1; background:transparent!important; box-shadow:none!important; min-height:36px; }
     #navPill { position:absolute; left:0; top:0; border-radius:999px; background:var(--nv); box-shadow:0 3px 10px #0c2d5740; }
@@ -5358,8 +5363,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         return kinds;
       }
       const personText = () => personView ? `${PERSON_ROLES[personView.role]}: ${personView.name}` : '';
-      // Nama di kartu disentuh: layar tidak bergeser, kartu yang disentuh tetap di tempatnya.
-      // Nama yang sama disentuh lagi = kembali ke semua line
+      // Nama dipilih di informasi line (nama di kartu hanya tulisan, supaya tidak tersentuh tanpa sengaja).
+      // Kartu line itu tetap di tempatnya. Nama yang sama dipilih lagi = kembali ke semua line
       function openPerson(role, name, cardName) {
         const same = personView?.role === role && personView.name.toLowerCase() === name.toLowerCase();
         // Posisi tata letak, tanpa gerakan animasi kartu
@@ -5374,7 +5379,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         renderDashboard();
         const after = topOf();
         if (before !== undefined && after !== undefined) scrollBy(0, after - before);
-        showToast(same ? 'Showing all lines again.' : `${personText()} only. Tap the name again for all lines.`);
+        showToast(same ? 'Showing all lines again.' : `${personText()} only. Use "Back to All Lines" at the top to see every line.`);
       }
       const personButtons = (role, text) => splitNames(text).map(n => `<button type="button" class="pn" data-person-role="${role}" data-person="${esc(n)}" title="${PERSON_ROLES[role]}: ${esc(n)}">${esc(n)}</button>`).join(' / ') || '-';
       const workLines = (rec) => visibleLines(rec).map(workLine).filter(Boolean);
@@ -8227,7 +8232,33 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         $('btnNextDay')?.classList.toggle('hidden', isRangeMode);
       }
 
-      function renderDashboard() { withKind(true, drawDashboard); }
+      function renderDashboard() {
+        const hold = holdView();
+        withKind(true, drawDashboard);
+        hold?.();
+      }
+      // Bagian yang sedang dilihat tetap di tempatnya saat isi di atasnya berubah (filter, tanggal, data masuk).
+      // Safari di iPhone/iPad tidak melakukannya sendiri
+      let heldCard = ''; // kartu yang terakhir ditahan, didahulukan dari kartu lain di baris yang sama
+      function holdView() {
+        const view = $('dashboardView'), z = pageZoom();
+        if (!view.offsetParent || !$('dashBarIn').classList.contains('db-float')) return null;
+        const topOf = (el) => { let y = 0; for (; el; el = el.offsetParent) y += el.offsetTop; return y * z - scrollY; };
+        const eye = innerHeight * .35, seen = (el) => el.offsetHeight > 0 && topOf(el) <= eye;
+        const sec = [...view.children].filter(el => el.id !== 'dashBar' && seen(el)).pop();
+        if (!sec) return null;
+        const secTop = topOf(sec);
+        const cards = sec.contains($('linesGrid')) ? [...sec.querySelectorAll('[data-line-card]')].map(el => [el.dataset.lineCard, topOf(el), el.offsetHeight * z]).filter(([, y, h]) => y <= eye && y + h > eye - 24).sort((a, b) => (b[0] === heldCard) - (a[0] === heldCard)) : [];
+        return () => {
+          const card = cards.map(([name, y]) => [document.querySelector(`[data-line-card="${CSS.escape(name)}"]`), y]).find(([el]) => el);
+          if (!card && !sec.offsetHeight) return;
+          heldCard = card ? card[0].dataset.lineCard : '';
+          // Kartunya tidak ada lagi, atau bagian itu menjadi pendek: perlihatkan awal bagian itu, tepat di bawah bar
+          const gone = !card && (cards.length || secTop + sec.offsetHeight * z < eye) && secTop < 76;
+          const d = card ? topOf(card[0]) - card[1] : topOf(sec) - (gone ? 76 : secTop);
+          if (Math.abs(d) >= 1) scrollBy(0, d);
+        };
+      }
       function drawDashboard() {
         syncDateModeUI();
         const rec = getActiveRecord();
@@ -8541,7 +8572,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                   <div>TIS<b>${fmt(tis)}</b></div>
                   <div>Capacity<b>${fmt(capacity)}</b></div>
                 </div>
-                <div class="lc-t">${[['LL', 'leader', leaderName], ['IE', 'ie', ieName], ['SPV', 'spv', spvName], ...Object.entries(TEAM_ROLES).map(([k, role]) => [role, k, namesOf(groupLines, k)])].map(([role, k, names]) => `<div>${role}<b>${personButtons(k, names)}</b></div>`).join('')}</div>
+                <div class="lc-t">${[['LL', 'leader', leaderName], ['IE', 'ie', ieName], ['SPV', 'spv', spvName], ...Object.entries(TEAM_ROLES).map(([k, role]) => [role, k, namesOf(groupLines, k)])].map(([role, k, names]) => `<div>${role}<b>${esc(names || '-')}</b></div>`).join('')}</div>
                 <div class="lc-wh">${icon('clock')}<div><b>${workHrs} HRS</b>${isRange || isDualGroup ? '' : `<small>HR ${hrSpan(groupLines[0])}</small>`}</div>
                   <div class="lc-hrs">${isRange ? `<b>${rangeKeys.length} Days</b><small>${esc(rangeTextShort)}</small>` : isDualGroup ? groupLines.map(gl => `<small>${esc(partName(gl))}: HR ${hrSpan(gl)}</small>`).join('') : `<b>${clockSpan(groupLines[0])}</b>`}${breaks ? `<em>${resting ? 'On break' : 'Break'} ${breaks}</em>` : ''}</div>
                 </div>
@@ -8553,7 +8584,6 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
           grid.querySelectorAll('[data-line-card]').forEach(card => {
             card.addEventListener('click', (e) => {
-              const who = e.target.closest('[data-person]');
               if (currentUser && e.target.closest('[data-mc-open]')) {
                 const base = lineBase(card.dataset.lineCard), own = mcAccOf(base).length ? getDayRecord(activeDate)?.lines.find(l => lineBase(l.name) === base) : null;
                 if (own) activeLineName = own.name;
@@ -8561,7 +8591,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                 scrollTo(0, 0);
                 return;
               }
-              if (who) openPerson(who.dataset.personRole, who.dataset.person, card.dataset.lineCard); else showPerf(card.dataset.lineCard);
+              showPerf(card.dataset.lineCard);
             });
             card.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target === card) showPerf(card.dataset.lineCard); });
           });
