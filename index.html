@@ -2898,6 +2898,7 @@ video {
     .mc-form { display:grid; gap:14px; width:100%; max-width:600px; max-height:calc(100dvh / var(--pz,1) - 24px); overflow-y:auto; padding:20px; border-radius:24px; background:#fff; color:#14243a; } .mc-fh { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; } .mc-fh h3 { font-size:20px; font-weight:900; color:#0c2d57; } .mc-fh p { font-size:13px; font-weight:600; color:#4a5a70; } .mc-x { min-height:44px; padding:0 16px; border-radius:99px; background:#e8eef6; font-size:13px; font-weight:800; }
     .mc-chips { display:flex; flex-wrap:wrap; gap:8px; } .mc-chips button { min-height:44px; padding:0 14px; border:1px solid #a9b9cd; border-radius:99px; background:#fff; font-size:14px; font-weight:700; color:#14243a; } .mc-chips button[aria-pressed=true] { background:#0c2d57; border-color:#0c2d57; color:#fff; }
     .mc-lv { display:grid; grid-template-columns:1fr 1fr; gap:10px; } .mc-lv button { min-height:60px; padding:8px 14px; border:2px solid #c3cfde; border-radius:16px; background:#fff; text-align:left; font-size:15px; font-weight:800; color:#14243a; } .mc-lv small { display:block; font-size:12.5px; font-weight:600; color:#4a5a70; } .mc-lv [data-v=stop][aria-pressed=true] { border-color:#be123c; background:#fff0f3; color:#be123c; } .mc-lv [data-v=slow][aria-pressed=true] { border-color:#b45309; background:#fff8ea; color:#8a3f05; }
+    .ie-l p { margin-top:8px; } .ac-b { min-height:34px; padding:0 12px; border-radius:9px; background:#e2e8f0; color:#0c2d57; font-size:12px; font-weight:800; } .ac-b[aria-expanded=true] { background:#0c2d57; color:#fff; } .role-do { margin-top:10px; max-width:340px; } .mc-chips button:disabled { opacity:.65; } @media (max-width:639px) { .ac-b { min-height:44px; } }
     .ie-l { flex-basis:100%; font-size:12px; font-weight:600; color:#4a5a70; } .ie-l b { color:#0c2d57; } .ie-l.no b { color:#be123c; } .ie-l .mc-chips { margin-top:8px; }
     .mc-one { display:flex; align-items:center; min-height:46px; padding:0 14px; border-radius:13px; background:#e8eef6; font-size:16px; font-weight:800; color:#0c2d57; }
     .op-x { display:grid; gap:14px; padding-top:16px; border-top:1px solid #d9e2ee; } .op-x.hidden, .op-nf.hidden { display:none; } .op-xb { display:grid; gap:10px; } .op-xb > #opMc { display:grid; gap:8px; } .op-xb > div:empty, .op-xb > #opMc:empty, .op-nl:empty { display:none; }
@@ -4245,12 +4246,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 class="text-sm font-black text-[#0c2d57] uppercase tracking-wider">Daftar Akun</h3>
-              <p class="text-[11px] font-semibold text-slate-500">Ganti PIN, atur atau tukar line, dan hapus akun.</p>
+              <p class="text-[11px] font-semibold text-slate-500">Ganti PIN, ubah jabatan (bisa lebih dari satu), atur line, dan hapus akun.</p>
             </div>
             <div class="flex flex-wrap gap-2">
               <input id="admSearch" type="search" placeholder="Cari nama / username" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" />
               <select id="admRoleFilter" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold text-[#0c2d57] bg-white">
-                <option value="">Semua peran</option><option value="operator">Line Leader</option><option value="ie">IE</option><option value="mechanic">Mechanic</option><option value="mechlead">Mechanic Leader</option><option value="admin">Admin</option>
+                <option value="">Semua peran</option><option value="operator">Line Leader</option><option value="ie">IE</option><option value="srie">Senior IE</option><option value="mechanic">Mechanic</option><option value="mechlead">Mechanic Leader</option><option value="admin">Admin</option>
               </select>
             </div>
           </div>
@@ -4262,7 +4263,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           <input id="newAccUser" type="text" placeholder="Username / ID" autocapitalize="none" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" required />
           <input id="newAccPin" type="text" inputmode="numeric" maxlength="6" placeholder="PIN (4-6 angka)" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" required />
           <select id="newAccRole" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-[#0c2d57] bg-white">
-            <option value="operator">Line Leader</option><option value="ie">IE</option><option value="mechanic">Mechanic</option><option value="mechlead">Mechanic Leader</option><option value="admin">Admin</option>
+            <option value="operator">Line Leader</option><option value="ie">IE</option><option value="srie">Senior IE</option><option value="mechanic">Mechanic</option><option value="mechlead">Mechanic Leader</option><option value="admin">Admin</option>
           </select>
           <div id="accFormError" class="text-[11px] font-bold text-rose-600 min-h-[14px]"></div>
           <button type="submit" class="py-2.5 rounded-xl bg-[#0c2d57] hover:bg-sky-900 text-white text-xs font-extrabold uppercase transition">+ Tambah Akun</button>
@@ -5360,9 +5361,32 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       // dashMine = hanya line milik akun yang login (IE, mekanik, leader mekanik): dipakai sejak login sampai Main Dashboard ditekan
       let dashMine = false, mineSets = new WeakMap();
       const SESSION_MINE_KEY = 'usg_my_lines';
-      const canMine = () => ['ie', 'mechanic', 'mechlead'].includes(currentUser?.role);
+      // Jabatan akun: a.role = jabatan utama (juga dibaca versi lama), a.roles = semua jabatan bila lebih dari satu. Haknya digabung
+      const ROLE_NAMES = { admin: 'Admin', srie: 'Senior IE', ie: 'IE', operator: 'Line Leader', mechlead: 'Mechanic Leader', mechanic: 'Mechanic' };
+      // Kolom di data line yang menentukan line milik jabatan itu, selama Admin belum mengaturnya sendiri
+      const ROLE_FIELDS = { srie: 'srIe', ie: 'ie', mechlead: 'mechLead', mechanic: 'mechanic' };
+      function rolesOf(a) {
+        if (!a) return [];
+        const has = [a.role, ...(Array.isArray(a.roles) ? a.roles : [])], list = Object.keys(ROLE_NAMES).filter(k => has.includes(k));
+        return list.length ? list : ['operator'];
+      }
+      const hasRole = (a, role) => rolesOf(a).includes(role);
+      const rolesText = (a) => rolesOf(a).map(k => ROLE_NAMES[k]).join(' + ');
+      const isAdm = () => hasRole(currentUser, 'admin');
+      const isIeUser = () => hasRole(currentUser, 'ie') || hasRole(currentUser, 'srie');
+      // Line yang diatur Admin: jabatan utama di a.lines, jabatan tambahan di a.roleLines[jabatan]
+      const setLines = (a, role) => a?.role === role ? a.lines : a?.roleLines?.[role];
+      function putLines(a, role, list) {
+        if (a.role === role) { if (list) a.lines = list; else delete a.lines; return; }
+        const all = { ...a.roleLines };
+        if (list) all[role] = list; else delete all[role];
+        if (Object.keys(all).length) a.roleLines = all; else delete a.roleLines;
+      }
+      const mapLines = (a, fn) => Object.keys(ROLE_NAMES).forEach(k => { const l = setLines(a, k); if (Array.isArray(l)) putLines(a, k, fn(l)); });
+
+      const canMine = () => rolesOf(currentUser).some(k => k in ROLE_FIELDS) || rolesOf(currentUser).length > 1; // Line Leader saja atau Admin saja: tidak
       const mineOn = () => dashMine && canMine();
-      const myLinesNow = () => canMine() ? linesOfIe(currentUser, getDayRecord(getTodayKey()) || getActiveRecord()) : [];
+      const myLinesNow = () => canMine() ? myLinesIn(getDayRecord(getTodayKey()) || getActiveRecord()) : [];
       const setMine = (on) => { dashMine = on; try { if (on) sessionStorage.setItem(SESSION_MINE_KEY, '1'); else sessionStorage.removeItem(SESSION_MINE_KEY); } catch (_) {} };
       // Admin bisa menyatukan buyer yang ditulis berbeda: akun.cust = { 'vs (blouse)': 'VICTORIA SECRET' }. Data line tidak diubah
       let custNow = {};
@@ -5456,7 +5480,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           lines = lines.filter(l => bases.has(lineBase(l.name)));
         }
         if (kindOn && mineOn() && rec && anyKind !== true) {
-          if (!mineSets.has(rec)) mineSets.set(rec, new Set(linesOfIe(currentUser, rec)));
+          if (!mineSets.has(rec)) mineSets.set(rec, new Set(myLinesIn(rec)));
           lines = lines.filter(l => mineSets.get(rec).has(lineBase(l.name)));
         }
         if (dashKind && kindOn && (!anyKind || anyKind === 'buyer')) {
@@ -5656,39 +5680,43 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       }
 
       // ==================== HAK AKSES ====================
-      const hasFullAccess = () => Boolean(currentUser && (currentUser.role === 'admin' || currentUser.role === 'ie'));
+      const hasFullAccess = () => isAdm() || isIeUser();
       // Line Leader hanya boleh mengubah data hari ini
       const canEditDate = () => !dayWaiting(activeDate) && (hasFullAccess() || Boolean(currentUser && activeDate === getTodayKey()));
 
       // IE hanya mengisi line-nya sendiri: line yang diatur Admin di akunnya (a.lines), atau line yang kolom IE-nya memuat namanya
       const nameKey = (v) => String(v || '').replace(/\s+/g, ' ').trim().toLowerCase();
-      // Line milik akun IE (kolom IE), mekanik (kolom Mechanic), atau leader mekanik (kolom Mechanic Leader)
-      const roleField = (role) => ({ mechanic: 'mechanic', mechlead: 'mechLead' }[role] || 'ie');
       // Line yang sudah dipecah: pemegang LINE 11 A atau LINE 11 B tetap bisa membuka LINE 11 di tanggal lama
       const holds = (list, b) => list.includes(b) || [' A', ' B'].some(x => list.includes(b + x)) && !hasLine(getDayRecord(getTodayKey()), b);
-      function linesOfIe(acc, rec = getActiveRecord()) {
-        const all = [...new Set((rec?.lines || []).map(l => lineBase(l.name)))];
-        if (Array.isArray(acc?.lines)) return all.filter(b => holds(acc.lines, b));
-        const key = nameKey(acc?.name);
-        return all.filter(b => rec.lines.some(l => lineBase(l.name) === b && splitNames(l[roleField(acc?.role)]).some(n => n.toLowerCase() === key)));
+      function linesOfIe(acc, rec = getActiveRecord(), roles = rolesOf(acc)) {
+        const all = [...new Set((rec?.lines || []).map(l => lineBase(l.name)))], key = nameKey(acc?.name), mine = new Set();
+        roles.filter(k => ROLE_FIELDS[k]).forEach(k => {
+          const set = setLines(acc, k);
+          all.filter(b => Array.isArray(set) ? holds(set, b) : rec.lines.some(l => lineBase(l.name) === b && splitNames(l[ROLE_FIELDS[k]]).some(n => n.toLowerCase() === key))).forEach(b => mine.add(b));
+        });
+        return all.filter(b => mine.has(b));
+      }
+      // Semua line milik akun yang login, dari semua jabatannya
+      function myLinesIn(rec) {
+        const mine = linesOfIe(currentUser, rec), lead = leadLines(currentUser);
+        return [...new Set((rec?.lines || []).map(l => lineBase(l.name)))].filter(b => mine.includes(b) || holds(lead, b));
       }
       // Line Leader: a.assignedLine = line pertama, a.lines = semua line bila memegang lebih dari satu (diatur Admin)
-      const leadLines = (a) => a?.role === 'operator' && a.assignedLine ? [...new Set([a.assignedLine, ...(Array.isArray(a.lines) ? a.lines : [])].map(n => getLineBaseInfo(n).base))] : [];
+      const leadLines = (a) => hasRole(a, 'operator') && a.assignedLine ? [...new Set([a.assignedLine, ...(setLines(a, 'operator') || [])].map(n => getLineBaseInfo(n).base))] : [];
       const leadText = (a) => leadLines(a).sort((x, y) => x.localeCompare(y, 'en', { numeric: true })).join(', ');
       function setLeadLines(a, list, rec) {
         const first = list.includes(leadLines(a)[0]) ? a.assignedLine : rec.lines.find(l => lineBase(l.name) === list[0])?.name || list[0] || null;
         a.assignedLine = first;
-        if (list.length > 1) a.lines = [lineBase(first), ...list.filter(b => b !== lineBase(first))]; else delete a.lines;
+        putLines(a, 'operator', list.length > 1 ? [lineBase(first), ...list.filter(b => b !== lineBase(first))] : undefined);
       }
       function ownsLine(name, rec) {
-        if (!currentUser || !name) return false;
-        if (currentUser.role === 'admin') return true;
-        if (currentUser.role === 'ie') return linesOfIe(currentUser, rec).includes(lineBase(name));
-        return holds(leadLines(currentUser), lineBase(name));
+        return Boolean(currentUser && name) && (isAdm() || fillsLine(name, rec));
       }
+      // Line yang diisinya sebagai IE, Senior IE, atau Line Leader (tanpa hak Admin)
+      const fillsLine = (name, rec) => holds(leadLines(currentUser), lineBase(name)) || isIeUser() && linesOfIe(currentUser, rec, ['srie', 'ie'].filter(k => hasRole(currentUser, k))).includes(lineBase(name));
       // Data yang boleh dilihat dan diisi di halaman Bottleneck: IE dan Line Leader hanya line-nya sendiri
       function ownRecord(rec) {
-        if (!currentUser || currentUser.role === 'admin') return rec;
+        if (!currentUser || isAdm()) return rec;
         ensureBnArrays(rec);
         const mine = new Set(rec.lines.concat(rec.bnStyles.map(x => ({ name: x.lineName }))).filter(l => ownsLine(l.name, rec)).map(l => lineBase(l.name))), ok = (n) => mine.has(lineBase(n || '')), bnStyles = rec.bnStyles.filter(x => ok(x.lineName)), ids = new Set(bnStyles.map(x => x.id));
         return { ...rec, lines: rec.lines.filter(l => ok(l.name)), bnStyles, bnProcesses: rec.bnProcesses.filter(x => ids.has(x.styleId)), bnDelays: rec.bnDelays.filter(x => ok(x.lineName)) };
@@ -5710,14 +5738,14 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       function resolveActiveLine(rec) {
         if (!currentUser) return null;
         activeLineName = nameNow(activeLineName, rec);
-        const mine = hasFullAccess() && currentUser.role !== 'ie' ? rec.lines : rec.lines.filter(l => ownsLine(l.name, rec));
+        const mine = isAdm() ? rec.lines : rec.lines.filter(l => ownsLine(l.name, rec));
         const byName = (n) => mine.find(l => l.name === n);
         if (lostLine && (activeLineName !== lostLine.shown || Date.now() - lostLine.at > 15000)) lostLine = null; // sudah memilih line lain sendiri
         const back = lostLine && byName(nameNow(lostLine.name, rec));
         if (back) { lostLine = null; return back; }
         const open = byName(activeLineName);
         if (open) return open;
-        const next = (currentUser.role === 'operator' && byName(currentUser.assignedLine)) || mine[0] || null;
+        const next = (hasRole(currentUser, 'operator') && byName(currentUser.assignedLine)) || mine[0] || null;
         if (activeLineName && next) lostLine = { name: lostLine?.name || activeLineName, shown: next.name, at: lostLine?.at || Date.now() };
         return next;
       }
@@ -5748,14 +5776,15 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       }
 
       // ==================== MODE SWITCHER ====================
-      const isMechLead = () => currentUser?.role === 'mechlead';
-      const isMechanic = () => currentUser?.role === 'mechanic' || isMechLead(); // leader mekanik memakai halaman yang sama
-      const isLineLeader = () => currentUser?.role === 'operator' && Boolean(currentUser.assignedLine);
-      const homeMode = () => isMechanic() ? 'machine' : 'operator';
+      const isMechLead = () => hasRole(currentUser, 'mechlead');
+      const isMechanic = () => hasRole(currentUser, 'mechanic') || isMechLead(); // leader mekanik memakai halaman yang sama
+      const onlyMech = () => isMechanic() && !isAdm() && !isIeUser() && !hasRole(currentUser, 'operator'); // tidak mengisi output
+      const isLineLeader = () => hasRole(currentUser, 'operator') && Boolean(currentUser.assignedLine) && !hasFullAccess();
+      const homeMode = () => onlyMech() ? 'machine' : 'operator';
       function canOpenMode(mode) {
-        if (mode === 'admin') return currentUser?.role === 'admin';
-        if (mode === 'machine') return currentUser?.role === 'admin' || isMechanic(); // Line Leader dan IE: status line-nya ada di halaman Line Leader / Output
-        if (mode === 'operator') return !isMechanic(); // mekanik tidak mengisi output
+        if (mode === 'admin') return isAdm();
+        if (mode === 'machine') return isAdm() || isMechanic(); // Line Leader dan IE: status line-nya ada di halaman Line Leader / Output
+        if (mode === 'operator') return !onlyMech(); // mekanik tidak mengisi output
         if (mode === 'bottleneck') return hasFullAccess() || isLineLeader(); // Line Leader: hanya bagian 3 untuk line-nya
         if (mode === 'timestudy') return hasFullAccess();
         return true;
@@ -5765,7 +5794,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const opBtn = $('tabOperatorBtn');
         const bnBtn = $('tabBottleneckBtn');
         const tsBtn = $('tabTimeStudyBtn');
-        const canAccessIe = Boolean(currentUser && (currentUser.role === 'admin' || currentUser.role === 'ie'));
+        const canAccessIe = isAdm() || isIeUser();
         if (opBtn) {
           opBtn.firstChild.data = currentUser ? 'Line Leader / Output' : 'Login';
         }
@@ -6164,7 +6193,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
       function ensureAdmin(list) {
         const out = Array.isArray(list) ? list : [];
-        return out.some(a => a && a.role === 'admin') ? out : [clone(INITIAL_ACCOUNTS[0]), ...out];
+        return out.some(a => hasRole(a, 'admin')) ? out : [clone(INITIAL_ACCOUNTS[0]), ...out];
       }
 
       // Kunci identitas item di dalam array
@@ -8432,7 +8461,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         }
 
         const holiday = isRange ? null : holidayOf(rec);
-        $('btnHoliday').classList.toggle('hidden', currentUser?.role !== 'admin' || isRange || Boolean(personView));
+        $('btnHoliday').classList.toggle('hidden', !isAdm() || isRange || Boolean(personView));
         $('personBanner').classList.toggle('hidden', !personView);
         $('tpDashboard').classList.toggle('hidden', Boolean(personView));
         if (personView) {
@@ -9386,14 +9415,13 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       function renderSessionCard() {
         $('sessionCard')?.classList.toggle('hidden', !currentUser || currentMode === 'dashboard');
         if (!currentUser) return;
-        const isAdmin = currentUser.role === 'admin';
-        const isIe = currentUser.role === 'ie';
+        const isAdmin = isAdm(), mine = myLinesIn(getActiveRecord()).join(', ');
         $('sessionLineTools')?.classList.toggle('hidden', currentMode !== 'operator');
-        $('sessionAvatar').textContent = isAdmin ? 'AD' : (isIe ? 'IE' : isMechLead() ? 'ML' : isMechanic() ? 'MK' : 'LL');
+        $('sessionAvatar').textContent = { admin: 'AD', srie: 'SI', ie: 'IE', operator: 'LL', mechlead: 'ML', mechanic: 'MK' }[rolesOf(currentUser)[0]];
         $('sessionUserName').textContent = currentUser.name;
-        $('sessionRoleBadge').textContent = isAdmin ? 'ADMIN' : (isIe ? 'IE' : isMechLead() ? 'MECHANIC LEADER' : isMechanic() ? 'MECHANIC' : 'LINE LEADER');
-        $('sessionLoginText').textContent = `${isMechanic() ? 'Logged in as' : 'Login sebagai'} ${isAdmin ? 'Admin' : (isIe ? 'IE' : isMechLead() ? 'Mechanic Leader' : isMechanic() ? 'Mechanic' : 'Line Leader')}`;
-        const access = isAdmin ? 'Full Access' : isIe ? `Line: ${linesOfIe(currentUser).join(', ') || 'belum diatur Admin'}` : isMechanic() ? `Line: ${linesOfIe(currentUser).join(', ') || 'not set, ask Admin'}` : `Assigned: ${leadText(currentUser) || 'Not assigned yet'}`;
+        $('sessionRoleBadge').textContent = rolesText(currentUser).toUpperCase();
+        $('sessionLoginText').textContent = `${onlyMech() ? 'Logged in as' : 'Login sebagai'} ${rolesText(currentUser)}`;
+        const access = isAdmin ? `Full Access${canMine() ? ` · My Lines: ${mine || 'belum ada'}` : ''}` : onlyMech() ? `Line: ${mine || 'not set, ask Admin'}` : isIeUser() || canMine() ? `Line: ${mine || 'belum diatur Admin'}` : `Assigned: ${leadText(currentUser) || 'Not assigned yet'}`;
         $('sessionLineText').textContent = currentMode === 'operator' ? `${access} · Date ${formatDateReadable(activeDate)}` : access;
       }
 
@@ -9413,8 +9441,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         wsPanel?.classList.add('flex');
 
         watchLog();
-        const isAdmin = currentUser.role === 'admin';
-        const isIe = currentUser.role === 'ie';
+        const isAdmin = isAdm();
+        const isIe = !isAdmin && isIeUser();
         const isFullLineAccess = isAdmin || isIe;
         const editable = canEditDate();
         $('opClosedBanner')?.classList.add('hidden');
@@ -9704,8 +9732,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
         const logEl = $('opActivityLog');
         const lineLogs = (rec.logs || []).filter(x => nameNow(x.line, rec) === line.name).slice(0, 50);
-        const roleNames = { admin: 'Admin', ie: 'IE', operator: 'Line Leader', mechanic: 'Mechanic', mechlead: 'Mechanic Leader' };
-        const byText = (by) => by?.username ? `${by.name || by.username} (${by.username}) · ${roleNames[by.role] || by.role}` : 'Akun tidak tercatat';
+        const byText = (by) => by?.username ? `${by.name || by.username} (${by.username}) · ${ROLE_NAMES[by.role] || by.role}` : 'Akun tidak tercatat';
         logEl.innerHTML = lineLogs.length === 0
           ? `<div class="text-xs text-slate-400 italic text-center py-6">No updates recorded for ${esc(labelOf(line))} yet.</div>`
           : lineLogs.map(x => `
@@ -9755,38 +9782,37 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       const mcTime = (ms) => `${mcDay(ms) === getTodayKey() ? '' : `${shortDate(mcDay(ms))} `}${new Date(ms).toTimeString().slice(0, 5)}`;
       // Laporan hanya untuk mekanik dan leader mekanik line itu. Terbuka untuk semua bila line itu tidak punya keduanya, atau belum
       // ditangani 10 menit sejak dilaporkan (atau sejak ditugaskan). Yang sudah ditugaskan hanya bisa diambil orang itu, leader, dan Admin.
-      const mcOwners = (r) => ['mechanic', 'mechlead'].flatMap(role => accounts.filter(a => a.role === role && linesOfIe(a, mcNowRec(r)).includes(r.line)));
+      const mcOwners = (r) => ['mechanic', 'mechlead'].flatMap(role => accounts.filter(a => hasRole(a, role) && linesOfIe(a, mcNowRec(r), [role]).includes(r.line))).filter((a, i, all) => all.indexOf(a) === i);
       const mcLate = (r) => r.st === 'wait' && mcMins(r.asAt || r.at) >= MC_OPEN_AFTER;
       const mcHeld = (r) => r.st === 'wait' && Boolean(r.toU) && !mcLate(r) && accounts.some(a => a.username === r.toU);
-      const mcName = (a) => `${a.name}${a.role === 'mechlead' ? ' (Leader)' : ''}`;
+      const mcName = (a) => `${a.name}${hasRole(a, 'mechlead') ? ' (Leader)' : ''}`;
       function mcSees(r) {
-        if (!isMechanic()) return Boolean(currentUser);
+        if (isAdm() || !isMechanic()) return Boolean(currentUser);
         const me = currentUser.username, own = mcOwners(r);
         return own.some(a => a.username === me) || r.toU === me || r.takeU === me || r.byU === me || !own.length || mcLate(r);
       }
-      const mcCanFix = (r) => currentUser?.role === 'admin' || isMechanic() && mcSees(r) && (!mcHeld(r) || isMechLead() || r.toU === currentUser.username);
-      const mcCanAssign = (r) => r.st === 'wait' && (currentUser?.role === 'admin' || isMechLead() && mcSees(r));
+      const mcCanFix = (r) => isAdm() || isMechanic() && mcSees(r) && (!mcHeld(r) || isMechLead() || r.toU === currentUser.username);
+      const mcCanAssign = (r) => r.st === 'wait' && (isAdm() || isMechLead() && mcSees(r));
       // Mekanik yang bisa ditugaskan: mekanik line itu lebih dulu, lalu yang lain
       function mcCrew(r) {
         const own = new Set(mcOwners(r).map(a => a.username)), busy = mcAll().filter(x => x.st === 'work');
-        return accounts.filter(a => a.role === 'mechanic').map(a => ({ a, own: own.has(a.username), n: busy.filter(x => x.byU === a.username).length })).sort((x, y) => y.own - x.own || x.a.name.localeCompare(y.a.name));
+        return accounts.filter(a => hasRole(a, 'mechanic')).map(a => ({ a, own: own.has(a.username), n: busy.filter(x => x.byU === a.username).length })).sort((x, y) => y.own - x.own || x.a.name.localeCompare(y.a.name));
       }
       // Hasil perbaikan hanya disahkan Line Leader line itu sendiri. Line tanpa akun leader (juga Outside line): Admin
       const mcLed = (r) => accounts.some(a => holds(leadLines(a), r.line));
-      const mcCanConfirm = (r) => currentUser?.role === (mcLed(r) ? 'operator' : 'admin') && ownsLine(r.line);
+      const mcCanConfirm = (r) => mcLed(r) ? holds(leadLines(currentUser), r.line) : isAdm();
       // Tombolnya di halaman Line Leader / Output line itu. Line yang tidak ada hari ini (juga Outside line) tetap di halaman Breakdown
       const mcOnPage = (r) => (mcNowRec(r)?.lines || []).some(l => lineBase(l.name) === r.line);
       const mcAccOf = (base) => mcAll().filter(r => r.st === 'check' && r.line === base && mcCanConfirm(r) && mcOnPage(r));
       // Line leader yang line-nya tidak ada di data hari ini tetap bisa mengesahkan di halamannya, line mana pun yang sedang dibuka
-      const mcAccAny = (r) => r.st === 'check' && currentUser?.role === 'operator' && mcCanConfirm(r) && !mcOnPage(r);
+      const mcAccAny = (r) => r.st === 'check' && hasRole(currentUser, 'operator') && mcCanConfirm(r) && !mcOnPage(r);
       const mcAccBtns = (r) => `<div class="mc-two"><button type="button" class="mc-btn ok" data-mc-do="ok" data-id="${esc(r.id)}">Running well</button><button type="button" class="mc-btn no" data-mc-do="back" data-id="${esc(r.id)}">Still broken</button></div>`;
       const mcWaitFor = (r) => mcLed(r) ? `the ${r.line} leader` : 'Admin';
       const mcNowRec = (r) => getDayRecord(getTodayKey()) || recordsByDate[r.dk];
-      const mcCanDelete = (r) => currentUser?.role === 'admin' || Boolean(currentUser) && r.st === 'wait' && r.u === currentUser.username;
+      const mcCanDelete = (r) => isAdm() || Boolean(currentUser) && r.st === 'wait' && r.u === currentUser.username;
       function mcMine(r) {
         if (!currentUser) return false;
-        if (['ie', 'operator'].includes(currentUser.role)) return ownsLine(r.line, mcNowRec(r));
-        return isMechanic() && mcOwners(r).some(a => a.username === currentUser.username);
+        return fillsLine(r.line, mcNowRec(r)) || isMechanic() && mcOwners(r).some(a => a.username === currentUser.username);
       }
 
       // Data hari ini, walaupun Dashboard sedang membuka tanggal lain. null bila data lama masih dimuat.
@@ -9885,7 +9911,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       function mcAlarm(ring) {
         const box = $('mcAlarm'), r = ring[0], on = mcAudio?.state === 'running';
         const html = !r ? '' : `<div><small>${r.lv === 'slow' ? 'MACHINE PROBLEM' : 'MACHINE DOWN'}${mcHeld(r) ? ' · ASSIGNED TO YOU' : ''}${ring.length > 1 ? ` · ${ring.length - 1} MORE` : ''}</small><strong>${esc(r.line)} · ${esc(r.type)} · Unit ${esc(r.unit)}</strong><p>${esc(r.prob)} · Reported by ${esc(r.n)} at ${mcTime(r.at)}</p>${on ? '' : '<p>Tap the screen once to turn on the sound.</p>'}</div>
-          <div class="mc-al-b">${currentUser.role === 'admin' ? '<button type="button" class="mc-btn red" data-al="open">Open report</button>' : `<button type="button" class="mc-btn red" data-al="take" data-id="${esc(r.id)}">Take this job</button>`}<button type="button" class="mc-btn" data-al="quiet">Silence</button></div>`;
+          <div class="mc-al-b">${isAdm() ? '<button type="button" class="mc-btn red" data-al="open">Open report</button>' : `<button type="button" class="mc-btn red" data-al="take" data-id="${esc(r.id)}">Take this job</button>`}<button type="button" class="mc-btn" data-al="quiet">Silence</button></div>`;
         if (html !== mcAlHtml) { mcAlHtml = html; box.innerHTML = html; }
         box.hidden = !r;
         if (!r) { clearInterval(mcAlTimer); mcAlTimer = 0; return; }
@@ -9957,7 +9983,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         }
         if (t === 'pick') { mcAssign = mcAssign === id ? '' : id; renderMachines(); return; }
         if (!mcNext[r.st][t]) { showToast(r.st === 'work' ? `Already taken by ${r.by}.` : 'This report has changed.'); renderMachines(); return; }
-        const to = t === 'assign' ? accounts.find(a => a.username === toU && a.role === 'mechanic') : null;
+        const to = t === 'assign' ? accounts.find(a => a.username === toU && hasRole(a, 'mechanic')) : null;
         if (t === 'assign' && !to) { showToast('This mechanic account is no longer there.'); renderMachines(); return; }
         if (!(t === 'assign' ? mcCanAssign(r) : t === 'take' || t === 'fix' ? mcCanFix(r) : mcCanConfirm(r))) { if (t === 'take') showToast(`This job is assigned to ${r.toN}.`); renderMachines(); return; }
         if (to && mcHeld(r) && r.toU === toU) { mcAssign = ''; renderMachines(); return; }
@@ -9978,9 +10004,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         $('mcSeriList').innerHTML = series.map(x => `<option value="${esc(x)}"></option>`).join('');
       }
       // Laporan hanya diisi dari halaman Line Leader / Output, untuk line yang sedang dibuka. Admin boleh memilih line lain.
-      const mcFree = () => currentUser?.role === 'admin';
+      const mcFree = () => isAdm();
       function mcLines(rec) {
-        if (!currentUser || isMechanic()) return [];
+        if (!currentUser || onlyMech()) return [];
         if (mcFree()) return [...new Set(rec.lines.map(l => lineBase(l.name))), MC_NOLINE];
         return activeLineName && ownsLine(activeLineName, rec) ? [lineBase(activeLineName)] : [];
       }
@@ -9991,7 +10017,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       const noteDraft = new Map(); // "tanggal|line" -> { t: ketikan, c: kategori }
       let noteKey = '';
       const notesOf = (name, rec = getActiveRecord()) => (Array.isArray(rec?.lineNotes) ? rec.lineNotes : []).filter(x => x.line === lineBase(name)).sort((a, b) => b.at - a.at);
-      const noteBy = (x) => `${esc(x.n)} · ${esc({ operator: 'Line Leader', ie: 'IE', admin: 'Admin' }[x.r] || x.r)} · ${mcDay(x.at) === activeDate ? '' : `${shortDate(mcDay(x.at))} `}${new Date(x.at).toTimeString().slice(0, 5)}`;
+      const noteBy = (x) => `${esc(x.n)} · ${esc(ROLE_NAMES[x.r] || x.r)} · ${mcDay(x.at) === activeDate ? '' : `${shortDate(mcDay(x.at))} `}${new Date(x.at).toTimeString().slice(0, 5)}`;
       const noteDraftNow = () => noteDraft.get(noteKey) || { t: '', c: '' };
       function setNoteDraft(part) {
         const d = { ...noteDraftNow(), ...part };
@@ -10003,7 +10029,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       }
       const canEditNote = (x) => canNote(x.line) && (x.u === currentUser.username || mcFree());
       let noteListHtml = '';
-      const canNote = (name) => Boolean(currentUser) && !isMechanic() && canEditDate() && ownsLine(name);
+      const canNote = (name) => Boolean(currentUser) && !onlyMech() && canEditDate() && ownsLine(name);
       // Mesin yang selesai diperbaiki dan menunggu disahkan, di atas halaman Line Leader / Output
       let accHtml = '';
       function renderAcc(line) {
@@ -10093,7 +10119,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         return { all, per, line, ofLine, list: ofLine.filter(x => !nt.cat || x.k === nt.cat) };
       }
       const ntPick = () => [ntData().line, nt.cat && noteCat({ cat: nt.cat })[1]].filter(Boolean).join(' · ');
-      const ntWho = (x) => `${x.n} · ${{ operator: 'Line Leader', ie: 'IE', admin: 'Admin' }[x.r] || x.r}`;
+      const ntWho = (x) => `${x.n} · ${ROLE_NAMES[x.r] || x.r}`;
       // Jam ditulis dengan tanggalnya bila note diisi belakangan
       const ntTime = (x) => `${mcDay(x.at) === x.dk ? '' : `${shortDate(mcDay(x.at))} `}${new Date(x.at).toTimeString().slice(0, 5)}`;
       let ntHtml = '';
@@ -10216,11 +10242,11 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       function pfPeople() {
         const m = new Map();
         mcAll().forEach(r => { if (r.takeU) m.set(r.takeU, r.takeN); r.fixes.forEach(f => m.set(f.u, f.n)); });
-        accounts.forEach(a => { if (a.role === 'mechanic') m.set(a.username, a.name); });
-        return [...m].map(([k, n]) => [k, accounts.some(a => a.username === k && a.role === 'mechlead') ? `${n} (Leader)` : n]).sort((a, b) => a[1].localeCompare(b[1]));
+        accounts.forEach(a => { if (hasRole(a, 'mechanic')) m.set(a.username, a.name); });
+        return [...m].map(([k, n]) => [k, accounts.some(a => a.username === k && hasRole(a, 'mechlead')) ? `${n} (Leader)` : n]).sort((a, b) => a[1].localeCompare(b[1]));
       }
       // Hasil tiap mekanik. Yang belum punya laporan ikut tampil bila tidak ada filter
-      const pfTeam = (list) => pfPeople().filter(([k]) => !pf.who || k === pf.who).map(([k, n]) => ({ n, s: pfStats(list.filter(r => r.takeU === k || r.fixes.some(f => f.u === k)), k), acc: !dashFiltered() && !personView && !pf.line && accounts.some(x => x.username === k && x.role === 'mechanic') })).filter(x => x.acc || x.s.n);
+      const pfTeam = (list) => pfPeople().filter(([k]) => !pf.who || k === pf.who).map(([k, n]) => ({ n, s: pfStats(list.filter(r => r.takeU === k || r.fixes.some(f => f.u === k)), k), acc: !dashFiltered() && !personView && !pf.line && accounts.some(x => x.username === k && hasRole(x, 'mechanic')) })).filter(x => x.acc || x.s.n);
       // Satu hari: per jam. Sampai 31 hari: per hari. Lebih panjang: per minggu, lalu per bulan
       function pfBuckets(list) {
         const [a, b] = pfRange(), out = [], n = Math.round((Date.parse(b) - Date.parse(a)) / 86400000) + 1;
@@ -10440,7 +10466,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         }
         $('custInfo').textContent = !free.size ? 'Belum ada nama buyer di data.' : custPick.size < 2 ? 'Pilih dua nama atau lebih yang sebenarnya satu buyer.' : '';
       }
-      const isCustAdmin = () => currentUser?.role === 'admin' && accounts.find(a => a.username === currentUser.username);
+      const isCustAdmin = () => isAdm() && accounts.find(a => a.username === currentUser.username);
       // Semua perubahan dihapus dulu dari akun mana pun, lalu ditulis di akun Admin yang mengubahnya
       function saveCust(drop, add, msg) {
         const me = isCustAdmin();
@@ -10468,20 +10494,63 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
       // ==================== ADMIN DASHBOARD: MANAGE ACCOUNTS ====================
       let ieOpen = '';
-      function ieLinesHtml(a, rec) {
-        const mine = linesOfIe(a, rec), auto = !Array.isArray(a.lines);
-        const note = `<b>Line: ${esc(mine.join(', ')) || 'belum ada'}</b> · ${auto ? `otomatis dari kolom ${PERSON_ROLES[roleField(a.role)]} di data line` : 'diatur Admin'}`;
+      function ieLinesHtml(a, rec, role) {
+        const mine = linesOfIe(a, rec, [role]), auto = !Array.isArray(setLines(a, role));
+        const note = `${rolesOf(a).length > 1 ? `${ROLE_NAMES[role]} · ` : ''}<b>Line: ${esc(mine.join(', ')) || 'belum ada'}</b> · ${auto ? `otomatis dari kolom ${PERSON_ROLES[ROLE_FIELDS[role]]} di data line` : 'diatur Admin'}`;
         if (ieOpen !== a.username) return `<div class="ie-l ${mine.length ? '' : 'no'}">${note}</div>`;
-        return `<div class="ie-l ${mine.length ? '' : 'no'}">${note}<div class="mc-chips">${[...new Set(rec.lines.map(l => lineBase(l.name)))].map(b => `<button type="button" data-ie-line="${esc(b)}" aria-pressed="${mine.includes(b)}">${esc(b)}</button>`).join('')}${auto ? '' : '<button type="button" data-ie-auto>Kembali otomatis</button>'}</div></div>`;
+        return `<div class="ie-l ${mine.length ? '' : 'no'}">${note}<div class="mc-chips">${[...new Set(rec.lines.map(l => lineBase(l.name)))].map(b => `<button type="button" data-ie-role="${role}" data-ie-line="${esc(b)}" aria-pressed="${mine.includes(b)}">${esc(b)}</button>`).join('')}${auto ? '' : `<button type="button" data-ie-role="${role}" data-ie-auto>Kembali otomatis</button>`}</div></div>`;
       }
+      // Ubah jabatan satu akun: pilihan belum berlaku sebelum Simpan
+      let roleEdit = null; // { u, list }
+      const isMe = (a) => Boolean(currentUser) && a.username === currentUser.username;
+      function roleEditHtml(a) {
+        if (roleEdit?.u !== a.username) return '';
+        return `<div class="ie-l"><b>Jabatan ${esc(a.name)}</b> · bisa pilih lebih dari satu<div class="mc-chips">${Object.entries(ROLE_NAMES).map(([k, n]) => `<button type="button" data-role-pick="${k}" aria-pressed="${roleEdit.list.includes(k)}" ${k === 'admin' && isMe(a) ? 'disabled' : ''}>${n}</button>`).join('')}</div>${isMe(a) ? '<p>Jabatan Admin Anda sendiri hanya bisa dilepas oleh Admin lain.</p>' : ''}<div class="mc-two role-do"><button type="button" class="mc-btn" data-role-save>Simpan jabatan</button><button type="button" class="mc-btn no" data-role-cancel>Batal</button></div></div>`;
+      }
+      async function saveRoles() {
+        const job = roleEdit, find = () => isAdm() && job ? accounts.find(x => x.username === job.u) : null;
+        let acc = find();
+        if (!acc) return;
+        const next = Object.keys(ROLE_NAMES).filter(k => job.list.includes(k)), now = rolesOf(acc).join();
+        if (!next.length) { showToast('Pilih minimal satu jabatan.'); return; }
+        if (next.join() === now) { roleEdit = null; renderAdminView(); return; }
+        const warn = [!hasRole(acc, 'admin') && next.includes('admin') && 'Admin bisa mengubah semua data, semua akun, dan melihat PIN.', leadLines(acc).length && !next.includes('operator') && `Line yang dipegang sebagai Line Leader (${leadText(acc)}) akan dilepas.`].filter(Boolean);
+        if (warn.length) {
+          if (!await ask(`${acc.name}: ${next.map(k => ROLE_NAMES[k]).join(' + ')}. ${warn.join(' ')}`, 'Simpan')) return;
+          acc = find(); // akun bisa berubah selama jendela terbuka
+          if (!acc || roleEdit !== job || rolesOf(acc).join() !== now) { showToast('Data akun baru berubah. Coba lagi.'); renderAdminView(); return; }
+        }
+        if (!next.includes('admin') && (isMe(acc) || !accounts.some(x => x !== acc && hasRole(x, 'admin')))) { showToast('Harus tetap ada satu Admin.'); return; }
+        const old = rolesOf(acc), kept = Object.fromEntries(old.map(k => [k, setLines(acc, k)])), gone = old.filter(k => ROLE_FIELDS[k] && !next.includes(k)), fresh = next.filter(k => ROLE_FIELDS[k] && !old.includes(k));
+        if (gone.length === 1 && fresh.length === 1) kept[fresh[0]] = kept[gone[0]]; // naik atau pindah jabatan: line yang diatur Admin ikut
+        delete acc.lines;
+        delete acc.roleLines;
+        acc.role = next[0];
+        if (next.length > 1) acc.roles = next; else delete acc.roles;
+        if (!next.includes('operator')) acc.assignedLine = null;
+        next.forEach(k => { if (Array.isArray(kept[k])) putLines(acc, k, kept[k]); });
+        roleEdit = null;
+        persistState();
+        renderAll();
+        updateNavTabsVisibility();
+        showToast(`${acc.name} sekarang ${rolesText(acc)}.`);
+      }
+      $('accountsList').addEventListener('click', (e) => {
+        const open = e.target.closest('[data-role-edit]'), pick = e.target.closest('[data-role-pick]');
+        if (!isAdm()) return;
+        if (open) { const a = accounts.find(x => x.username === open.dataset.roleEdit); roleEdit = !a || roleEdit?.u === a.username ? null : { u: a.username, list: rolesOf(a) }; renderAdminView(); }
+        else if (pick && roleEdit) { const k = pick.dataset.rolePick; roleEdit.list = roleEdit.list.includes(k) ? roleEdit.list.filter(x => x !== k) : [...roleEdit.list, k]; renderAdminView(); }
+        else if (e.target.closest('[data-role-save]')) saveRoles();
+        else if (e.target.closest('[data-role-cancel]')) { roleEdit = null; renderAdminView(); }
+      });
       function leadLinesHtml(a, rec) {
-        const mine = leadLines(a), note = `<b>Line: ${esc(leadText(a)) || 'belum ada'}</b>${mine.length > 1 ? ` · ${mine.length} line` : ''}`;
+        const mine = leadLines(a), note = `${rolesOf(a).length > 1 ? 'Line Leader · ' : ''}<b>Line: ${esc(leadText(a)) || 'belum ada'}</b>${mine.length > 1 ? ` · ${mine.length} line` : ''}`;
         if (ieOpen !== a.username) return `<div class="ie-l ${mine.length ? '' : 'no'}">${note}</div>`;
         const holder = (b) => accounts.find(x => x.username !== a.username && leadLines(x).includes(b));
         return `<div class="ie-l ${mine.length ? '' : 'no'}">${note} · bisa pilih lebih dari satu<div class="mc-chips">${[...new Set([...rec.lines.map(l => lineBase(l.name)), ...mine])].map(b => `<button type="button" data-lead-line="${esc(b)}" aria-pressed="${mine.includes(b)}">${esc(b)}${!mine.includes(b) && holder(b) ? ` <small>${esc(holder(b).name)}</small>` : ''}</button>`).join('')}</div></div>`;
       }
       async function pickLeadLine(username, base) {
-        const find = () => currentUser?.role === 'admin' ? accounts.find(x => x.username === username && x.role === 'operator') : null;
+        const find = () => isAdm() ? accounts.find(x => x.username === username && hasRole(x, 'operator')) : null;
         let acc = find();
         if (!acc) return;
         const adding = !leadLines(acc).includes(base), holders = () => adding ? accounts.filter(x => x.username !== username && leadLines(x).includes(base)) : [];
@@ -10508,16 +10577,16 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const el = $('accountsList');
         if (!el) return;
         // Data akun tidak ditulis ke halaman bila bukan Admin yang membukanya
-        if (currentMode !== 'admin' || !canOpenMode('admin')) { el.innerHTML = ''; shownPins.clear(); custPick.clear(); custTyped = false; return; }
+        if (currentMode !== 'admin' || !canOpenMode('admin')) { el.innerHTML = ''; shownPins.clear(); roleEdit = null; custPick.clear(); custTyped = false; return; }
         renderCust();
-        const leaders = accounts.filter(a => a.role === 'operator');
+        const leaders = accounts.filter(a => hasRole(a, 'operator'));
         $('admKpiTotal').textContent = accounts.length;
-        $('admKpiStaff').textContent = accounts.length - leaders.length;
+        $('admKpiStaff').textContent = accounts.filter(a => rolesOf(a).some(k => k !== 'operator')).length;
         $('admKpiLeader').textContent = leaders.length;
         $('admKpiUnassigned').textContent = leaders.filter(a => !a.assignedLine).length;
         const search = ($('admSearch')?.value || '').trim().toLowerCase();
         const roleFilter = $('admRoleFilter')?.value || '';
-        const visible = accounts.filter(a => (!roleFilter || a.role === roleFilter) && `${a.name} ${a.username}`.toLowerCase().includes(search));
+        const visible = accounts.filter(a => (!roleFilter || hasRole(a, roleFilter)) && `${a.name} ${a.username}`.toLowerCase().includes(search));
         // Pertahankan PIN yang sedang diketik saat ada pembaruan dari perangkat lain
         const typed = new Map([...el.querySelectorAll('[data-pin-input]')].map(i => [i.dataset.pinInput, i.value]));
         const focused = el.contains(document.activeElement) ? document.activeElement.dataset.pinInput : undefined;
@@ -10525,18 +10594,15 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const lineNames = rec.lines.map(l => l.name);
 
         el.innerHTML = visible.map(a => {
-          const isProtected = (a.role === 'admin' && accounts.filter(x => x.role === 'admin').length === 1) || (currentUser && a.username === currentUser.username);
-          const isLineLeader = a.role === 'operator';
-          const roleLabel = isLineLeader ? 'Line Leader' : ({ ie: 'IE', mechanic: 'Mechanic', mechlead: 'Mechanic Leader' }[a.role] || 'Admin'), isMech = ['mechanic', 'mechlead'].includes(a.role);
-          const roleBadgeCls = a.role === 'ie' || isMech ? 'bg-amber-100 text-amber-800' : 'bg-indigo-100 text-indigo-700';
-          const roleBadgeText = 'ALL LINES';
+          const isProtected = (hasRole(a, 'admin') && accounts.filter(x => hasRole(x, 'admin')).length === 1) || isMe(a);
+          const roles = rolesOf(a), pickLines = roles.some(k => k !== 'admin');
 
           return `
             <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
               <div class="min-w-0">
                 <div class="font-extrabold text-slate-800">${esc(a.name)} <span class="text-slate-400">(${esc(a.username)})</span></div>
                 <div class="text-[10px] font-bold text-slate-500 uppercase">
-                  ${roleLabel} &middot; PIN: <span class="font-mono text-slate-700">${shownPins.has(a.username) ? esc(a.pin) : '••••'}</span>
+                  ${rolesText(a)} &middot; PIN: <span class="font-mono text-slate-700">${shownPins.has(a.username) ? esc(a.pin) : '••••'}</span>
                   <button type="button" data-pin-show="${esc(a.username)}" class="underline text-[#0c2d57] font-extrabold">${shownPins.has(a.username) ? 'Sembunyikan' : 'Lihat'}</button>
                 </div>
                 <div class="flex items-center gap-1 mt-1">
@@ -10545,33 +10611,26 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                 </div>
               </div>
               <div class="flex items-center gap-1.5">
-                ${isLineLeader ? `
-                  <button type="button" data-ie-lines="${esc(a.username)}" aria-expanded="${ieOpen === a.username}" class="px-2 py-1 rounded-lg ${roleBadgeCls} text-[10px] font-extrabold">Atur line</button>
-                ` : a.role === 'ie' || isMech ? `${isMech ? `<button type="button" data-mech-role="${esc(a.username)}" class="px-2 py-1 rounded-lg bg-slate-200 text-slate-700 text-[10px] font-extrabold">${a.role === 'mechlead' ? 'Jadikan Mechanic' : 'Jadikan Leader'}</button>` : ''}<button type="button" data-ie-lines="${esc(a.username)}" aria-expanded="${ieOpen === a.username}" class="px-2 py-1 rounded-lg ${roleBadgeCls} text-[10px] font-extrabold">Atur line</button>` : `<span class="px-2 py-1 rounded-lg ${roleBadgeCls} text-[10px] font-extrabold">${roleBadgeText}</span>`}
+                <button type="button" data-role-edit="${esc(a.username)}" aria-expanded="${roleEdit?.u === a.username}" class="ac-b">Ubah jabatan</button>
+                ${pickLines ? `<button type="button" data-ie-lines="${esc(a.username)}" aria-expanded="${ieOpen === a.username}" class="ac-b">Atur line</button>` : ''}
+                ${roles[0] === 'admin' ? '<span class="px-2 py-1 rounded-lg bg-indigo-100 text-indigo-700 text-[10px] font-extrabold">ALL LINES</span>' : ''}
                 ${!isProtected ? `<button type="button" data-del-acc="${esc(a.username)}" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-extrabold text-[10px] uppercase">Hapus</button>` : ''}
               </div>
-              ${isLineLeader ? leadLinesHtml(a, rec) : a.role === 'ie' || isMech ? ieLinesHtml(a, rec) : ''}
+              ${roleEditHtml(a)}${roles.map(k => k === 'operator' ? leadLinesHtml(a, rec) : ROLE_FIELDS[k] ? ieLinesHtml(a, rec, k) : '').join('')}
             </div>
           `;
         }).join('') || '<div class="text-xs text-slate-400 italic text-center py-6">Tidak ada akun yang cocok.</div>';
-        el.querySelectorAll('[data-mech-role]').forEach(b => b.addEventListener('click', () => {
-          const acc = accounts.find(x => x.username === b.dataset.mechRole);
-          if (!acc || currentUser?.role !== 'admin' || !['mechanic', 'mechlead'].includes(acc.role)) return;
-          acc.role = acc.role === 'mechlead' ? 'mechanic' : 'mechlead';
-          persistState();
-          renderAdminView();
-          showToast(`${acc.name} sekarang ${acc.role === 'mechlead' ? 'Mechanic Leader' : 'Mechanic'}.`);
-        }));
         el.querySelectorAll('[data-ie-lines]').forEach(b => b.addEventListener('click', () => { ieOpen = ieOpen === b.dataset.ieLines ? '' : b.dataset.ieLines; renderAdminView(); }));
         el.querySelectorAll('[data-ie-line], [data-ie-auto]').forEach(b => b.addEventListener('click', () => {
           const acc = accounts.find(x => x.username === ieOpen);
-          if (!acc || currentUser?.role !== 'admin') return;
-          const at = b.dataset.ieLine, now = linesOfIe(acc);
+          if (!acc || !isAdm()) return;
+          const at = b.dataset.ieLine, role = b.dataset.ieRole, set = setLines(acc, role);
+          if (!hasRole(acc, role)) return;
           if (at) {
             // Line yang tidak ada pada tanggal ini tetap disimpan
-            const keep = Array.isArray(acc.lines) ? acc.lines : now;
-            acc.lines = keep.includes(at) ? keep.filter(x => x !== at) : [...keep, at];
-          } else delete acc.lines;
+            const keep = Array.isArray(set) ? set : linesOfIe(acc, undefined, [role]);
+            putLines(acc, role, keep.includes(at) ? keep.filter(x => x !== at) : [...keep, at]);
+          } else putLines(acc, role);
           persistState();
           renderAdminView();
         }));
@@ -10591,7 +10650,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
         el.querySelectorAll('[data-pin-save]').forEach(btn => {
           btn.addEventListener('click', () => {
-            if (!currentUser || currentUser.role !== 'admin') return;
+            if (!isAdm()) return;
             const uname = btn.dataset.pinSave;
             const pinInput = btn.previousElementSibling;
             const pin = (pinInput?.value || '').trim();
@@ -10608,7 +10667,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
         el.querySelectorAll('[data-del-acc]').forEach(btn => {
           btn.addEventListener('click', () => {
-            if (!currentUser || currentUser.role !== 'admin') return;
+            if (!isAdm()) return;
             const uname = btn.dataset.delAcc;
             // Tekan dua kali untuk menghapus
             if (!btn.dataset.sure) {
@@ -11139,7 +11198,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const rec = getActiveRecord(), proc = rec.bnProcesses.find(p => p.id === pid);
         if (!proc || !hasFullAccess()) return;
         const style = rec.bnStyles.find(s => s.id === proc.styleId);
-        if (currentUser.role === 'ie' && !ownsLine(style?.lineName, rec)) return;
+        if (!isAdm() && isIeUser() && !ownsLine(style?.lineName, rec)) return;
         editProc = { pid, dk: activeDate, name: proc.name, smv: String(proc.smv), seq: String(proc.seq), sec: prepOf(proc) };
         $('bnEditTitle').textContent = `Edit ${procLabel(proc)}${style ? ` · ${style.lineName} · ${styleName(style)}` : ''}`;
         $('bnEditName').value = editProc.name;
@@ -11708,7 +11767,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       function renderBottleneckView() {
         const full = getActiveRecord();
         ensureBnArrays(full);
-        const rec = ownRecord(full), noLine = currentUser?.role === 'ie' ? '<option value="">-- Belum ada line --</option>' : '<option value="LINE 1">LINE 1</option>';
+        const rec = ownRecord(full), noLine = !isAdm() && isIeUser() ? '<option value="">-- Belum ada line --</option>' : '<option value="LINE 1">LINE 1</option>';
         const metrics = computeBottleneckMetrics(rec);
         const lead = isLineLeader(), canFill = canEditDate();
         const xLines = bnLinesOf(rec);
@@ -13037,8 +13096,8 @@ async delh(d) {
         } catch (_) {}
         if ($('loginPin')) $('loginPin').value = '';
         // Line Leader langsung ke halaman input. Akun lain ke Main Dashboard: IE dan mekanik dengan line miliknya sendiri, Admin semua line
-        if (found.role === 'operator' && found.assignedLine) activeLineName = found.assignedLine;
-        const mine = myLinesNow().length, main = canMine() || found.role === 'admin';
+        if (hasRole(found, 'operator') && found.assignedLine) activeLineName = found.assignedLine;
+        const mine = myLinesNow().length, main = canMine() || isAdm();
         setMine(mine > 0);
         setMode(main ? 'dashboard' : 'operator');
         if (main) scrollTo(0, 0);
@@ -13363,7 +13422,7 @@ async delh(d) {
         const pin = ($('newAccPin')?.value || '').trim();
         const name = ($('newAccName')?.value || '').trim();
         const role = $('newAccRole')?.value || 'operator';
-        if (currentUser?.role !== 'admin' || !uname || !pin || !name) return;
+        if (!isAdm() || !uname || !pin || !name) return;
         if (!/^\d{4,6}$/.test(pin)) {
           if ($('accFormError')) $('accFormError').textContent = 'PIN harus 4-6 angka.';
           return;
@@ -13440,7 +13499,7 @@ async delh(d) {
       // Hari ini yang masih memakai forecast dari versi lama langsung mengikuti PSD, tanpa menunggu ada yang mengisi
       function upgradeForecast() {
         const dk = getTodayKey(), rec = recordsByDate[dk];
-        if (!currentUser || isMechanic() || !rec || isEditingLineInfo || savingInfo || pressing() || (syncPref.enabled && !cloudReady)) return;
+        if (!currentUser || onlyMech() || !rec || isEditingLineInfo || savingInfo || pressing() || (syncPref.enabled && !cloudReady)) return;
         // Sisa Order berubah bila output hari sebelumnya dikoreksi atau baru masuk
         if (!rec.lines.some(l => !l.fc && autoForecast(l, dk)) && !(rec.lines.some(l => hasOrder(l) || l.fcFull) && refreshForecast({ lines: rec.lines.map(l => ({ ...l })) }, dk))) return;
         refreshForecast(rec, dk);
@@ -13461,7 +13520,7 @@ async delh(d) {
       let renaming = ''; // nama line (tanpa huruf bagian Startup) yang sedang diganti
       const closeRename = () => { renaming = ''; showModal('renameLineModal', false); };
       $('btnRenameLine').addEventListener('click', () => {
-        const line = currentUser?.role === 'admin' && resolveActiveLine(getActiveRecord());
+        const line = isAdm() && resolveActiveLine(getActiveRecord());
         if (!line) return;
         if (isEditingLineInfo) { showToast('Simpan atau batalkan Edit Info dulu.'); return; }
         renaming = lineBase(line.name);
@@ -13493,7 +13552,7 @@ async delh(d) {
       $('renameLineForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         const from = renaming, btn = $('btnSaveRename'), fail = (t) => { $('renameLineError').textContent = t; };
-        if (!from || btn.disabled || currentUser?.role !== 'admin') return;
+        if (!from || btn.disabled || !isAdm()) return;
         const to = $('renameLineInput').value.trim().replace(/\s+/g, ' ').toUpperCase().replace(/(\d)([AB])$/, '$1 $2');
         const bad = renameProblem(from, to);
         if (bad) { fail(bad); return; }
@@ -13504,7 +13563,7 @@ async delh(d) {
           btn.textContent = 'Memuat...';
           try { await fetchOldDays(older); } catch (_) { fail('Belum diganti: data tanggal lama belum bisa dimuat. Pastikan internet tersambung, lalu coba lagi.'); return; }
           finally { btn.disabled = false; btn.textContent = 'Simpan'; }
-          if (renaming !== from || currentUser?.role !== 'admin') return;
+          if (renaming !== from || !isAdm()) return;
           const again = renameProblem(from, to);
           if (again) { fail(again); return; }
         }
@@ -13518,7 +13577,7 @@ async delh(d) {
         virtualDay = null;
         accounts.forEach(a => {
           if (a.assignedLine) a.assignedLine = renamed(a.assignedLine, from, to);
-          if (Array.isArray(a.lines)) a.lines = a.lines.map(n => renamed(n, from, to));
+          mapLines(a, l => l.map(n => renamed(n, from, to)));
         });
         activeLineName = renamed(activeLineName, from, to);
         if (pf.line === from) pf.line = to;
@@ -13534,7 +13593,7 @@ async delh(d) {
       // Pecah line: LINE 11 -> LINE 11 A (melanjutkan line lama) dan LINE 11 B, mulai hari ini. Tanggal lama tetap LINE 11
       let splitting = '';
       const closeSplit = () => { splitting = ''; showModal('splitLineModal', false); };
-      const splitLineNow = () => currentUser?.role === 'admin' && activeDate === getTodayKey() && getActiveRecord().lines.find(l => l.name === splitting);
+      const splitLineNow = () => isAdm() && activeDate === getTodayKey() && getActiveRecord().lines.find(l => l.name === splitting);
       function splitProblem(line) {
         if (!line || !/\d$/.test(line.name)) return 'Line ini sudah berubah. Tutup lalu buka lagi.';
         if (line.closed) return 'Line ini sedang tutup. Buka dulu line-nya.';
@@ -13557,7 +13616,7 @@ async delh(d) {
         setAuto('splitTarget', f ? f.pcs : Math.round(paceOf(line) * share * line.smv / smv));
       }
       $('btnSplitLine').addEventListener('click', () => {
-        const line = currentUser?.role === 'admin' && resolveActiveLine(getActiveRecord());
+        const line = isAdm() && resolveActiveLine(getActiveRecord());
         if (!line) return;
         if (isEditingLineInfo) { showToast('Simpan atau batalkan Edit Info dulu.'); return; }
         const bad = splitProblem(line);
@@ -13620,8 +13679,8 @@ async delh(d) {
         accounts.forEach(a => {
           const lead = leadLines(a).includes(base);
           if (a.assignedLine === base) a.assignedLine = nameA;
-          if (Array.isArray(a.lines) && a.lines.includes(base)) a.lines = a.lines.flatMap(n => n === base ? [nameA, nameB] : [n]);
-          else if (lead) a.lines = [nameA, nameB];
+          if (lead && !setLines(a, 'operator')?.includes(base)) putLines(a, 'operator', [nameA, nameB]);
+          mapLines(a, l => l.flatMap(n => n === base ? [nameA, nameB] : [n]));
         });
         activeLineName = nameA;
         if (pf.line === base) pf.line = nameA;
@@ -13645,7 +13704,7 @@ async delh(d) {
       });
       $('btnCancelDeleteLine')?.addEventListener('click', () => showDeleteLine(false));
       $('btnConfirmDeleteLine')?.addEventListener('click', () => {
-        if (currentUser?.role !== 'admin' || !deleting) return;
+        if (!isAdm() || !deleting) return;
         const rec = getActiveRecord(), line = rec.lines.find(l => l.name === deleting.name), moved = activeDate !== deleting.date;
         showDeleteLine(false);
         if (!line || moved || !canEditDate()) { showToast('Data berubah. Buka Delete Line lagi.'); return; }
@@ -13681,7 +13740,7 @@ async delh(d) {
         if (!line) return;
         const base = lineBase(line.name), date = activeDate;
         if (line.closed) {
-          if (line.closed.holiday && currentUser?.role !== 'admin') { showToast('This line is closed for a day off. Only Admin can open it.'); return; }
+          if (line.closed.holiday && !isAdm()) { showToast('This line is closed for a day off. Only Admin can open it.'); return; }
           if (!await ask(`Reopen ${base} on ${formatDateReadable(date)}? Its full forecast will be counted again.`, 'Reopen', 'Cancel')) return;
           if (activeDate !== date || !hasFullAccess()) return;
           const rec = getActiveRecord();
@@ -13766,13 +13825,13 @@ async delh(d) {
       const showHoliday = (on) => { showModal('holidayModal', on); if (!on) holidayFor = null; };
       $('btnPersonBack')?.addEventListener('click', () => { personView = null; renderDashboard(); });
       $('btnHoliday')?.addEventListener('click', async () => {
-        if (currentUser?.role !== 'admin') return;
+        if (!isAdm()) return;
         const date = activeDate, rec = getActiveRecord();
         if (!canEditDate()) { showToast('Data for this date is still loading. Please try again.'); return; }
         if (holidayOf(rec)) {
           const auto = holidayOf(rec).by?.username === 'auto';
           if (!await ask(auto ? `${formatDateReadable(date)} is a day off (${holidayOf(rec).note}). Open all lines for work on this date?` : `Cancel the holiday on ${formatDateReadable(date)} and reopen all lines?`, auto ? 'Open all lines' : 'Reopen all', 'Back')) return;
-          if (activeDate !== date || currentUser?.role !== 'admin') return;
+          if (activeDate !== date || !isAdm()) return;
           getActiveRecord().lines.filter(l => l.closed?.holiday).forEach(l => { l.closed = null; logActivity(getActiveRecord(), l.name, auto ? 'Line opened for work on a day off' : 'Holiday cancelled, line reopened'); });
           persistState();
           renderAll();
@@ -13793,7 +13852,7 @@ async delh(d) {
         e.preventDefault();
         const date = holidayFor, rec = getActiveRecord();
         showHoliday(false);
-        if (!date || activeDate !== date || currentUser?.role !== 'admin' || !canEditDate()) return;
+        if (!date || activeDate !== date || !isAdm() || !canEditDate()) return;
         const closed = { reason: 'Holiday', note: $('holidayNote').value.trim(), holiday: true, by: { username: currentUser.username, name: currentUser.name }, time: new Date().toTimeString().slice(0, 5) };
         // Output bisa masuk dari perangkat lain selama jendela terbuka: line itu tetap buka
         const busy = new Set(rec.lines.filter(l => hasOutput([l])).map(l => lineBase(l.name)));
@@ -13900,7 +13959,7 @@ async delh(d) {
         // A/B yang menempel di angka adalah bagian Startup: line baru LINE 11A disimpan sebagai LINE 11 A supaya tetap line tersendiri
         const name = rec.lines.some(l => l.name === typed) ? typed : typed.replace(/(\d)([AB])$/, '$1 $2');
         if (!name || !currentUser || !canEditDate()) return;
-        if (currentUser.role !== 'admin' && (currentUser.role !== 'operator' || currentUser.assignedLine)) return;
+        if (!isAdm() && (!hasRole(currentUser, 'operator') || isIeUser() || currentUser.assignedLine)) return;
         if (lineNameTaken(rec, name)) {
           showToast(hasFullAccess() ? `${name} sudah ada.` : `${name} sudah ada. Minta Admin menetapkan line ini untuk Anda.`);
           return;
@@ -13916,7 +13975,7 @@ async delh(d) {
         logActivity(rec, name, 'Line dibuat');
         activeLineName = name;
         selectedInputHour = null;
-        if (currentUser.role === 'operator') currentUser.assignedLine = name;
+        if (!isAdm()) currentUser.assignedLine = name;
         closeFirstLoginSetupModal();
         persistState();
         renderAll();
@@ -13925,7 +13984,7 @@ async delh(d) {
 
       // Sync config modal
       $('btnSyncConfig')?.addEventListener('click', () => {
-        if (currentUser?.role !== 'admin') { showToast('Hanya Admin yang bisa membuka pengaturan sinkronisasi.'); return; }
+        if (!isAdm()) { showToast('Hanya Admin yang bisa membuka pengaturan sinkronisasi.'); return; }
         if ($('syncEnabledToggle')) $('syncEnabledToggle').checked = syncPref.enabled;
         if ($('firebaseConfigInput')) $('firebaseConfigInput').value = syncPref.configJson;
         $('syncConfigModal')?.classList.remove('hidden'); $('syncConfigModal')?.classList.add('flex');
@@ -13980,7 +14039,7 @@ async delh(d) {
         renderAll();
       };
       $('btnSaveSyncConfig')?.addEventListener('click', async (e) => {
-        if (currentUser?.role !== 'admin') return;
+        if (!isAdm()) return;
         const btn = e.currentTarget;
         if (btn.disabled) return;
         btn.disabled = true;
