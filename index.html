@@ -2780,6 +2780,12 @@ video {
     .kf { display:inline-flex; flex-wrap:wrap; padding:2px; border-radius:18px; background:#f1f5f9; border:1px solid #e2e8f0; } .kf:empty { display:none; }
     .kf button { min-height:32px; padding:0 12px; border-radius:999px; font-size:11px; font-weight:800; color:#475569; white-space:nowrap; transition:background-color .18s, color .18s; } .kf button b { margin-left:4px; opacity:.75; font-variant-numeric:tabular-nums; } .kf button:hover { background:#fff; }
     .kf button[aria-pressed=true] { background:#0c2d57; color:#fff; } .kf button:focus-visible { outline:3px solid #38bdf8; outline-offset:1px; }
+    .kf-c { min-height:38px; max-width:190px; padding:0 30px 0 14px; border-radius:999px; border:1px solid #cbd5e1; font-size:11.5px; font-weight:800; color:#0c2d57; text-overflow:ellipsis; appearance:none; -webkit-appearance:none; cursor:pointer; background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 11px center/13px; } .kf-c[hidden] { display:none; }
+    .kf-c.on { background-color:#0c2d57; border-color:#0c2d57; color:#fff; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); } .kf-c option { background:#fff; color:#14243a; } .kf-c:focus-visible { outline:3px solid #38bdf8; outline-offset:1px; }
+    @media (max-width:640px) { /* mengambang di HP: tombol ikon, supaya bar tetap satu baris */
+      .db-float .kf-c { width:36px; height:36px; min-height:36px; padding:0; color:transparent; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230c2d57' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12.6 3H20a1 1 0 0 1 1 1v7.4a2 2 0 0 1-.6 1.4l-7.6 7.6a2 2 0 0 1-2.8 0l-6.4-6.4a2 2 0 0 1 0-2.8l7.6-7.6a2 2 0 0 1 1.4-.6z'/%3E%3Ccircle cx='16.5' cy='7.5' r='1.2'/%3E%3C/svg%3E"); background-position:center; background-size:18px; } .db-float .kf-c.on { color:transparent; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12.6 3H20a1 1 0 0 1 1 1v7.4a2 2 0 0 1-.6 1.4l-7.6 7.6a2 2 0 0 1-2.8 0l-6.4-6.4a2 2 0 0 1 0-2.8l7.6-7.6a2 2 0 0 1 1.4-.6z'/%3E%3Ccircle cx='16.5' cy='7.5' r='1.2'/%3E%3C/svg%3E"); }
+      .db-float .db-main { gap:4px; } .db-float .kf button { padding:0 5px; } .db-float .db-mode button { padding:0 6px; } .db-float .db-date input { width:78px; } .db-float .db-date button { width:28px; }
+    }
     .kb { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 14px; padding:10px 14px; border-radius:16px; background:#e6eef8; border:1px solid #0c2d57; color:#1e3a5f; font-size:12px; font-weight:600; } .kb[hidden] { display:none; } .kb b { font-weight:900; color:#0c2d57; font-size:13px; }
     .kb button { min-height:34px; padding:0 14px; border-radius:999px; background:#0c2d57; color:#fff; font-size:11.5px; font-weight:800; } .kb button:focus-visible { outline:3px solid #38bdf8; outline-offset:2px; }
     .pc-k.mk { justify-content:flex-start; gap:6px; }
@@ -3538,6 +3544,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           </div>
 
           <div id="dashKindFilter" class="kf" role="group" aria-label="Line type for the whole dashboard"></div>
+          <select id="dashBuyer" class="kf-c" aria-label="Customer for the whole dashboard" hidden></select>
           <span id="dashDateStatusBadge" class="hidden px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[10px] font-extrabold uppercase tracking-wider">Archive Date</span>
         </div>
         <div class="db-more flex flex-wrap items-center gap-2">
@@ -3789,7 +3796,6 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               <button type="button" data-tp-by="mechanic" class="tp-by-btn">Mechanic</button>
               <button type="button" data-tp-by="mechLead" class="tp-by-btn">Mechanic Leader</button>
               <button type="button" data-tp-by="qc" class="tp-by-btn">QC</button>
-              <button type="button" data-tp-by="buyer" class="tp-by-btn">Customer</button>
             </div>
             <div id="tpPeriodToggle" class="inline-flex items-center p-0.5 rounded-full bg-slate-100 border border-slate-200">
               <button type="button" data-tp-period="daily" class="tp-period-btn">Daily</button>
@@ -5141,7 +5147,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const many = new Set(w.parts).size > 1;
         return { v: fmt(w.left), sub: many ? w.parts.map(p => p === null ? '-' : fmt(p)).join(' / ') : w.over ? `Over ${fmt(w.over)}` : `of ${fmt(w.order)}` };
       }
-      const wipOfName = (name, dk, outs) => lineWip((getDayRecord(dk)?.lines || []).filter(l => l.name === name || lineBase(l.name) === name), dk, outs);
+      const wipOfName = (name, dk, outs) => lineWip(visibleLines(getDayRecord(dk)).filter(l => l.name === name || lineBase(l.name) === name), dk, outs);
 
       // ==================== FOTO PRODUK ====================
       // Foto disimpan di dokumen sendiri (v2_ts_ph_ID, nama yang sudah diizinkan aturan database) dan di IndexedDB perangkat.
@@ -5271,12 +5277,15 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       const splitNames = (v) => String(v || '').split(/[\/,&]/).map(x => x.replace(/\s+/g, ' ').trim()).filter(Boolean);
       // Filter jenis line untuk seluruh dashboard: '' = semua, 'SPS', 'Reguler', 'none' = tanpa label.
       // Hanya berlaku selama dashboard digambar (withKind), jadi laporan dan halaman lain selalu memuat semua line
-      let dashKind = '', kindOn = false;
+      // dashBuyer = filter customer (kolom Buyer): '' = semua, '-' = belum diisi, selain itu nama dalam huruf kecil
+      let dashKind = '', dashBuyer = '', kindOn = false;
+      const buyerKey = (l) => tidyName(l?.buyer).toLowerCase() || '-';
       function withKind(on, draw) {
         const was = kindOn;
         kindOn = on;
         try { return draw(); } finally { kindOn = was; }
       }
+      // anyKind: true = tanpa kedua filter, 'kind' = hanya tanpa filter jenis, 'buyer' = hanya tanpa filter customer
       function visibleLines(rec, anyKind = false) {
         let lines = rec?.lines || [];
         if (currentMode !== 'dashboard') return lines;
@@ -5285,10 +5294,15 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           const bases = new Set(lines.filter(l => splitNames(l[personView.role]).some(n => n.toLowerCase() === key)).map(l => lineBase(l.name)));
           lines = lines.filter(l => bases.has(lineBase(l.name)));
         }
-        if (dashKind && kindOn && !anyKind) {
+        if (dashKind && kindOn && (!anyKind || anyKind === 'buyer')) {
           const kinds = kindsOf(lines);
           lines = lines.filter(l => kinds.get(lineBase(l.name)) === dashKind);
         }
+        // Startup dengan dua customer: hanya bagian milik customer itu. Mesinnya dibagi menurut menit kerja (mcTeam)
+        if (dashBuyer && kindOn && (!anyKind || anyKind === 'kind')) lines = lines.filter(l => buyerKey(l) === dashBuyer).map(l => {
+          const team = rec.lines.filter(x => lineBase(x.name) === lineBase(l.name)), src = team.find(machinesOf);
+          return team.every(x => buyerKey(x) === dashBuyer) ? l : { ...l, ...(src ? { machines: src.machines, otMachines: src.otMachines } : {}), mcTeam: team };
+        });
         return lines;
       }
       // Jenis tiap line; bagian A/B dihitung sebagai satu line
@@ -5595,7 +5609,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           currentMode = homeMode();
         }
 
-        if (currentMode !== 'dashboard') { personView = null; dashKind = ''; dashBnLine = ''; nt.line = nt.cat = ''; } // kembali ke dashboard selalu menampilkan semua line
+        if (currentMode !== 'dashboard') { personView = null; dashKind = dashBuyer = ''; dashBnLine = ''; nt.line = nt.cat = ''; } // kembali ke dashboard selalu menampilkan semua line
         updateNavTabsVisibility();
 
         dashView?.classList.toggle('hidden', currentMode !== 'dashboard');
@@ -6516,12 +6530,20 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       const machineShift = (machines, ot, hours) => (machines * Math.min(hours, SHIFT_HOURS) + ot * Math.max(0, hours - SHIFT_HOURS)) / SHIFT_HOURS;
       const workHoursOf = (parts) => Math.max(...parts.map(lineEnd)) - Math.min(...parts.map(lineStart)) + 1;
       // Mesin satu line pada satu hari. Lembur = jam kerja di atas 8 jam yang diatur untuk hari itu, termasuk yang belum berjalan
-      function machineDay(parts) {
+      // Bagian mesin untuk customer yang difilter: 1 bila line itu milik satu customer saja
+      const mcTeamOf = (parts) => parts[0]?.mcTeam ? parts[0].mcTeam.map(workLine).filter(Boolean) : parts;
+      function mcShare(parts, team, minutes) {
+        if (team === parts) return 1;
+        const sum = (ls) => ls.reduce((t, l) => t + minutes(l), 0), all = sum(team);
+        return all ? sum(parts) / all : parts.length / team.length;
+      }
+      function machineDay(own) {
+        const parts = mcTeamOf(own), share = mcShare(own, parts, l => mpHours(l, lineWh(l)));
         const src = parts.find(machinesOf);
         if (!src) return null;
         const work = workHoursOf(parts), hours = Number(Math.max(0, work - SHIFT_HOURS).toFixed(2)), ot = hours > 0 ? otMachinesOf(src) : 0;
         // norm + over = total mesin sesuai jam kerja (mesin-shift), rumus yang sama dengan pembagi productivity
-        return { mc: machinesOf(src), ot, hours: ot ? hours : 0, norm: machineShift(machinesOf(src), 0, work), over: machineShift(0, ot, work) };
+        return { mc: machinesOf(src) * share, ot: ot * share, hours: ot ? hours : 0, norm: machineShift(machinesOf(src), 0, work) * share, over: machineShift(0, ot, work) * share };
       }
       const oneDec = (v) => Number(v.toFixed(1)).toLocaleString('en-US');
       const avgOf = (list) => list.length ? list.reduce((t, v) => t + v, 0) / list.length : 0;
@@ -6556,13 +6578,13 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         days.forEach(({ lines, elapsed }) => {
           const teams = new Map();
           lines.forEach(l => { const k = lineBase(l.name); teams.set(k, [...(teams.get(k) || []), l]); });
-          teams.forEach((parts, name) => {
-            const src = parts.find(machinesOf);
+          teams.forEach((own, name) => {
+            const parts = mcTeamOf(own), src = parts.find(machinesOf);
             if (!src) { r.unset.add(name); return; }
-            const out = parts.reduce((t, l) => t + calcLineMetrics(l, elapsed).actual, 0);
+            const outOf = (ls) => ls.reduce((t, l) => t + calcLineMetrics(l, elapsed).actual, 0), out = outOf(parts);
             const ran = Math.min(workHoursOf(parts), toWork(parts[0], elapsed) - Math.min(...parts.map(lineStart)) + 1);
-            r.out += out;
-            r.shift += machineShift(machinesOf(src), otMachinesOf(src), ran > 0 ? ran : out > 0 ? 0.5 : 0);
+            r.out += outOf(own);
+            r.shift += machineShift(machinesOf(src), otMachinesOf(src), ran > 0 ? ran : out > 0 ? 0.5 : 0) * mcShare(own, parts, l => calcLineMetrics(l, elapsed).availableMins);
           });
         });
         return { ...r, unset: r.unset.size, value: r.shift > 0 ? r.out / r.shift : null };
@@ -6959,8 +6981,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       function sectionMeta(id) {
         const m = getExportMeta(sectionPeriod(id)), pick = id === 'bn' ? withKind(true, dashBottleneck).pick : id === 'note' ? withKind(true, ntPick) : '';
         if (pick) { m.dataPeriodText += ` · ${pick}`; m.fileRangeTag += `_${pick.replace(/[^A-Za-z0-9]+/g, '-')}`; }
-        if (!dashKind) return m;
-        return { ...m, dataPeriodText: `${m.dataPeriodText} · ${kindOnly()}`, fileRangeTag: `${m.fileRangeTag}_${KIND_NAMES[dashKind].replace(' ', '-')}` };
+        if (!dashFiltered()) return m;
+        return { ...m, dataPeriodText: `${m.dataPeriodText} · ${kindOnly()}`, fileRangeTag: `${m.fileRangeTag}_${filterName().replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'customer'}` };
       }
       function saveFile(name, blob) {
         const url = URL.createObjectURL(blob), a = document.createElement('a');
@@ -6991,9 +7013,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           if (people.some(p => p.name)) people.forEach(p => {
             strong.push(rows.length);
             rows.push([p.name || 'Not set', `${p.lines.length} line${p.lines.length > 1 ? 's' : ''}`, ...cells(p)]);
-            p.lines.forEach(l => rows.push([p.name || 'Not set', tpBy === 'buyer' && l.styles.size ? `${l.name} (${[...l.styles.values()].join(', ')})` : l.name, ...cells(l)]));
+            p.lines.forEach(l => rows.push([p.name || 'Not set', l.name, ...cells(l)]));
           });
-          return { head: [tpRole(), tpBy === 'buyer' ? 'Line (Style)' : 'Line', 'Output', 'Forecast Now', 'Achievement', 'Forecast', 'EFF', `Productivity (${PD_UNIT})`, 'MP (avg/day)'], rows, strong };
+          return { head: [PERSON_ROLES[tpBy], 'Line', 'Output', 'Forecast Now', 'Achievement', 'Forecast', 'EFF', `Productivity (${PD_UNIT})`, 'MP (avg/day)'], rows, strong };
         }
         const agg = aggregateLinesForPeriod(period), variance = (d) => d.actual - d.present;
         if (id === 'kpi') {
@@ -7041,7 +7063,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           console.error('Export section error:', err);
           showToast(`Could not export ${name}.`);
         }
-      }), [sectionPeriod(id)], () => [id, dashKind, dashBnLine, tpBy, pf.who, pf.line, nt.line, nt.cat, sectionPeriod(id)].join());
+      }), [sectionPeriod(id)], () => [id, dashKind, dashBuyer, dashBnLine, tpBy, pf.who, pf.line, nt.line, nt.cat, sectionPeriod(id)].join());
 
       // only = satu bagian saja (kunci SECTIONS). Semua data dibaca sebelum menunggu foto, jadi filter yang aktif tidak tertukar di tengah jalan
       async function exportPdfReport(only = '', table = null) {
@@ -8211,7 +8233,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const pdt = productivityOf(isRange ? rangeKeys.map(dk => ({ lines: workLines(recordsByDate[dk]), elapsed: getElapsed(dk) })) : [{ lines, elapsed: getElapsed() }]);
         $('kpiProductivity').textContent = prodText(pdt.value);
         $('kpiProductivitySub').textContent = pdt.value === null ? 'Output ÷ machine-shift' : `Output ÷ ${shiftText(pdt.shift)} shift${pdt.unset ? ` · ${pdt.unset} line not set` : ''}`;
-        const badgeKind = dashKind ? ` · ${KIND_NAMES[dashKind]}` : '';
+        const badgeKind = dashFiltered() ? ` · ${filterName()}` : '';
         const fullyClosed = isRange ? [] : visibleLines(rec).filter(l => !workLine(l));
         // Line Startup (A/B) dihitung satu line, sama dengan jumlah kartu
         const openBases = new Set(lines.map(l => lineBase(l.name))), shutCount = new Set(fullyClosed.map(l => lineBase(l.name)).filter(b => !openBases.has(b))).size;
@@ -8229,8 +8251,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         if (!hasLines) {
           grid.innerHTML = `
             <div class="col-span-full glass-card rounded-2xl p-8 text-center flex flex-col items-center gap-2">
-              <div class="text-sm font-black text-[#0c2d57] uppercase">${dashKind ? `No ${dashKind === 'none' ? 'unlabeled' : dashKind} lines on ${isRange ? 'these dates' : esc(formatDateReadable(activeDate))}` : personView ? `No lines for ${esc(personText())} on ${isRange ? 'these dates' : esc(formatDateReadable(activeDate))}` : `No Production Lines Configured for ${esc(formatDateReadable(activeDate))}`}</div>
-              <p class="text-xs font-semibold text-slate-500 max-w-md ${personView || dashKind ? 'hidden' : ''}">Switch to <strong>Line Leader / Admin Input</strong> to sign in as Admin IE and create accounts or set up lines.</p>
+              <div class="text-sm font-black text-[#0c2d57] uppercase">${dashFiltered() ? `No ${dashKind ? `${dashKind === 'none' ? 'unlabeled' : dashKind} ` : ''}lines${dashBuyer ? ` for ${esc(dashBuyer === '-' ? 'customer not set' : buyerName)}` : ''} on ${isRange ? 'these dates' : esc(formatDateReadable(activeDate))}` : personView ? `No lines for ${esc(personText())} on ${isRange ? 'these dates' : esc(formatDateReadable(activeDate))}` : `No Production Lines Configured for ${esc(formatDateReadable(activeDate))}`}</div>
+              <p class="text-xs font-semibold text-slate-500 max-w-md ${personView || dashFiltered() ? 'hidden' : ''}">Switch to <strong>Line Leader / Admin Input</strong> to sign in as Admin IE and create accounts or set up lines.</p>
             </div>
           `;
         } else {
@@ -8710,21 +8732,41 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       const kindBadge = (k) => k ? ` <span class="kind ${k === 'SPS' ? '' : 'reg'}">${k === 'SPS' ? 'SPS' : 'REGULER'}</span>` : '';
       const KIND_NAMES = { SPS: 'SPS', Reguler: 'Reguler', none: 'No label' };
       function renderKindFilter(rec) {
-        const range = dateFilterMode === 'range' && activeEndDate > activeDate, seen = new Set(), names = new Set();
-        (range ? Object.keys(recordsByDate).filter(k => k >= activeDate && k <= activeEndDate && isWorkedDay(k)).map(k => recordsByDate[k]) : [rec])
-          .forEach(r => kindsOf(visibleLines(r, true)).forEach((k, name) => { names.add(name); seen.add(`${k}|${name}`); }));
+        const range = dateFilterMode === 'range' && activeEndDate > activeDate, seen = new Set(), names = new Set(), all = new Set(), shown = new Set(), buyers = new Map();
+        let split = false;
+        const recs = range ? Object.keys(recordsByDate).filter(k => k >= activeDate && k <= activeEndDate && isWorkedDay(k)).sort().map(k => recordsByDate[k]) : [rec];
+        withKind(true, () => recs.forEach(r => {
+          kindsOf(visibleLines(r, 'kind')).forEach((k, name) => { names.add(name); seen.add(`${k}|${name}`); });
+          visibleLines(r, true).forEach(l => all.add(lineBase(l.name)));
+          visibleLines(r).forEach(l => { shown.add(lineBase(l.name)); split ||= Boolean(l.mcTeam); });
+          visibleLines(r, true).forEach(l => buyers.set(buyerKey(l), { name: tidyName(l.buyer) || 'Not set', lines: buyers.get(buyerKey(l))?.lines || new Set() }));
+          visibleLines(r, 'buyer').forEach(l => buyers.get(buyerKey(l)).lines.add(lineBase(l.name)));
+        }));
         const count = (k) => [...seen].filter(x => x.startsWith(`${k}|`)).length, el = $('dashKindFilter');
         const held = el.contains(document.activeElement) ? document.activeElement.dataset.kind : null;
         el.innerHTML = [['', 'All', names.size], ...Object.entries(KIND_NAMES).map(([k, name]) => [k, name, count(k)])]
           .filter(([k, , n]) => k !== 'none' || n || dashKind === 'none')
           .map(([k, name, n]) => `<button type="button" data-kind="${k}" aria-pressed="${k === dashKind}">${name}<b>${n}</b></button>`).join('');
         if (held !== null) el.querySelector(`[data-kind="${held}"]`)?.focus({ preventScroll: true });
-        $('kindBanner').hidden = !dashKind;
-        if (!dashKind) return;
+        // Customer yang dipilih tetap ada di daftar walaupun tanggal ini tidak memilikinya
+        if (buyers.has(dashBuyer)) buyerName = buyers.get(dashBuyer).name;
+        else if (dashBuyer) { buyerName = buyerName || dashBuyer; buyers.set(dashBuyer, { name: buyerName, lines: new Set() }); }
+        const sel = $('dashBuyer'), list = [...buyers].filter(([k, b]) => b.lines.size || k === dashBuyer).sort(([x, p], [y, q]) => (x === '-') - (y === '-') || p.name.localeCompare(q.name));
+        const html = `<option value="">All customers</option>${list.map(([k, b]) => `<option value="${esc(k)}">${esc(b.name)} (${b.lines.size})</option>`).join('')}`;
+        if (sel.dataset.html !== html) { sel.innerHTML = html; sel.dataset.html = html; } // daftar yang sedang dibuka tidak tertutup sendiri
+        sel.value = dashBuyer;
+        sel.classList.toggle('on', Boolean(dashBuyer));
+        sel.hidden = !list.length || (list.length === 1 && list[0][0] === '-' && !dashBuyer);
+        $('kindBanner').hidden = !dashFiltered();
+        if (!dashFiltered()) return;
         $('kindBannerName').textContent = kindOnly();
-        $('kindBannerInfo').textContent = `· ${count(dashKind)} of ${names.size} lines. All numbers, cards, and charts below count these lines only, and so does Export in each section. The main Export button still includes all lines.`;
+        $('kindBannerInfo').textContent = `· ${shown.size} of ${all.size} lines. All numbers, cards, and charts below count these lines only, and so does Export in each section. The main Export button still includes all lines.${split ? ' Startup lines: only the style of this customer.' : ''}`;
       }
-      const kindOnly = () => dashKind === 'none' ? 'Unlabeled lines only' : `${KIND_NAMES[dashKind]} lines only`;
+      let buyerName = '';
+      const dashFiltered = () => Boolean(dashKind || dashBuyer);
+      const filterName = () => [dashKind && KIND_NAMES[dashKind], dashBuyer && (dashBuyer === '-' ? 'Customer not set' : buyerName || dashBuyer)].filter(Boolean).join(' · ');
+      const kindOnly = () => [dashKind && (dashKind === 'none' ? 'Unlabeled lines only' : `${KIND_NAMES[dashKind]} lines only`), dashBuyer && `Customer: ${dashBuyer === '-' ? 'Not set' : buyerName || dashBuyer}`].filter(Boolean).join(' · ');
+      function setDashBuyer(k) { dashBuyer = k; tpOpen.clear(); renderDashboard(); }
       function setDashKind(k) { dashKind = k; tpOpen.clear(); renderDashboard(); }
       const TEAM_ROLES = { srIe: 'Senior IE', chiefSpv: 'Chief SPV', mechanic: 'Mechanic', mechLead: 'Mech. Leader', qc: 'QC' };
       const tidyName = (v) => String(v || '').replace(/\s+/g, ' ').trim();
@@ -8742,47 +8784,32 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
       // Setiap line dihitung untuk orang yang tercatat pada hari itu, jadi pergantian orang tidak mengubah hari sebelumnya
       // Line yang ditulis dengan dua nama ("Budi / Dewi") dihitung penuh untuk masing-masing orang
-      // Customer: dihitung per bagian, jadi output line Startup dengan dua customer masuk ke customer-nya masing-masing.
-      // Mesin line itu dibagi menurut menit kerja tiap bagian, sehingga jumlah semua customer = jumlah semua line.
-      const tpRole = () => tpBy === 'buyer' ? 'Customer' : PERSON_ROLES[tpBy];
       function teamPerformance(field, period) {
         const people = new Map(), blank = () => ({ mp: 0, days: 0, target: 0, present: 0, actual: 0, prod: 0, avail: 0, out: 0, shift: 0 });
         getPeriodDateKeys(period).forEach(dk => {
           const elapsed = getElapsed(dk), teams = new Map();
           workLines(getDayRecord(dk)).forEach(l => { const b = lineBase(l.name); teams.set(b, [...(teams.get(b) || []), l]); });
           teams.forEach((parts, base) => {
-            const p = productivityOf([{ lines: parts, elapsed }]), byPart = field === 'buyer';
-            const names = new Map(parts.flatMap(l => byPart ? [tidyName(l.buyer)] : splitNames(l[field])).map(n => [n.toLowerCase(), n]));
+            const p = productivityOf([{ lines: parts, elapsed }]), names = new Map(parts.flatMap(l => splitNames(l[field])).map(n => [n.toLowerCase(), n]));
             if (!names.size) names.set('', '');
-            const metrics = new Map(parts.map(l => [l, calcLineMetrics(l, elapsed)]));
-            const minutes = (ls) => ls.reduce((t, l) => t + metrics.get(l).availableMins, 0), worked = minutes(parts);
-            const dayOf = (own) => {
-              const day = { ...blank(), out: p.out, shift: p.shift };
-              delete day.days;
-              if (own.length < parts.length) {
-                day.out = parts.some(machinesOf) ? own.reduce((t, l) => t + metrics.get(l).actual, 0) : 0;
-                day.shift = p.shift * (worked ? minutes(own) / worked : own.length / parts.length);
-              }
-              day.mp = mpOfLine(own);
-              own.forEach(l => {
-                const m = metrics.get(l);
-                day.target += Number(l.target) || 0;
-                day.present += m.presentTarget;
-                day.actual += m.actual;
-                day.prod += m.producedMins;
-                day.avail += m.availableMins;
-              });
-              return day;
-            };
+            const day = { ...blank(), out: p.out, shift: p.shift };
+            delete day.days;
+            day.mp = mpOfLine(parts);
+            parts.forEach(l => {
+              const m = calcLineMetrics(l, elapsed);
+              day.target += Number(l.target) || 0;
+              day.present += m.presentTarget;
+              day.actual += m.actual;
+              day.prod += m.producedMins;
+              day.avail += m.availableMins;
+            });
             names.forEach((name, key) => {
-              const own = byPart ? parts.filter(l => tidyName(l.buyer).toLowerCase() === key) : parts, day = dayOf(own);
               if (!people.has(key)) people.set(key, { ...blank(), key, name, shared: 0, lines: new Map() });
               const person = people.get(key);
               person.name = name;
               if (names.size > 1) person.shared += 1;
               if (person.last !== dk) { person.last = dk; person.days += 1; }
-              if (!person.lines.has(base)) person.lines.set(base, { ...blank(), name: base, styles: new Map() });
-              own.forEach(l => { const st = tidyName(l.style); if (st) person.lines.get(base).styles.set(styleKey(st), st); });
+              if (!person.lines.has(base)) person.lines.set(base, { ...blank(), name: base });
               person.lines.get(base).days += 1;
               [person, person.lines.get(base)].forEach(t => Object.keys(day).forEach(k => { t[k] += day[k]; }));
             });
@@ -8804,12 +8831,11 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         $('tpPeriodToggle').classList.toggle('hidden', isRange);
         $('tpRangeBadge').classList.toggle('hidden', !isRange);
         $('tpRangeBadge').textContent = isRange ? rangeText : '';
-        const customer = tpBy === 'buyer', stylesOf = (r) => new Set(r.lines.flatMap(l => [...l.styles.keys()])).size;
-        const role = tpRole(), rows = teamPerformance(tpBy, tpPeriod), set = rows.filter(r => r.name);
+        const role = PERSON_ROLES[tpBy], rows = teamPerformance(tpBy, tpPeriod), set = rows.filter(r => r.name);
         const label = isRange ? `Range (${rangeText})` : tpPeriod === 'weekly' ? 'Weekly (7 Days)' : tpPeriod === 'monthly' ? 'Monthly' : 'Daily';
-        $('tpSubtitle').textContent = `${label} · ${dashKind ? `${kindOnly()} · ` : ''}${set.length} ${role}${customer && set.length > 1 ? 's' : ''} · Sorted by efficiency · ${customer ? 'Tap a customer to see the lines and styles' : 'Tap a name to see the lines'}${rows.some(r => r.shared) ? customer ? ' · A startup line with two customers is split by style' : ' · A line with two names counts for both' : ''}`;
+        $('tpSubtitle').textContent = `${label} · ${dashFiltered() ? `${kindOnly()} · ` : ''}${set.length} ${role} · Sorted by efficiency · Tap a name to see the lines${rows.some(r => r.shared) ? ' · A line with two names counts for both' : ''}`;
         if (!set.length) {
-          $('tpList').innerHTML = `<div class="col-span-full py-8 text-center text-xs font-bold text-slate-400">${dashKind ? `No ${role} on ${dashKind === 'none' ? 'unlabeled' : dashKind} lines for this period.` : `No ${role} recorded yet. Fill in ${customer ? 'Buyer' : role} in Line Information.`}</div>`;
+          $('tpList').innerHTML = `<div class="col-span-full py-8 text-center text-xs font-bold text-slate-400">${dashFiltered() ? `No ${role} on ${dashKind ? `${dashKind === 'none' ? 'unlabeled' : dashKind} ` : ''}lines${dashBuyer ? ` for ${esc(dashBuyer === '-' ? 'customer not set' : buyerName)}` : ''} for this period.` : `No ${role} recorded yet. Fill in ${role} in Line Information.`}</div>`;
           return;
         }
         const pct = (v) => v === null ? '-' : `${v}%`, effText = (v) => v === null ? '-' : formatEff(v), tone = (v) => v === null ? '' : v < 70 ? 'lo' : 'hi';
@@ -8818,7 +8844,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           return `
             <article class="tp" data-tp-person="${esc(r.key)}">
               <button type="button" class="tp-hd" data-tp-toggle="${esc(r.key)}" aria-expanded="${open}">
-                <div class="tp-row"><span class="tp-nm">${esc(r.name || 'Not set')}</span><span class="tp-ln">${r.lines.length} line${r.lines.length > 1 ? 's' : ''}${customer ? ` · ${stylesOf(r)} style${stylesOf(r) === 1 ? '' : 's'}` : ''} ${open ? '▴' : '▾'}</span></div>
+                <div class="tp-row"><span class="tp-nm">${esc(r.name || 'Not set')}</span><span class="tp-ln">${r.lines.length} line${r.lines.length > 1 ? 's' : ''} ${open ? '▴' : '▾'}</span></div>
                 <div class="tp-row"><span class="tp-ln">${esc(r.lines.map(l => l.name).join(', '))}</span></div>
                 <div class="tp-st">
                   <div><b class="${tone(r.eff)}">${effText(r.eff)}</b>Efficiency</div>
@@ -8829,7 +8855,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                 <div class="tp-bar"><i style="width:${Math.min(100, r.ach ?? 0)}%;background:${tint}"></i></div>
                 <div class="tp-row" style="margin-top:6px"><span class="tp-ln">${fmt(r.actual)} / ${fmt(r.present)} pcs</span><span class="tp-ln">Forecast ${fmt(r.target)}</span></div>
               </button>
-              ${open ? `<div class="tp-ls">${r.lines.map(l => `<button type="button" class="tp-li" data-tp-line="${esc(l.name)}"><span><b>${esc(l.name)}</b>${customer && l.styles.size ? `<br>${esc([...l.styles.values()].join(', '))}` : ''}<br>${fmt(l.actual)} / ${fmt(l.present)}<br>${fmt(l.mpDay)} MP</span><span>EFF <b>${effText(l.eff)}</b></span><span>${prodText(l.pd)} ${PD_UNIT}</span></button>`).join('')}</div>` : ''}
+              ${open ? `<div class="tp-ls">${r.lines.map(l => `<button type="button" class="tp-li" data-tp-line="${esc(l.name)}"><span><b>${esc(l.name)}</b><br>${fmt(l.actual)} / ${fmt(l.present)}<br>${fmt(l.mpDay)} MP</span><span>EFF <b>${effText(l.eff)}</b></span><span>${prodText(l.pd)} ${PD_UNIT}</span></button>`).join('')}</div>` : ''}
             </article>`;
         }).join('');
         $('tpList').querySelectorAll('[data-tp-toggle]').forEach(b => b.addEventListener('click', () => {
@@ -8986,7 +9012,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       function motionDashboard() {
         const view = $('dashboardView');
         if (!view || view.classList.contains('hidden')) return;
-        const key = [activeDate, dateFilterMode, activeEndDate, personText(), dashKind].join('|');
+        const key = [activeDate, dateFilterMode, activeEndDate, personText(), dashKind, dashBuyer].join('|');
         const fresh = key !== MO.key;
         if (fresh) { MO.key = key; MO.cards.clear(); MO.bars.clear(); if (!view.classList.contains('enter')) motionEnter(view); }
         let entering = view.classList.contains('enter');
@@ -9761,7 +9787,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         document.querySelectorAll('.nt-period-btn').forEach(x => { const on = x.dataset.ntPeriod === nt.period; x.className = `nt-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider transition ${on ? 'bg-[#0c2d57] text-white shadow-sm' : 'text-slate-600 hover:bg-white'}`; x.setAttribute('aria-pressed', String(on)); });
         $('ntPeriodToggle').classList.toggle('hidden', isRange);
         $('ntRangeBadge').classList.toggle('hidden', !isRange);
-        $('ntSubtitle').textContent = `Notes from Line Leader / Output · ${meta.periodLabel} · ${meta.dataPeriodText}${dashKind ? ` · ${kindOnly()}` : ''}`;
+        $('ntSubtitle').textContent = `Notes from Line Leader / Output · ${meta.periodLabel} · ${meta.dataPeriodText}${dashFiltered() ? ` · ${kindOnly()}` : ''}`;
         const sel = $('ntLine'), opts = `<option value="">All lines (${d.all.length})</option>${[...d.per].sort((a, b) => byLine(a[0], b[0])).map(([n, c]) => `<option value="${esc(n)}">${esc(n)} (${c})</option>`).join('')}`;
         if (sel.dataset.has !== opts) { sel.innerHTML = opts; sel.dataset.has = opts; }
         sel.value = d.line;
@@ -9801,7 +9827,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       function dashLineCheck() {
         const own = new Map();
         return (dk, line) => {
-          if (!dashKind && !personView) return true;
+          if (!dashFiltered() && !personView) return true;
           if (!own.has(dk)) own.set(dk, new Set(visibleLines(recordsByDate[dk]).map(l => lineBase(l.name))));
           return own.get(dk).has(line);
         };
@@ -9879,7 +9905,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         return [...m].map(([k, n]) => [k, accounts.some(a => a.username === k && a.role === 'mechlead') ? `${n} (Leader)` : n]).sort((a, b) => a[1].localeCompare(b[1]));
       }
       // Hasil tiap mekanik. Yang belum punya laporan ikut tampil bila tidak ada filter
-      const pfTeam = (list) => pfPeople().filter(([k]) => !pf.who || k === pf.who).map(([k, n]) => ({ n, s: pfStats(list.filter(r => r.takeU === k || r.fixes.some(f => f.u === k)), k), acc: !dashKind && !personView && !pf.line && accounts.some(x => x.username === k && x.role === 'mechanic') })).filter(x => x.acc || x.s.n);
+      const pfTeam = (list) => pfPeople().filter(([k]) => !pf.who || k === pf.who).map(([k, n]) => ({ n, s: pfStats(list.filter(r => r.takeU === k || r.fixes.some(f => f.u === k)), k), acc: !dashFiltered() && !personView && !pf.line && accounts.some(x => x.username === k && x.role === 'mechanic') })).filter(x => x.acc || x.s.n);
       // Satu hari: per jam. Sampai 31 hari: per hari. Lebih panjang: per minggu, lalu per bulan
       function pfBuckets(list) {
         const [a, b] = pfRange(), out = [], n = Math.round((Date.parse(b) - Date.parse(a)) / 86400000) + 1;
@@ -9937,7 +9963,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         $('pfPeriodToggle').classList.toggle('hidden', isRange);
         $('pfRangeBadge').classList.toggle('hidden', !isRange);
         $('pfRangeBadge').textContent = isRange ? 'Range' : '';
-        $('pfSubtitle').textContent = `Machine breakdown reports · ${meta.periodLabel} · ${meta.dataPeriodText}${dashKind ? ` · ${kindOnly()}` : ''}`;
+        $('pfSubtitle').textContent = `Machine breakdown reports · ${meta.periodLabel} · ${meta.dataPeriodText}${dashFiltered() ? ` · ${kindOnly()}` : ''}`;
         // Halaman ini terbuka tanpa login: nama pengguna tidak ditulis, pilihan memakai nomor urut
         const people = pfPeople(), lines = [...new Set([...workLines(getActiveRecord()).map(l => lineBase(l.name)), ...pfAll().map(r => r.line), ...(pf.line ? [pf.line] : [])])].sort((x, y) => x.localeCompare(y, 'en', { numeric: true }));
         [['pfWho', 'All mechanics', people], ['pfLine', 'All lines', lines.map(x => [x, x])]].forEach(([id, all, list]) => {
@@ -10414,7 +10440,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           const avgEff = totalAvail > 0 ? Math.min(150, Math.round((totalProd / totalAvail) * 10000) / 100) : 0;
           const addUp = (k) => data.reduce((t, d) => t + d[k], 0);
 
-          $('perfModalSub').textContent = `Karangjati Overview · ${periodLabel}${dashKind ? ` · ${kindOnly()}` : ''}`;
+          $('perfModalSub').textContent = `Karangjati Overview · ${periodLabel}${dashFiltered() ? ` · ${kindOnly()}` : ''}`;
           $('perfModalTitle').textContent = 'All Lines Performance';
           $('perfChartCaption').textContent = `Actual vs ${periodLabel} Forecast (Date: ${formatDateReadable(activeDate)})`;
 
@@ -11200,7 +11226,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         // Barang yang menumpuk tetap tercatat di halaman Bottleneck, tetapi line tutup tidak memberi peringatan
         const shut = new Set((getDayRecord(dateKey)?.lines || []).filter(l => l.closed).map(l => lineBase(l.name)));
         const shown = new Set(visibleLines(getDayRecord(dateKey)).map(l => lineBase(l.name)));
-        const inView = b => !shut.has(lineBase(b.lineName)) && (!(personView || (kindOn && dashKind)) || shown.has(lineBase(b.lineName)));
+        const inView = b => !shut.has(lineBase(b.lineName)) && (!(personView || (kindOn && dashFiltered())) || shown.has(lineBase(b.lineName)));
         const allBottlenecks = m.allBottlenecks.filter(inView);
         const per = new Map([...shown].filter(b => !shut.has(b)).map(b => [b, 0]));
         allBottlenecks.forEach(b => per.set(lineBase(b.lineName), (per.get(lineBase(b.lineName)) || 0) + 1));
@@ -12587,7 +12613,8 @@ async delh(d) {
       let perfDownOutside = false;
       $('dashBnLine').addEventListener('change', (e) => { dashBnLine = e.target.value; renderDashboard(); });
       $('dashKindFilter').addEventListener('click', (e) => { const b = e.target.closest('[data-kind]'); if (b) setDashKind(b.dataset.kind); });
-      $('btnKindAll').addEventListener('click', () => { setDashKind(''); $('dashKindFilter').querySelector('button')?.focus({ preventScroll: true }); });
+      $('dashBuyer').addEventListener('change', (e) => setDashBuyer(e.target.value));
+      $('btnKindAll').addEventListener('click', () => { dashBuyer = ''; setDashKind(''); $('dashKindFilter').querySelector('button')?.focus({ preventScroll: true }); });
       document.addEventListener('click', (e) => {
         const b = e.target.closest('[data-bar-pick]');
         if (!b) return;
@@ -13750,7 +13777,7 @@ async delh(d) {
           if (!safeToReload() || !saveLocalRelease()) return;
           sessionStorage.setItem(UPDATE_KEY, JSON.stringify({
             file: fileTime, at: Date.now(), from: pageTime,
-            view: { date: activeDate === getTodayKey() ? '' : activeDate, end: activeEndDate, filter: dateFilterMode, line: activeLineName, chart: chartPeriod, eff: effPeriod, pd: pdPeriod, tp: tpPeriod, by: tpBy, pf: pf.period, nt: [nt.period, nt.line, nt.cat], dashKind, bnLine: dashBnLine, who: personView, y: scrollY }
+            view: { date: activeDate === getTodayKey() ? '' : activeDate, end: activeEndDate, filter: dateFilterMode, line: activeLineName, chart: chartPeriod, eff: effPeriod, pd: pdPeriod, tp: tpPeriod, by: tpBy, pf: pf.period, nt: [nt.period, nt.line, nt.cat], dashKind, dashBuyer, bnLine: dashBnLine, who: personView, y: scrollY }
           }));
           location.reload();
         } catch (_) { /* tidak ada internet: dicoba lagi nanti */ } finally { checking = false; }
@@ -13770,10 +13797,11 @@ async delh(d) {
           effPeriod = v.eff || effPeriod;
           pdPeriod = v.pd || pdPeriod;
           tpPeriod = v.tp || tpPeriod;
-          tpBy = v.by || tpBy;
+          tpBy = PERSON_ROLES[v.by] ? v.by : tpBy;
           pf.period = v.pf || pf.period;
           if (Array.isArray(v.nt)) [nt.period, nt.line, nt.cat] = v.nt;
           dashKind = Object.keys(KIND_NAMES).includes(v.dashKind) ? v.dashKind : '';
+          dashBuyer = typeof v.dashBuyer === 'string' ? v.dashBuyer : '';
           dashBnLine = v.bnLine || '';
           personView = v.who || null;
           return () => {
