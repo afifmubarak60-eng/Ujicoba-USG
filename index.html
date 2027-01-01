@@ -5298,10 +5298,23 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         return kinds;
       }
       const personText = () => personView ? `${PERSON_ROLES[personView.role]}: ${personView.name}` : '';
-      function openPerson(role, name) {
-        personView = { role, name };
+      // Nama di kartu disentuh: layar tidak bergeser, kartu yang disentuh tetap di tempatnya.
+      // Nama yang sama disentuh lagi = kembali ke semua line
+      function openPerson(role, name, cardName) {
+        const same = personView?.role === role && personView.name.toLowerCase() === name.toLowerCase();
+        // Posisi tata letak, tanpa gerakan animasi kartu
+        const topOf = () => {
+          let el = document.querySelector(`[data-line-card="${CSS.escape(cardName || '')}"]`), y = 0;
+          if (!el) return undefined;
+          for (; el; el = el.offsetParent) y += el.offsetTop;
+          return y * pageZoom() - scrollY;
+        };
+        const before = topOf();
+        personView = same ? null : { role, name };
         renderDashboard();
-        scrollTo({ top: $('dashboardView').getBoundingClientRect().top + scrollY, behavior: noMotion() ? 'auto' : 'smooth' });
+        const after = topOf();
+        if (before !== undefined && after !== undefined) scrollBy(0, after - before);
+        showToast(same ? 'Showing all lines again.' : `${personText()} only. Tap the name again for all lines.`);
       }
       const personButtons = (role, text) => splitNames(text).map(n => `<button type="button" class="pn" data-person-role="${role}" data-person="${esc(n)}" title="${PERSON_ROLES[role]}: ${esc(n)}">${esc(n)}</button>`).join(' / ') || '-';
       const workLines = (rec) => visibleLines(rec).map(workLine).filter(Boolean);
@@ -8457,7 +8470,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                 scrollTo(0, 0);
                 return;
               }
-              if (who) openPerson(who.dataset.personRole, who.dataset.person); else showPerf(card.dataset.lineCard);
+              if (who) openPerson(who.dataset.personRole, who.dataset.person, card.dataset.lineCard); else showPerf(card.dataset.lineCard);
             });
             card.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target === card) showPerf(card.dataset.lineCard); });
           });
@@ -10626,7 +10639,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         el.innerHTML = team.length ? Object.entries(PERSON_ROLES).map(([k, role]) => `<div>${role}<b>${personButtons(k, namesOf(team, k))}</b></div>`).join('') : '';
         el.querySelectorAll('[data-person]').forEach(b => b.addEventListener('click', () => {
           closePerfModal();
-          openPerson(b.dataset.personRole, b.dataset.person);
+          openPerson(b.dataset.personRole, b.dataset.person, lineBase(lineName));
         }));
       }
 
