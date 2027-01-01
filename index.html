@@ -2728,6 +2728,10 @@ video {
     .kpi { position:relative; overflow:hidden; --k:#0c2d57; --ks:#dcebfa; --g1:#0c2d57; --g2:#1d5a9e; min-height:112px; }
     .k-gr { --k:#07805a; --ks:#d6f5e7; --g1:#056646; --g2:#0a8a5f; } .k-re { --k:#d11f45; --ks:#ffe1e7; --g1:#a90f37; --g2:#d92450; }
     .k-in { --k:#4338ca; --ks:#e5e5ff; --g1:#3730a3; --g2:#5b52dc; } .k-cy { --k:#0e7490; --ks:#cff3fa; --g1:#155e75; --g2:#0e7fa0; } .k-am { --k:#a85208; --ks:#fdeecb; --g1:#92400e; --g2:#b8600b; }
+    .k-wp { --g1:#334155; --g2:#52657d; grid-column:1/-1; min-height:0; display:grid; grid-template-columns:minmax(0,1fr); gap:14px 28px; } .k-wp[hidden] { display:none; } @media (min-width:768px) { .k-wp { grid-template-columns:minmax(230px,1fr) minmax(0,2fr); align-items:center; } }
+    .kw-main, .kw-l { position:relative; z-index:1; min-width:0; } .kw-t { font-size:13px; font-weight:700; padding-right:44px; overflow-wrap:anywhere; } .kw-n { margin-top:6px; font-size:34px; font-weight:900; line-height:1.1; font-variant-numeric:tabular-nums; } .kw-n small { font-size:14px; font-weight:700; } .kw-s { margin-top:7px; font-size:12px; font-weight:600; font-variant-numeric:tabular-nums; }
+    .kw-b { height:8px; margin-top:10px; border-radius:99px; background:#ffffff38; overflow:hidden; } .kw-b i { display:block; height:100%; border-radius:99px; background:#fff; }
+    .kw-l { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px; } @media (min-width:768px) { .kw-l { padding-right:52px; } } .kw-l > div { min-width:0; display:flex; flex-direction:column; padding:9px 12px; border-radius:12px; background:#ffffff21; } .kw-l b { font-size:12.5px; font-weight:800; overflow-wrap:anywhere; } .kw-l span { font-size:11.5px; font-weight:600; overflow-wrap:anywhere; } .kw-l strong { margin-top:3px; font-size:19px; font-weight:900; line-height:1.15; font-variant-numeric:tabular-nums; } .kw-l small { font-size:11px; font-weight:600; } .kw-l p { grid-column:1/-1; font-size:11.5px; font-weight:600; }
     .kpi > .text-\[11px\] { text-transform:none; letter-spacing:0; font-size:13px; font-weight:700; color:var(--mute); padding-right:44px; }
     .kpi .kic { position:absolute; right:14px; top:14px; width:40px; height:40px; border-radius:12px; display:grid; place-items:center; color:var(--k); background:var(--ks); }
     .kic svg, .lc svg.i { width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
@@ -3643,6 +3647,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           <div class="text-3xl sm:text-4xl font-black tabular-nums mt-2 leading-none"><span id="kpiProductivity">-</span> <span class="kpi-u">pcs/mcshift</span></div>
           <div id="kpiProductivitySub" class="text-[10px] font-bold text-slate-500 mt-1.5">Output ÷ machine-shift</div>
         </div>
+        <div id="kpiWip" class="kpi k-wp glass-card rounded-2xl p-4 relative overflow-hidden" hidden></div>
       </section>
 
       <!-- Active Lines Grid -->
@@ -5148,6 +5153,47 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         return { v: fmt(w.left), sub: many ? w.parts.map(p => p === null ? '-' : fmt(p)).join(' / ') : w.over ? `Over ${fmt(w.over)}` : `of ${fmt(w.order)}` };
       }
       const wipOfName = (name, dk, outs) => lineWip(visibleLines(getDayRecord(dk)).filter(l => l.name === name || lineBase(l.name) === name), dk, outs);
+
+      // WIP satu customer di Summary: semua line customer itu, termasuk yang sedang tutup.
+      // Rentang tanggal: keadaan di tanggal akhir, memakai hari terakhir tiap line (sama dengan kartu line)
+      function customerWip() {
+        if (!dashBuyer) return null;
+        return withKind(true, () => {
+          const range = dateFilterMode === 'range' && activeEndDate > activeDate, dk = range ? activeEndDate : activeDate, last = new Map();
+          const keys = range ? Object.keys(recordsByDate).filter(k => k >= activeDate && k <= activeEndDate && isWorkedDay(k)).sort() : [activeDate];
+          keys.forEach(k => {
+            const day = new Map();
+            visibleLines(range ? recordsByDate[k] : getActiveRecord()).forEach(l => day.set(lineBase(l.name), [...(day.get(lineBase(l.name)) || []), l]));
+            day.forEach((ls, b) => last.set(b, ls));
+          });
+          const lines = [...last.values()].flat().sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }));
+          if (!lines.length) return null;
+          const outs = lineOutputs(dk), groups = orderGroups(lines, getDayRecord(dk)?.lines || [], outs), rows = new Map(), unset = [];
+          lines.forEach((l, i) => {
+            const g = groups[i], name = lineBase(l.name);
+            if (!g) { unset.push(name); return; }
+            if (rows.has(g)) rows.get(g).name += ` + ${name}`;
+            else rows.set(g, { name, style: tidyName(l.style), order: g.order, made: g.made, left: Math.max(0, g.order - g.made), over: Math.max(0, g.made - g.order) });
+          });
+          const list = [...rows.values()], sum = (k) => list.reduce((t, x) => t + x[k], 0), order = sum('order'), left = sum('left');
+          return { wait: outs.wait, list, unset: [...new Set(unset)], order, left, done: order - left, over: sum('over'), pct: order > 0 ? Math.floor((order - left) * 100 / order) : 0 };
+        });
+      }
+      function renderCustomerWip() {
+        const el = $('kpiWip'), w = customerWip();
+        el.hidden = !w;
+        if (!w) return;
+        const ready = w.list.length && !w.wait;
+        el.innerHTML = `
+          <div class="kic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8"/></svg></div>
+          <div class="kw-main">
+            <div class="kw-t">WIP · ${esc(dashBuyer === '-' ? 'Customer not set' : buyerName)}</div>
+            <div class="kw-n"><span id="kpiWipLeft">${ready ? fmt(w.left) : w.wait ? '...' : '-'}</span>${ready ? ' <small>pcs left</small>' : ''}</div>
+            ${ready ? `<div class="kw-b" role="img" aria-label="${w.pct}% of Order done"><i style="width:${w.pct}%"></i></div><div class="kw-s">Order ${fmt(w.order)} · Done ${fmt(w.done)} (${w.pct}%)${w.over ? ` · Over ${fmt(w.over)}` : ''}</div>`
+              : `<div class="kw-s">${w.wait ? 'Loading older output...' : 'Order not set. Fill in Order in Edit Info.'}</div>`}
+          </div>
+          ${ready ? `<div class="kw-l">${w.list.map(x => `<div><b>${esc(x.name)}</b><span>${esc(x.style || '-')}</span><strong>${fmt(x.left)}</strong><small>${x.over ? `over ${fmt(x.over)}` : 'left'} · Order ${fmt(x.order)}</small></div>`).join('')}${w.unset.length ? `<p>Order not set, not counted: ${esc(w.unset.join(', '))}</p>` : ''}</div>` : ''}`;
+      }
 
       // ==================== FOTO PRODUK ====================
       // Foto disimpan di dokumen sendiri (v2_ts_ph_ID, nama yang sudah diizinkan aturan database) dan di IndexedDB perangkat.
@@ -7020,10 +7066,11 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const agg = aggregateLinesForPeriod(period), variance = (d) => d.actual - d.present;
         if (id === 'kpi') {
           if (!agg.length) return { head: [], rows: [] };
-          const plan = agg.reduce((s, d) => s + d.target, 0), out = agg.reduce((s, d) => s + d.actual, 0), pd = totalProductivity(agg);
+          const cw = customerWip(), plan = agg.reduce((s, d) => s + d.target, 0), out = agg.reduce((s, d) => s + d.actual, 0), pd = totalProductivity(agg);
           return { head: ['Summary', 'Value', 'Unit'], rows: [
             [dateFilterMode === 'range' && activeEndDate > activeDate ? 'Range Forecast' : 'Daily Forecast', plan, 'pcs'], ['TIS', agg.reduce((s, d) => s + d.tis, 0), 'pcs'], ['Capacity', agg.reduce((s, d) => s + d.capacity, 0), 'pcs'], ['Actual Output', out, 'pcs'],
-            ['Production Gap', Math.max(0, plan - out), 'pcs'], ['Achievement', `${pctOf(out, plan)}%`, 'vs Forecast'], ['Overall Efficiency', formatEff(efficiencySummary(agg).avg), 'Std 70%'], ['Productivity', pdNum(pd.value), PD_UNIT], ['Machine-Shift', two(pd.shift), 'shift']
+            ['Production Gap', Math.max(0, plan - out), 'pcs'], ['Achievement', `${pctOf(out, plan)}%`, 'vs Forecast'], ['Overall Efficiency', formatEff(efficiencySummary(agg).avg), 'Std 70%'], ['Productivity', pdNum(pd.value), PD_UNIT], ['Machine-Shift', two(pd.shift), 'shift'],
+            ...(cw && cw.list.length && !cw.wait ? [['Order', cw.order, 'pcs'], ['Order Done', cw.done, 'pcs'], ['WIP (Order left)', cw.left, 'pcs'], ...cw.list.map(x => [`WIP ${x.name}${x.style ? ` (${x.style})` : ''}`, x.left, `of Order ${fmt(x.order)}`]), ...(cw.unset.length ? [['Order not set', cw.unset.join(', '), '']] : [])] : [])
           ] };
         }
         const wipDay = dateFilterMode === 'range' && activeEndDate > activeDate ? activeEndDate : activeDate, wipOuts = id === 'cards' ? lineOutputs(wipDay) : null;
@@ -7078,6 +7125,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           const isRange = dateFilterMode === 'range' && Boolean(activeEndDate && activeEndDate > activeDate);
           const activeHr = getActiveHour();
           const periodLabel = isRange ? meta.dataPeriodText : meta.periodLabel;
+          const cwip = only === 'kpi' ? customerWip() : null;
           const aggData = aggregateLinesForPeriod(period);
           // Line dinilai terhadap target sampai menit ini, sama dengan kartu di layar. Hari yang sudah lewat dihitung penuh.
           const isDaily = period === 'daily' && !isRange;
@@ -7270,6 +7318,26 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             doc.setTextColor(...SLATE);
             doc.text(k.sub, x + 3.8, kpiY + 19);
           });
+          // Summary per customer: WIP dan rinciannya per line
+          if (cwip && cwip.list.length && !cwip.wait) {
+            const y = kpiY + kpiH + 5, cells = [...cwip.list.map(x => ({ t: `${x.name}${x.style ? ` · ${x.style}` : ''}`, v: fmt(x.left), s: `${x.over ? `over ${fmt(x.over)}` : 'left'} · Order ${fmt(x.order)}` }))];
+            const per = 4, w = (contentW - 62 - 3 * (per - 1) - 5) / per, room = Math.floor((H - M - 10 - y - 10) / 17) * per, shownCells = cells.length > room ? cells.slice(0, room - 1) : cells;
+            if (cells.length > room) shownCells.push({ t: `${cells.length - room + 1} more lines`, v: fmt(cwip.list.slice(room - 1).reduce((t, x) => t + x.left, 0)), s: 'left in total' });
+            const cut = (t, max) => { let v = String(t); while (v && doc.getTextWidth(v) > max) v = v.slice(0, -1); return v.length < String(t).length ? `${v.slice(0, -2).trimEnd()}...` : v; };
+            const h = Math.max(29, Math.ceil(shownCells.length / per) * 17 + 5) + (cwip.unset.length ? 6 : 0);
+            doc.setFillColor(255, 255, 255); doc.setDrawColor(...BORDER); doc.roundedRect(M, y, contentW, h, 2.8, 2.8, 'FD');
+            doc.setFont('helvetica', 'bold'); doc.setFontSize(6.5); doc.setTextColor(...SLATE); doc.text('WIP (ORDER LEFT)', M + 3.8, y + 6.5);
+            doc.setFontSize(18); doc.setTextColor(...NAVY); doc.text(fmt(cwip.left), M + 3.8, y + 15.5);
+            doc.setFont('helvetica', 'normal'); doc.setFontSize(7); doc.setTextColor(...SLATE); doc.text(`Order ${fmt(cwip.order)} · Done ${fmt(cwip.done)} (${cwip.pct}%)${cwip.over ? ` · Over ${fmt(cwip.over)}` : ''}`, M + 3.8, y + 21);
+            shownCells.forEach((c, i) => {
+              const x = M + 62 + (i % per) * (w + 3), cy = y + 4 + Math.floor(i / per) * 17;
+              doc.setFillColor(241, 245, 249); doc.roundedRect(x, cy, w, 14.5, 1.8, 1.8, 'F');
+              doc.setFont('helvetica', 'bold'); doc.setFontSize(6.8); doc.setTextColor(...SLATE); doc.text(cut(c.t, w - 5), x + 2.5, cy + 4);
+              doc.setFontSize(10.5); doc.setTextColor(...NAVY); doc.text(c.v, x + 2.5, cy + 9);
+              doc.setFont('helvetica', 'normal'); doc.setFontSize(6.2); doc.setTextColor(...SLATE); doc.text(c.s, x + 2.5, cy + 12.6);
+            });
+            if (cwip.unset.length) { doc.setFontSize(6.5); doc.text(cut(`Order not set, not counted: ${cwip.unset.join(', ')}`, contentW - 68), M + 62, y + h - 3); }
+          }
 
           // Section: Line Performance Card Grid (mirip Main Dashboard, 4 kolom)
           const secY = only ? kpiY : kpiY + kpiH + 5;
@@ -8240,6 +8308,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         $('activeLinesBadge').textContent = `${openBases.size} Active Lines${shutCount ? ` · ${shutCount} Closed` : ''}${badgeKind}`;
         $('hourlyActiveBadge').textContent = isRange ? `Range: ${rangeKeys.length} Days` : `Active: HR ${activeHr}`;
 
+        renderCustomerWip();
         const bn = dashBottleneck();
         const outs = lineOutputs(bn.dateKey);
         const flowLines = new Set((getDayRecord(bn.dateKey)?.bnStyles || []).map(x => lineBase(x.lineName)));
