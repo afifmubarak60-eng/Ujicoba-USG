@@ -2789,6 +2789,7 @@ video {
     .kf { display:inline-flex; flex-wrap:wrap; padding:2px; border-radius:18px; background:#f1f5f9; border:1px solid #e2e8f0; } .kf:empty { display:none; }
     .kf button { min-height:32px; padding:0 12px; border-radius:999px; font-size:11px; font-weight:800; color:#475569; white-space:nowrap; transition:background-color .18s, color .18s; } .kf button b { margin-left:4px; opacity:.75; font-variant-numeric:tabular-nums; } .kf button:hover { background:#fff; }
     .kf button[aria-pressed=true] { background:#0c2d57; color:#fff; } .kf button:focus-visible { outline:3px solid #38bdf8; outline-offset:1px; }
+    .my-l { min-height:34px; padding:0 14px; border-radius:999px; border:1px solid #0c2d57; background:#fff; color:#0c2d57; font-size:12px; font-weight:800; white-space:nowrap; } .my-l[hidden] { display:none; } .my-l b { margin-left:6px; } .my-l[aria-pressed=true] { background:#0c2d57; color:#fff; } .my-l:focus-visible { outline:3px solid #38bdf8; outline-offset:1px; }
     .kf-c { min-height:38px; max-width:190px; padding:0 30px 0 14px; border-radius:999px; border:1px solid #cbd5e1; font-size:11.5px; font-weight:800; color:#0c2d57; text-overflow:ellipsis; appearance:none; -webkit-appearance:none; cursor:pointer; background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 11px center/13px; } .kf-c[hidden] { display:none; }
     .kf-c.on { background-color:#0c2d57; border-color:#0c2d57; color:#fff; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); } .kf-c option { background:#fff; color:#14243a; } .kf-c:focus-visible { outline:3px solid #38bdf8; outline-offset:1px; }
     @media (max-width:640px) { /* mengambang di HP: tombol ikon, supaya bar tetap satu baris */
@@ -3572,6 +3573,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           <span id="dashDateStatusBadge" class="hidden px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[10px] font-extrabold uppercase tracking-wider">Archive Date</span>
         </div>
         <div class="db-more flex flex-wrap items-center gap-2">
+          <button id="btnMyLines" type="button" class="my-l" aria-pressed="false" hidden>My Lines<b></b></button>
           <button id="btnCalendar" type="button" class="px-4 py-2 rounded-full text-xs font-extrabold bg-white hover:bg-slate-100 border border-slate-300 text-[#0c2d57] shadow-sm transition">Calendar</button>
           <button id="btnHoliday" type="button" class="hidden px-4 py-2 rounded-full text-xs font-extrabold bg-white hover:bg-slate-100 border border-slate-300 text-[#0c2d57] shadow-sm transition">Holiday</button>
           <div class="relative">
@@ -5359,6 +5361,13 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       // Hanya berlaku selama dashboard digambar (withKind), jadi laporan dan halaman lain selalu memuat semua line
       // dashBuyer = filter customer (kolom Buyer): '' = semua, '-' = belum diisi, selain itu nama dalam huruf kecil
       let dashKind = '', dashBuyer = '', kindOn = false;
+      // dashMine = hanya line milik akun yang login (IE, mekanik, leader mekanik): dipakai sejak login sampai Main Dashboard ditekan
+      let dashMine = false, mineSets = new WeakMap();
+      const SESSION_MINE_KEY = 'usg_my_lines';
+      const canMine = () => ['ie', 'mechanic', 'mechlead'].includes(currentUser?.role);
+      const mineOn = () => dashMine && canMine();
+      const myLinesNow = () => canMine() ? linesOfIe(currentUser, getDayRecord(getTodayKey()) || getActiveRecord()) : [];
+      const setMine = (on) => { dashMine = on; try { if (on) sessionStorage.setItem(SESSION_MINE_KEY, '1'); else sessionStorage.removeItem(SESSION_MINE_KEY); } catch (_) {} };
       // Admin bisa menyatukan buyer yang ditulis berbeda: akun.cust = { 'vs (blouse)': 'VICTORIA SECRET' }. Data line tidak diubah
       let custNow = {};
       const custAll = () => Object.assign({}, ...accounts.map(a => a.cust && typeof a.cust === 'object' ? a.cust : {}));
@@ -5370,7 +5379,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       }
       function withKind(on, draw) {
         const was = kindOn;
-        if (on && !was) { runLabels = null; loadCust(); } // data bisa sudah berubah sejak gambar terakhir
+        if (on && !was) { runLabels = null; mineSets = new WeakMap(); loadCust(); } // data bisa sudah berubah sejak gambar terakhir
         kindOn = on;
         try { return draw(); } finally { kindOn = was; }
       }
@@ -5449,6 +5458,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           const key = personView.name.toLowerCase();
           const bases = new Set(lines.filter(l => splitNames(l[personView.role]).some(n => n.toLowerCase() === key)).map(l => lineBase(l.name)));
           lines = lines.filter(l => bases.has(lineBase(l.name)));
+        }
+        if (kindOn && mineOn() && rec && anyKind !== true) {
+          if (!mineSets.has(rec)) mineSets.set(rec, new Set(linesOfIe(currentUser, rec)));
+          lines = lines.filter(l => mineSets.get(rec).has(lineBase(l.name)));
         }
         if (dashKind && kindOn && (!anyKind || anyKind === 'buyer')) {
           const kinds = kindsOf(lines);
@@ -5765,7 +5778,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           currentMode = homeMode();
         }
 
-        if (currentMode !== 'dashboard') { personView = null; dashKind = dashBuyer = ''; dashBnLine = ''; nt.line = nt.cat = ''; } // kembali ke dashboard selalu menampilkan semua line
+        if (currentMode !== 'dashboard') { personView = null; setMine(false); dashKind = dashBuyer = ''; dashBnLine = ''; nt.line = nt.cat = ''; } // kembali ke dashboard selalu menampilkan semua line
         updateNavTabsVisibility();
 
         dashView?.classList.toggle('hidden', currentMode !== 'dashboard');
@@ -7224,7 +7237,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           console.error('Export section error:', err);
           showToast(`Could not export ${name}.`);
         }
-      }), [sectionPeriod(id)], () => [id, dashKind, dashBuyer, dashBnLine, tpBy, pf.who, pf.line, nt.line, nt.cat, sectionPeriod(id)].join());
+      }), [sectionPeriod(id)], () => [id, mineOn(), dashKind, dashBuyer, dashBnLine, tpBy, pf.who, pf.line, nt.line, nt.cat, sectionPeriod(id)].join());
 
       // only = satu bagian saja (kunci SECTIONS). Semua data dibaca sebelum menunggu foto, jadi filter yang aktif tidak tertukar di tengah jalan
       async function exportPdfReport(only = '', table = null) {
@@ -8966,15 +8979,20 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         sel.value = dashBuyer;
         sel.classList.toggle('on', Boolean(dashBuyer));
         sel.hidden = !list.length || (list.length === 1 && list[0][0] === '-' && !dashBuyer);
+        const my = $('btnMyLines'), mineN = myLinesNow().length;
+        my.hidden = !mineN && !mineOn();
+        my.setAttribute('aria-pressed', String(Boolean(mineOn())));
+        my.lastElementChild.textContent = mineN;
         $('kindBanner').hidden = !dashFiltered();
         if (!dashFiltered()) return;
         $('kindBannerName').textContent = kindOnly();
         $('kindBannerInfo').textContent = `· ${shown.size} of ${all.size} lines. All numbers, cards, and charts below count these lines only, and so does Export in each section. The main Export button still includes all lines.${split ? ' Startup lines: only the style of this customer.' : ''}`;
       }
       let buyerName = '';
-      const dashFiltered = () => Boolean(dashKind || dashBuyer);
-      const filterName = () => [dashKind && KIND_NAMES[dashKind], dashBuyer && (dashBuyer === '-' ? 'Customer not set' : buyerName || dashBuyer)].filter(Boolean).join(' · ');
-      const kindOnly = () => [dashKind && (dashKind === 'none' ? 'Unlabeled lines only' : `${KIND_NAMES[dashKind]} lines only`), dashBuyer && `Customer: ${dashBuyer === '-' ? 'Not set' : buyerName || dashBuyer}`].filter(Boolean).join(' · ');
+      const dashFiltered = () => Boolean(dashKind || dashBuyer || mineOn());
+      const mineName = () => mineOn() && `My Lines: ${currentUser.name}`;
+      const filterName = () => [mineName(), dashKind && KIND_NAMES[dashKind], dashBuyer && (dashBuyer === '-' ? 'Customer not set' : buyerName || dashBuyer)].filter(Boolean).join(' · ');
+      const kindOnly = () => [mineName(), dashKind && (dashKind === 'none' ? 'Unlabeled lines only' : `${KIND_NAMES[dashKind]} lines only`), dashBuyer && `Customer: ${dashBuyer === '-' ? 'Not set' : buyerName || dashBuyer}`].filter(Boolean).join(' · ');
       function setDashBuyer(k) { dashBuyer = k; tpOpen.clear(); renderDashboard(); }
       function setDashKind(k) { dashKind = k; tpOpen.clear(); renderDashboard(); }
       const TEAM_ROLES = { srIe: 'Senior IE', chiefSpv: 'Chief SPV', mechanic: 'Mechanic', mechLead: 'Mech. Leader', qc: 'QC' };
@@ -9223,7 +9241,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       function motionDashboard() {
         const view = $('dashboardView');
         if (!view || view.classList.contains('hidden')) return;
-        const key = [activeDate, dateFilterMode, activeEndDate, personText(), dashKind, dashBuyer].join('|');
+        const key = [activeDate, dateFilterMode, activeEndDate, personText(), mineOn(), dashKind, dashBuyer].join('|');
         const fresh = key !== MO.key;
         if (fresh) { MO.key = key; MO.cards.clear(); MO.bars.clear(); if (!view.classList.contains('enter')) motionEnter(view); }
         let entering = view.classList.contains('enter');
@@ -12841,10 +12859,11 @@ async delh(d) {
 
       // ==================== EVENT LISTENERS ====================
       document.querySelectorAll('.mode-tab').forEach(btn => {
-        btn.addEventListener('click', () => setMode(btn.dataset.mode));
+        btn.addEventListener('click', () => { if (btn.dataset.mode === 'dashboard') setMine(false); setMode(btn.dataset.mode); }); // Main Dashboard = semua line
       });
       $('btnLogout')?.addEventListener('click', () => {
         currentUser = null;
+        setMine(false);
         bnDraft.clear();
         noteDraft.clear();
         noteKey = '';
@@ -12945,8 +12964,9 @@ async delh(d) {
       let perfDownOutside = false;
       $('dashBnLine').addEventListener('change', (e) => { dashBnLine = e.target.value; renderDashboard(); });
       $('dashKindFilter').addEventListener('click', (e) => { const b = e.target.closest('[data-kind]'); if (b) setDashKind(b.dataset.kind); });
+      $('btnMyLines').addEventListener('click', () => { setMine(!mineOn()); tpOpen.clear(); renderDashboard(); });
       $('dashBuyer').addEventListener('change', (e) => setDashBuyer(e.target.value));
-      $('btnKindAll').addEventListener('click', () => { dashBuyer = ''; setDashKind(''); $('dashKindFilter').querySelector('button')?.focus({ preventScroll: true }); });
+      $('btnKindAll').addEventListener('click', () => { setMine(false); dashBuyer = ''; setDashKind(''); $('dashKindFilter').querySelector('button')?.focus({ preventScroll: true }); });
       document.addEventListener('click', (e) => {
         const b = e.target.closest('[data-bar-pick]');
         if (!b) return;
@@ -12990,10 +13010,13 @@ async delh(d) {
           sessionStorage.setItem(SESSION_USER_KEY, found.username);
         } catch (_) {}
         if ($('loginPin')) $('loginPin').value = '';
-        // Setiap peran langsung masuk ke dashboard-nya sendiri
+        // Line Leader langsung ke halaman input. Akun lain ke Main Dashboard: IE dan mekanik dengan line miliknya sendiri, Admin semua line
         if (found.role === 'operator' && found.assignedLine) activeLineName = found.assignedLine;
-        setMode({ admin: 'admin', ie: 'bottleneck', mechanic: 'machine', mechlead: 'machine' }[found.role] || 'operator');
-        showToast(`Selamat datang, ${found.name}!`);
+        const mine = myLinesNow().length, main = canMine() || found.role === 'admin';
+        setMine(mine > 0);
+        setMode(main ? 'dashboard' : 'operator');
+        if (main) scrollTo(0, 0);
+        showToast(`Selamat datang, ${found.name}!${mine ? ` Menampilkan ${mine} line Anda.` : canMine() ? ' Belum ada line untuk akun ini, jadi semua line ditampilkan.' : ''}`);
       });
 
       // Output delta buttons
@@ -14194,6 +14217,7 @@ async delh(d) {
         const uname = sessionStorage.getItem(SESSION_USER_KEY);
         currentUser = (uname && !(syncPref.enabled && !revs.meta) && accounts.find(a => a.username === uname)) || null;
         if (currentUser) bootMode = sessionStorage.getItem(SESSION_MODE_KEY) || 'dashboard';
+        dashMine = sessionStorage.getItem(SESSION_MINE_KEY) === '1';
       } catch (_) {}
       updateClock();
       setInterval(updateClock, 1000);
