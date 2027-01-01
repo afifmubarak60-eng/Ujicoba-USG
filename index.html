@@ -5141,7 +5141,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       const orderKey = (name, style) => `o:${lineBase(name)}|${styleKey(style)}`;
       // Output per line dan style dari semua hari sampai dk. wait = ada hari lama yang ringkasannya belum memuat output
       function lineOutputs(dk) {
-        const sum = {}, out = { sum, wait: false }, add = (k, q) => { sum[k] = (sum[k] || 0) + q; };
+        const sum = {}, out = { sum, wait: false, day: () => out.all ||= labelled(getDayRecord(dk)) }, add = (k, q) => { sum[k] = (sum[k] || 0) + q; };
         Object.keys(recordsByDate).forEach(d => { if (d <= dk) (recordsByDate[d].lines || []).forEach(l => { const q = getLineFullDayActual(l); if (q) add(orderKey(l.name, l.style), q); }); });
         Object.keys(oldDays).forEach(d => {
           if (d > dk || !isOld(d)) return;
@@ -5171,7 +5171,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         });
       }
       function lineWip(lines, dk, outs = lineOutputs(dk)) {
-        const parts = orderGroups(lines, getDayRecord(dk)?.lines || [], outs), gs = [...new Set(parts.filter(Boolean))];
+        const parts = orderGroups(lines, outs.day(), outs), gs = [...new Set(parts.filter(Boolean))];
         if (!gs.length) return null;
         const left = (g) => Math.max(0, g.order - g.made), sum = (fn) => gs.reduce((t, g) => t + fn(g), 0);
         return { wait: outs.wait, order: sum(g => g.order), made: sum(g => g.made), left: sum(left), over: sum(g => Math.max(0, g.made - g.order)), parts: parts.map(g => g ? left(g) : null) };
@@ -5183,7 +5183,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const many = new Set(w.parts).size > 1;
         return { v: fmt(w.left), sub: many ? w.parts.map(p => p === null ? '-' : fmt(p)).join(' / ') : w.over ? `Over ${fmt(w.over)}` : `of ${fmt(w.order)}` };
       }
-      const wipOfName = (name, dk, outs) => lineWip(visibleLines(getDayRecord(dk)).filter(l => l.name === name || lineBase(l.name) === name), dk, outs);
+      const wipOfName = (name, dk, outs = lineOutputs(dk)) => lineWip(visibleLines(getDayRecord(dk)).filter(l => l.name === name || lineBase(l.name) === name).map(l => ({ ...l, order: orderOn(l, outs) })), dk, outs);
+      const orderOn = (line, outs) => outs.day().find(l => l.name === line.name)?.order ?? line.order;
 
       // WIP satu customer di Summary: semua line customer itu, termasuk yang sedang tutup.
       // Rentang tanggal: keadaan di tanggal akhir, memakai hari terakhir tiap line (sama dengan kartu line)
@@ -5199,7 +5200,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           });
           const lines = [...last.values()].flat().sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }));
           if (!lines.length) return null;
-          const outs = lineOutputs(dk), groups = orderGroups(lines, getDayRecord(dk)?.lines || [], outs), rows = new Map(), unset = [];
+          const outs = lineOutputs(dk), groups = orderGroups(lines, outs.day(), outs), rows = new Map(), unset = [];
           lines.forEach((l, i) => {
             const g = groups[i], name = lineBase(l.name);
             if (!g) { unset.push(name); return; }
@@ -5376,7 +5377,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       // Label SPS/Reguler dan Customer yang terakhir diisi berlaku mundur sampai PSD, selama style di line itu sama.
       // Jadi label yang baru diisi atau dibetulkan juga menyaring hari-hari sebelumnya. Hanya dibaca begitu, data tersimpan tidak diubah.
       // PSD belum diisi: sampai hari terakhir sebelum line itu memakai style lain
+      // Order juga begitu (yang terakhir diisi, per nama line), lalu diteruskan ke hari sesudahnya yang Order-nya belum diisi
       let runLabels = null;
+      const labelled = (rec) => !rec ? [] : (kindOn ? (runLabels ||= labelRuns()) : labelRuns()).get(rec) || rec.lines || [];
+      const ordOf = (l) => Math.max(0, Math.floor(Number(l?.order) || 0));
       function labelRuns() {
         const days = Object.keys(recordsByDate).map(d => [d, recordsByDate[d]]), runs = new Map(), out = new Map();
         if (virtualDay && !recordsByDate[virtualDay.date]) days.push([virtualDay.date, virtualDay.rec]);
@@ -5385,26 +5389,53 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           lines.forEach(l => { const b = lineBase(l.name); if (!now.has(b)) now.set(b, new Set()); now.get(b).add(orderKey(l.name, l.style)); });
           runs.forEach((run, key) => { if (!run.psd && now.has(run.base) && !now.get(run.base).has(key)) runs.delete(key); });
           const fixed = new Map();
+          // Hanya satu bagian di line itu yang memakai style ini: boleh memakai Order line sebelum dipecah atau startup
+          const alone = (l) => lines.filter(x => lineBase(x.name) === lineBase(l.name) && sameGarment(x, l)).length === 1;
           lines.forEach(l => {
             const key = orderKey(l.name, l.style);
             let run = runs.get(key);
             if (!styleKey(l.style) || (run?.psd && d < run.psd)) { runs.delete(key); run = null; }
             if (run) {
               const kind = run.kind || kindOf(l), buyer = run.buyer || l.buyer || '';
-              if (kind !== kindOf(l) || buyer !== (l.buyer || '')) fixed.set(l, { ...l, kind, buyer });
+              const order = run.ord.get(l.name) || ordOf(l) || (alone(l) ? [...run.ord.values()].reduce((t, v) => t + v, 0) : 0);
+              if (kind !== kindOf(l) || buyer !== (l.buyer || '') || order !== ordOf(l)) fixed.set(l, { ...l, kind, buyer, ...(order ? { order } : {}) });
               run.kind = kind; run.buyer = buyer; run.psd ||= l.psd || '';
             } else if (styleKey(l.style)) {
-              run = { base: lineBase(l.name), kind: kindOf(l), buyer: tidyName(l.buyer) ? l.buyer : '', psd: l.psd || '' };
+              run = { base: lineBase(l.name), kind: kindOf(l), buyer: tidyName(l.buyer) ? l.buyer : '', psd: l.psd || '', ord: new Map() };
               runs.set(key, run);
             }
             // Line yang dipecah menjadi A dan B: sebelum dipecah memakai nama asalnya
-            if (run && l.half && !runs.has(orderKey(l.half, l.style))) runs.set(orderKey(l.half, l.style), { ...run, base: lineBase(l.half) });
-            if (run && l.was) styleKeys(l).slice(1).forEach(k => {
-              if (!runs.has(orderKey(l.name, k))) runs.set(orderKey(l.name, k), run);
-              if (l.half && !runs.has(orderKey(l.half, k))) runs.set(orderKey(l.half, k), { ...run, base: lineBase(l.half) });
+            if (!run) return;
+            if (ordOf(l) && !run.ord.has(l.name)) run.ord.set(l.name, ordOf(l));
+            styleKeys(l).forEach((k, i) => {
+              if (i && !runs.has(orderKey(l.name, k))) runs.set(orderKey(l.name, k), run);
+              if (!l.half) return;
+              const old = orderKey(l.half, k);
+              if (!runs.has(old)) runs.set(old, { ...run, base: lineBase(l.half), ord: new Map() });
+              run.ord.forEach((v, n) => { if (!runs.get(old).ord.has(n)) runs.get(old).ord.set(n, v); });
             });
           });
           if (fixed.size) out.set(rec, lines.map(l => fixed.get(l) || l));
+        });
+        // Dari hari terlama: Order diteruskan selama style-nya sama. order: 0 = sengaja dikosongkan, jadi berhenti di situ
+        const last = new Map();
+        days.reverse().forEach(([d, rec]) => {
+          const lines = out.get(rec) || rec?.lines || [], teams = new Map();
+          lines.forEach(l => { const b = lineBase(l.name); teams.set(b, [...(teams.get(b) || []), l]); });
+          const full = new Map();
+          teams.forEach((ls, b) => {
+            const from = last.get(b) || (b === `${ls[0].half} A` ? last.get(ls[0].half) : null) || [], next = [];
+            ls.forEach(l => {
+              let order = ordOf(l);
+              if (!order && l.order === undefined && styleKey(l.style)) {
+                order = from.find(x => sameGarment(x.l, l) && !(isDateKey(l.psd) && x.d < l.psd) && (x.l.name === l.name || from.length === 1 && ls.length === 1))?.order || 0;
+                if (order) full.set(l, { ...l, order });
+              }
+              if (order) next.push({ l, d, order });
+            });
+            last.set(b, next);
+          });
+          if (full.size) out.set(rec, lines.map(l => full.get(l) || l));
         });
         return out;
       }
@@ -6423,6 +6454,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       function persistState() {
         materializeVirtualDay();
         if (virtualDay && !virtualDay.waiting) virtualDay = null; // dibuat lagi: forecast-nya bisa bergantung pada output yang baru berubah
+        if (activeDate >= getTodayKey() && recordsByDate[activeDate]) {
+          const ls = recordsByDate[activeDate].lines || [];
+          if (ls.some(l => l.order === undefined)) labelled(recordsByDate[activeDate]).forEach((x, i) => { if (ls[i].order === undefined && ordOf(x)) ls[i].order = ordOf(x); });
+        }
         refreshForecast(recordsByDate[activeDate], activeDate);
         ['meta', `day:${activeDate}`, `log:${activeDate}`].forEach(k => touched.add(k));
         setSyncStatus('saving', syncPref.enabled ? 'Syncing...' : 'Saving Local...');
@@ -9573,7 +9608,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           ['editBuyer', line.buyer],
           ['editStyle', line.style],
           ['editPsd', line.psd || ''],
-          ['editOrder', line.order || ''],
+          ['editOrder', orderNow(line) || ''],
           ['editLeader', line.leader],
           ['editIe', line.ie || ''],
           ['editSpv', line.spv || ''],
@@ -9601,7 +9636,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         if (!isEditingLineInfo) { showCapacity(capacityOf(line), tisOf(line), line.target, fcNote(line, line.fc === 'hand')); $('editBreakHint').textContent = ''; $('editMachineHint').textContent = ''; $('editPartHint').textContent = ''; $('editOtBox').classList.toggle('hidden', workHoursOf(teamOf(rec, line)) <= SHIFT_HOURS); }
         if (!keepTyped) { photoDraft = undefined; pickSame = null; }
         showPhotoEdit(line);
-        if (!isEditingLineInfo) $('editOrderHint').textContent = orderNote(line);
+        if (!isEditingLineInfo) $('editOrderHint').textContent = orderNote({ ...line, order: orderNow(line) }, line);
         if (!keepTyped) { delete $('editPsd').dataset.manual; delete $('editOrder').dataset.manual; delete $('editTarget').dataset.manual; $('editMpFromBox').classList.add('hidden'); }
         editFields.forEach(([id, val]) => {
           const el = $(id);
@@ -13053,14 +13088,16 @@ async delh(d) {
         // Order milik style: style diganti berarti Order diisi lagi
         const od = $('editOrder');
         if (!od.dataset.manual) od.value = changed ? '' : od.dataset.orig;
-        $('editOrderHint').textContent = orderNote({ ...line, style: st.typed, was: st.was, order: od.value });
+        $('editOrderHint').textContent = orderNote({ ...line, style: st.typed, was: st.was, order: od.value }, line);
         showPhotoEdit(line);
       }
-      function orderNote(line) {
+      // Order line di tanggal yang dibuka, juga bila diisi di tanggal lain untuk style yang sama
+      const orderNow = (line) => ordOf(labelled(getDayRecord(activeDate)).find(l => l.name === line.name)) || ordOf(line);
+      function orderNote(line, own = line) {
         const w = lineWip([line], activeDate);
         if (!w) return 'Isi Order supaya WIP muncul di kartu line. WIP = Order dikurangi semua output style ini.';
         if (w.wait) return 'Memuat output hari-hari lama untuk menghitung WIP...';
-        return `WIP ${fmt(w.left)} = Order ${fmt(w.order)} − output style ini ${fmt(w.made)} pcs${w.over ? `. Output lebih ${fmt(w.over)} pcs dari Order, cek angkanya` : ''}.${Number(line.order) > 0 ? '' : ` Memakai Order ${line.half} A.`}`;
+        return `WIP ${fmt(w.left)} = Order ${fmt(w.order)} − output style ini ${fmt(w.made)} pcs${w.over ? `. Output lebih ${fmt(w.over)} pcs dari Order, cek angkanya` : ''}.${Number(line.order) > 0 ? '' : ` Memakai Order ${line.half} A.`}${ordOf(line) && !ordOf(own) && ordOf(line) === orderNow(own) ? ' Order ini diisi di tanggal lain untuk style yang sama.' : ''}`;
       }
       const editingLine = () => isEditingLineInfo ? getEditableLine(getActiveRecord()) : null;
       $('editPsd')?.addEventListener('input', (e) => { e.target.dataset.manual = '1'; const l = editingLine(); if (l) showPsdEdit(l); });
@@ -13186,6 +13223,7 @@ async delh(d) {
         const oldPart = partName(line);
         if (edited('editPartLabel') && getLineBaseInfo(line.name).type === 'dual') setPartLabel(line, $('editPartLabel').value);
         if (edited('editBuyer')) line.buyer = $('editBuyer').value;
+        const freshStyle = edited('editStyle') && styleEdit(line).fresh;
         if (edited('editStyle')) {
           const st = styleEdit(line), from = line.style;
           // Nama dibetulkan: bagian A/B dengan baju yang sama ikut berganti nama
@@ -13200,7 +13238,7 @@ async delh(d) {
           line.style = st.typed;
         }
         if (edited('editPsd')) { if (isDateKey($('editPsd').value)) line.psd = $('editPsd').value; else delete line.psd; }
-        if (edited('editOrder')) { if (Number($('editOrder').value) > 0) line.order = Number($('editOrder').value); else delete line.order; }
+        if (edited('editOrder')) { if (Number($('editOrder').value) > 0) line.order = Number($('editOrder').value); else if (freshStyle) delete line.order; else line.order = 0; } // 0 = dikosongkan, tidak diisi lagi dari hari sebelumnya
         if (photoId !== undefined) line.photo = photoId;
         if (edited('editLeader')) line.leader = $('editLeader').value;
         if (edited('editIe')) line.ie = $('editIe').value;
