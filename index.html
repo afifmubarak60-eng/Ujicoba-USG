@@ -2908,7 +2908,7 @@ video {
     .mc-lv { display:grid; grid-template-columns:1fr 1fr; gap:10px; } .mc-lv button { min-height:60px; padding:8px 14px; border:2px solid #c3cfde; border-radius:16px; background:#fff; text-align:left; font-size:15px; font-weight:800; color:#14243a; } .mc-lv small { display:block; font-size:12.5px; font-weight:600; color:#4a5a70; } .mc-lv [data-v=stop][aria-pressed=true] { border-color:#be123c; background:#fff0f3; color:#be123c; } .mc-lv [data-v=slow][aria-pressed=true] { border-color:#b45309; background:#fff8ea; color:#8a3f05; }
     .ie-l { flex-basis:100%; font-size:12px; font-weight:600; color:#4a5a70; } .ie-l b { color:#0c2d57; } .ie-l.no b { color:#be123c; } .ie-l .mc-chips { margin-top:8px; }
     .mc-one { display:flex; align-items:center; min-height:46px; padding:0 14px; border-radius:13px; background:#e8eef6; font-size:16px; font-weight:800; color:#0c2d57; }
-    .op-x { display:grid; gap:14px; padding-top:16px; border-top:1px solid #d9e2ee; } .op-x.hidden, .op-nf.hidden { display:none; } .op-xb { display:grid; gap:10px; } .op-xb > div:empty, .op-nl:empty { display:none; }
+    .op-x { display:grid; gap:14px; padding-top:16px; border-top:1px solid #d9e2ee; } .op-x.hidden, .op-nf.hidden { display:none; } .op-xb { display:grid; gap:10px; } .op-xb > #opMc { display:grid; gap:8px; } .op-xb > div:empty, .op-xb > #opMc:empty, .op-nl:empty { display:none; }
     .op-nf { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px; align-items:end; } .op-nf textarea { width:100%; min-height:64px; padding:10px 13px; border:1px solid #a9b9cd; border-radius:13px; background:#fff; font-size:16px; line-height:1.4; font-weight:600; color:#14243a; resize:vertical; } @media (max-width:520px) { .op-nf { grid-template-columns:minmax(0,1fr); } }
     .op-nl { display:grid; gap:8px; } .op-nl > div { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:4px 6px 4px 13px; border-radius:13px; background:#eef3fa; } .op-nl p { min-width:0; padding:6px 0; font-size:14px; font-weight:700; color:#14243a; overflow-wrap:anywhere; white-space:pre-line; } .op-nl small { display:block; font-size:12px; font-weight:600; color:#4a5a70; } .op-nl button { min-height:44px; padding:0 10px; font-size:13px; font-weight:800; color:#be123c; }
     .op-nk { grid-column:1/-1; display:grid; gap:8px; font-size:13px; color:#4a5a70; } .op-nk .mc-chips button { display:inline-flex; align-items:center; gap:8px; } .nt-dot { width:11px; height:11px; flex:none; border-radius:50%; background:var(--c); box-shadow:0 0 0 2px #fff; }
@@ -5723,7 +5723,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       const homeMode = () => isMechanic() ? 'machine' : 'operator';
       function canOpenMode(mode) {
         if (mode === 'admin') return currentUser?.role === 'admin';
-        if (mode === 'machine') return Boolean(currentUser);
+        if (mode === 'machine') return currentUser?.role === 'admin' || isMechanic(); // Line Leader dan IE: status line-nya ada di halaman Line Leader / Output
         if (mode === 'operator') return !isMechanic(); // mekanik tidak mengisi output
         if (mode === 'bottleneck') return hasFullAccess() || isLineLeader(); // Line Leader: hanya bagian 3 untuk line-nya
         if (mode === 'timestudy') return hasFullAccess();
@@ -5761,7 +5761,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
         // Tab IE untuk Admin & IE, tab Admin hanya untuk Admin
         if (!canOpenMode(currentMode)) {
-          if (currentMode !== 'operator') showToast(currentMode === 'admin' ? 'Halaman ini hanya untuk Admin.' : currentMode === 'machine' ? 'Silakan login terlebih dahulu.' : 'Silakan login sebagai Admin atau IE terlebih dahulu.');
+          if (currentMode !== 'operator') showToast(currentMode === 'admin' ? 'Halaman ini hanya untuk Admin.' : currentMode === 'machine' ? 'Halaman ini hanya untuk Mekanik dan Admin.' : 'Silakan login sebagai Admin atau IE terlebih dahulu.');
           currentMode = homeMode();
         }
 
@@ -8693,8 +8693,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
           grid.querySelectorAll('[data-line-card]').forEach(card => {
             card.addEventListener('click', (e) => {
-              if (currentUser && e.target.closest('[data-mc-open]')) {
-                const base = lineBase(card.dataset.lineCard), own = mcAccOf(base).length ? getDayRecord(activeDate)?.lines.find(l => lineBase(l.name) === base) : null;
+              const mcBase = lineBase(card.dataset.lineCard);
+              if (currentUser && e.target.closest('[data-mc-open]') && (canOpenMode('machine') || ownsLine(mcBase))) {
+                const base = mcBase, own = mcAccOf(base).length || !canOpenMode('machine') ? getDayRecord(activeDate)?.lines.find(l => lineBase(l.name) === base) : null;
                 if (own) activeLineName = own.name;
                 setMode(own ? 'operator' : 'machine');
                 scrollTo(0, 0);
@@ -9736,6 +9737,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       // Tombolnya di halaman Line Leader / Output line itu. Line yang tidak ada hari ini (juga Outside line) tetap di halaman Breakdown
       const mcOnPage = (r) => (mcNowRec(r)?.lines || []).some(l => lineBase(l.name) === r.line);
       const mcAccOf = (base) => mcAll().filter(r => r.st === 'check' && r.line === base && mcCanConfirm(r) && mcOnPage(r));
+      // Line leader yang line-nya tidak ada di data hari ini tetap bisa mengesahkan di halamannya, line mana pun yang sedang dibuka
+      const mcAccAny = (r) => r.st === 'check' && currentUser?.role === 'operator' && mcCanConfirm(r) && !mcOnPage(r);
       const mcAccBtns = (r) => `<div class="mc-two"><button type="button" class="mc-btn ok" data-mc-do="ok" data-id="${esc(r.id)}">Running well</button><button type="button" class="mc-btn no" data-mc-do="back" data-id="${esc(r.id)}">Still broken</button></div>`;
       const mcWaitFor = (r) => mcLed(r) ? `the ${r.line} leader` : 'Admin';
       const mcNowRec = (r) => getDayRecord(getTodayKey()) || recordsByDate[r.dk];
@@ -9811,7 +9814,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const badge = $('mcBadge');
         if (!badge) return;
         const list = !currentUser ? [] : mcAll().filter(r => r.st === 'wait' ? mcCanFix(r) : r.st === 'check' && mcCanConfirm(r));
-        const acc = list.filter(r => r.st === 'check' && mcOnPage(r)).length;
+        const acc = list.filter(r => r.st === 'check' && (mcOnPage(r) || mcAccAny(r))).length;
         [[badge, list.length - acc], [$('opBadge'), acc]].forEach(([el, n]) => { el.hidden = !n; el.textContent = n || ''; });
         const sig = (r) => `${r.id}|${r.st}|${r.again || 0}|${r.st === 'wait' && r.asAt || ''}`, keys = new Set(list.map(sig)), user = currentUser?.username || '';
         const fresh = mcSeen && mcSeenFor === user ? list.filter(r => !mcSeen.has(sig(r)) && r.u !== (r.st === 'wait' ? user : '') && (!mcHeld(r) || r.toU === user)) : [];
@@ -9901,8 +9904,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           if (!mcCanDelete(r)) { showToast('This report is already taken. Only Admin can delete it.'); return; }
           if (mcArmed !== id) {
             mcArmed = id;
-            setTimeout(() => { if (mcArmed === id) { mcArmed = ''; if (currentMode === 'machine') renderWhenFree(); } }, 4000);
+            setTimeout(() => { if (mcArmed === id) { mcArmed = ''; if (['machine', 'operator'].includes(currentMode)) renderWhenFree(); } }, 4000);
             renderMachines();
+            if (currentMode === 'operator') renderOpMc(r.line);
             return;
           }
           mcArmed = '';
@@ -9963,10 +9967,22 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       // Mesin yang selesai diperbaiki dan menunggu disahkan, di atas halaman Line Leader / Output
       let accHtml = '';
       function renderAcc(line) {
-        const list = line ? mcAccOf(lineBase(line.name)) : [], box = $('opAcc');
+        const list = [...(line ? mcAccOf(lineBase(line.name)) : []), ...mcAll().filter(mcAccAny)], box = $('opAcc');
         const html = list.map(r => `<article><div><b>${esc(r.line)}: machine repaired. Running well?</b><span>${esc(r.type)} ${esc(r.seri)} · Unit ${esc(r.unit)} · ${esc(r.prob)}</span><small>${esc(r.fix || '-')} · ${esc(r.by)}, ${mcTime(r.end)}</small></div>${mcAccBtns(r)}</article>`).join('');
         box.hidden = !list.length;
         if (html !== accHtml) { box.innerHTML = html; accHtml = html; }
+      }
+      // Status semua laporan mesin line itu hari ini; pelapor bisa menghapus selama belum diambil mekanik
+      let opMcHtml = '';
+      function renderOpMc(base) {
+        const today = getTodayKey(), rank = { wait: 0, work: 1, check: 2, done: 3 };
+        const list = activeDate !== today ? [] : mcAll().filter(r => r.line === base && (r.st !== 'done' || mcDay(r.okAt) === today)).sort((a, b) => rank[a.st] - rank[b.st] || b.at - a.at);
+        const html = list.map(r => {
+          const [cls, st] = { wait: [r.lv === 'slow' ? 'slow' : '', mcHeld(r) ? `Assigned to ${esc(r.toN)}` : 'Waiting for mechanic'], work: [r.lv === 'slow' ? 'slow' : '', `In repair by ${esc(r.by)}`], check: ['ok', `Repaired by ${esc(r.by)}, waiting for confirmation`], done: ['ok', `Finished, repaired by ${esc(r.by)}`] }[r.st];
+          const time = r.st === 'wait' ? mcDur(mcMins(r.at)) : r.st === 'work' ? mcDur(mcMins(r.takeAt)) : mcTime(r.end);
+          return `<div class="lc-mc ${cls}">${st} · ${time}<small>${esc(r.type)} ${esc(r.seri)} · Unit ${esc(r.unit)} · ${esc(r.prob)}</small><small>Reported by ${esc(r.n)}, ${mcTime(r.at)}${r.st !== 'wait' && r.fix ? ` · ${esc(r.fix)}` : ''}</small>${r.st === 'wait' && mcCanDelete(r) ? `<button type="button" class="mc-del" data-mc-do="del" data-id="${esc(r.id)}">${mcArmed === r.id ? 'Tap again to delete' : 'Delete report'}</button>` : ''}</div>`;
+        }).join('') + (list.length && canOpenMode('machine') ? '<button type="button" data-mc-open class="mc-btn">Open Breakdown page</button>' : '');
+        if (html !== opMcHtml) { $('opMc').innerHTML = html; opMcHtml = html; }
       }
       function renderOpExtra(line) {
         renderAcc(line);
@@ -9977,7 +9993,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         drawNoteCats();
         if (!line) return;
         const base = lineBase(line.name);
-        $('opMc').innerHTML = mcCardHtml(base);
+        renderOpMc(base);
         $('noteLabel').textContent = `Note ${base} · ${formatDateReadable(activeDate)} · pilih kategori`;
         $('noteForm').classList.toggle('hidden', !canNote(base));
         const html = notesOf(base).map(x => {
@@ -10335,7 +10351,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         chips('type', MC_TYPES);
         chips('prob', MC_PROBS);
         $('btnMcReport').addEventListener('click', openMcForm);
-        $('opMc').addEventListener('click', (e) => { if (e.target.closest('[data-mc-open]')) { setMode('machine'); scrollTo(0, 0); } });
+        $('opMc').addEventListener('click', (e) => { const d = e.target.closest('[data-mc-do]'); if (d) { mcAct(d.dataset.id, d.dataset.mcDo); return; } if (e.target.closest('[data-mc-open]')) { setMode('machine'); scrollTo(0, 0); } });
         $('btnMcClose').addEventListener('click', closeMcForm);
         $('mcForm').addEventListener('submit', (e) => { e.preventDefault(); sendMcReport(); });
         $('mcForm').addEventListener('input', () => { $('mcErr').textContent = ''; });
