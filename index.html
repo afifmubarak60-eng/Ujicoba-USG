@@ -5333,13 +5333,47 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       const buyerKey = (l) => tidyName(l?.buyer).toLowerCase() || '-';
       function withKind(on, draw) {
         const was = kindOn;
+        if (on && !was) runLabels = null; // data bisa sudah berubah sejak gambar terakhir
         kindOn = on;
         try { return draw(); } finally { kindOn = was; }
+      }
+      // Label SPS/Reguler dan Customer yang terakhir diisi berlaku mundur sampai PSD, selama style di line itu sama.
+      // Jadi label yang baru diisi atau dibetulkan juga menyaring hari-hari sebelumnya. Hanya dibaca begitu, data tersimpan tidak diubah.
+      // PSD belum diisi: sampai hari terakhir sebelum line itu memakai style lain
+      let runLabels = null;
+      function labelRuns() {
+        const days = Object.keys(recordsByDate).map(d => [d, recordsByDate[d]]), runs = new Map(), out = new Map();
+        if (virtualDay && !recordsByDate[virtualDay.date]) days.push([virtualDay.date, virtualDay.rec]);
+        days.sort((a, b) => b[0].localeCompare(a[0])).forEach(([d, rec]) => {
+          const lines = rec?.lines || [], now = new Map();
+          lines.forEach(l => { const b = lineBase(l.name); if (!now.has(b)) now.set(b, new Set()); now.get(b).add(orderKey(l.name, l.style)); });
+          runs.forEach((run, key) => { if (!run.psd && now.has(run.base) && !now.get(run.base).has(key)) runs.delete(key); });
+          const fixed = new Map();
+          lines.forEach(l => {
+            const key = orderKey(l.name, l.style);
+            let run = runs.get(key);
+            if (!styleKey(l.style) || (run?.psd && d < run.psd)) { runs.delete(key); run = null; }
+            if (run) {
+              const kind = run.kind || kindOf(l), buyer = run.buyer || l.buyer || '';
+              if (kind !== kindOf(l) || buyer !== (l.buyer || '')) fixed.set(l, { ...l, kind, buyer });
+              run.kind = kind; run.buyer = buyer; run.psd ||= l.psd || '';
+            } else if (styleKey(l.style)) {
+              run = { base: lineBase(l.name), kind: kindOf(l), buyer: tidyName(l.buyer) ? l.buyer : '', psd: l.psd || '' };
+              runs.set(key, run);
+            }
+            // Line yang dipecah menjadi A dan B: sebelum dipecah memakai nama asalnya
+            if (run && l.half && !runs.has(orderKey(l.half, l.style))) runs.set(orderKey(l.half, l.style), { ...run, base: lineBase(l.half) });
+          });
+          if (fixed.size) out.set(rec, lines.map(l => fixed.get(l) || l));
+        });
+        return out;
       }
       // anyKind: true = tanpa kedua filter, 'kind' = hanya tanpa filter jenis, 'buyer' = hanya tanpa filter customer
       function visibleLines(rec, anyKind = false) {
         let lines = rec?.lines || [];
         if (currentMode !== 'dashboard') return lines;
+        if (kindOn && rec) lines = (runLabels ||= labelRuns()).get(rec) || lines;
+        const all = lines;
         if (personView) {
           const key = personView.name.toLowerCase();
           const bases = new Set(lines.filter(l => splitNames(l[personView.role]).some(n => n.toLowerCase() === key)).map(l => lineBase(l.name)));
@@ -5351,7 +5385,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         }
         // Startup dengan dua customer: hanya bagian milik customer itu. Mesinnya dibagi menurut menit kerja (mcTeam)
         if (dashBuyer && kindOn && (!anyKind || anyKind === 'kind')) lines = lines.filter(l => buyerKey(l) === dashBuyer).map(l => {
-          const team = rec.lines.filter(x => lineBase(x.name) === lineBase(l.name)), src = team.find(machinesOf);
+          const team = all.filter(x => lineBase(x.name) === lineBase(l.name)), src = team.find(machinesOf);
           return team.every(x => buyerKey(x) === dashBuyer) ? l : { ...l, ...(src ? { machines: src.machines, otMachines: src.otMachines } : {}), mcTeam: team };
         });
         return lines;
